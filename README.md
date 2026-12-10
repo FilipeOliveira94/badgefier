@@ -1,87 +1,125 @@
+<div align="center">
+
 # Badgefier
 
-> **An open community project for learning purposes only.** Free, unofficial and open for contribution. Not affiliated with, sponsored or endorsed by any certification vendor. Practice scores are not certifications.
->
-> **No dumps, ever.** Exam dumps, recalled questions and any real exam content are strictly forbidden. They are never published, contributions containing them are rejected, and reported content is removed immediately.
->
-> If Badgefier helps you, please ⭐ star the repo so others can find it.
+**Free, open, community-built practice for cloud and data certifications.**
 
-Certification prep that runs as a static site: timed mock exams with full review, a docs library shared across platforms, study packs generated from your mistakes, spaced-repetition reviews, and interactive lessons. Interface in English and Brazilian Portuguese. Each exam track uses its platform's colours, dark by default.
+[**badgefier.com**](https://badgefier.com) · [Contribute](CONTRIBUTING.md) · [Report a question](https://github.com/FilipeOliveira94/badgefier/issues/new?template=question-error.yml) · [Issues](https://github.com/FilipeOliveira94/badgefier/issues)
 
-**Claude tracks are experimental:** the products change weekly and the exams are new, so questions can go stale quickly. Treat them as an early branch.
+[![Deploy](https://github.com/FilipeOliveira94/badgefier/actions/workflows/deploy.yml/badge.svg)](https://github.com/FilipeOliveira94/badgefier/actions/workflows/deploy.yml)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
+[![Content: CC BY-SA 4.0](https://img.shields.io/badge/content-CC%20BY--SA%204.0-lightgrey)](LICENSE-CONTENT.md)
+[![Stars](https://img.shields.io/github/stars/FilipeOliveira94/badgefier?style=social)](https://github.com/FilipeOliveira94/badgefier/stargazers)
 
-**Catalog:** 47 exams across Anthropic Claude, Microsoft, AWS, Google Cloud and Databricks, labelled by difficulty (Foundational → Expert). **Ready (eight mock exams each):** DP-700, DP-750, Databricks Data Engineer Associate and Professional, Google Cloud Professional Data Engineer, AWS DEA-C01 and Claude CCDV-P. **Docs:** Microsoft Fabric, Azure Databricks, Databricks, AWS data engineering, Google Cloud data engineering, Claude in production, and general data engineering.
+</div>
+
+## Why Badgefier
+
+Every time we prepare for a cloud certification, we go through the same thing. We study the same topics again, look for courses, and then take mock exam after mock exam until we trust we'll pass. Each of us does this alone, and the next person starts from zero.
+
+Badgefier is the idea that we can do it together: one shared question bank that each person who studies leaves a little better for the next one. Imagine if we had started this years ago.
+
+It's also the only way it works. Nobody studies for every certification, so no one person could ever review them all. A community can, and studying is no different from anything else people build together.
+
+Come help make the path easier for everyone who is learning after you.
+
+> [!TIP]
+> If Badgefier helps you, a ⭐ on the repo helps others find it.
+
+## Content and contribution
+
+```mermaid
+flowchart LR
+    A[Public docs and<br/>official exam guide] --> B[Original question<br/>with source and why]
+    B --> C[Pull request]
+    C --> D{CI checks}
+    D -- pass --> E[Review and merge]
+    E --> F[badgefier.com]
+    G[Learners] -- Report this question --> H[Issue]
+    H --> B
+```
+
+| ✅ Always | ❌ Never |
+| --- | --- |
+| Original questions written from public documentation and the official exam guide | Exam dumps, recalled questions or any real exam content |
+| A source link and a "why" for every option | Text copied from docs, courses or paid practice tests |
+| Brand colours only | Vendor logos, badge art or screenshots |
+| Commits signed off under the DCO (`git commit -s`) | Unreviewed AI output: AI drafts are checked against the cited page before they merge |
+
+> [!IMPORTANT]
+> **No dumps, ever.** Contributions with real exam content are rejected, and reported content is removed first and reviewed after, normally within 72 hours. Open a [content concern](https://github.com/FilipeOliveira94/badgefier/issues/new?template=content-takedown.yml) or email filipeoliveira94@hotmail.com.
+
+> [!NOTE]
+> Badgefier is an open community project for learning purposes only. It is unofficial and not affiliated with, sponsored or endorsed by any certification vendor. A practice score is not a certification.
+
+## Certifications
+
+**47 certifications** from 5 vendors, labelled Foundational → Expert. ✅ = eight mock exams ready · the rest are open for contribution.
+
+| Vendor | Ready | Catalog |
+| --- | --- | :---: |
+| Microsoft | ✅ DP-700 Fabric Data Engineer · ✅ DP-750 Azure Databricks Data Engineer | 14 |
+| AWS | ✅ DEA-C01 Data Engineer Associate | 11 |
+| Google Cloud | ✅ PDE Professional Data Engineer | 9 |
+| Databricks | ✅ Data Engineer Associate · ✅ Data Engineer Professional | 8 |
+| Anthropic Claude | ✅ CCDV-P Developer Professional *(experimental)* | 5 |
+
+<details>
+<summary>Full catalog</summary>
+
+| Vendor | Certifications |
+| --- | --- |
+| Microsoft | DP-700 ✅, DP-750 ✅, DP-600, DP-900, DP-800, DP-300, PL-300, AZ-900, AZ-104, AZ-305, AZ-400, AI-103, AI-200, AI-300 |
+| AWS | DEA-C01 ✅, CLF-C02, AIF-C01, SAA-C03, DVA-C03, SOA-C03, MLA-C02, SAP-C03, DOP-C02, AIP-C01, SCS-C03 |
+| Google Cloud | PDE ✅, CDL, ACE, ADP, PCA, PCDOE, PMLE, PCD, PCDBE |
+| Databricks | Data Engineer Associate ✅, Data Engineer Professional ✅, Data Analyst Associate, Spark Developer Associate, ML Associate, GenAI Engineer Associate, Context Engineer Associate, ML Professional |
+| Anthropic Claude | CCDV-P ✅, CCAO-F, CCDV-F, CCA-F, CCAR-P |
+
+Claude tracks are experimental: the products change every week and the exams are new, so their questions can go stale quickly.
+
+</details>
 
 ## Features
 
-- **Mock exams**: the real formats: case studies in tabs, single answer, choose-two/three, Yes/No, drag-to-order and dropdowns inside code; timer, flags, Sure/Unsure marking, progress saved in the browser.
-- **Review**: after marking an exam complete, every option is marked right/wrong with an explanation; calibration (how often your "sure" answers were right); filter by wrong, sure-but-wrong or flagged; search the text; jump to the docs that cover the topic.
-- **Docs library**: full reference docs; every section carries tags and a key-points summary; search across all platforms.
-- **Study pack**: picks the doc sections tagged with the topics you missed, ranks them by how much you missed and shows their key points. Deterministic, no AI.
-- **Exam simulation**: fresh 50-question exams mixed from every mock, weighted by the official domain split.
-- **Weak-topic quiz**: 15 questions from your three weakest topics with instant feedback.
-- **Pacing** (optional): an on-pace bar during the exam and time per question in review.
-- **Why each option is right or wrong** in review, for every new question.
-- **Shareable result card**: a PNG of your score and domain bars, with a **Post to LinkedIn** button that copies the image and opens the LinkedIn composer with prefilled text (paste the image into the post).
-- **Indexable static pages** for every doc and lesson (`site/p/`).
-- **Spaced-repetition reviews**: missed questions from every track come back after 1, 3, 7, 16 and 35 days; sure-but-wrong first.
-- **Progress and readiness**: scores by domain and topic, a pass-readiness estimate with its margin, attempt history.
-- **Cross-exam overlap**: how much of another exam's material this one shares, and how much you already know from other tracks.
-- **Freshness**: questions, docs and lessons show when they were last verified; old items are flagged (`tools/stale_report.py`).
-- **Interactive lessons**: small visual simulations, one concept each, with objectives that tick themselves when you reach them and short answer questions (window types, watermarks, SCD types, incremental loads, Delta files, joins and skew, data skipping, Fabric access, capacity throttling, deployment pipelines), linked from exams, reviews, packs and docs. See [docs/LESSONS.md](docs/LESSONS.md) to write one.
-- **Sources on every question** and a **Report this question** link that opens a prefilled GitHub issue.
-- **Progress backup**: export and import your progress as a JSON file.
+| | |
+| --- | --- |
+| **Study pack from your mistakes** | Ranks the doc sections behind the topics you missed and shows their key points. Deterministic, no AI. |
+| **Spaced repetition across tracks** | Missed questions come back after 1, 3, 7, 16 and 35 days, sure-but-wrong first. |
+| **Progress that survives updates** | Every question has a permanent id and revision, so fixing a question never wipes anyone's history. |
+| **Sure / Unsure calibration** | Shows how often your "sure" answers were right, and filters review by sure-but-wrong. |
+| **Pass readiness** | Per-domain estimate with its margin of error, from your latest attempts. |
+| **Real exam formats** | Case studies in tabs, choose two or three, Yes/No, drag to order and dropdowns inside code. |
+| **Simulations** | Fresh exams mixed from every mock, weighted by the official domain split. |
+| **Interactive lessons** | Small visual simulations of one concept each: watermarks, SCD types, joins and skew, Delta files and more. |
+| **Cross-exam overlap** | How much of another exam you already cover. |
+| **No account, no tracking** | Everything stays in your browser, in English or Brazilian Portuguese. |
 
-## Run locally
+## Roadmap
 
-```
-pip install -r requirements.txt
-./serve.sh        # macOS/Linux  (serve.bat on Windows)
-```
-
-Open http://localhost:8000. The site is plain HTML/JS plus JSON files, so it must be served over HTTP; opening `index.html` directly won't load data.
-
-## Deploy to Cloudflare Pages (badgefier.com)
-
-`.github/workflows/deploy.yml` builds the data, runs the question checks and the smoke test, then uploads `site/` to Cloudflare Pages with Wrangler.
-
-1. In Cloudflare, create a Pages project named `badgefier` (Workers & Pages → Create → Pages → **Direct Upload**; upload any folder once, or run `npx wrangler pages project create badgefier`).
-2. Create an API token with **Cloudflare Pages: Edit** and note your account ID.
-3. In GitHub → Settings → Secrets and variables → Actions, add secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (and optionally the variable `CLOUDFLARE_PROJECT` if the project has another name).
-4. Push to `main`: production deploys. Pull requests from branches of this repo get a preview URL posted as a comment; forks are built and tested only.
-5. In the Pages project → **Custom domains**, add `badgefier.com` and `www.badgefier.com`. The domain is registered with Cloudflare Registrar, so its DNS zone is already in the same account and Cloudflare creates the records and the TLS certificate automatically (no nameserver changes). Then add a Redirect Rule (Rules → Redirect Rules → "Redirect from WWW to root") so `badgefier.com` is the one canonical host.
-6. Optional hardening in the zone: SSL/TLS mode **Full (strict)**, **Always Use HTTPS**, and HSTS once everything works.
-
-`content/site.json` sets `url` to `https://badgefier.com`, so the build writes canonical links, `sitemap.xml` and `robots.txt`. `site/_headers` sets security and cache headers.
-
-## Roadmap ideas
-
-- Question banks for more tracks; docs for AWS, Google Cloud, Databricks and Claude.
-- Hotspot questions (click a region of a diagram).
-- Offline install (PWA).
+Planned work, new tracks and ideas live in the [issues](https://github.com/FilipeOliveira94/badgefier/issues). Pick one, or open your own.
 
 ## Project layout
 
 ```
-content/   catalog, docs library (Markdown), tracks and question banks (Python), interactive lessons
-docs/      contributor guides (LESSONS.md)
-site/      the app (single index.html); site/data/ is generated by build.py
-tools/     grading and question-bank checks
-tests/     Playwright smoke test
+content/    catalog, docs library (Markdown), tracks and question banks (Python), lessons
+docs/       contributor guides (LESSONS.md)
+site/       the app (a single index.html); site/data/ is generated by build.py
+tools/      grading and question-bank checks
+tests/      Playwright smoke test
 ```
 
-Formats, architecture and conventions are documented in [CLAUDE.md](CLAUDE.md); contribution rules in [CONTRIBUTING.md](CONTRIBUTING.md).
+Formats, architecture and conventions are in [CLAUDE.md](CLAUDE.md).
 
 ## Contributing
 
 Badgefier is built by its community. Fix a question, add an exam, write a doc or build a lesson: read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Every commit is signed off under the [Developer Certificate of Origin](https://developercertificate.org/) (`git commit -s`), which certifies you wrote it and may submit it.
 
-## Content policy and takedowns
+To run it locally:
 
-- All questions, explanations and docs are original and cite the public page they were written from. Real exam content, recalled questions, dumps and paid practice tests are never accepted.
-- No vendor logos, badge images or screenshots.
-- Questions and docs are drafted with AI assistance, then checked against the cited pages and reviewed before publishing.
-- Anyone who believes content is copied or infringes their rights can open a [content concern](https://github.com/FilipeOliveira94/badgefier/issues/new?template=content-takedown.yml) or email the maintainer, Filipe de Paula Oliveira, at filipeoliveira94@hotmail.com. Reported content is removed first and reviewed after, normally within 72 hours.
+```
+pip install -r requirements.txt
+./serve.sh        # macOS/Linux  (serve.bat on Windows), then open http://localhost:8000
+```
 
 ## Privacy
 
