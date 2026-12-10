@@ -7,7 +7,7 @@ name: Sync labels
 on:
   push:
     branches: [main]
-    paths: [.github/labels.json]
+    paths: [.github/labels.json, .github/workflows/labels.yml]
   workflow_dispatch:
 
 permissions:
@@ -17,27 +17,35 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/github-script@v7
+      - uses: actions/checkout@v5
+      - uses: actions/github-script@v8
         with:
           script: |
             const fs = require('fs');
             const cfg = JSON.parse(fs.readFileSync('.github/labels.json', 'utf8'));
+            // GitHub's API sometimes answers 5xx on label writes: retry those, and treat a 404 on delete as done.
+            const sleep = ms => new Promise(r => setTimeout(r, ms));
+            async function call(what, fn) {
+              for (let i = 1; i <= 3; i++) {
+                try { await fn(); core.info(what); return true; }
+                catch (e) {
+                  if (e.status === 404 && what.startsWith('deleted')) { core.info(`${what} (already gone)`); return true; }
+                  if (e.status >= 500 && i < 3) { core.warning(`${what}: HTTP ${e.status}, retry ${i}`); await sleep(2000 * i); continue; }
+                  core.error(`${what}: HTTP ${e.status} ${e.message}`); return false;
+                }
+              }
+            }
             const have = await github.paginate(github.rest.issues.listLabelsForRepo, { ...context.repo, per_page: 100 });
             const byName = new Map(have.map(l => [l.name.toLowerCase(), l]));
+            let ok = true;
             for (const l of cfg.labels) {
               const cur = byName.get(l.name.toLowerCase());
-              if (!cur) {
-                await github.rest.issues.createLabel({ ...context.repo, ...l });
-                core.info(`created ${l.name}`);
-              } else if (cur.color !== l.color || (cur.description || '') !== l.description || cur.name !== l.name) {
-                await github.rest.issues.updateLabel({ ...context.repo, name: cur.name, new_name: l.name, color: l.color, description: l.description });
-                core.info(`updated ${l.name}`);
-              }
+              if (!cur) ok = await call(`created ${l.name}`, () => github.rest.issues.createLabel({ ...context.repo, ...l })) && ok;
+              else if (cur.color !== l.color || (cur.description || '') !== l.description || cur.name !== l.name)
+                ok = await call(`updated ${l.name}`, () => github.rest.issues.updateLabel({ ...context.repo, name: cur.name, new_name: l.name, color: l.color, description: l.description })) && ok;
             }
             for (const name of cfg.delete || []) {
-              if (byName.has(name.toLowerCase())) {
-                await github.rest.issues.deleteLabel({ ...context.repo, name: byName.get(name.toLowerCase()).name });
-                core.info(`deleted ${name}`);
-              }
+              const cur = byName.get(name.toLowerCase());
+              if (cur) ok = await call(`deleted ${name}`, () => github.rest.issues.deleteLabel({ ...context.repo, name: cur.name })) && ok;
             }
+            if (!ok) core.setFailed('Some labels could not be synced; re-run the workflow.');
