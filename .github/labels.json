@@ -1,0 +1,21 @@
+{
+  "labels": [
+    {"name": "type:fix", "color": "d73a4a", "description": "Something does not work as intended: a wrong answer, a bug, a regression"},
+    {"name": "type:user-requested", "color": "a2eeef", "description": "Came from using the site: learners and contributors"},
+    {"name": "type:planned", "color": "0052cc", "description": "New capability or track that came from planning"},
+    {"name": "type:optimization", "color": "0e8a16", "description": "Same behaviour, faster, cheaper or smaller"},
+    {"name": "type:infrastructure", "color": "5319e7", "description": "CI, deploy, hosting, build and dev tooling"},
+    {"name": "type:security", "color": "b60205", "description": "Vulnerability, secrets or privacy hardening"},
+    {"name": "type:visibility", "color": "f9d0c4", "description": "Launch, SEO, public presence"},
+    {"name": "type:maintenance", "color": "cfd3d7", "description": "Docs, chores, dependency bumps, refactors"},
+    {"name": "type:research", "color": "d4c5f9", "description": "Spike or research; the outcome is a decision or report"},
+    {"name": "size:Sm", "color": "c5def5", "description": "About one session"},
+    {"name": "size:Md", "color": "77b5f0", "description": "One to two sessions"},
+    {"name": "size:Lg", "color": "1d76db", "description": "More than two sessions"},
+    {"name": "content", "color": "fbca04", "description": "Questions, explanations, docs or lessons"},
+    {"name": "takedown", "color": "000000", "description": "Content concern: possibly copied or real exam content"},
+    {"name": "good first issue", "color": "7057ff", "description": "Good for newcomers"},
+    {"name": "help wanted", "color": "008672", "description": "Extra attention is needed"}
+  ],
+  "delete": ["bug", "enhancement", "documentation", "duplicate", "invalid", "question", "wontfix"]
+}

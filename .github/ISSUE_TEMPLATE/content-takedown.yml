@@ -1,6 +1,6 @@
 name: Content concern / takedown request
 description: Report content you believe is copied from a real exam, a paid product or documentation, or that infringes your rights.
-labels: [takedown]
+labels: [type:fix, takedown]
 body:
   - type: textarea
     id: where

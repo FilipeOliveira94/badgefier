@@ -191,4 +191,4 @@ Lessons live in `content/lessons/<id>/` and are loaded on demand by `#lesson-<id
 - `docs.json` is a single file; split per platform with a search index once it grows past a few MB.
 - Lessons exist for general data engineering and Fabric only; `docs/LESSONS.md` lists the backlog.
 - Product renames to keep in mind when writing questions (Dec 2026): Dataproc → Managed Service for Apache Spark, Cloud Composer → Managed Service for Apache Airflow, Dataplex Universal Catalog → Knowledge Catalog, Vertex AI → Gemini Enterprise Agent Platform, Delta Sharing → OpenSharing, Databricks Asset Bundles → Declarative Automation Bundles, Delta Live Tables → Lakeflow Spark Declarative Pipelines.
-- Ideas: see the roadmap in README.
+- Ideas and planned work live in GitHub issues. Labels: one `type:` and one `size:` per issue, defined in `.github/labels.json` and applied by `.github/workflows/labels.yml` (see CONTRIBUTING.md).
