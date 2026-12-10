@@ -301,7 +301,7 @@ def main():
 
 PAGE = '''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · Badgefier</title><meta name="description" content="{desc}">{canon}
+<title>{title} · Badgefier</title><meta name="description" content="{desc}">{canon}{og}
 <style>
 @font-face{{font-family:Inter;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}}
 @font-face{{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url(../fonts/space-grotesk-latin-600-normal.woff2) format("woff2")}}
@@ -337,7 +337,10 @@ def static_pages(catalog, docs, lessons):
 
     def write(name, title, desc, crumb, body):
         canon = f'<link rel="canonical" href="{base}/p/{name}">' if base else ''
-        open(os.path.join(out, name), 'w', encoding='utf-8').write(PAGE.format(title=esc(title), desc=esc(desc), canon=canon, crumb=esc(crumb), body=body))
+        og = (f'\n<meta property="og:type" content="article"><meta property="og:site_name" content="Badgefier"><meta property="og:url" content="{base}/p/{name}">'
+              f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">'
+              f'<meta property="og:image" content="{base}/og.png"><meta name="twitter:card" content="summary_large_image">') if base else ''
+        open(os.path.join(out, name), 'w', encoding='utf-8').write(PAGE.format(title=esc(title), desc=esc(desc), canon=canon, og=og, crumb=esc(crumb), body=body))
         urls.append(f'p/{name}')
 
     tracks_for = lambda tags: [t for t in catalog['tracks'] if set(tags) & set(sum((t.get('topicTags') or {}).values(), []) + (t.get('docTags') or []))]
