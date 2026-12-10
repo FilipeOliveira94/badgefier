@@ -316,7 +316,7 @@ h1{{font:600 34px/1.15 "Space Grotesk",system-ui,sans-serif;margin:8px 0 10px}}h
 pre{{background:#0e1014;padding:12px;border-radius:10px;overflow:auto}}code{{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}}
 table{{border-collapse:collapse}}td,th{{border:1px solid var(--line);padding:4px 8px}}
 footer{{margin-top:40px;font-size:13px;color:var(--mute)}}
-</style></head><body><main>
+</style>{theme}</head><body><main>
 <div class="top"><a href="../index.html">Badgefier</a><span class="mute">{crumb}</span></div>
 {body}
 <footer><a href="../index.html#about">About</a> · Badgefier is an open community project for learning purposes only. Not affiliated with any certification vendor. Original, unofficial study material; exam dumps and real exam content are strictly forbidden. Content is CC BY-SA 4.0. Not affiliated with or endorsed by Anthropic, Microsoft, AWS, Google or Databricks; product names are trademarks of their owners.</footer>
@@ -325,7 +325,7 @@ footer{{margin-top:40px;font-size:13px;color:var(--mute)}}
 
 
 def static_pages(catalog, docs, lessons):
-    """One plain HTML page per doc and lesson, so search engines and link previews can read them."""
+    """One plain HTML page per track, doc and lesson, so search engines and link previews can read them."""
     out = os.path.join(ROOT, 'site', 'p')
     if os.path.isdir(out):
         shutil.rmtree(out)
@@ -334,34 +334,103 @@ def static_pages(catalog, docs, lessons):
     base = (catalog['site'].get('url') or '').rstrip('/')
     pname = {p['id']: p['name'] for p in catalog['platforms']}
     urls = []
+    src = open(os.path.join(ROOT, 'site', 'index.html'), encoding='utf-8').read()
+    m = re.search(r'const BR=(\{.*?\});', src)
+    BR = json.loads(re.sub(r'(\w+):\[', r'"\1":[', m.group(1)).replace("'", '"')) if m else {}
+    ptheme = {p['id']: p['theme'] for p in catalog['platforms']}
 
-    def write(name, title, desc, crumb, body):
+    def palette(theme):
+        """The app's colours for a track or platform theme (BR in site/index.html)."""
+        b = BR.get(theme or '')
+        return f'\n<style>:root{{--bg:{b[0]};--card:{b[1]}55;--line:{b[1]};--ink:{b[3]};--mute:{b[4]};--acc:{b[2]}}}.cta{{color:{b[0]}}}</style>' if b else ''
+
+    def write(name, title, desc, crumb, body, img='og.png', alt=None, theme=None):
+        """img: path under site/ of the 1200x630 preview (tools/og_images.py); falls back to og.png."""
+        if not os.path.exists(os.path.join(ROOT, 'site', img)):
+            img = 'og.png'
         canon = f'<link rel="canonical" href="{base}/p/{name}">' if base else ''
         og = (f'\n<meta property="og:type" content="article"><meta property="og:site_name" content="Badgefier"><meta property="og:url" content="{base}/p/{name}">'
               f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">'
-              f'<meta property="og:image" content="{base}/og.png"><meta name="twitter:card" content="summary_large_image">') if base else ''
-        open(os.path.join(out, name), 'w', encoding='utf-8').write(PAGE.format(title=esc(title), desc=esc(desc), canon=canon, og=og, crumb=esc(crumb), body=body))
+              f'<meta property="og:image" content="{base}/{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+              f'<meta property="og:image:alt" content="{esc(alt or title)}"><meta name="twitter:card" content="summary_large_image">') if base else ''
+        open(os.path.join(out, name), 'w', encoding='utf-8').write(PAGE.format(title=esc(title), desc=esc(desc), canon=canon, og=og, theme=palette(theme), crumb=esc(crumb), body=body))
         urls.append(f'p/{name}')
 
-    tracks_for = lambda tags: [t for t in catalog['tracks'] if set(tags) & set(sum((t.get('topicTags') or {}).values(), []) + (t.get('docTags') or []))]
+    VENDOR_PLATFORMS = {'microsoft': ['microsoft-fabric', 'azure', 'power-bi'], 'aws': ['aws'], 'gcp': ['gcp'], 'databricks': ['databricks'], 'anthropic': ['anthropic']}
+    plats = lambda t: t.get('docPlatforms') or VENDOR_PLATFORMS.get(t['vendor'], []) + ['general']
+    tracks_for = lambda tags, plat: [t for t in catalog['tracks'] if plat in plats(t)
+                                     and set(tags) & set(sum((t.get('topicTags') or {}).values(), []) + (t.get('docTags') or []))]
     for d in docs:
         tags = sorted({x for s in d['sections'] for x in s['tags']})
         secs = ''.join(f'<h2 id="{s["id"]}">{esc(s["title"])}</h2>' + (f'<div class="key">{s["key"]}</div>' if s.get('key') else '') + s['body'] for s in d['sections'])
-        ex = tracks_for(tags)
+        ex = tracks_for(tags, d['platform'])
         body = (f'<p class="mute">{esc(pname.get(d["platform"], d["platform"]))}' + (f' · last verified {esc(d.get("verified"))}' if d.get('verified') else '') + '</p>'
                 f'<h1>{esc(d["title"])}</h1>{d["lead"]}<a class="cta" href="../index.html#doc-{d["id"]}">Open in Badgefier</a>'
-                + (f'<p class="mute">Used by: ' + ', '.join(f'<a href="../index.html#{t["id"]}">{esc(t["code"])}</a>' for t in ex) + '</p>' if ex else '') + secs)
-        write(f'doc-{d["id"]}.html', d['title'], d['summary'], 'Docs library', body)
+                + (f'<p class="mute">Used by: ' + ', '.join(f'<a href="{t["id"]}.html">{esc(t["code"])}</a>' for t in ex) + '</p>' if ex else '') + secs)
+        write(f'doc-{d["id"]}.html', d['title'], d['summary'], 'Docs library', body, 'og/docs.jpg', theme=ptheme.get(d['platform']))
     for l in lessons:
         ch = ''.join(f'<li>{esc(c["text"])}</li>' for c in l['challenges'])
         tk = ''.join(f'<li>{MD(x)[3:-4]}</li>' for x in l['takeaways'])
-        ex = tracks_for(l['tags'])
+        ex = tracks_for(l['tags'], l['platform'])
         body = (f'<p class="mute">{esc(pname.get(l["platform"], l["platform"]))} · interactive lesson</p><h1>{esc(l["title"])}</h1><p>{esc(l["summary"])}</p>'
                 f'<a class="cta" href="../index.html#lesson-{l["id"]}">Open the interactive lesson</a><h2>Objectives</h2><ul>{ch}</ul><h2>Exam takeaways</h2><ul>{tk}</ul>'
-                + (f'<p class="mute">Exams: ' + ', '.join(f'<a href="../index.html#{t["id"]}">{esc(t["code"])}</a>' for t in ex) + '</p>' if ex else ''))
-        write(f'lesson-{l["id"]}.html', l['title'], l['summary'], 'Interactive lessons', body)
-    idx = ''.join(f'<li><a href="{u[2:]}">{esc(u[2:-5])}</a></li>' for u in urls)
-    write('index.html', 'Docs and lessons', 'Every Badgefier doc and interactive lesson.', 'Index', f'<h1>Docs and lessons</h1><ul>{idx}</ul>')
+                + (f'<p class="mute">Exams: ' + ', '.join(f'<a href="{t["id"]}.html">{esc(t["code"])}</a>' for t in ex) + '</p>' if ex else ''))
+        write(f'lesson-{l["id"]}.html', l['title'], l['summary'], 'Interactive lessons', body, 'og/docs.jpg', theme=ptheme.get(l['platform']))
+    n_docs = len(urls)
+    vname = {v['id']: v['name'] for v in catalog['vendors']}
+    sec_by_tag = {}
+    for d in docs:
+        for sct in d['sections']:
+            for tg in sct['tags']:
+                sec_by_tag.setdefault(tg, []).append((d, sct))
+    for t in catalog['tracks']:
+        ready = t.get('status') == 'ready' and t.get('exams')
+        vn = vname.get(t['vendor'], t['vendor'])
+        tags = set(sum((t.get('topicTags') or {}).values(), []) + (t.get('docTags') or []))
+        nq = sum(e.get('count', 0) for e in t.get('exams') or [])
+        if ready:
+            desc = f'Free practice for the {vn} {t["code"]} exam: {len(t["exams"])} practice exams ({nq} questions) with full review, study packs from your mistakes and spaced repetition.'
+            cta = f'<a class="cta" href="../index.html#{t["id"]}">Start practicing</a>'
+        else:
+            desc = f'{vn} {t["code"]} {t["name"]}: practice exams are coming soon. Badgefier is open source and open for contribution.'
+            repo = catalog['site'].get('repo')
+            cta = (f'<a class="cta" href="../index.html#{t["id"]}">Open in Badgefier</a> ' +
+                   (f'<a href="{esc(repo)}/blob/main/CONTRIBUTING.md">Help write the questions</a>' if repo else ''))
+        facts = ''.join(f'<li>{esc(f)}</li>' for f in t.get('facts') or [])
+        guide = (f'<p class="mute">Official exam guide: <a href="{esc(t.get("guideUrl") or t["outline"])}">{esc(t.get("guideUrl") or t["outline"])}</a>'
+                 + (f' · updated {esc(t["guideUpdated"])}' if t.get('guideUpdated') else '')
+                 + (f' · our questions last reviewed {esc(t["verified"])}' if t.get('verified') else '') + '</p>') if t.get('outline') else ''
+        exams = ''.join(f'<li><a href="../index.html#{t["id"]}-exam-{e["n"]}">{esc(e["title"])}</a> · {e.get("count", 0)} questions'
+                        + (f' · case study: {esc(e["caseName"])}' if e.get('caseName') else '') + '</li>' for e in t.get('exams') or [])
+        dw = t.get('domainWeights') or {}
+        doms = ''.join(f'<tr><td>{esc(v)}</td>' + (f'<td>{dw.get(k, "")}%</td>' if dw else '') + '</tr>' for k, v in (t.get('domains') or {}).items())
+        dmap = {}
+        for tg in sorted(tags):
+            for d, sct in sec_by_tag.get(tg, []):
+                if d['platform'] not in plats(t):
+                    continue
+                dmap.setdefault(d['id'], [d, set()])[1].add(sct['id'])
+        dl = ''.join(f'<li><a href="doc-{d["id"]}.html">{esc(d["title"])}</a> <span class="mute">({len(ss)} sections)</span></li>'
+                     for d, ss in sorted(dmap.values(), key=lambda x: -len(x[1])))
+        ll = ''.join(f'<li><a href="lesson-{l["id"]}.html">{esc(l["title"])}</a></li>' for l in lessons if tags & set(l['tags']))
+        exp = ' · experimental' if t['vendor'] == 'anthropic' else ''
+        body = (f'<p class="mute">{esc(vn)} · {esc(t["level"])}{exp}</p><h1>{esc(t["code"])}: {esc(t["name"])}</h1><p>{esc(desc)}</p>{cta}'
+                + (f'<h2>About the exam</h2><ul>{facts}</ul>' if facts else '') + guide
+                + (f'<h2>Practice exams</h2><ul>{exams}</ul>' if exams else '')
+                + (f'<h2>Exam domains</h2><table>{doms}</table>' if doms else '')
+                + (f'<h2>Study docs</h2><ul>{dl}</ul>' if dl else '')
+                + (f'<h2>Interactive lessons</h2><ul>{ll}</ul>' if ll else ''))
+        title = f'{t["code"]} practice exams · {t["name"]}' if ready else f'{t["code"]} · {t["name"]}'
+        write(f'{t["id"]}.html', title, desc, vn, body, f'og/vendor-{t["vendor"]}.jpg', f'{vn} certification practice on Badgefier', t.get('theme'))
+    by_v = {}
+    for t in catalog['tracks']:
+        by_v.setdefault(t['vendor'], []).append(t)
+    tl = ''.join(f'<h3>{esc(vname.get(v, v))}</h3><ul>' + ''.join(
+        f'<li><a href="{t["id"]}.html">{esc(t["code"])}</a> {esc(t["name"])}' + (' <span class="mute">· practice exams</span>' if t.get('status') == 'ready' else '') + '</li>'
+        for t in ts) + '</ul>' for v, ts in by_v.items())
+    dl = ''.join(f'<li><a href="{u[2:]}">{esc(u[2:-5])}</a></li>' for u in urls[:n_docs])
+    write('index.html', 'Certifications, docs and lessons', 'Every certification, doc and interactive lesson on Badgefier.', 'Index',
+          f'<h1>Certifications, docs and lessons</h1><h2>Certifications</h2>{tl}<h2>Docs and lessons</h2><ul>{dl}</ul>')
     if base:
         sm = ''.join(f'<url><loc>{base}/{u}</loc></url>' for u in [''] + urls)
         open(os.path.join(ROOT, 'site', 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
