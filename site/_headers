@@ -1,0 +1,16 @@
+# Cloudflare Pages headers (https://developers.cloudflare.com/pages/configuration/headers/)
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: SAMEORIGIN
+
+# The app and its data change on every deploy: revalidate instead of caching for long.
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/data/*
+  Cache-Control: public, max-age=300, must-revalidate
+/lessons/*
+  Cache-Control: public, max-age=300, must-revalidate
+/p/*
+  Cache-Control: public, max-age=3600

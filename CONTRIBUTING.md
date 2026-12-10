@@ -1,0 +1,69 @@
+# Contributing to Badgefier
+
+Thanks for helping. Badgefier is an open community project for learning purposes only: free, unofficial, and maintained by the people who use it. Please read the content rules before adding questions or docs, and follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Sign-off (DCO)
+
+Sign off every commit with `git commit -s`. This adds a `Signed-off-by:` line certifying, under the [Developer Certificate of Origin 1.1](https://developercertificate.org/), that you wrote the change (or have the right to submit it) and that it may be published under the project's licenses: MIT for code, CC BY-SA 4.0 for content in `content/`.
+
+If you use AI tools to draft questions or docs, you are still the author responsible for them: check every fact against the cited page and rewrite anything that reads like copied documentation.
+
+## Zero tolerance for dumps
+
+Exam dumps, braindumps, questions recalled from a real exam, screenshots or paraphrases of real exam items, and content from paid practice tests are **strictly forbidden**. Pull requests containing them are closed, the content is removed from history where possible, and repeat submitters are blocked. Do not post them in issues or discussions either.
+
+## Content rules
+
+1. **Original work only.** Questions must be written from public documentation and the official exam outline. Do not submit questions recalled from a real exam, from "dump" sites or from paid practice tests. Certification candidate agreements forbid sharing exam content, and such submissions will be removed.
+2. **No copied documentation.** Write docs in your own words. Quote at most a short phrase, and link to the official page for detail.
+3. **No logos or trademarks as branding.** Vendor and product names are used only to identify the exam a track prepares for.
+4. **Accuracy.** Cite or verify current facts (limits, defaults, exam details). If something changed, update the doc and the affected questions in place.
+
+## Sources are mandatory
+
+Every question must cite the public page it was written from: `Q(..., source="https://learn.microsoft.com/...")`. `build.py` fails when a question has no source or cites a domain outside `content/source-domains.json` (official vendor docs and exam pages only). An exam file may set `SOURCE = "<official outline URL>"` as a fallback, but new questions should always cite the specific page.
+
+New questions also need `why=[...]`: one short line per option saying why it is right or wrong (shown in review). Keep all options about the same length and shape. `tools/check_questions.py` fails when the correct option is much longer or much shorter than every distractor, and warns when, in an exam, the correct option is the longest (or the shortest) in fewer than 15% or more than 45% of single-answer questions.
+
+## Changing published questions
+
+Progress is saved by permanent question id, so the rules below keep everyone's history valid:
+
+- **Exam files are append-only.** Add new questions at the end of `QS`; never reorder or delete. Ids are `e<exam>q<n>` by position (format questions shared across exams set `id=` explicitly).
+- **Wording, typo or explanation fixes**: edit in place; nothing else to do.
+- **Answer or meaning changes**: edit and add `rev=2` (or the next number) to that `Q(...)`. Saved answers given on the old revision are shown as "updated since you answered" and not scored.
+- **Removing a question**: leave it in place and add its index to `DROP = [...]` in the exam file. It becomes retired: old reviews and history still count correctly, new attempts skip it.
+- Run `python3 build.py` and **commit `content/tracks/<id>/questions.lock.json`**. CI runs `python build.py --check` and fails if the lock is out of date, an answer changed without a rev bump, a question disappeared without DROP, or a retired id came back.
+
+## What CI checks on your pull request
+
+Every pull request runs `.github/workflows/deploy.yml`: `python build.py --check`, `python tools/check_questions.py` and the Playwright smoke test. Pull requests from branches of this repo also get a preview deployment.
+
+| Your change | What you do | CI |
+|---|---|---|
+| Fix wording, a typo or an explanation | Run `python3 build.py`, commit the updated `questions.lock.json` | Passes; the lock diff shows only the stem hash changing |
+| Change a correct answer | Add `rev=<next>` to that `Q(...)` | Passes; the lock diff shows `ans` and `rev` changing. Without the rev bump it fails: "answer changed A -> B; bump rev" |
+| Remove a question | Add its index to `DROP` | Passes; the lock marks it `retired`. Deleting it fails: "question disappeared" |
+| Add questions or a new exam file | Append, run the build, commit the lock | Passes; new rows in the lock |
+| Re-add a retired question | Add it as a new question instead | Fails |
+| Forget to commit the lock | | Fails: "questions.lock.json is out of date" |
+| Unbalanced options or missing `why`/sources | Rebalance or complete them | `check_questions.py` fails |
+| Change how the app stores progress | Add a numbered step to `MIGRATIONS` in `site/index.html` | Smoke test must pass |
+
+Reviewers: read the `questions.lock.json` diff first. Any change in an `ans` column is an answer-key change and needs a source that supports it.
+
+## Reporting and takedowns
+
+- Wrong or outdated question: use **Report this question** in the review screen (opens a prefilled issue) or the "Wrong or outdated question" issue form.
+- Suspected copied content: open a "Content concern / takedown request" issue. Reported content is removed first and reviewed after.
+
+## Workflow
+
+```
+pip install -r requirements-dev.txt && playwright install chromium
+python3 build.py
+python3 tools/check_questions.py <track>
+python3 tests/smoke.py
+```
+
+See `CLAUDE.md` for file formats, architecture and the track checklist. Never reorder or delete questions in a published exam file; add a new exam file instead.

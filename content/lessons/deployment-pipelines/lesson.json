@@ -1,0 +1,43 @@
+{
+ "title": "Deployment pipelines: what moves between stages",
+ "platform": "microsoft-fabric",
+ "summary": "Deploy a lakehouse, semantic model, report, pipeline and variable library from Dev to Test to Prod and see what is copied, what is rebound and what never moves.",
+ "tags": [
+  "fabric.lifecycle",
+  "fabric.orchestration"
+ ],
+ "takeaways": [
+  "Deployment copies item **definitions**, never data: a deployed lakehouse arrives empty.",
+  "**Deployment rules** (set on the target stage) swap data sources and parameters per stage.",
+  "**Autobinding**: a report deployed with its semantic model binds to the model in the target stage.",
+  "Pipelines get per-stage values from a **variable library** with an active value set per stage."
+ ],
+ "challenges": [
+  {
+   "id": "test-rows",
+   "text": "After deploying everything to Test, how many rows does the Test lakehouse have?",
+   "answer": [
+    "0",
+    "zero",
+    "none"
+   ],
+   "why": "Deployment copies definitions, never data."
+  },
+  {
+   "id": "rule-fix",
+   "text": "Get the Test semantic model pointing to sql-test without editing the model.",
+   "auto": true
+  },
+  {
+   "id": "blocked",
+   "text": "Deploy only the report to an empty stage and get blocked.",
+   "auto": true
+  },
+  {
+   "id": "prod-pipeline",
+   "text": "Get the Prod pipeline running against prod-warehouse.",
+   "auto": true
+  }
+ ],
+ "verified": "2026-12"
+}

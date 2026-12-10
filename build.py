@@ -1,0 +1,372 @@
+"""Build site/data/ from content/.
+
+Usage:  python3 build.py            (requires: pip install markdown)
+
+Outputs
+  site/data/catalog.json            vendors, platforms, tracks (+ exams list, topics, tips)
+  site/data/docs.json               every doc, split into tagged sections (key points + full body)
+  site/data/<track>/examN.json      public exam (no answers)
+  site/data/<track>/keyN.json       answers, topic, domain, explanation (used by review)
+  site/p/doc-<id>.html, site/p/lesson-<id>.html   static, indexable pages (plus sitemap.xml/robots.txt when site.json has "url")
+"""
+import collections, hashlib, importlib, json, os, random, re, shutil, sys
+
+# --check (CI): fail instead of rewriting questions.lock.json
+CHECK = '--check' in sys.argv
+import markdown
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+CONTENT = os.path.join(ROOT, 'content')
+OUT = os.path.join(ROOT, 'site', 'data')
+L = 'ABCDEFGH'
+MD = lambda s: markdown.markdown(s, extensions=['tables', 'fenced_code'])
+strip = lambda h: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h)).strip()
+slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+
+
+def front_matter(txt, path):
+    m = re.match(r'---\n(.*?)\n---\n(.*)', txt, re.S)
+    if not m:
+        sys.exit(f'{path}: missing front matter')
+    meta = dict(l.split(': ', 1) for l in m.group(1).splitlines() if ': ' in l)
+    return meta, m.group(2)
+
+
+def parse_doc(path, platform_ids):
+    """A doc = front matter + lead + '## ' sections.
+    Each section may start with 'tags: a, b' and a '> ' blockquote of key points."""
+    meta, body = front_matter(open(path, encoding='utf-8').read(), path)
+    for k in ('id', 'title', 'platform'):
+        if k not in meta:
+            sys.exit(f'{path}: front matter needs {k}')
+    if meta['platform'] not in platform_ids:
+        sys.exit(f"{path}: unknown platform {meta['platform']}")
+    parts = re.split(r'^## ', body, flags=re.M)
+    lead, sections, seen = parts[0].strip(), [], set()
+    for p in parts[1:]:
+        head, _, rest = p.partition('\n')
+        title = head.strip()
+        sid = slug(title)
+        if sid in seen:
+            sys.exit(f'{path}: duplicate section {title}')
+        seen.add(sid)
+        lines = rest.strip('\n').split('\n')
+        tags = []
+        if lines and lines[0].startswith('tags:'):
+            tags = [t.strip() for t in lines.pop(0)[5:].split(',') if t.strip()]
+        key = []
+        while lines and lines[0].startswith('>'):
+            key.append(re.sub(r'^> ?', '', lines.pop(0)))
+        if not tags:
+            print(f'  warning: {path} § {title} has no tags (it will never appear in study packs)')
+        b = '\n'.join(lines).strip()
+        k = '\n'.join(key).strip()
+        sections.append(dict(id=sid, title=title, tags=tags, key=MD(k) if k else '', body=MD(b),
+                             text=strip(MD(k + '\n\n' + b))))
+    if not meta.get('verified'):
+        print(f'  warning: {path} has no verified: YYYY-MM in front matter')
+    return dict(id=meta['id'], title=meta['title'], platform=meta['platform'], summary=meta.get('summary', ''),
+                verified=meta.get('verified', ''), lead=MD(lead), sections=sections)
+
+
+def build_exam(exam_dir, n, domains):
+    sys.path.insert(0, exam_dir)
+    for m in ['common', 'src', 'fixes', 'formats', 'rationales', f'e{n}']:
+        sys.modules.pop(m, None)
+    common = importlib.import_module('common')
+    m = importlib.import_module(f'e{n}')
+    try:
+        F = importlib.import_module('fixes').F
+    except ModuleNotFoundError:
+        F = {}
+    try:
+        RAT = importlib.import_module('rationales').R
+    except ModuleNotFoundError:
+        RAT = {}
+    sys.path.pop(0)
+    for i, q in enumerate(m.QS):
+        if q.get('why') is None and f'{n}.{i}' in RAT:
+            q['why'] = RAT[f'{n}.{i}']
+        if f'{n}.{i}' in F:
+            assert len(F[f'{n}.{i}']) == len(q['opts'])
+            q['opts'] = F[f'{n}.{i}']
+    # Stable ids: explicit id (shared questions), else e<exam>q<j> counting only questions without one.
+    # Exam files are append-only, so positions never move; DROP retires a question instead of deleting it.
+    j = 0
+    for q in m.QS:
+        q.setdefault('rev', 1)
+        if not q.get('id'):
+            j += 1
+            q['id'] = f'e{n}q{j}'
+    drop = set(getattr(m, 'DROP', []))
+    retired = [q for i, q in enumerate(m.QS) if i in drop]
+    allq = [q for i, q in enumerate(m.QS) if i not in drop]
+    # Deterministic layout: case questions first, rest shuffled; correct answers spread evenly over positions.
+    rnd = random.Random(700 + n)
+    qs = [q for q in allq if q['case']]
+    rest = [q for q in allq if not q['case']]
+    rnd.shuffle(rest)
+    qs += rest
+    pub, key, deck = [], [], []
+    fallback = getattr(m, 'SOURCE', None)
+    for q in qs:
+        k = q['kind']
+        if k not in ('s', 'm2', 'm3', 'yn', 'order', 'dd'):
+            sys.exit(f'{exam_dir}/e{n}.py: unknown kind {k}')
+        if k == 'dd' and len(re.findall(r'\{\{\d+\}\}', q['stem'])) != len(q['opts']):
+            sys.exit(f'{exam_dir}/e{n}.py: dropdown question needs one choice list per {{{{n}}}} blank: "{q["stem"][:50]}"')
+        if k == 'dd' and len(q['ans']) != len(q['opts']):
+            sys.exit(f'{exam_dir}/e{n}.py: dropdown answer needs one letter per blank: "{q["stem"][:50]}"')
+        if q.get('why') is not None and len(q['why']) != len(q['opts']):
+            sys.exit(f'{exam_dir}/e{n}.py: why needs one rationale per option: "{q["stem"][:50]}"')
+        if q.get('why') is not None and k in ('order', 'dd'):
+            sys.exit(f'{exam_dir}/e{n}.py: why is not supported for {k} questions (use expl): "{q["stem"][:50]}"')
+        src = q.get('source') or fallback
+        if not src:
+            sys.exit(f'{exam_dir}/e{n}.py: question "{q["stem"][:60]}…" has no source (pass source="<docs URL>" to Q() or set SOURCE)')
+        host = re.match(r'https://([^/]+)/', src + '/')
+        if not host or host.group(1) not in domains:
+            sys.exit(f'{exam_dir}/e{n}.py: source {src} is not https on an allowed domain (content/source-domains.json)')
+    for i, q in enumerate(qs, 1):
+        opts, ans, why = q['opts'], q['ans'], q.get('why')
+        if q['kind'] == 's':
+            if not deck:
+                deck.extend(rnd.sample(range(len(opts)), len(opts)))
+            tgt = deck.pop() % len(opts)
+            c = L.index(ans)
+            others = [j for j in range(len(opts)) if j != c]
+            rnd.shuffle(others)
+            idx = others[:tgt] + [c] + others[tgt:]
+        if q['kind'] == 'order':
+            # opts are written in the correct order; show them shuffled, answer = display letters in correct order
+            idx = list(range(len(opts)))
+            while idx == sorted(idx):
+                rnd.shuffle(idx)
+            ans = ''.join(L[idx.index(j)] for j in range(len(opts)))
+            opts = [opts[j] for j in idx]
+        elif q['kind'] == 'dd':
+            # opts = one list of choices per {{n}} blank; ans = one letter per blank
+            new, newans = [], ''
+            for b, choices in enumerate(opts):
+                idx = list(range(len(choices)))
+                rnd.shuffle(idx)
+                new.append([choices[j] for j in idx])
+                newans += L[idx.index(L.index(ans[b]))]
+            opts, ans = new, newans
+        elif q['kind'] != 'yn':
+            if q['kind'] != 's':
+                idx = list(range(len(opts)))
+                rnd.shuffle(idx)
+            new = [opts[j] for j in idx]
+            ans = ''.join(sorted(L[idx.index(L.index(c))] for c in ans))
+            opts = new
+            if why:
+                why = [why[j] for j in idx]
+        pub.append(dict(n=i, id=q['id'], rev=q['rev'], kind=q['kind'], stem=q['stem'], opts=opts, case=q['case']))
+        key.append(dict(n=i, id=q['id'], ans=ans, t=q['t'], d=common.DOMAIN[q['t']], expl=q['expl'], why=why, src=q.get('source') or fallback, specific=bool(q.get('source')), ver=getattr(m, 'VERIFIED', '')))
+    lock = [lockrow(n, q) for q in allq] + [dict(lockrow(n, q), retired=True) for q in retired]
+    return dict(id=n, title=m.TITLE, caseName=m.CASE_NAME, case=m.CASE.strip(), qs=pub), key, common, lock
+
+
+def lockrow(n, q):
+    return dict(id=q['id'], exam=n, rev=q['rev'], ans=q['ans'], stem=hashlib.sha1(q['stem'].encode()).hexdigest()[:10])
+
+
+LOCK_ERRORS = []
+
+
+def check_lock(track_id, td, rows):
+    """questions.lock.json records every published question (id, exam, rev, answer key, stem hash).
+    A question may change wording freely; changing its answer needs a rev bump; removing it needs DROP (retired)."""
+    path = os.path.join(td, 'questions.lock.json')
+    old = {r['id']: r for r in json.load(open(path, encoding='utf-8'))} if os.path.isfile(path) else {}
+    new = {r['id']: r for r in rows}
+    if len(new) != len(rows):
+        LOCK_ERRORS.append(f'{track_id}: duplicate question ids')
+    for qid, o in old.items():
+        r = new.get(qid)
+        if r is None:
+            LOCK_ERRORS.append(f'{track_id}: question {qid} disappeared; keep it in place and add its index to DROP to retire it')
+        elif o.get('retired') and not r.get('retired'):
+            LOCK_ERRORS.append(f'{track_id}: question {qid} was retired; a retired id cannot come back, add a new question instead')
+        elif r['ans'] != o['ans'] and r['rev'] <= o['rev']:
+            LOCK_ERRORS.append(f'{track_id}: question {qid} answer changed {o["ans"]} -> {r["ans"]}; bump rev (rev={o["rev"] + 1})')
+        elif r['rev'] < o['rev']:
+            LOCK_ERRORS.append(f'{track_id}: question {qid} rev went down')
+    nat = lambda i: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', i)]
+    out = sorted(new.values(), key=lambda r: (r['exam'], nat(r['id'])))
+    text = '[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in out) + '\n]\n'
+    cur = open(path, encoding='utf-8').read() if os.path.isfile(path) else ''
+    if text != cur:
+        if CHECK:
+            LOCK_ERRORS.append(f'{track_id}: questions.lock.json is out of date; run python3 build.py and commit it')
+        elif not LOCK_ERRORS:
+            open(path, 'w', encoding='utf-8').write(text)
+    return [r['id'] for r in out if r.get('retired')]
+
+
+def main():
+    platforms = json.load(open(os.path.join(CONTENT, 'platforms.json'), encoding='utf-8'))
+    pids = {p['id'] for p in platforms}
+    catalog = json.load(open(os.path.join(CONTENT, 'catalog.json'), encoding='utf-8'))
+    domains = set(json.load(open(os.path.join(CONTENT, 'source-domains.json'), encoding='utf-8'))['domains'])
+    catalog['site'] = json.load(open(os.path.join(CONTENT, 'site.json'), encoding='utf-8'))
+    if catalog['site'].get('url'):
+        for k in ('repo', 'contact'):
+            if not catalog['site'].get(k):
+                print(f'warning: content/site.json "{k}" is empty; set it before publishing (report and takedown links depend on it)')
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    os.makedirs(OUT)
+
+    docs = []
+    for dirpath, _, files in sorted(os.walk(os.path.join(CONTENT, 'docs'))):
+        for f in sorted(files):
+            if f.endswith('.md'):
+                docs.append(parse_doc(os.path.join(dirpath, f), pids))
+    ids = [d['id'] for d in docs]
+    dup = [i for i, c in collections.Counter(ids).items() if c > 1]
+    if dup:
+        sys.exit(f'duplicate doc ids: {dup}')
+    json.dump(docs, open(os.path.join(OUT, 'docs.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    all_tags = {t for d in docs for s in d['sections'] for t in s['tags']}
+    print(f'docs: {len(docs)} docs, {sum(len(d["sections"]) for d in docs)} sections, {len(all_tags)} tags')
+
+    for t in catalog['tracks']:
+        td = os.path.join(CONTENT, 'tracks', t['id'])
+        t.setdefault('facts', [])
+        t['exams'] = []
+        t['status'] = 'planned'
+        if os.path.isfile(os.path.join(td, 'track.json')):
+            t.update(json.load(open(os.path.join(td, 'track.json'), encoding='utf-8')))
+        if os.path.isfile(os.path.join(td, 'tips.md')):
+            t['tips'] = MD(open(os.path.join(td, 'tips.md'), encoding='utf-8').read())
+        ed = os.path.join(td, 'exams')
+        if os.path.isdir(ed):
+            os.makedirs(os.path.join(OUT, t['id']), exist_ok=True)
+            lockrows = []
+            for n in sorted(int(f[1:-3]) for f in os.listdir(ed) if re.match(r'e\d+\.py$', f)):
+                pub, key, common, lk = build_exam(ed, n, domains)
+                lockrows += lk
+                json.dump(pub, open(os.path.join(OUT, t['id'], f'exam{n}.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+                json.dump(key, open(os.path.join(OUT, t['id'], f'key{n}.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+                t['exams'].append(dict(n=n, title=pub['title'], caseName=pub['caseName'], count=len(pub['qs'])))
+                vers = [k['ver'] for k in key if k.get('ver')]
+                if vers:
+                    t['verified'] = max([t.get('verified', '')] + vers)
+            t['retired'] = check_lock(t['id'], td, lockrows)
+            t['topics'], t['topicDomain'] = common.TOPICS, common.DOMAIN
+            t['status'] = 'ready' if t['exams'] else 'planned'
+            missing = [k for k in t['topics'] if not set(t.get('topicTags', {}).get(k, [])) & all_tags]
+            if missing:
+                print(f'  warning: {t["id"]} topics with no matching doc sections: {missing}')
+        print(f"track {t['id']}: {t['status']}, {len(t['exams'])} exams")
+    # interactive lessons: content/lessons/<id>/lesson.json + lesson.js -> catalog.lessons + site/lessons/<id>.js
+    lessons, LOUT = [], os.path.join(ROOT, 'site', 'lessons')
+    if os.path.isdir(LOUT):
+        shutil.rmtree(LOUT)
+    os.makedirs(LOUT)
+    ldir = os.path.join(CONTENT, 'lessons')
+    for lid in sorted(os.listdir(ldir)) if os.path.isdir(ldir) else []:
+        meta_p, js_p = os.path.join(ldir, lid, 'lesson.json'), os.path.join(ldir, lid, 'lesson.js')
+        if not (os.path.isfile(meta_p) and os.path.isfile(js_p)):
+            sys.exit(f'lesson {lid}: needs lesson.json and lesson.js')
+        meta = json.load(open(meta_p, encoding='utf-8'))
+        for k in ('title', 'platform', 'summary', 'tags', 'challenges', 'takeaways'):
+            if not meta.get(k):
+                sys.exit(f'lesson {lid}: lesson.json needs a non-empty "{k}"')
+        if meta['platform'] not in pids:
+            sys.exit(f"lesson {lid}: unknown platform {meta['platform']}")
+        js = open(js_p, encoding='utf-8').read()
+        if f"Badgefier.lesson('{lid}'" not in js:
+            sys.exit(f"lesson {lid}: lesson.js must call Badgefier.lesson('{lid}', ctx => ...)")
+        for ch in meta['challenges']:
+            if not ch.get('id') or not ch.get('text') or not (ch.get('auto') or ch.get('answer')):
+                sys.exit(f'lesson {lid}: each challenge needs id, text and either "auto": true or an "answer" list')
+            if ch.get('auto') and f"reached('{ch['id']}')" not in js:
+                sys.exit(f"lesson {lid}: auto challenge {ch['id']} is never reached; call ctx.reached('{ch['id']}') in lesson.js")
+        if not meta.get('verified'):
+            print(f'  warning: lesson {lid} has no "verified": "YYYY-MM"')
+        unknown = [t for t in meta['tags'] if t not in all_tags]
+        if unknown:
+            print(f'  warning: lesson {lid} tags not used by any doc section: {unknown}')
+        shutil.copy(js_p, os.path.join(LOUT, f'{lid}.js'))
+        lessons.append(dict(id=lid, **meta))
+    catalog['lessons'] = lessons
+    print(f'lessons: {len(lessons)}')
+    catalog['platforms'] = platforms
+    json.dump(catalog, open(os.path.join(OUT, 'catalog.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    static_pages(catalog, docs, lessons)
+
+
+PAGE = '''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · Badgefier</title><meta name="description" content="{desc}">{canon}
+<style>
+@font-face{{font-family:Inter;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}}
+@font-face{{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url(../fonts/space-grotesk-latin-600-normal.woff2) format("woff2")}}
+@font-face{{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}}
+:root{{color-scheme:dark;--bg:#171a20;--card:#1e222a;--line:#2a2f38;--ink:#e8eaed;--mute:#9aa4ae;--acc:#f2c14e}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}}
+main{{max-width:820px;margin:0 auto;padding:28px 20px 60px}}a{{color:var(--acc)}}
+h1{{font:600 34px/1.15 "Space Grotesk",system-ui,sans-serif;margin:8px 0 10px}}h2{{font:600 22px/1.25 "Space Grotesk",system-ui,sans-serif;margin:34px 0 8px}}
+.top{{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px}}.mute{{color:var(--mute);font-size:14px}}
+.key{{border-left:3px solid var(--acc);background:var(--card);padding:8px 14px;border-radius:0 10px 10px 0}}
+.cta{{display:inline-block;margin:14px 0;padding:10px 16px;border-radius:10px;background:var(--acc);color:#171a20;font-weight:600;text-decoration:none}}
+pre{{background:#0e1014;padding:12px;border-radius:10px;overflow:auto}}code{{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}}
+table{{border-collapse:collapse}}td,th{{border:1px solid var(--line);padding:4px 8px}}
+footer{{margin-top:40px;font-size:13px;color:var(--mute)}}
+</style></head><body><main>
+<div class="top"><a href="../index.html">Badgefier</a><span class="mute">{crumb}</span></div>
+{body}
+<footer><a href="../index.html#about">About</a> · Badgefier is an open community project for learning purposes only. Not affiliated with any certification vendor. Original, unofficial study material; exam dumps and real exam content are strictly forbidden. Content is CC BY-SA 4.0. Not affiliated with or endorsed by Anthropic, Microsoft, AWS, Google or Databricks; product names are trademarks of their owners.</footer>
+</main></body></html>
+'''
+
+
+def static_pages(catalog, docs, lessons):
+    """One plain HTML page per doc and lesson, so search engines and link previews can read them."""
+    out = os.path.join(ROOT, 'site', 'p')
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    os.makedirs(out)
+    esc = lambda x: (x or '').replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+    base = (catalog['site'].get('url') or '').rstrip('/')
+    pname = {p['id']: p['name'] for p in catalog['platforms']}
+    urls = []
+
+    def write(name, title, desc, crumb, body):
+        canon = f'<link rel="canonical" href="{base}/p/{name}">' if base else ''
+        open(os.path.join(out, name), 'w', encoding='utf-8').write(PAGE.format(title=esc(title), desc=esc(desc), canon=canon, crumb=esc(crumb), body=body))
+        urls.append(f'p/{name}')
+
+    tracks_for = lambda tags: [t for t in catalog['tracks'] if set(tags) & set(sum((t.get('topicTags') or {}).values(), []) + (t.get('docTags') or []))]
+    for d in docs:
+        tags = sorted({x for s in d['sections'] for x in s['tags']})
+        secs = ''.join(f'<h2 id="{s["id"]}">{esc(s["title"])}</h2>' + (f'<div class="key">{s["key"]}</div>' if s.get('key') else '') + s['body'] for s in d['sections'])
+        ex = tracks_for(tags)
+        body = (f'<p class="mute">{esc(pname.get(d["platform"], d["platform"]))}' + (f' · last verified {esc(d.get("verified"))}' if d.get('verified') else '') + '</p>'
+                f'<h1>{esc(d["title"])}</h1>{d["lead"]}<a class="cta" href="../index.html#doc-{d["id"]}">Open in Badgefier</a>'
+                + (f'<p class="mute">Used by: ' + ', '.join(f'<a href="../index.html#{t["id"]}">{esc(t["code"])}</a>' for t in ex) + '</p>' if ex else '') + secs)
+        write(f'doc-{d["id"]}.html', d['title'], d['summary'], 'Docs library', body)
+    for l in lessons:
+        ch = ''.join(f'<li>{esc(c["text"])}</li>' for c in l['challenges'])
+        tk = ''.join(f'<li>{MD(x)[3:-4]}</li>' for x in l['takeaways'])
+        ex = tracks_for(l['tags'])
+        body = (f'<p class="mute">{esc(pname.get(l["platform"], l["platform"]))} · interactive lesson</p><h1>{esc(l["title"])}</h1><p>{esc(l["summary"])}</p>'
+                f'<a class="cta" href="../index.html#lesson-{l["id"]}">Open the interactive lesson</a><h2>Objectives</h2><ul>{ch}</ul><h2>Exam takeaways</h2><ul>{tk}</ul>'
+                + (f'<p class="mute">Exams: ' + ', '.join(f'<a href="../index.html#{t["id"]}">{esc(t["code"])}</a>' for t in ex) + '</p>' if ex else ''))
+        write(f'lesson-{l["id"]}.html', l['title'], l['summary'], 'Interactive lessons', body)
+    idx = ''.join(f'<li><a href="{u[2:]}">{esc(u[2:-5])}</a></li>' for u in urls)
+    write('index.html', 'Docs and lessons', 'Every Badgefier doc and interactive lesson.', 'Index', f'<h1>Docs and lessons</h1><ul>{idx}</ul>')
+    if base:
+        sm = ''.join(f'<url><loc>{base}/{u}</loc></url>' for u in [''] + urls)
+        open(os.path.join(ROOT, 'site', 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
+        open(os.path.join(ROOT, 'site', 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n')
+    print(f'static pages: {len(urls)} in site/p/' + ('' if base else ' (set "url" in content/site.json for sitemap.xml)'))
+
+
+if __name__ == '__main__':
+    main()
+    if LOCK_ERRORS:
+        sys.exit('question lock check failed:\n  ' + '\n  '.join(LOCK_ERRORS))

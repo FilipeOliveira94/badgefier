@@ -1,0 +1,45 @@
+{
+ "title": "Fabric access simulator",
+ "platform": "microsoft-fabric",
+ "summary": "Combine a workspace role, lakehouse share permissions and SQL security, then see what one user can actually do and why.",
+ "tags": [
+  "fabric.security"
+ ],
+ "takeaways": [
+  "Contributor = create/edit/run; **can't** share or manage access. Member can add people and share.",
+  "Viewer reads through SQL only; Spark/OneLake file access needs **ReadAll** or Contributor+.",
+  "RLS, CLS and masking only apply to **T-SQL**; ReadAll/Spark access bypasses them.",
+  "Masked data is visible unmasked to Contributor+ or anyone granted **UNMASK**."
+ ],
+ "challenges": [
+  {
+   "id": "sql-only",
+   "text": "Set up a user who can query with T-SQL but can't read the files with Spark.",
+   "auto": true
+  },
+  {
+   "id": "bypass",
+   "text": "Create the trap: a Viewer whose access skips RLS and masking.",
+   "auto": true
+  },
+  {
+   "id": "contrib",
+   "text": "Pick the lowest role that can create a notebook but can't add colleagues.",
+   "auto": true
+  },
+  {
+   "id": "unmask",
+   "text": "Make a Viewer see real emails without Spark access and without changing their role.",
+   "auto": true
+  },
+  {
+   "id": "share-role",
+   "text": "What's the lowest workspace role that can share the lakehouse with someone else?",
+   "answer": [
+    "member"
+   ],
+   "why": "Members and Admins can share items; Contributors can't manage access."
+  }
+ ],
+ "verified": "2026-12"
+}

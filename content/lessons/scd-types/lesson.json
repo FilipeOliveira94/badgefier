@@ -1,0 +1,47 @@
+{
+ "title": "Slowly changing dimensions: Type 1, 2 and 3",
+ "platform": "general",
+ "summary": "Apply customer changes to a dimension under each SCD type and watch what happens to history and to a sales-by-city report.",
+ "tags": [
+  "modeling",
+  "loading"
+ ],
+ "takeaways": [
+  "**Type 1** overwrites: no history, reports restate the past with current values.",
+  "**Type 2** adds a row per change with a new **surrogate key** and valid-from/valid-to (+ current flag); facts keep the key valid at their date.",
+  "**Type 3** keeps one previous value in an extra column.",
+  "Natural/business key identifies the customer; the surrogate key identifies a **version** of that customer."
+ ],
+ "challenges": [
+  {
+   "id": "type1-rewrite",
+   "text": "Apply both changes under Type 1 to see history get rewritten.",
+   "auto": true
+  },
+  {
+   "id": "april-sk",
+   "text": "Under Type 2 with both changes applied, which customer_sk does the April sale (F2) use?",
+   "answer": [
+    "3"
+   ],
+   "why": "F2 is dated 2026-04-05, after Ana's move on 2026-03-01, so it uses her second version (sk 3)."
+  },
+  {
+   "id": "type3-prev",
+   "text": "Under Type 3, make Ana's previous city appear.",
+   "auto": true
+  },
+  {
+   "id": "history-type",
+   "text": "Which type answers \"sales by the city the customer lived in at the time\"? (1, 2 or 3)",
+   "answer": [
+    "2",
+    "type 2",
+    "type2",
+    "scd2"
+   ],
+   "why": "Only Type 2 keeps a version per change that facts can point to."
+  }
+ ],
+ "verified": "2026-12"
+}

@@ -1,0 +1,26 @@
+{
+ "_comment": "Questions may only cite sources on these domains (official vendor docs, exam pages, standards). Add a domain only if it is an official, public source.",
+ "domains": [
+  "learn.microsoft.com",
+  "docs.aws.amazon.com",
+  "aws.amazon.com",
+  "cloud.google.com",
+  "docs.cloud.google.com",
+  "docs.databricks.com",
+  "www.databricks.com",
+  "docs.anthropic.com",
+  "docs.claude.com",
+  "www.anthropic.com",
+  "support.claude.com",
+  "delta.io",
+  "docs.delta.io",
+  "spark.apache.org",
+  "kafka.apache.org",
+  "iceberg.apache.org",
+  "airflow.apache.org",
+  "github.com",
+  "platform.claude.com",
+  "code.claude.com",
+  "modelcontextprotocol.io"
+ ]
+}

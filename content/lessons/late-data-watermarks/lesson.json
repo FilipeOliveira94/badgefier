@@ -1,0 +1,44 @@
+{
+ "title": "Late data and watermarks",
+ "platform": "general",
+ "summary": "Events arrive out of order. Move the watermark delay and see which late events still count in their 5-minute window and which are dropped.",
+ "tags": [
+  "streaming",
+  "fabric.real-time"
+ ],
+ "takeaways": [
+  "Event time (when it happened) ≠ arrival time (when the engine saw it).",
+  "Watermark = latest event time seen − allowed delay. Windows that end before the watermark are closed; later events for them are **dropped**.",
+  "Spark: `.withWatermark('event_time', '10 minutes')` before a windowed `groupBy`; needed for append mode.",
+  "Bigger delay → fewer drops, but more state and later results."
+ ],
+ "challenges": [
+  {
+   "id": "zero-drops",
+   "text": "With a delay of 0 minutes, how many events are dropped?",
+   "answer": [
+    "3",
+    "three"
+   ],
+   "why": "Three events arrive after the watermark has passed the end of their window."
+  },
+  {
+   "id": "keep-all",
+   "text": "Find the smallest delay that keeps every event.",
+   "auto": true
+  },
+  {
+   "id": "cost",
+   "text": "Raising the delay lowers drops. What do you pay for it? (one word is enough)",
+   "answer": [
+    "state",
+    "memory",
+    "latency",
+    "delay"
+   ],
+   "contains": true,
+   "why": "Windows stay open longer: more state in memory and later results."
+  }
+ ],
+ "verified": "2026-12"
+}

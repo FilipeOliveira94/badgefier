@@ -1,0 +1,44 @@
+{
+ "title": "Delta files: OPTIMIZE, VACUUM and time travel",
+ "platform": "general",
+ "summary": "Append, update, compact and vacuum a Delta table and watch the data files, the versions and which versions time travel can still read.",
+ "tags": [
+  "delta",
+  "spark-perf",
+  "fabric.optimization"
+ ],
+ "takeaways": [
+  "Every write creates a new **version**; files are immutable, so updates write new files and stop referencing old ones.",
+  "**OPTIMIZE** rewrites many small files into fewer large ones (a new version); old files remain until vacuumed.",
+  "**VACUUM** deletes files no longer referenced and older than the retention (default **7 days**).",
+  "Vacuuming with short retention breaks **time travel** to versions that needed those files."
+ ],
+ "challenges": [
+  {
+   "id": "compact",
+   "text": "Append several batches, then OPTIMIZE so the current version reads 3 files or fewer.",
+   "auto": true
+  },
+  {
+   "id": "update-old",
+   "text": "Run an UPDATE so an old file becomes unreferenced but stays on storage.",
+   "auto": true
+  },
+  {
+   "id": "broken-travel",
+   "text": "Break time travel: VACUUM with a retention short enough that an older version can't be read.",
+   "auto": true
+  },
+  {
+   "id": "default-ret",
+   "text": "What's the default VACUUM retention, in days?",
+   "answer": [
+    "7",
+    "seven",
+    "7 days"
+   ],
+   "why": "The default retention threshold is 7 days (168 hours)."
+  }
+ ],
+ "verified": "2026-12"
+}

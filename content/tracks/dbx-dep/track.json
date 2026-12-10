@@ -1,0 +1,57 @@
+{
+ "facts": [
+  "60 scored questions",
+  "120 minutes",
+  "Pass mark not published"
+ ],
+ "domains": {
+  "1": "Developing code for data processing using Python and SQL",
+  "2": "Data ingestion and acquisition",
+  "3": "Data manipulation",
+  "4": "Monitoring and alerting",
+  "5": "Cost and performance optimization",
+  "6": "Ensuring data security and compliance",
+  "7": "Data governance",
+  "8": "Debugging and deploying",
+  "9": "Data modeling"
+ },
+ "domainWeights": {
+  "1": 23,
+  "2": 12,
+  "3": 12,
+  "4": 10,
+  "5": 15,
+  "6": 8,
+  "7": 5,
+  "8": 10,
+  "9": 5
+ },
+ "docPlatforms": [
+  "databricks",
+  "general"
+ ],
+ "topicTags": {
+  "code": ["dbx.code", "dbx.testing"],
+  "pipe": ["dbx.pipelines", "dbx.cdc"],
+  "stream": ["dbx.streaming", "streaming"],
+  "orch": ["dbx.jobs"],
+  "acq": ["dbx.ingest", "dbx.cdc"],
+  "share": ["dbx.sharing"],
+  "manip": ["dbx.transform", "sql"],
+  "dq": ["dbx.quality"],
+  "mon": ["dbx.monitoring"],
+  "layout": ["dbx.optimize", "delta"],
+  "tune": ["dbx.optimize", "spark-perf"],
+  "acl": ["dbx.security"],
+  "privacy": ["dbx.privacy"],
+  "gov": ["dbx.governance"],
+  "debug": ["dbx.debug"],
+  "deploy": ["dbx.cicd"],
+  "model": ["dbx.modeling", "modeling"]
+ },
+ "timeLimitMin": 120,
+ "simSize": 60,
+ "guideUpdated": "2026-10-09",
+ "guideUrl": "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Engineer-Professional-Exam-Guide-9-Oct-2026.pdf",
+ "guideNote": "Exam guide published 9 October 2026 (9 sections; renames: Declarative Automation Bundles, AUTO CDC, OpenSharing)"
+}

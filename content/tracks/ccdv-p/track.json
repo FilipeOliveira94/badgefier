@@ -1,0 +1,56 @@
+{
+ "domains": {
+  "1": "Advanced agent architecture and orchestration",
+  "2": "Production integration, reliability and knowledge grounding",
+  "3": "Observability and production monitoring",
+  "4": "Advanced debugging and incident response",
+  "5": "Evaluation engineering and quality assurance",
+  "6": "Cost and latency optimization at scale",
+  "7": "Runtime guardrails and production security",
+  "8": "Agent fleet operations for software delivery"
+ },
+ "domainWeights": {
+  "1": 17,
+  "2": 20,
+  "3": 12,
+  "4": 10,
+  "5": 12,
+  "6": 8,
+  "7": 11,
+  "8": 10
+ },
+ "docPlatforms": [
+  "anthropic"
+ ],
+ "topicTags": {
+  "agents": [
+   "claude.agents"
+  ],
+  "reliab": [
+   "claude.reliability"
+  ],
+  "obs": [
+   "claude.observability"
+  ],
+  "incident": [
+   "claude.incident"
+  ],
+  "evals": [
+   "claude.evals"
+  ],
+  "cost": [
+   "claude.cost"
+  ],
+  "guard": [
+   "claude.guardrails"
+  ],
+  "fleet": [
+   "claude.fleet"
+  ]
+ },
+ "timeLimitMin": 120,
+ "simSize": 50,
+ "guideUpdated": "2026-11-01",
+ "guideUrl": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf",
+ "guideNote": "Exam guide v1.0, effective November 2026 (new exam)"
+}

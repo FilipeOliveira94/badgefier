@@ -1,0 +1,44 @@
+{
+ "facts": [
+  "Question count not published (practice exams use 50)",
+  "120 minutes",
+  "Pass mark 700 of 1000 (scaled)"
+ ],
+ "domains": {
+  "1": "Set up and configure an Azure Databricks environment",
+  "2": "Secure and govern Unity Catalog objects",
+  "3": "Prepare and process data",
+  "4": "Deploy and maintain data pipelines and workloads"
+ },
+ "domainWeights": {
+  "1": 18,
+  "2": 18,
+  "3": 32,
+  "4": 32
+ },
+ "docPlatforms": [
+  "azure",
+  "databricks",
+  "general"
+ ],
+ "topicTags": {
+  "compute": ["azure.dbx-compute", "dbx.platform"],
+  "objects": ["azure.dbx-uc"],
+  "access": ["dbx.governance", "dbx.security"],
+  "identity": ["azure.dbx-identity"],
+  "govern": ["azure.dbx-governance"],
+  "model": ["azure.dbx-design", "modeling"],
+  "ingest": ["azure.dbx-ingest", "dbx.ingest", "streaming"],
+  "xform": ["azure.dbx-transform", "dbx.transform", "pyspark"],
+  "quality": ["azure.dbx-quality", "dbx.quality"],
+  "pipe": ["azure.dbx-pipelines", "dbx.pipelines"],
+  "jobs": ["azure.dbx-jobs", "dbx.jobs"],
+  "devops": ["azure.dbx-devops", "dbx.cicd"],
+  "monitor": ["azure.dbx-monitor", "dbx.optimize", "spark-perf"]
+ },
+ "timeLimitMin": 120,
+ "simSize": 50,
+ "guideUpdated": "2026-03-11",
+ "guideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-750",
+ "guideNote": "Skills measured as of March 11, 2026"
+}

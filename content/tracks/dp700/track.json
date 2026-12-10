@@ -1,0 +1,65 @@
+{
+ "facts": [
+  "About 50 questions, including a case study",
+  "100 minutes",
+  "Pass mark 700 of 1000 (scaled)"
+ ],
+ "domains": {
+  "1": "Implement and manage an analytics solution",
+  "2": "Ingest and transform data",
+  "3": "Monitor and optimize an analytics solution"
+ },
+ "docPlatforms": [
+  "microsoft-fabric",
+  "general"
+ ],
+ "topicTags": {
+  "ws": [
+   "fabric.workspace",
+   "fabric.spark"
+  ],
+  "alm": [
+   "fabric.lifecycle"
+  ],
+  "sec": [
+   "fabric.security",
+   "fabric.governance"
+  ],
+  "orch": [
+   "fabric.orchestration"
+  ],
+  "load": [
+   "loading",
+   "modeling"
+  ],
+  "batch": [
+   "fabric.ingestion"
+  ],
+  "xf": [
+   "pyspark",
+   "fabric.kql",
+   "sql"
+  ],
+  "stream": [
+   "streaming",
+   "fabric.real-time"
+  ],
+  "mon": [
+   "fabric.monitoring",
+   "fabric.alerts"
+  ],
+  "err": [
+   "fabric.troubleshooting"
+  ],
+  "opt": [
+   "spark-perf",
+   "delta",
+   "fabric.optimization"
+  ]
+ },
+ "timeLimitMin": 100,
+ "bank": 3,
+ "guideUpdated": "2026-10-19",
+ "guideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700",
+ "guideNote": "Minor changes to workspace settings and performance optimization skills"
+}

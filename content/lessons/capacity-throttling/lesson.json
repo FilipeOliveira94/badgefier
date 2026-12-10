@@ -1,0 +1,43 @@
+{
+ "title": "Capacity smoothing and throttling",
+ "platform": "microsoft-fabric",
+ "summary": "Schedule a big background job and daytime interactive load on a capacity and watch smoothing, carried-forward overage and the throttling stages over two days.",
+ "tags": [
+  "fabric.monitoring",
+  "fabric.capacity"
+ ],
+ "takeaways": [
+  "Background operations are **smoothed over 24 hours**; interactive ones over minutes.",
+  "Overuse is measured as future capacity already consumed: ≤10 min no throttling → 10–60 min **interactive delay** → 60 min–24 h **interactive rejection** → >24 h **background rejection**.",
+  "Throttling affects every workload on the capacity.",
+  "Find the heavy item in the **Capacity Metrics app**; fix by scaling, rescheduling or optimizing it."
+ ],
+ "challenges": [
+  {
+   "id": "delay-only",
+   "text": "Make interactive users see delays without any rejections.",
+   "auto": true
+  },
+  {
+   "id": "bg-reject",
+   "text": "Push the capacity into background rejection.",
+   "auto": true
+  },
+  {
+   "id": "scale-fix",
+   "text": "From a throttled setup, remove all throttling by changing only the capacity size.",
+   "auto": true
+  },
+  {
+   "id": "smooth-hours",
+   "text": "Over how many hours is a background job's usage smoothed?",
+   "answer": [
+    "24",
+    "24h",
+    "24 hours"
+   ],
+   "why": "Background operations are smoothed over 24 hours."
+  }
+ ],
+ "verified": "2026-12"
+}

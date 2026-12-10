@@ -1,0 +1,45 @@
+{
+ "title": "Full, watermark and CDC loads",
+ "platform": "general",
+ "summary": "Change a source table, run loads with three strategies and compare rows read, and whether the target stays correct.",
+ "tags": [
+  "loading",
+  "fabric.ingestion"
+ ],
+ "takeaways": [
+  "**Full reload**: always correct, reads everything; best for small tables.",
+  "**Watermark**: reads only rows changed since the last stored value; misses **hard deletes**.",
+  "**CDC** reads the change log (inserts, updates, deletes); correct and cheap, but must be enabled at the source.",
+  "Store the new watermark only after the load succeeds so reruns are safe."
+ ],
+ "challenges": [
+  {
+   "id": "cheap-correct",
+   "text": "Change a few rows, then run a watermark load that reads fewer rows than the table has and leaves the target in sync.",
+   "auto": true
+  },
+  {
+   "id": "missed-delete",
+   "text": "Make a watermark load leave a deleted row behind in the target.",
+   "auto": true
+  },
+  {
+   "id": "cdc-delete",
+   "text": "Delete a row and propagate it correctly with CDC.",
+   "auto": true
+  },
+  {
+   "id": "small-table",
+   "text": "For a 50-row lookup table that changes daily, which strategy is simplest and always correct?",
+   "answer": [
+    "full",
+    "full reload",
+    "full load",
+    "overwrite"
+   ],
+   "contains": true,
+   "why": "A full reload of a tiny table is cheap and can't miss deletes."
+  }
+ ],
+ "verified": "2026-12"
+}

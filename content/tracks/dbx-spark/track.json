@@ -1,0 +1,9 @@
+{
+ "docTags": [
+  "pyspark",
+  "spark-perf",
+  "streaming",
+  "sql"
+ ],
+ "_comment": "No question bank yet. docTags lists doc tags this exam covers; used for Exam docs and cross-exam overlap. Replace with topicTags when exams are added."
+}

@@ -1,0 +1,7 @@
+{
+ "_comment": "repo: https://github.com/<owner>/<repo> of this project, used for 'Report this question' links. contact: email for takedown requests. maintainer: name shown on the About page. Leave empty to hide. url: public base URL (e.g. https://<owner>.github.io/<repo>), used for canonical links and sitemap.xml.",
+ "repo": "https://github.com/FilipeOliveira94/badgefier",
+ "contact": "filipeoliveira94@hotmail.com",
+ "url": "https://badgefier.com",
+ "maintainer": "Filipe de Paula Oliveira"
+}

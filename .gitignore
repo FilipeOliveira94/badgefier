@@ -1,0 +1,9 @@
+site/data/
+site/lessons/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+site/p/
+site/sitemap.xml
+site/robots.txt

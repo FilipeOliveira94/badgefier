@@ -1,0 +1,10 @@
+[
+ {"id":"general","name":"General (multi-platform)","theme":"hub"},
+ {"id":"microsoft-fabric","name":"Microsoft Fabric","theme":"fabric"},
+ {"id":"azure","name":"Microsoft Azure","theme":"azure"},
+ {"id":"power-bi","name":"Power BI","theme":"powerbi"},
+ {"id":"aws","name":"AWS","theme":"aws"},
+ {"id":"gcp","name":"Google Cloud","theme":"gcp"},
+ {"id":"databricks","name":"Databricks","theme":"databricks"},
+ {"id":"anthropic","name":"Anthropic Claude","theme":"claude"}
+]

@@ -1,0 +1,43 @@
+{
+ "title": "Partitioning, Z-order and data skipping",
+ "platform": "general",
+ "summary": "Lay out the same table six ways and see how many files a query must read once file min/max statistics are used to skip the rest.",
+ "tags": [
+  "delta",
+  "spark-perf",
+  "fabric.optimization"
+ ],
+ "takeaways": [
+  "Engines skip files whose **min/max** statistics can't match the filter; layout decides how tight those ranges are.",
+  "**Partition** on low-cardinality columns that filters use (date, country); it prunes whole folders.",
+  "**Z-order** (or clustering) co-locates values of high-cardinality columns such as ids.",
+  "Partitioning on a high-cardinality column creates **thousands of tiny files**."
+ ],
+ "challenges": [
+  {
+   "id": "none-read",
+   "text": "With no layout, how many of the 16 files does any query read?",
+   "answer": [
+    "16",
+    "all"
+   ],
+   "why": "Every file spans every date and customer, so nothing can be skipped."
+  },
+  {
+   "id": "date-prune",
+   "text": "Make WHERE date = 3 read only 2 files.",
+   "auto": true
+  },
+  {
+   "id": "both-filters",
+   "text": "Find a layout where both the date query and the customer query skip at least half the files.",
+   "auto": true
+  },
+  {
+   "id": "tiny-files",
+   "text": "Find the layout that creates the small-file trap.",
+   "auto": true
+  }
+ ],
+ "verified": "2026-12"
+}

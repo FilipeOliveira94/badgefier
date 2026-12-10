@@ -1,0 +1,53 @@
+{
+ "title": "Spark joins: shuffle, broadcast and skew",
+ "platform": "general",
+ "summary": "Join an 800 MB fact table to a dimension and compare data moved and the slowest task across shuffle and broadcast joins, with and without skew fixes.",
+ "tags": [
+  "spark-perf",
+  "fabric.spark"
+ ],
+ "takeaways": [
+  "A **shuffle join** moves both sides across the network by key; a **broadcast join** copies the small side to every executor and moves nothing else.",
+  "Spark auto-broadcasts below `spark.sql.autoBroadcastJoinThreshold` (default 10 MB); use `broadcast(df)` to force it.",
+  "One task much slower than the rest = **skew**: enable AQE skew-join handling or **salt** the hot key.",
+  "Don't broadcast large tables: every executor must hold a full copy in memory."
+ ],
+ "challenges": [
+  {
+   "id": "bcast-moved",
+   "text": "With a 5 MB dimension and a broadcast join, how many MB move over the network?",
+   "answer": [
+    "20",
+    "20mb",
+    "20 mb"
+   ],
+   "why": "5 MB copied to each of 4 executors; the fact table doesn't move."
+  },
+  {
+   "id": "skew-seen",
+   "text": "Turn on skew with a shuffle join and no fixes, to see the bottleneck.",
+   "auto": true
+  },
+  {
+   "id": "skew-fixed",
+   "text": "Keep the shuffle join with skew and bring the slowest task under 2.5 s.",
+   "auto": true
+  },
+  {
+   "id": "bad-broadcast",
+   "text": "Grow the dimension until broadcasting becomes risky.",
+   "auto": true
+  },
+  {
+   "id": "threshold",
+   "text": "Below what size, in MB, does Spark broadcast automatically by default?",
+   "answer": [
+    "10",
+    "10mb",
+    "10 mb"
+   ],
+   "why": "spark.sql.autoBroadcastJoinThreshold defaults to 10 MB."
+  }
+ ],
+ "verified": "2026-12"
+}

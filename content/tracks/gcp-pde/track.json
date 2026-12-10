@@ -1,0 +1,51 @@
+{
+ "facts": [
+  "40-50 questions (multiple choice and multiple select)",
+  "120 minutes",
+  "Pass mark not published",
+  "Registration fee USD 200; valid 2 years"
+ ],
+ "domains": {
+  "1": "Designing data processing systems",
+  "2": "Ingesting and processing the data",
+  "3": "Storing the data",
+  "4": "Preparing and using data for analysis",
+  "5": "Maintaining and automating data workloads"
+ },
+ "domainWeights": {
+  "1": 22,
+  "2": 25,
+  "3": 20,
+  "4": 15,
+  "5": 18
+ },
+ "docPlatforms": [
+  "gcp",
+  "general"
+ ],
+ "topicTags": {
+  "sec": ["gcp.security"],
+  "rel": ["gcp.reliability", "gcp.pipelines"],
+  "port": ["gcp.lake", "gcp.governance"],
+  "mig": ["gcp.migration"],
+  "plan": ["gcp.networking", "gcp.pipelines"],
+  "batch": ["gcp.pipelines", "gcp.spark"],
+  "stream": ["gcp.streaming", "streaming"],
+  "deploy": ["gcp.orchestration"],
+  "store": ["gcp.storage"],
+  "dw": ["gcp.bigquery", "modeling"],
+  "lake": ["gcp.lake", "gcp.governance"],
+  "viz": ["gcp.bq-perf"],
+  "ml": ["gcp.ml"],
+  "share": ["gcp.sharing"],
+  "cost": ["gcp.cost"],
+  "auto": ["gcp.orchestration"],
+  "mon": ["gcp.monitoring"],
+  "fail": ["gcp.reliability"]
+ },
+ "timeLimitMin": 120,
+ "simSize": 50,
+ "guideUpdated": "2025-12-16",
+ "guideUrl": "https://cloud.google.com/learn/certification/data-engineer",
+ "guideNote": "The English guide PDF shows no date. The current outline applies to exams from December 16 (the Japanese guide PDF says so, and its file name is prefixed 121625). Google renamed several products in 2026 (Dataproc, Cloud Composer, Dataplex, BigLake, Vertex AI); questions use the new names with the old ones in brackets."
+}

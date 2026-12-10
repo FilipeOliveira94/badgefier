@@ -1,0 +1,24 @@
+name: Wrong or outdated question
+description: A question, answer or explanation is wrong, ambiguous or out of date.
+labels: [content, question]
+body:
+  - type: input
+    id: ref
+    attributes:
+      label: Question reference
+      description: Filled in automatically when you use "Report this question" in the review screen (track, exam, question number).
+      placeholder: dp700 exam 3 question 17
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong
+      description: Which answer should be correct, or what changed in the product.
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Official source
+      description: Link to vendor documentation that supports the correction.

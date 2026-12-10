@@ -1,0 +1,72 @@
+{
+ "facts": [
+  "45 scored questions",
+  "90 minutes",
+  "Pass mark not published"
+ ],
+ "domains": {
+  "1": "Databricks Intelligence Platform",
+  "2": "Data ingestion and loading",
+  "3": "Data transformation and modeling",
+  "4": "Working with Lakeflow Jobs",
+  "5": "Implementing CI/CD",
+  "6": "Troubleshooting, monitoring and optimization",
+  "7": "Governance and security"
+ },
+ "domainWeights": {
+  "1": 6,
+  "2": 21,
+  "3": 22,
+  "4": 16,
+  "5": 10,
+  "6": 10,
+  "7": 15
+ },
+ "docPlatforms": [
+  "databricks",
+  "general"
+ ],
+ "topicTags": {
+  "plat": [
+   "dbx.platform"
+  ],
+  "ingest": [
+   "dbx.ingest",
+   "streaming"
+  ],
+  "connect": [
+   "dbx.ingest"
+  ],
+  "xform": [
+   "dbx.transform",
+   "pyspark",
+   "sql"
+  ],
+  "gold": [
+   "dbx.pipelines",
+   "dbx.quality"
+  ],
+  "jobs": [
+   "dbx.jobs"
+  ],
+  "cicd": [
+   "dbx.cicd"
+  ],
+  "perf": [
+   "dbx.optimize",
+   "spark-perf"
+  ],
+  "uc": [
+   "dbx.governance"
+  ],
+  "fgac": [
+   "dbx.security",
+   "dbx.governance"
+  ]
+ },
+ "timeLimitMin": 90,
+ "simSize": 45,
+ "guideUpdated": "2026-08-06",
+ "guideUrl": "https://www.databricks.com/learn/certification/data-engineer-associate",
+ "guideNote": "Exam guide update for the May 2026 exam version"
+}

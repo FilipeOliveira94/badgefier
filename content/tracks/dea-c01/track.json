@@ -1,0 +1,82 @@
+{
+ "facts": [
+  "65 questions (50 scored)",
+  "130 minutes",
+  "Pass mark 720 of 1000 (scaled)"
+ ],
+ "domains": {
+  "1": "Data ingestion and transformation",
+  "2": "Data store management",
+  "3": "Data operations and support",
+  "4": "Data security and governance"
+ },
+ "domainWeights": {
+  "1": 34,
+  "2": 26,
+  "3": 22,
+  "4": 18
+ },
+ "docPlatforms": [
+  "aws",
+  "general"
+ ],
+ "topicTags": {
+  "ingest": [
+   "aws.ingestion",
+   "streaming"
+  ],
+  "xform": [
+   "aws.transform"
+  ],
+  "orch": [
+   "aws.orchestration"
+  ],
+  "prog": [
+   "sql",
+   "loading"
+  ],
+  "store": [
+   "aws.storage"
+  ],
+  "catalog": [
+   "aws.catalog"
+  ],
+  "lifecycle": [
+   "aws.storage"
+  ],
+  "model": [
+   "aws.redshift",
+   "modeling"
+  ],
+  "ops": [
+   "aws.orchestration",
+   "aws.transform"
+  ],
+  "analyze": [
+   "aws.operations",
+   "sql"
+  ],
+  "monitor": [
+   "aws.monitoring"
+  ],
+  "quality": [
+   "aws.quality"
+  ],
+  "authn": [
+   "aws.security"
+  ],
+  "authz": [
+   "aws.governance"
+  ],
+  "encrypt": [
+   "aws.security"
+  ],
+  "audit": [
+   "aws.governance"
+  ]
+ },
+ "timeLimitMin": 130,
+ "guideUpdated": "2026-11-26",
+ "guideUrl": "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/dea-01-revisions.html",
+ "guideNote": "Guide v1.2: out-of-scope service list trimmed"
+}

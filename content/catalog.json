@@ -1,0 +1,484 @@
+{
+ "vendors": [
+  {
+   "id": "anthropic",
+   "name": "Anthropic Claude",
+   "theme": "claude"
+  },
+  {
+   "id": "microsoft",
+   "name": "Microsoft",
+   "theme": "fabric"
+  },
+  {
+   "id": "aws",
+   "name": "AWS",
+   "theme": "aws"
+  },
+  {
+   "id": "gcp",
+   "name": "Google Cloud",
+   "theme": "gcp"
+  },
+  {
+   "id": "databricks",
+   "name": "Databricks",
+   "theme": "databricks"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "ccao-f",
+   "vendor": "anthropic",
+   "code": "CCAO-F",
+   "name": "Claude Certified Associate – Foundations",
+   "level": "Foundations",
+   "theme": "claude",
+   "facts": [
+    "60 questions",
+    "120 minutes",
+    "Pass mark 720 of 1000 (scaled)"
+   ],
+   "outline": "https://anthropic-partners.skilljar.com/page/partner-certifications"
+  },
+  {
+   "id": "ccdv-f",
+   "vendor": "anthropic",
+   "code": "CCDV-F",
+   "name": "Claude Certified Developer – Foundations",
+   "level": "Foundations",
+   "theme": "claude",
+   "facts": [
+    "53 questions",
+    "120 minutes",
+    "Pass mark 720 of 1000 (scaled)"
+   ],
+   "outline": "https://anthropic-partners.skilljar.com/page/partner-certifications"
+  },
+  {
+   "id": "ccdv-p",
+   "vendor": "anthropic",
+   "code": "CCDV-P",
+   "name": "Claude Certified Developer – Professional",
+   "level": "Professional",
+   "theme": "claude",
+   "facts": [
+    "70 questions (60 scored)",
+    "120 minutes",
+    "Pass mark 720 of 1000 (scaled)"
+   ],
+   "outline": "https://anthropic-partners.skilljar.com/page/partner-certifications"
+  },
+  {
+   "id": "cca-f",
+   "vendor": "anthropic",
+   "code": "CCA-F",
+   "name": "Claude Certified Architect – Foundations",
+   "level": "Foundations",
+   "theme": "claude",
+   "facts": [
+    "60 questions",
+    "120 minutes",
+    "Pass mark 720 of 1000 (scaled)"
+   ],
+   "outline": "https://anthropic-partners.skilljar.com/page/partner-certifications"
+  },
+  {
+   "id": "ccar-p",
+   "vendor": "anthropic",
+   "code": "CCAR-P",
+   "name": "Claude Certified Architect – Professional",
+   "level": "Professional",
+   "theme": "claude",
+   "facts": [
+    "63 questions",
+    "120 minutes",
+    "Pass mark 720 of 1000 (scaled)"
+   ],
+   "outline": "https://anthropic-partners.skilljar.com/page/partner-certifications"
+  },
+  {
+   "id": "dp700",
+   "vendor": "microsoft",
+   "code": "DP-700",
+   "name": "Fabric Data Engineer Associate",
+   "level": "Associate",
+   "theme": "fabric",
+   "outline": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-700"
+  },
+  {
+   "id": "dp600",
+   "vendor": "microsoft",
+   "code": "DP-600",
+   "name": "Fabric Analytics Engineer Associate",
+   "level": "Associate",
+   "theme": "fabric",
+   "outline": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-600"
+  },
+  {
+   "id": "dp900",
+   "vendor": "microsoft",
+   "code": "DP-900",
+   "name": "Azure Data Fundamentals",
+   "level": "Fundamentals",
+   "theme": "azure",
+   "outline": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-900"
+  },
+  {
+   "id": "dp800",
+   "vendor": "microsoft",
+   "code": "DP-800",
+   "name": "SQL AI Developer Associate",
+   "level": "Associate",
+   "theme": "azure",
+   "outline": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-800"
+  },
+  {
+   "id": "pl300",
+   "vendor": "microsoft",
+   "code": "PL-300",
+   "name": "Power BI Data Analyst Associate",
+   "level": "Associate",
+   "theme": "powerbi",
+   "outline": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/pl-300"
+  },
+  {
+   "id": "ai200",
+   "vendor": "microsoft",
+   "code": "AI-200",
+   "name": "Azure AI Cloud Developer Associate",
+   "level": "Associate",
+   "theme": "azure",
+   "outline": "https://learn.microsoft.com/credentials/certifications/exams/ai-200/"
+  },
+  {
+   "id": "az305",
+   "vendor": "microsoft",
+   "code": "AZ-305",
+   "name": "Azure Solutions Architect Expert",
+   "level": "Expert",
+   "theme": "azure",
+   "outline": "https://learn.microsoft.com/credentials/certifications/exams/az-305/"
+  },
+  {
+   "id": "az400",
+   "vendor": "microsoft",
+   "code": "AZ-400",
+   "name": "DevOps Engineer Expert",
+   "level": "Expert",
+   "theme": "azure",
+   "outline": "https://learn.microsoft.com/credentials/certifications/exams/az-400/"
+  },
+  {
+   "id": "az900",
+   "vendor": "microsoft",
+   "code": "AZ-900",
+   "name": "Azure Fundamentals",
+   "level": "Fundamentals",
+   "theme": "azure",
+   "outline": "https://learn.microsoft.com/en-us/credentials/certifications/exams/az-900/"
+  },
+  {
+   "id": "az104",
+   "vendor": "microsoft",
+   "code": "AZ-104",
+   "name": "Azure Administrator Associate",
+   "level": "Associate",
+   "theme": "azure",
+   "outline": "https://learn.microsoft.com/en-us/credentials/certifications/exams/az-104/"
+  },
+  {
+   "id": "dp300",
+   "vendor": "microsoft",
+   "code": "DP-300",
+   "name": "Azure Database Administrator Associate",
+   "level": "Associate",
+   "theme": "azure",
+   "outline": "https://learn.microsoft.com/en-us/credentials/certifications/exams/dp-300/"
+  },
+  {
+   "id": "dp750",
+   "vendor": "microsoft",
+   "code": "DP-750",
+   "name": "Azure Databricks Data Engineer Associate",
+   "level": "Associate",
+   "theme": "azure",
+   "outline": "https://learn.microsoft.com/en-us/credentials/certifications/exams/dp-750/"
+  },
+  {
+   "id": "ai300",
+   "vendor": "microsoft",
+   "code": "AI-300",
+   "name": "Machine Learning Operations (MLOps) Engineer Associate",
+   "level": "Associate",
+   "theme": "azure",
+   "outline": "https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-300/"
+  },
+  {
+   "id": "ai103",
+   "vendor": "microsoft",
+   "code": "AI-103",
+   "name": "Azure AI App and Agent Developer Associate",
+   "level": "Associate",
+   "theme": "azure",
+   "outline": "https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-103/"
+  },
+  {
+   "id": "clf-c02",
+   "vendor": "aws",
+   "code": "CLF-C02",
+   "name": "AWS Certified Cloud Practitioner",
+   "level": "Foundational",
+   "theme": "aws",
+   "outline": "https://aws.amazon.com/certification/certified-cloud-practitioner/"
+  },
+  {
+   "id": "aif-c01",
+   "vendor": "aws",
+   "code": "AIF-C01",
+   "name": "AWS Certified AI Practitioner",
+   "level": "Foundational",
+   "theme": "aws",
+   "outline": "https://aws.amazon.com/certification/certified-ai-practitioner/"
+  },
+  {
+   "id": "saa-c03",
+   "vendor": "aws",
+   "code": "SAA-C03",
+   "name": "AWS Certified Solutions Architect – Associate",
+   "level": "Associate",
+   "theme": "aws",
+   "outline": "https://aws.amazon.com/certification/certified-solutions-architect-associate/"
+  },
+  {
+   "id": "dva-c03",
+   "vendor": "aws",
+   "code": "DVA-C03",
+   "name": "AWS Certified Developer – Associate",
+   "level": "Associate",
+   "theme": "aws",
+   "outline": "https://aws.amazon.com/certification/certified-developer-associate/"
+  },
+  {
+   "id": "soa-c03",
+   "vendor": "aws",
+   "code": "SOA-C03",
+   "name": "AWS Certified CloudOps Engineer – Associate",
+   "level": "Associate",
+   "theme": "aws",
+   "outline": "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/"
+  },
+  {
+   "id": "dea-c01",
+   "vendor": "aws",
+   "code": "DEA-C01",
+   "name": "AWS Certified Data Engineer – Associate",
+   "level": "Associate",
+   "theme": "aws",
+   "outline": "https://aws.amazon.com/certification/certified-data-engineer-associate/",
+   "facts": [
+    "65 questions (50 scored)",
+    "130 minutes",
+    "Pass mark 720 of 1000 (scaled)"
+   ]
+  },
+  {
+   "id": "mla-c02",
+   "vendor": "aws",
+   "code": "MLA-C02",
+   "name": "AWS Certified Machine Learning Engineer – Associate",
+   "level": "Associate",
+   "theme": "aws",
+   "outline": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
+  },
+  {
+   "id": "sap-c03",
+   "vendor": "aws",
+   "code": "SAP-C03",
+   "name": "AWS Certified Solutions Architect – Professional",
+   "level": "Professional",
+   "theme": "aws",
+   "outline": "https://aws.amazon.com/certification/certified-solutions-architect-professional/"
+  },
+  {
+   "id": "dop-c02",
+   "vendor": "aws",
+   "code": "DOP-C02",
+   "name": "AWS Certified DevOps Engineer – Professional",
+   "level": "Professional",
+   "theme": "aws",
+   "outline": "https://aws.amazon.com/certification/certified-devops-engineer-professional/"
+  },
+  {
+   "id": "aip-c01",
+   "vendor": "aws",
+   "code": "AIP-C01",
+   "name": "AWS Certified Generative AI Developer – Professional",
+   "level": "Professional",
+   "theme": "aws",
+   "outline": "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/"
+  },
+  {
+   "id": "scs-c03",
+   "vendor": "aws",
+   "code": "SCS-C03",
+   "name": "AWS Certified Security – Specialty",
+   "level": "Specialty",
+   "theme": "aws",
+   "outline": "https://aws.amazon.com/certification/certified-security-specialty/"
+  },
+  {
+   "id": "gcp-cdl",
+   "vendor": "gcp",
+   "code": "CDL",
+   "name": "Cloud Digital Leader",
+   "level": "Foundational",
+   "theme": "gcp",
+   "outline": "https://cloud.google.com/learn/certification/cloud-digital-leader"
+  },
+  {
+   "id": "gcp-ace",
+   "vendor": "gcp",
+   "code": "ACE",
+   "name": "Associate Cloud Engineer",
+   "level": "Associate",
+   "theme": "gcp",
+   "outline": "https://cloud.google.com/learn/certification/cloud-engineer"
+  },
+  {
+   "id": "gcp-adp",
+   "vendor": "gcp",
+   "code": "ADP",
+   "name": "Associate Data Practitioner",
+   "level": "Associate",
+   "theme": "gcp",
+   "outline": "https://cloud.google.com/learn/certification/data-practitioner"
+  },
+  {
+   "id": "gcp-pca",
+   "vendor": "gcp",
+   "code": "PCA",
+   "name": "Professional Cloud Architect",
+   "level": "Professional",
+   "theme": "gcp",
+   "outline": "https://cloud.google.com/learn/certification/cloud-architect"
+  },
+  {
+   "id": "gcp-pde",
+   "vendor": "gcp",
+   "code": "PDE",
+   "name": "Professional Data Engineer",
+   "level": "Professional",
+   "theme": "gcp",
+   "outline": "https://cloud.google.com/learn/certification/data-engineer"
+  },
+  {
+   "id": "gcp-pcde",
+   "vendor": "gcp",
+   "code": "PCDOE",
+   "name": "Professional Cloud DevOps Engineer",
+   "level": "Professional",
+   "theme": "gcp",
+   "outline": "https://cloud.google.com/learn/certification/cloud-devops-engineer"
+  },
+  {
+   "id": "gcp-pmle",
+   "vendor": "gcp",
+   "code": "PMLE",
+   "name": "Professional Machine Learning Engineer",
+   "level": "Professional",
+   "theme": "gcp",
+   "outline": "https://cloud.google.com/learn/certification/machine-learning-engineer"
+  },
+  {
+   "id": "gcp-pcd",
+   "vendor": "gcp",
+   "code": "PCD",
+   "name": "Professional Cloud Developer",
+   "level": "Professional",
+   "theme": "gcp",
+   "outline": "https://cloud.google.com/learn/certification/cloud-developer"
+  },
+  {
+   "id": "gcp-pcdbe",
+   "vendor": "gcp",
+   "code": "PCDBE",
+   "name": "Professional Cloud Database Engineer",
+   "level": "Professional",
+   "theme": "gcp",
+   "outline": "https://cloud.google.com/learn/certification/cloud-database-engineer"
+  },
+  {
+   "id": "dbx-da",
+   "vendor": "databricks",
+   "code": "DA Assoc",
+   "name": "Databricks Certified Data Analyst Associate",
+   "level": "Associate",
+   "theme": "databricks",
+   "outline": "https://www.databricks.com/learn/certification/data-analyst-associate"
+  },
+  {
+   "id": "dbx-dea",
+   "vendor": "databricks",
+   "code": "DE Assoc",
+   "name": "Databricks Certified Data Engineer Associate",
+   "level": "Associate",
+   "theme": "databricks",
+   "outline": "https://www.databricks.com/learn/certification/data-engineer-associate"
+  },
+  {
+   "id": "dbx-spark",
+   "vendor": "databricks",
+   "code": "Spark Dev",
+   "name": "Databricks Certified Associate Developer for Apache Spark",
+   "level": "Associate",
+   "theme": "databricks",
+   "outline": "https://www.databricks.com/learn/certification/apache-spark-developer-associate"
+  },
+  {
+   "id": "dbx-mla",
+   "vendor": "databricks",
+   "code": "ML Assoc",
+   "name": "Databricks Certified Machine Learning Associate",
+   "level": "Associate",
+   "theme": "databricks",
+   "outline": "https://www.databricks.com/learn/certification/machine-learning-associate"
+  },
+  {
+   "id": "dbx-gai",
+   "vendor": "databricks",
+   "code": "GenAI Assoc",
+   "name": "Databricks Certified Generative AI Engineer Associate",
+   "level": "Associate",
+   "theme": "databricks",
+   "outline": "https://www.databricks.com/learn/certification/genai-engineer-associate"
+  },
+  {
+   "id": "dbx-ctx",
+   "vendor": "databricks",
+   "code": "Context Assoc",
+   "name": "Databricks Certified Context Engineer Associate",
+   "level": "Associate",
+   "theme": "databricks",
+   "outline": "https://www.databricks.com/learn/certification/context-engineer-associate"
+  },
+  {
+   "id": "dbx-dep",
+   "vendor": "databricks",
+   "code": "DE Pro",
+   "name": "Databricks Certified Data Engineer Professional",
+   "level": "Professional",
+   "theme": "databricks",
+   "outline": "https://www.databricks.com/learn/certification/data-engineer-professional"
+  },
+  {
+   "id": "dbx-mlp",
+   "vendor": "databricks",
+   "code": "ML Pro",
+   "name": "Databricks Certified Machine Learning Professional",
+   "level": "Professional",
+   "theme": "databricks",
+   "outline": "https://www.databricks.com/learn/certification/machine-learning-professional"
+  }
+ ]
+}

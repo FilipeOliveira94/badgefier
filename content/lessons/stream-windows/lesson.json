@@ -1,0 +1,42 @@
+{
+ "title": "Stream window types",
+ "platform": "general",
+ "summary": "Group the same 18 events with tumbling, hopping, sliding, session and snapshot windows and compare the counts.",
+ "tags": [
+  "streaming",
+  "fabric.real-time"
+ ],
+ "takeaways": [
+  "\"Per 5 minutes\" → **tumbling** (`bin(ts, 5m)` in KQL).",
+  "\"Last 5 minutes, every minute\" → **hopping**; overlapping windows count an event more than once.",
+  "\"At each event, the previous 5 minutes\" → **sliding**.",
+  "\"Until 10 minutes of inactivity\" → **session**; \"same timestamp\" → **snapshot**."
+ ],
+ "challenges": [
+  {
+   "id": "tumble-max",
+   "text": "With tumbling 5-minute windows, how many events are in the busiest window?",
+   "answer": [
+    "5",
+    "five"
+   ],
+   "why": "0–5 and 10–15 minutes both hold 5 events."
+  },
+  {
+   "id": "three-windows",
+   "text": "Choose tumbling settings that split the 30 minutes into exactly three windows.",
+   "auto": true
+  },
+  {
+   "id": "session-merge",
+   "text": "Make one session window cover every event from minute 0 to minute 11.",
+   "auto": true
+  },
+  {
+   "id": "two-windows",
+   "text": "Find any window type and settings that return exactly two windows.",
+   "auto": true
+  }
+ ],
+ "verified": "2026-12"
+}
