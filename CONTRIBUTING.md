@@ -56,6 +56,25 @@ Reviewers: read the `questions.lock.json` diff first. Any change in an `ans` col
 
 - Wrong or outdated question: use **Report this question** in the review screen (opens a prefilled issue) or the "Wrong or outdated question" issue form.
 - Suspected copied content: open a "Content concern / takedown request" issue. Reported content is removed first and reviewed after.
+- Anything else (a new track, a doc, a lesson, a site change): open a "Task or idea" issue with its scope and acceptance.
+
+### Labels
+
+Every issue gets one `type:` label and, once it is planned, one `size:` label. The scheme lives in `.github/labels.json`; the "Sync labels" workflow applies it when that file changes on `main`.
+
+| Type | When |
+| --- | --- |
+| `type:fix` | Something does not work as intended: a wrong answer, a bug |
+| `type:user-requested` | Came from using the site |
+| `type:planned` | New track or capability from planning |
+| `type:optimization` | Same behaviour, faster or smaller |
+| `type:infrastructure` | CI, deploy, tooling |
+| `type:security` | Vulnerability or privacy |
+| `type:visibility` | Launch, SEO, outreach |
+| `type:maintenance` | Docs, chores, refactors |
+| `type:research` | The outcome is a decision or report |
+
+Take the first type that fits. Sizes: `size:Sm` about one session, `size:Md` one to two, `size:Lg` more (consider splitting it). `content`, `takedown`, `good first issue` and `help wanted` are added where they apply.
 
 ## Workflow
 

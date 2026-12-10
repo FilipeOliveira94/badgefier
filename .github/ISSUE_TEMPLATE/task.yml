@@ -1,0 +1,41 @@
+name: Task or idea
+description: A change, a new track, a doc, a lesson or a site feature.
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      description: Take the first that fits. A maintainer sets the matching type:* and size:* labels.
+      options:
+        - fix (something does not work as intended)
+        - user-requested (came from using the site)
+        - planned (new track or capability)
+        - optimization (same behaviour, faster or smaller)
+        - infrastructure (CI, deploy, tooling)
+        - security (vulnerability or privacy)
+        - visibility (launch, SEO, outreach)
+        - maintenance (docs, chores, refactors)
+        - research (outcome is a decision or report)
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What changes and why, in a few lines. What is out of scope.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance
+      description: Observable results a person can check. Leave "To be written when the issue is planned" if unsure.
+      value: |
+        - [ ] 
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Links, constraints, related issues. Optional.

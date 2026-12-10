@@ -1,6 +1,6 @@
 name: Wrong or outdated question
 description: A question, answer or explanation is wrong, ambiguous or out of date.
-labels: [content, question]
+labels: [type:fix, content]
 body:
   - type: input
     id: ref
