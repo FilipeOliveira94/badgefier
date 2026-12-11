@@ -120,7 +120,7 @@ QS = [
   - `<track>-hist`: array of attempts `{n, date, score, count, secs, topics:{topic:[got,count]}, wrong:[qn], sw:{topic:n}, cal:{s:[n,right],u:[n,right]}}`; the latest per exam feeds progress, readiness and packs. `sw` = sure-but-wrong per topic.
   - `bf-srs`: spaced repetition, `{"<track>|<exam>|<qn>": {box, due(ms), sw}}`; boxes 1–5 wait 1/3/7/16/35 days, a right answer moves up (past 5 it is removed), a wrong one resets to box 1. Seeded once per track from recorded mistakes (`_seeded_<track>` marker). `<track>-fixed` is the legacy drill store, read only when seeding.
   - `bf-lesson-<id>-done` (completed objective ids) and `bf-lesson-<id>-<key>` (lesson state via `ctx.store`).
-  - `bf-lang`: `en` | `pt` (default from `navigator.language`).
+  - `bf-lang`: `en` | `pt` (default `en`, since the exams are in English; set from the settings gear).
   - `bf-home-filter`, `bf-docs-platform`, `bf-lessons-platform`: UI preferences.
   - "Back up progress" on the home page exports/imports every `bf-*` and `<track>-*` key as JSON.
   Keep these keys stable; existing users' progress depends on them.
