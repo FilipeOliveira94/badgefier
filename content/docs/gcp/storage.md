@@ -8,7 +8,7 @@ verified: 2026-12
 Pick storage by **access pattern**: analytics scans → BigQuery; files and raw lake data → Cloud Storage; huge key lookups at low latency → Bigtable; relational transactions → Cloud SQL, AlloyDB or Spanner.
 
 ## Database choice
-tags: gcp.storage
+tags: gcp.storage, gcp-db.choose
 > - **Bigtable**: wide-column NoSQL, high throughput, low latency, **time series and IoT**, key lookups and range scans; no joins; scale by nodes.
 > - **Spanner**: relational, **horizontally scalable**, strongly consistent, multi-region with **99.999%** availability.
 > - **Cloud SQL**: managed MySQL, PostgreSQL, SQL Server for regional OLTP and lift-and-shift apps.
@@ -23,7 +23,7 @@ tags: gcp.storage
 | SQL analytics over TBs | BigQuery |
 
 ## Bigtable design
-tags: gcp.storage
+tags: gcp.storage, gcp-db.perf
 > - Design the **row key** for your reads; reads by key, prefix or range are fast, everything else scans.
 > - Avoid **hotspots**: don't start keys with a timestamp or sequential ID; lead with a high-cardinality value (device ID), reverse sequential IDs.
 > - Atomicity is **per row** only; group related columns in **column families** (garbage collection is per family).

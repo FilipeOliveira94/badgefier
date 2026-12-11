@@ -1,0 +1,46 @@
+{
+ "facts": [
+  "About 50 questions (count not published)",
+  "100 minutes",
+  "Pass mark 700 of 1000 (scaled)"
+ ],
+ "domains": {
+  "1": "Plan and manage an Azure AI solution",
+  "2": "Implement generative AI and agentic solutions",
+  "3": "Implement computer vision solutions",
+  "4": "Implement text analysis solutions",
+  "5": "Implement information extraction solutions"
+ },
+ "domainWeights": {
+  "1": 28,
+  "2": 33,
+  "3": 12,
+  "4": 12,
+  "5": 15
+ },
+ "docPlatforms": [
+  "azure",
+  "general"
+ ],
+ "topicTags": {
+  "plan": ["azure.ai-plan", "azure.foundry-models"],
+  "setup": ["azure.ai-setup", "azure.foundry-platform"],
+  "ops": ["azure.ai-ops", "azure.genai-observability"],
+  "rai": ["azure.ai-safety", "azure.genai-eval"],
+  "gen": ["azure.ai-genapps", "azure.rag"],
+  "agent": ["azure.ai-agents", "azure.ai-agent-tools"],
+  "multi": ["azure.ai-orchestration"],
+  "tune": ["azure.ai-tuning", "azure.foundry-prompts"],
+  "vgen": ["azure.ai-vision-gen"],
+  "vision": ["azure.ai-vision"],
+  "text": ["azure.ai-language"],
+  "speech": ["azure.ai-speech"],
+  "search": ["azure.ai-search-ingest", "azure.rag"],
+  "docx": ["azure.ai-content-understanding"]
+ },
+ "timeLimitMin": 100,
+ "simSize": 50,
+ "guideUpdated": "2026-04-16",
+ "guideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103",
+ "guideNote": "Skills measured as of 16 April 2026. The beta opened in April 2026 with go-live expected mid-2026; the study guide carries no beta label, the certification page lists 100 minutes and pass mark 700"
+}

@@ -1,0 +1,45 @@
+{
+ "facts": [
+  "50-60 questions (multiple choice and multiple select)",
+  "120 minutes",
+  "Pass mark not published",
+  "Registration fee USD 200; valid 2 years; English and Japanese"
+ ],
+ "domains": {
+  "1": "Designing highly scalable, secure, and reliable cloud-native applications",
+  "2": "Building and testing applications",
+  "3": "Configuring cloud-native applications for deployment",
+  "4": "Integrating applications with Google Cloud services"
+ },
+ "domainWeights": {
+  "1": 32,
+  "2": 23,
+  "3": 24,
+  "4": 21
+ },
+ "docPlatforms": [
+  "gcp",
+  "general"
+ ],
+ "topicTags": {
+  "arch": ["gcp.dev-design"],
+  "api": ["gcp.dev-api"],
+  "async": ["gcp.dev-events"],
+  "sec": ["gcp.dev-security"],
+  "authn": ["gcp.dev-auth", "gcp.service-accounts"],
+  "store": ["gcp.dev-data"],
+  "env": ["gcp.dev-tools"],
+  "build": ["gcp.dev-cicd"],
+  "test": ["gcp.dev-testing"],
+  "run": ["gcp.dev-run", "gcp.serverless"],
+  "gke": ["gcp.dev-gke", "gcp.containers"],
+  "integ": ["gcp.dev-data-access"],
+  "apis": ["gcp.dev-client"],
+  "obs": ["gcp.dev-observability", "gcp.logging"]
+ },
+ "timeLimitMin": 120,
+ "simSize": 50,
+ "guideUpdated": "2026-04-24",
+ "guideUrl": "https://cloud.google.com/learn/certification/cloud-developer",
+ "guideNote": "The English guide PDF linked from the certification page shows no date. The same outline was published earlier as a pre-release copy with the file prefix 042426, which we take as April 24, 2026; it names 2026 tooling such as Gemini Cloud Assist, AI coding assistants and MCP servers. The HTML page lists the same four objectives without weights and agrees with the PDF; section weights (~32/23/24/21) come from the PDF."
+}

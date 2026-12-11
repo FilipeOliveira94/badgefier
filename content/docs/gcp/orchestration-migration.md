@@ -38,7 +38,7 @@ tags: gcp.migration
 > - **BigQuery Data Transfer Service**: scheduled loads into BigQuery from SaaS, other clouds and warehouses.
 
 ## Database and warehouse migrations
-tags: gcp.migration
+tags: gcp.migration, gcp-db.migrate
 > - **Database Migration Service**: into **Cloud SQL** or **AlloyDB**; homogeneous (MySQL → Cloud SQL for MySQL) or heterogeneous (Oracle → PostgreSQL with **conversion workspaces**); **continuous** migration with CDC keeps downtime low.
 > - **Datastream**: serverless **CDC** from MySQL, PostgreSQL, Oracle, SQL Server, AlloyDB, MongoDB, Spanner, Salesforce into **BigQuery** or Cloud Storage, with backfill.
 > - **BigQuery Migration Service**: assessment, **SQL translation** (batch, interactive, API) from Teradata, Redshift, Snowflake, Oracle, Netezza, Hive/Spark, plus data validation.

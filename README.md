@@ -58,9 +58,9 @@ flowchart LR
 
 | Vendor | Ready | Catalog |
 | --- | --- | :---: |
-| Microsoft | ✅ DP-700 Fabric Data Engineer · ✅ DP-750 Azure Databricks Data Engineer · ✅ DP-600 Fabric Analytics Engineer · ✅ DP-900 Azure Data Fundamentals · ✅ AI-300 MLOps Engineer · ✅ AZ-900 Azure Fundamentals · ✅ AZ-104 Azure Administrator · ✅ DP-800 SQL AI Developer | 14 |
-| AWS | ✅ DEA-C01 Data Engineer Associate · ✅ AIF-C01 AI Practitioner · ✅ MLA-C02 ML Engineer Associate · ✅ CLF-C02 Cloud Practitioner | 11 |
-| Google Cloud | ✅ PDE Professional Data Engineer · ✅ ACE Associate Cloud Engineer · ✅ CDL Cloud Digital Leader | 9 |
+| Microsoft | ✅ DP-700 Fabric Data Engineer · ✅ DP-750 Azure Databricks Data Engineer · ✅ DP-600 Fabric Analytics Engineer · ✅ DP-900 Azure Data Fundamentals · ✅ AI-300 MLOps Engineer · ✅ AZ-900 Azure Fundamentals · ✅ AZ-104 Azure Administrator · ✅ DP-800 SQL AI Developer · ✅ DP-300 Azure Database Administrator · ✅ AI-103 AI Apps and Agents Developer | 14 |
+| AWS | ✅ DEA-C01 Data Engineer Associate · ✅ AIF-C01 AI Practitioner · ✅ MLA-C02 ML Engineer Associate · ✅ CLF-C02 Cloud Practitioner · ✅ SCS-C03 Security Specialty | 11 |
+| Google Cloud | ✅ PDE Professional Data Engineer · ✅ ACE Associate Cloud Engineer · ✅ CDL Cloud Digital Leader · ✅ PCD Professional Cloud Developer · ✅ PCDBE Professional Cloud Database Engineer | 9 |
 | Databricks | ✅ Data Engineer Associate · ✅ Data Engineer Professional · ✅ Data Analyst Associate · ✅ ML Associate · ✅ ML Professional | 8 |
 | Anthropic Claude | ✅ CCDV-P Developer Professional *(experimental)* | 5 |
 
@@ -69,9 +69,9 @@ flowchart LR
 
 | Vendor | Certifications |
 | --- | --- |
-| Microsoft | DP-700 ✅, DP-750 ✅, DP-600 ✅, DP-900 ✅, DP-800 ✅, AZ-900 ✅, AZ-104 ✅, DP-300, PL-300, AZ-305, AZ-400, AI-103, AI-200, AI-300 ✅ |
-| AWS | DEA-C01 ✅, AIF-C01 ✅, MLA-C02 ✅, CLF-C02 ✅, SAA-C03, DVA-C03, SOA-C03, SAP-C03, DOP-C02, AIP-C01, SCS-C03 |
-| Google Cloud | PDE ✅, ACE ✅, CDL ✅, ADP, PCA, PCDOE, PMLE, PCD, PCDBE |
+| Microsoft | DP-700 ✅, DP-750 ✅, DP-600 ✅, DP-900 ✅, DP-800 ✅, AZ-900 ✅, AZ-104 ✅, DP-300 ✅, AI-103 ✅, PL-300, AZ-305, AZ-400, AI-200, AI-300 ✅ |
+| AWS | DEA-C01 ✅, AIF-C01 ✅, MLA-C02 ✅, CLF-C02 ✅, SAA-C03, DVA-C03, SOA-C03, SAP-C03, DOP-C02, AIP-C01, SCS-C03 ✅ |
+| Google Cloud | PDE ✅, ACE ✅, CDL ✅, ADP, PCA, PCDOE, PMLE, PCD ✅, PCDBE ✅ |
 | Databricks | Data Engineer Associate ✅, Data Engineer Professional ✅, Data Analyst Associate ✅, ML Associate ✅, ML Professional ✅, Spark Developer Associate, GenAI Engineer Associate, Context Engineer Associate |
 | Anthropic Claude | CCDV-P ✅, CCAO-F, CCDV-F, CCA-F, CCAR-P |
 

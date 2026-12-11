@@ -1,0 +1,51 @@
+{
+ "facts": [
+  "50 scored questions (65 in total, 15 unscored)",
+  "170 minutes",
+  "Pass mark 750 of 1000 (scaled)",
+  "Multiple choice, multiple response, ordering and matching"
+ ],
+ "domains": {
+  "1": "Detection",
+  "2": "Incident Response",
+  "3": "Infrastructure Security",
+  "4": "Identity and Access Management",
+  "5": "Data Protection",
+  "6": "Security Foundations and Governance"
+ },
+ "domainWeights": {
+  "1": 16,
+  "2": 14,
+  "3": 18,
+  "4": 20,
+  "5": 18,
+  "6": 14
+ },
+ "docPlatforms": [
+  "aws",
+  "general"
+ ],
+ "topicTags": {
+  "detect": ["aws-sec.detect"],
+  "logging": ["aws-sec.logging"],
+  "logfix": ["aws-sec.logging"],
+  "irplan": ["aws-sec.ir"],
+  "irresp": ["aws-sec.ir", "aws-sec.detect"],
+  "edge": ["aws-sec.edge"],
+  "compute": ["aws-sec.compute"],
+  "network": ["aws-sec.network"],
+  "authn": ["aws-sec.authn"],
+  "authz": ["aws-sec.authz"],
+  "transit": ["aws-sec.transit"],
+  "rest": ["aws-sec.rest"],
+  "secrets": ["aws-sec.keys"],
+  "org": ["aws-sec.org"],
+  "deploy": ["aws-sec.deploy"],
+  "comply": ["aws-sec.comply"]
+ },
+ "timeLimitMin": 170,
+ "simSize": 50,
+ "guideUpdated": "2026-03-26",
+ "guideUrl": "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html",
+ "guideNote": "The guide's Revisions page lists only version 1.0 (March 26, 2026). SCS-C03 replaced SCS-C02 on December 2, 2025; SCS-C02 is no longer offered. The Simplified Chinese, Spanish (Latin America) and Portuguese (Brazil) versions of the exam retire after December 31, 2026. Services AWS closed to new customers in 2026 (for example CloudTrail Lake and Audit Manager) are never the answer for new builds here"
+}

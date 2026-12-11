@@ -8,7 +8,7 @@ verified: 2026-12
 For the data part of the cloud engineer exam you **choose and operate** services; you don't design pipelines. See also the database table in *Choosing storage on Google Cloud*.
 
 ## Choosing data services
-tags: gcp.storage, gcp.databases
+tags: gcp.storage, gcp.databases, gcp-db.choose
 > - **Cloud SQL**: managed MySQL, PostgreSQL, SQL Server, one region. **AlloyDB**: PostgreSQL-compatible, higher performance and analytics. **Spanner**: relational, horizontally scalable, global, strong consistency.
 > - **Firestore**: serverless document database for web and mobile apps. **Bigtable**: wide-column NoSQL for huge, low-latency key lookups (time series, IoT).
 > - **BigQuery**: serverless data warehouse for SQL analytics. **Dataflow**: managed Apache Beam pipelines. **Pub/Sub**: messaging. **Managed Service for Apache Kafka**: managed Kafka clusters.
@@ -55,7 +55,7 @@ tags: gcp.storage, loading
 > - Transfer Appliance for petabytes over slow links.
 
 ## Backups and multi-region redundancy
-tags: gcp.databases, gcp.reliability
+tags: gcp.databases, gcp.reliability, gcp-db.backup
 > - **Cloud SQL**: automated and on-demand backups, **point-in-time recovery**; **HA** = standby in another zone (synchronous); **cross-region read replicas** for DR.
 > - **Spanner**: backups (up to about a year) and backup schedules; **multi-region instance configurations** for 99.999%.
 > - **Firestore**: scheduled daily or weekly backups, restore to a **new database**; multi-region locations.
@@ -69,7 +69,7 @@ tags: gcp.databases
 > - Job status: BigQuery `bq ls -j`, `bq show -j JOB_ID`, `INFORMATION_SCHEMA.JOBS`; Dataflow **Jobs** page in the console and `gcloud dataflow jobs list`.
 
 ## Database Center and CMEK
-tags: gcp.databases, gcp.security
+tags: gcp.databases, gcp.security, gcp-db.monitor
 > - **Database Center**: one AI-assisted view of the **database fleet** (Cloud SQL, AlloyDB, Spanner, Bigtable, Firestore, Memorystore and more): inventory, health issues (backups, HA, security) and recommendations, with Gemini chat.
 > - **CMEK**: encrypt data with your own **Cloud KMS** key. Grant the service's **service agent** the **CryptoKey Encrypter/Decrypter** role on the key. Disabling or destroying the key makes the data unreadable.
 > - Most services take the key at **creation time** (for example, a Cloud SQL instance or a bucket default key).
