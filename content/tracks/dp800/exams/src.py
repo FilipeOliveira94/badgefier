@@ -228,3 +228,23 @@ SPEXEC = R + "system-stored-procedures/sp-executesql-transact-sql" + V
 TRUNC = ST + "truncate-table-transact-sql" + V
 EDGECON = R + "tables/graph-edge-constraints" + V
 TEMPRET = R + "tables/temporal/manage-retention" + V
+
+# Added in the wave 4 source review (pages opened 2026-12)
+TRN = L + "training/modules/"
+EMBEVAL = TRN + "design-implement-models-embeddings-with-sql/02-understand-evaluate-models-sql-database-workloads"
+EMBDESIGN = TRN + "design-implement-models-embeddings-with-sql/04-design-embeddings-sql-database-workloads"
+EMBMAINT = TRN + "design-implement-models-embeddings-with-sql/05-generate-maintain-embeddings-sql-database-workloads"
+RAGUSE = TRN + "design-implement-rag-with-sql/2-identify-rag-use-cases-architecture"
+RAGCTX = TRN + "design-implement-rag-with-sql/3-prepare-retrieval-context-augmentation"
+RAGPROMPT = TRN + "design-implement-rag-with-sql/4-augment-prompts-database-context"
+RAGRESP = TRN + "design-implement-rag-with-sql/5-generate-process-rag-responses"
+HYBUNIT = TRN + "design-implement-intelligent-search-with-sql/06-implement-hybrid-search-ranking"
+RAGENRICH = L + "azure/architecture/ai-ml/guide/rag/rag-enrichment-phase"
+AOAICHAT = L + "rest/api/microsoft-foundry/azureopenai/chat?view=rest-microsoft-foundry-v1"
+GHOIDC = L + "azure/developer/github/connect-from-azure-openid-connect"
+ADOBRANCH = L + "azure/devops/repos/git/branch-policies"
+DABAUTHZ = DAB + "concept/security/authorization-overview"
+DABAKV = DAB + "concept/config/akv-function"
+DABCACHE = DAB + "concept/cache/level-1"
+DABGQLPAGE = DAB + "keywords/after-graphql"
+MCPVSC = DAB + "mcp/quickstart-visual-studio-code"

@@ -66,7 +66,7 @@ tags: aws-cp.storage, aws.storage
 tags: aws-cp.ai, aws-cp.analytics
 > - **Amazon SageMaker AI**: build, train and deploy your own ML models.
 > - Pre-trained AI services: **Lex** (chatbots), **Polly** (text to speech), **Transcribe** (speech to text), **Translate** (language translation), **Comprehend** (sentiment and entities in text), **Rekognition** (image and video analysis), **Textract** (extract text and tables from documents).
-> - Analytics: **Athena** (SQL on S3, serverless), **Kinesis** (real-time streaming data), **AWS Glue** (serverless ETL and Data Catalog), **AWS Quick Sight** (BI dashboards, formerly QuickSight), **Redshift** (data warehouse), **EMR** (managed Spark and Hadoop), **OpenSearch Service** (search and log analytics).
+> - Analytics: **Athena** (SQL on S3, serverless), **Kinesis** (real-time streaming data), **AWS Glue** (serverless ETL and Data Catalog), **AWS Quick Sight** (BI dashboards, formerly Amazon QuickSight, now a feature of AWS Quick; the exam guide lists it as Amazon Quick), **Redshift** (data warehouse), **EMR** (managed Spark and Hadoop), **OpenSearch Service** (search and log analytics).
 
 Pairs to keep apart: Polly speaks, Transcribe listens; Comprehend understands text, Textract reads scanned documents; Athena queries files in place, Redshift loads data into a warehouse. Several 2026 changes: Amazon Kendra and Amazon Q Business are closed to new customers, and Amazon Bedrock is the service for building generative AI apps on foundation models.
 
@@ -75,6 +75,6 @@ tags: aws-cp.services
 > - Application integration: **SNS** (publish/subscribe notifications to many subscribers: email, SMS, Lambda), **SQS** (message queue that decouples producers and consumers), **EventBridge** (event bus and schedules that route events to targets), **Step Functions** (workflow orchestration).
 > - Business apps: **Amazon Connect** (cloud contact center), **Amazon SES** (send bulk and transactional email).
 > - Developer tools: **CodeBuild** (compile and test), **CodePipeline** (CI/CD release pipeline), **X-Ray** (trace requests across distributed apps).
-> - End-user computing: **Amazon WorkSpaces** (virtual desktops), **Amazon WorkSpaces Applications** (stream apps, formerly AppStream 2.0). Web and mobile: **AWS Amplify**. IoT: **AWS IoT Core** connects devices.
+> - End-user computing: **Amazon WorkSpaces** (virtual desktops), **Amazon WorkSpaces Applications** (stream apps, formerly AppStream 2.0, the name the exam guide still uses). Web and mobile: **AWS Amplify**. IoT: **AWS IoT Core** connects devices.
 
 Management tools that show up: **AWS Systems Manager** (operate and patch fleets, Session Manager, Parameter Store), **AWS Health Dashboard** (events affecting your resources), **Service Quotas**, **AWS License Manager**, **AWS Compute Optimizer**, **AWS Service Catalog**.

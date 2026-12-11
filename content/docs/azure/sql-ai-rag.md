@@ -37,9 +37,9 @@ tags: azure.sql-ai-rag
 > - A chat completions payload has `messages`: a **system** message (role, rules, "answer only from the context"), and a **user** message with the context JSON and the question.
 > - Call it with **`sp_invoke_external_rest_endpoint`**: `@url` (chat completions URL), `@method = 'POST'` (the default), `@payload`, `@credential`, `@timeout` (default 30 s, up to 230), `@response OUTPUT`.
 > - The procedure needs **`EXECUTE ANY EXTERNAL ENDPOINT`**; on SQL Server 2025 enable `external rest endpoint enabled` first.
-> - Use `max_tokens` to cap the answer and a low `temperature` for factual answers; ask for **structured output** (JSON) when code must parse the answer.
+> - Use `max_tokens` (`max_completion_tokens` in newer API versions) to cap the answer and a low `temperature` for factual answers; ask for **structured output** (JSON) when code must parse the answer.
 
-The return value is **0** for an HTTP 2xx response and the HTTP status code otherwise; `@retry_count` retries 429 and 5xx errors.
+The return value is **0** for an HTTP 2xx response and the HTTP status code otherwise; `@retry_count` (0 to 10) retries 408, 429, 500, 502, 503 and 504 responses, honouring `Retry-After` when present.
 
 ## Extracting the response
 tags: azure.sql-ai-rag, sql

@@ -95,7 +95,7 @@ Q('cost', 's', "Your manager wants early warning before a monthly budget is exce
 # ---------------- D2 storage (6)
 Q('stacc', 's', "Your storage account firewall allows selected networks. An Azure Backup job for Azure Files in the same subscription fails with authorization errors. What should you enable?",
   ["Allow trusted Microsoft services to access this account", "A new IP rule with the backup vault's region range", "Anonymous blob access on the storage account", "A stored access policy for the file share"],
-  "A", "The trusted services exception lets listed Azure services such as Azure Backup reach a firewall-protected account.", source=STFW,
+  "A", "The trusted services exception lets listed Azure services such as Azure Backup reach a firewall-protected account.", source=AFSMATRIX,
   why=["Lets trusted Azure services through.", "Services don't use fixed public IPs here.", "Unrelated to Azure Files backup.", "SAS policies don't open the firewall."]),
 Q('stacc', 's', "Users authenticate to an Azure file share with AD DS. They must read and write files but must not change NTFS permissions. Which share-level role should you assign?",
   ["Storage File Data SMB Share Contributor", "Storage File Data SMB Share Elevated Contributor", "Storage File Data SMB Share Reader", "Storage Account Contributor"],
@@ -136,7 +136,7 @@ Q('vm', 's', "A database VM needs a data disk where you can raise IOPS and throu
   why=["Independent IOPS and throughput.", "Performance follows size tiers.", "Lower performance, size-based.", "Lowest performance tier."]),
 Q('vm', 's', "Where should a VM keep data that must survive a redeployment to another host?",
   ["On a managed data disk", "On the temporary disk", "In the VM's memory cache", "On the D: drive of a Windows VM"],
-  "A", "Managed disks persist. The temporary disk (often D: on Windows) can be wiped during redeploy, deallocation or maintenance.", source=DISKS,
+  "A", "Managed disks persist. The temporary disk (often D: on Windows) can be wiped during redeploy, deallocation or maintenance.", source=MDOV,
   why=["Persistent managed storage.", "Can be lost on redeploy.", "Lost on restart.", "That is usually the temporary disk."]),
 Q('vm', 's', "You need four VMs behind a load balancer with an SLA of 99.95% in a region without availability zones. What should you do?",
   ["Create the VMs in one availability set", "Create each VM in its own resource group", "Use Standard HDD disks for all VMs", "Place the VMs in a proximity placement group"],

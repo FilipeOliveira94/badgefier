@@ -36,7 +36,7 @@ Use an alert processing rule rather than disabling alert rules for planned maint
 
 ## Insights and Network Watcher
 tags: azure.admin-monitor
-> - **VM insights**: onboards the Azure Monitor Agent with a predefined DCR, gives performance charts across VMs and an optional **Map** of processes and connections (Dependency agent).
+> - **VM insights**: onboards the Azure Monitor Agent with a predefined DCR and gives performance charts across VMs. The **Map** of processes and connections (Dependency agent) is deprecated, retires on 30 June 2028 and no longer onboards new VMs from the portal.
 > - **Storage insights**: capacity, availability, transactions, latency and errors across storage accounts from platform metrics, no setup.
 > - **Network insights**: health and topology of network resources; **Network Watcher** tools: IP flow verify, NSG diagnostics, next hop, effective security rules, connection troubleshoot, packet capture, VPN troubleshoot, **flow logs**, traffic analytics.
 > - **Connection monitor** tests reachability and latency between endpoints continuously and can alert; **connection troubleshoot** is a one-off check.
@@ -56,7 +56,7 @@ tags: azure.admin-backup
 tags: azure.admin-backup
 > - Enable VM backup from the VM (**Backup** blade) or the vault; take an on-demand backup with **Backup now** and its own retention.
 > - VM restore options: **create a new VM**, **restore disks** (then attach or build a VM from them), **replace existing** disks, or **file recovery** (mount a recovery point to copy files).
-> - Azure Files restore: whole share or individual files, to the original or an alternate location.
+> - Azure Files restore: whole share or individual files and folders, to the original or an alternate location (the vaulted tier currently restores whole shares only).
 > - Before deleting a VM's backups you must **stop protection**; choose to retain or delete existing data.
 
 Instant restore uses snapshots kept close to the VM for fast restores; older points come from the vault tier.

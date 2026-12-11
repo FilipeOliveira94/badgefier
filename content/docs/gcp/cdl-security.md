@@ -12,7 +12,7 @@ tags: gcp.cdl-security
 > - **DDoS**: floods a service with traffic so real users cannot reach it.
 > - **Ransomware**: encrypts or steals data and demands payment. **Malware** and **viruses**: harmful software.
 > - **Phishing**: tricks people into giving away credentials. **Cryptomining**: attackers use your compute to mine currency at your cost.
-> - **Misconfiguration** (for example a public storage bucket) and **unsecured third-party systems** are frequent causes of breaches.
+> - **Misconfiguration** (for example a public storage bucket) and **unsecured third-party systems** are frequent causes of breaches; compromised dependencies or build pipelines make a **software supply chain** attack.
 > - **Physical damage** (fire, flood) and **LLM attacks** (prompt injection, data leakage through AI apps) are also listed.
 
 Business impact: downtime, lost revenue, fines, recovery costs and lost customer trust.

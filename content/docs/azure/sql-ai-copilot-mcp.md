@@ -12,7 +12,7 @@ tags: azure.sql-ai-aitools
 > - VS Code needs the **MSSQL extension**, the **GitHub Copilot** and **Copilot Chat** extensions, a Copilot subscription and a sign-in; schema-aware chat needs an **active database connection**.
 > - **`@mssql`** chat participant (ask mode) reads schema metadata and puts it in the prompt; **agent mode** calls the extension's tools (connect, list databases, run query) without a mention; **plan mode** writes a plan before DDL.
 > - **Inline completions** (ghost text) come straight from the model and **don't see your schema**.
-> - In the chat view you pick the **model** and, in agent mode, which **tools** (including MCP tools) are enabled for the session.
+> - In agent mode, the **Tools** menu controls which tools (including MCP tools) the session may call; the MSSQL tools are picked up automatically.
 
 Agent mode uses the same connection and credentials as the MSSQL extension: it adds no permissions, and it can do anything that login can do. Tools that change things ask for confirmation.
 

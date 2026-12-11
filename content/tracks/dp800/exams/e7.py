@@ -31,7 +31,7 @@ Q('perf', 's', "What should you check first to find why the monthly query slowed
   why=["Shows plan history and regressions.", "Code didn't change.", "Security events only.", "API tier, unrelated."]),
 Q('models', 's', "Which model property is required for the review search?",
   ["Multilingual text embeddings", "Multimodal image embeddings", "The largest available dimension count", "A chat model with structured output"],
-  "A", "Reviews span 12 languages; images aren't needed yet, so multilingual text embeddings fit.", case=True, source=TRNEMB,
+  "A", "Reviews span 12 languages; images aren't needed yet, so multilingual text embeddings fit.", case=True, source=EMBEVAL,
   why=["Covers all review languages.", "Photos aren't in scope.", "Size doesn't add languages.", "A chat model doesn't produce embeddings."]),
 
 # ---------------- D1 tables (5)
@@ -162,9 +162,9 @@ Q('cicd', 's', "A SQL project must validate against SQL database in Fabric featu
   ["The project's target platform", "The publish profile's database name", "A SQLCMD variable named Platform", "The .NET SDK version on the agent"],
   "A", "The target platform controls which features the build accepts.", source=TPLAT,
   why=["Validates against Fabric.", "Deployment target only.", "No effect on validation.", "Build tooling only."]),
-Q('cicd', 's', "A GitHub workflow must deploy to Azure SQL without storing any secret. What should it use?",
+Q('cicd', 's', "A GitHub workflow must deploy to Azure SQL without storing a password or client secret. What should it use?",
   ["Workload identity federation (OIDC)", "A SQL password in a repository secret", "A connection string written in the YAML", "A personal access token from a developer"],
-  "A", "Federated credentials (OIDC) let the workflow get Entra tokens without stored secrets.", source=PROJAUTO,
+  "A", "A federated identity credential trusts GitHub's OIDC token, so the workflow gets Entra access without a stored password; only IDs are kept as secrets.", source=GHOIDC,
   why=["No stored secret.", "Still a secret.", "Exposed secret.", "Still a secret and personal."]),
 Q('cicd', 's', "The same dacpac needs EnvName=prod when deployed by the release pipeline. How do you set it on the command line?",
   ["sqlpackage /Action:Publish ... /v:EnvName=prod", "sqlpackage /Action:Publish /Properties:EnvName=prod", "dotnet build /p:EnvName=prod", "sqlpackage /Action:Extract /v:EnvName=prod"],
@@ -200,7 +200,7 @@ Q('models', 's', "You want to run an ONNX embedding model locally inside SQL Ser
   why=["Documented requirements.", "Setup is required.", "Runs locally.", "Different format."]),
 Q('models', 's', "Shoppers want to search products by uploading a photo. Which model capability is required?",
   ["Multimodal embeddings for images and text", "Multilingual embeddings", "Structured JSON output from a chat model", "A smaller dimension count for faster search"],
-  "A", "Multimodal models embed images and text into the same space.", source=TRNEMB,
+  "A", "Multimodal models embed images and text into the same space.", source=EMBEVAL,
   why=["Images and text together.", "Languages, not images.", "Chat output format.", "Size, not modality."]),
 
 # ---------------- D3 search (6)
@@ -236,7 +236,7 @@ Q('rag', 's', "The model returns structured output: {\"covered\": true, \"clause
   why=["Typed columns from JSON.", "Breaks on JSON syntax.", "It's JSON, not XML.", "Counts matches only."]),
 Q('rag', 'm2', "Which two scenarios are good fits for RAG over a SQL database? Each correct answer is a complete solution.",
   ["Answering questions about current product specs", "Summarizing a customer's recent support tickets", "Returning an order's status by order number", "Computing monthly revenue totals", "Validating an email address format"],
-  "AB", "RAG suits natural-language answers grounded in changing or private data; exact lookups and math are plain queries.", source=TRNRAG,
+  "AB", "RAG suits natural-language answers grounded in changing or private data; exact lookups and math are plain queries.", source=RAGUSE,
   why=["Grounded, current answers.", "Summaries over private data.", "A simple query.", "An aggregate query.", "A CHECK or regex."]),
 Q('rag', 's', "Chat calls fail with 429 Too Many Requests at peak times. What should you add to sp_invoke_external_rest_endpoint?",
   ["@retry_count = 3", "@timeout = 1", "@method = 'HEAD'", "@headers = N'{}'"],

@@ -30,7 +30,7 @@ Q('search', 's', "Contoso wants the fastest exact results for semantic product s
   why=["Exact kNN is the guidance for under 50,000 vectors.", "ANN trades recall for speed; not needed at this size.", "Keyword matching doesn't understand meaning.", "Vector columns can't use columnstore indexes."]),
 Q('rag', 's', "The chatbot must answer only from catalogue data. Which part of the request to the chat model enforces this best?",
   ["A system message that limits answers to the supplied context", "A higher temperature so the model considers more varied answers", "A larger max_tokens value so the model can write longer answers", "Sending the entire Product table inside the user message"],
-  "A", "Grounding rules go in the system message, with the retrieved rows as context; the model is told to say when the answer isn't there.", case=True, source=TRNRAG,
+  "A", "Grounding rules go in the system message, with the retrieved rows as context; the model is told to say when the answer isn't there.", case=True, source=RAGPROMPT,
   why=["System instructions ground the answer in context.", "Higher temperature adds randomness, not grounding.", "Length doesn't control where facts come from.", "Too large, costly and exceeds context limits."]),
 
 # ---------------- D1 tables (6)
@@ -233,10 +233,10 @@ Q('search', 's', "In reciprocal rank fusion, what value does each result list co
 # ---------------- D3 RAG (3)
 Q('rag', 's', "You call a chat completions endpoint with sp_invoke_external_rest_endpoint. Where is the model's answer in @response?",
   ["$.result.choices[0].message.content", "$.response.status.http.message.content", "$.choices[0].message.content", "$.result.data[0].embedding"],
-  "A", "The procedure wraps the endpoint body under result, so the answer is at result.choices[0].message.content.", source=REST,
+  "A", "The procedure wraps the endpoint body under result, so the answer is at result.choices[0].message.content.", source=RAGRESP,
   why=["Body sits under result.", "No such path.", "Misses the result wrapper.", "Path of an embeddings response."]),
 Q('rag', 'm2', "Which two are good reasons to use RAG instead of relying on the model alone? Each correct answer is a complete solution.",
   ["Answers must reflect data that changes daily", "Answers must use private data the model never saw", "Users ask only for an order status by order number", "You want the model to write in a different tone", "The data fits in a single lookup by key"],
-  "AB", "RAG grounds answers in current or private data at query time.", source=TRNRAG,
+  "AB", "RAG grounds answers in current or private data at query time.", source=RAGUSE,
   why=["Fresh data is retrieved at query time.", "Private data is supplied as context.", "A plain query answers that.", "Tone is a prompt instruction.", "A simple query is cheaper and exact."]),
 ]

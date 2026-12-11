@@ -69,7 +69,7 @@ tags: gcp.cdl-modernize, gcp.serverless
 
 ## Hybrid and multicloud products
 tags: gcp.cdl-modernize
-> - **GKE Enterprise** (fleet management for GKE) manages Kubernetes clusters on Google Cloud, on-premises and other clouds from one place, with consistent policy.
+> - **GKE fleets** group Kubernetes clusters, including clusters outside Google Cloud, so they can be managed and configured together. GKE Enterprise is no longer a separate edition: since September 2025 its features are part of GKE, which is a single offering (the exam guide still says Anthos).
 > - **BigQuery Omni** runs BigQuery analytics on data stored in **other clouds** without moving it.
 > - **AlloyDB Omni** is the downloadable edition of AlloyDB that runs **anywhere**: on-premises, other clouds, laptops.
 > - **Looker** connects to many databases and clouds; **Cloud SQL** offers standard engines that also run elsewhere.

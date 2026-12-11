@@ -79,7 +79,7 @@ tags: azure.admin-appservice
 > - Subdomain (`www.contoso.com`): **CNAME** to `app.azurewebsites.net` plus **TXT** `asuid.www` with the verification ID.
 > - Root domain (`contoso.com`): **A record** to the app's IP plus **TXT** `asuid` with the verification ID.
 > - Certificates: free **App Service managed certificate** (Basic and up), App Service certificate, upload a PFX, or import from **Key Vault**. Bind with **SNI SSL** (many per IP) or **IP SSL** (dedicated IP, Standard and up).
-> - **HTTPS Only** redirects HTTP to HTTPS; **minimum TLS version** defaults to **1.2**.
+> - **HTTPS Only** redirects HTTP to HTTPS (on by default); **minimum TLS version** defaults to **1.2**.
 
 ## App Service backup and networking
 tags: azure.admin-appservice

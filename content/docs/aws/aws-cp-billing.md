@@ -26,7 +26,7 @@ tags: aws-cp.pricing
 ## Storage and data transfer pricing
 tags: aws-cp.pricing
 > - S3 charges for **storage per GB-month**, **requests** and **retrieval** (IA and Glacier classes); colder classes cost less to store and more to read.
-> - EBS charges for **provisioned** GB, not used GB.
+> - EBS charges for **provisioned** GB, not used GB (true of most volume types; the newer adaptive types, gp3a and io2a, charge for data stored).
 > - **Data transfer into AWS from the internet is free**; data transfer **out to the internet** is charged; transfer **between Regions** is charged; traffic between AZs is usually charged, traffic within one AZ over private IPs is not.
 
 ## Cost management tools
@@ -48,7 +48,7 @@ tags: aws-cp.billing
 ## AWS Support plans
 tags: aws-cp.support
 > - **Basic** (all customers, free): account and billing help, documentation, re:Post, **core Trusted Advisor checks**, AWS Health Dashboard.
-> - **Business Support+** (from about $29 per month per account): 24/7 access to cloud support engineers by phone, web and chat, AI-assisted help, **full Trusted Advisor** checks, Support API; under 30 minutes for a system-down case.
+> - **Business Support+** (from about $29 per month per account): 24/7 access to cloud support engineers by phone, web and chat, AI-assisted help, **full Trusted Advisor** checks, Support API; under 30 minutes for a business-critical system down, under 1 hour for production down.
 > - **Enterprise Support**: adds a designated **Technical Account Manager (TAM)**, under 15 minutes for business-critical system down, AWS Security Incident Response included; minimum $5,000 per month.
 > - **AWS Unified Operations**: adds designated domain specialist engineers, infrastructure event management and under 5 minutes for critical incidents.
 

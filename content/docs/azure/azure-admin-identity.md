@@ -12,7 +12,7 @@ tags: azure.admin-entra
 > - User types: **Member** (your organization) and **Guest** (external, invited through B2B collaboration). Users can be cloud-only or synchronized from on-premises AD DS.
 > - Group types: **Security** (access to resources, licenses) and **Microsoft 365** (shared mailbox, Teams, SharePoint).
 > - Membership types: **Assigned** (added by hand), **Dynamic user** and **Dynamic device** (rule-based). A dynamic group can't contain both users and devices, and you can't add members to it by hand.
-> - Dynamic membership needs **Microsoft Entra ID P1** for every unique user in such groups; device-only dynamic groups need no license.
+> - Dynamic membership needs **Microsoft Entra ID P1** for every unique user in such groups; device members don't need a license.
 > - Bulk operations: the portal's **Bulk create** takes a CSV template; PowerShell (Microsoft Graph) and the CLI script the same.
 
 Rule syntax is `object.property -operator value`, for example `user.department -eq "Sales"` or `(user.department -eq "Sales") -or (user.country -eq "Brazil")`. Property names are case sensitive. A tenant can have up to 15,000 dynamic membership groups. Groups that can be assigned Entra roles must use assigned (not dynamic) membership.
@@ -24,7 +24,7 @@ tags: azure.admin-entra
 > - Assign licenses per user or per **group** (group-based licensing): members of the group get the license automatically, and lose it when removed.
 > - A user needs a **usage location** before a license can be assigned; with group-based licensing, users without one inherit the tenant's location.
 > - Group-based licensing doesn't follow **nested groups**: only direct members of the licensed group get licenses.
-> - Conflicting service plans or missing usage location show as errors on the group; fix the cause and **Reprocess**.
+> - Conflicting service plans, too few licenses or an unsupported usage location show as errors on the group; fix the cause and **Reprocess**.
 
 To move a user from one licensed group to another without losing service, add them to the new group first, confirm the license, then remove them from the old group. Groups Administrator, License Administrator or User Administrator can manage group licenses.
 
