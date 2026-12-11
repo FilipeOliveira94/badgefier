@@ -1,0 +1,42 @@
+{
+ "facts": [
+  "45 scored questions",
+  "90 minutes",
+  "Pass mark not published"
+ ],
+ "domains": {
+  "1": "Databricks Machine Learning",
+  "2": "Data Processing",
+  "3": "Model Development",
+  "4": "Model Deployment and Monitoring"
+ },
+ "domainWeights": {
+  "1": 36,
+  "2": 20,
+  "3": 31,
+  "4": 13
+ },
+ "docPlatforms": [
+  "databricks",
+  "general"
+ ],
+ "topicTags": {
+  "plat": ["dbx.ml-platform", "dbx.mlops"],
+  "fs": ["dbx.feature-store"],
+  "track": ["dbx.mlflow"],
+  "reg": ["dbx.model-registry"],
+  "eda": ["ml-eda"],
+  "prep": ["ml-prep"],
+  "algo": ["ml-algorithms"],
+  "pipe": ["ml-pipelines"],
+  "tune": ["ml-tuning"],
+  "eval": ["ml-metrics", "ml-explain"],
+  "serve": ["dbx.model-serving", "dbx.mlops"],
+  "mon": ["dbx.ml-monitoring"]
+ },
+ "timeLimitMin": 90,
+ "simSize": 45,
+ "guideUpdated": "2026-11-10",
+ "guideUrl": "https://www.databricks.com/learn/certification/machine-learning-associate",
+ "guideNote": "Transition guide: the new exam version (45 scored questions) is live from 9 December 2026"
+}

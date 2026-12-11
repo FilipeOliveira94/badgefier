@@ -58,10 +58,10 @@ flowchart LR
 
 | Vendor | Ready | Catalog |
 | --- | --- | :---: |
-| Microsoft | ✅ DP-700 Fabric Data Engineer · ✅ DP-750 Azure Databricks Data Engineer | 14 |
+| Microsoft | ✅ DP-700 Fabric Data Engineer · ✅ DP-750 Azure Databricks Data Engineer · ✅ DP-600 Fabric Analytics Engineer · ✅ DP-900 Azure Data Fundamentals | 14 |
 | AWS | ✅ DEA-C01 Data Engineer Associate | 11 |
-| Google Cloud | ✅ PDE Professional Data Engineer | 9 |
-| Databricks | ✅ Data Engineer Associate · ✅ Data Engineer Professional | 8 |
+| Google Cloud | ✅ PDE Professional Data Engineer · ✅ ACE Associate Cloud Engineer | 9 |
+| Databricks | ✅ Data Engineer Associate · ✅ Data Engineer Professional · ✅ Data Analyst Associate · ✅ ML Associate | 8 |
 | Anthropic Claude | ✅ CCDV-P Developer Professional *(experimental)* | 5 |
 
 <details>
@@ -69,10 +69,10 @@ flowchart LR
 
 | Vendor | Certifications |
 | --- | --- |
-| Microsoft | DP-700 ✅, DP-750 ✅, DP-600, DP-900, DP-800, DP-300, PL-300, AZ-900, AZ-104, AZ-305, AZ-400, AI-103, AI-200, AI-300 |
+| Microsoft | DP-700 ✅, DP-750 ✅, DP-600 ✅, DP-900 ✅, DP-800, DP-300, PL-300, AZ-900, AZ-104, AZ-305, AZ-400, AI-103, AI-200, AI-300 |
 | AWS | DEA-C01 ✅, CLF-C02, AIF-C01, SAA-C03, DVA-C03, SOA-C03, MLA-C02, SAP-C03, DOP-C02, AIP-C01, SCS-C03 |
-| Google Cloud | PDE ✅, CDL, ACE, ADP, PCA, PCDOE, PMLE, PCD, PCDBE |
-| Databricks | Data Engineer Associate ✅, Data Engineer Professional ✅, Data Analyst Associate, Spark Developer Associate, ML Associate, GenAI Engineer Associate, Context Engineer Associate, ML Professional |
+| Google Cloud | PDE ✅, ACE ✅, CDL, ADP, PCA, PCDOE, PMLE, PCD, PCDBE |
+| Databricks | Data Engineer Associate ✅, Data Engineer Professional ✅, Data Analyst Associate ✅, ML Associate ✅, Spark Developer Associate, GenAI Engineer Associate, Context Engineer Associate, ML Professional |
 | Anthropic Claude | CCDV-P ✅, CCAO-F, CCDV-F, CCA-F, CCAR-P |
 
 Claude tracks are experimental: the products change every week and the exams are new, so their questions can go stale quickly.

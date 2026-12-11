@@ -1,0 +1,45 @@
+{
+ "facts": [
+  "50-60 questions (multiple choice and multiple select)",
+  "120 minutes",
+  "Pass mark not published",
+  "Registration fee USD 125; valid 3 years"
+ ],
+ "domains": {
+  "1": "Setting up a cloud solution environment",
+  "2": "Planning and implementing a cloud solution",
+  "3": "Ensuring the successful operation of a cloud solution",
+  "4": "Configuring access and security"
+ },
+ "domainWeights": {
+  "1": 20,
+  "2": 30,
+  "3": 30,
+  "4": 20
+ },
+ "docPlatforms": [
+  "gcp",
+  "general"
+ ],
+ "topicTags": {
+  "setup": ["gcp.resources"],
+  "bill": ["gcp.billing"],
+  "gce": ["gcp.compute"],
+  "cont": ["gcp.containers", "gcp.serverless"],
+  "data": ["gcp.storage", "gcp.databases"],
+  "net": ["gcp.networking"],
+  "iac": ["gcp.iac"],
+  "opsvm": ["gcp.compute"],
+  "opsk8s": ["gcp.containers", "gcp.serverless"],
+  "opsdata": ["gcp.storage", "gcp.databases"],
+  "opsnet": ["gcp.networking"],
+  "mon": ["gcp.monitoring", "gcp.logging"],
+  "iam": ["gcp.iam"],
+  "sa": ["gcp.service-accounts"]
+ },
+ "timeLimitMin": 120,
+ "simSize": 50,
+ "guideUpdated": "2026-06-30",
+ "guideUrl": "https://cloud.google.com/learn/certification/cloud-engineer",
+ "guideNote": "The English guide PDF shows no date. Google published it as the new version of the guide that went live on June 30 (the pre-release copy has the file prefix 063026 and names 2026 products such as Gemini Enterprise Agent Platform). Section weights are approximate (~20/30/30/20)."
+}
