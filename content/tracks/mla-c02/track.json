@@ -1,0 +1,73 @@
+{
+ "facts": [
+  "65 questions (50 scored)",
+  "GA duration not yet published (beta: 85 questions in 170 minutes); practice timer 130 minutes",
+  "Pass mark 720 of 1000 (scaled)"
+ ],
+ "domains": {
+  "1": "Data preparation for ML and AI",
+  "2": "ML model and foundation model development",
+  "3": "Deployment and orchestration of ML and AI workflows",
+  "4": "Operating, monitoring and securing ML and AI solutions"
+ },
+ "domainWeights": {
+  "1": 28,
+  "2": 24,
+  "3": 24,
+  "4": 24
+ },
+ "docPlatforms": [
+  "aws",
+  "general"
+ ],
+ "topicTags": {
+  "ingest": [
+   "aws.ml-data",
+   "aws.vector"
+  ],
+  "feat": [
+   "aws.ml-features",
+   "aws.ml-genai-data"
+  ],
+  "dq": [
+   "aws.ml-dataquality"
+  ],
+  "select": [
+   "aws.ml-select"
+  ],
+  "train": [
+   "aws.ml-train",
+   "ml-tuning"
+  ],
+  "eval": [
+   "aws.ml-eval",
+   "ml-metrics",
+   "ml-explain"
+  ],
+  "deploy": [
+   "aws.ml-deploy",
+   "aws.ml-agents"
+  ],
+  "infra": [
+   "aws.ml-infra",
+   "aws.ml-kb"
+  ],
+  "mlops": [
+   "aws.ml-mlops"
+  ],
+  "monitor": [
+   "aws.ml-monitor"
+  ],
+  "cost": [
+   "aws.ml-cost"
+  ],
+  "sec": [
+   "aws.ml-security"
+  ]
+ },
+ "timeLimitMin": 130,
+ "simSize": 50,
+ "guideUpdated": "2026-09-01",
+ "guideUrl": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html",
+ "guideNote": "MLA-C02 guide: beta from 29 September 2026, general availability 14 January 2027 (replaces MLA-C01)"
+}

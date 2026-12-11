@@ -1,0 +1,47 @@
+{
+ "facts": [
+  "65 questions (50 scored)",
+  "90 minutes",
+  "Pass mark 700 of 1000 (scaled)"
+ ],
+ "domains": {
+  "1": "Fundamentals of AI and ML",
+  "2": "Fundamentals of generative AI",
+  "3": "Applications of foundation models",
+  "4": "Guidelines for responsible AI",
+  "5": "Security, compliance and governance for AI solutions"
+ },
+ "domainWeights": {
+  "1": 20,
+  "2": 24,
+  "3": 28,
+  "4": 14,
+  "5": 14
+ },
+ "docPlatforms": [
+  "aws",
+  "general"
+ ],
+ "topicTags": {
+  "ai": ["ai.concepts", "ai.inference"],
+  "usecase": ["ai.usecases", "aws.ai-services"],
+  "mlops": ["ai.lifecycle", "ai.metrics", "aws.sagemaker"],
+  "gen": ["genai.concepts"],
+  "agentic": ["genai.agents"],
+  "genbiz": ["genai.limits"],
+  "awsgen": ["aws.genai-services", "aws.bedrock-cost", "aws.agentcore"],
+  "fmapp": ["fm.design", "fm.inference", "rag"],
+  "prompt": ["prompting"],
+  "tune": ["fm.customize"],
+  "eval": ["fm.eval"],
+  "rai": ["responsible-ai", "aws.guardrails"],
+  "explain": ["ai.explain"],
+  "sec": ["aws.ai-security", "aws.security"],
+  "gov": ["aws.ai-governance", "aws.governance"]
+ },
+ "timeLimitMin": 90,
+ "simSize": 50,
+ "guideUpdated": "2026-10-29",
+ "guideUrl": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html",
+ "guideNote": "Exam guide v1.2 (agentic AI, Amazon Quick, Kiro, Strands Agents and AgentCore in scope)"
+}
