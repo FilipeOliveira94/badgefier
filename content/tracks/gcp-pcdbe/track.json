@@ -1,0 +1,78 @@
+{
+ "facts": [
+  "50-60 multiple-choice questions",
+  "120 minutes",
+  "Pass mark not published",
+  "Registration fee USD 200; valid 2 years"
+ ],
+ "domains": {
+  "1": "Design scalable and highly available cloud database solutions",
+  "2": "Manage a solution that can span multiple database solutions",
+  "3": "Migrate data solutions",
+  "4": "Deploy scalable and highly available databases in Google Cloud"
+ },
+ "domainWeights": {
+  "1": 32,
+  "2": 25,
+  "3": 23,
+  "4": 20
+ },
+ "docPlatforms": [
+  "gcp",
+  "general"
+ ],
+ "topicTags": {
+  "size": [
+   "gcp-db.size"
+  ],
+  "ha": [
+   "gcp-db.ha",
+   "gcp-db.maint"
+  ],
+  "conn": [
+   "gcp-db.conn"
+  ],
+  "choose": [
+   "gcp-db.choose",
+   "gcp-db.genai"
+  ],
+  "access": [
+   "gcp-db.access"
+  ],
+  "mon": [
+   "gcp-db.monitor"
+  ],
+  "backup": [
+   "gcp-db.backup"
+  ],
+  "perf": [
+   "gcp-db.perf"
+  ],
+  "auto": [
+   "gcp-db.auto",
+   "gcp-db.maint"
+  ],
+  "mig": [
+   "gcp-db.migrate"
+  ],
+  "conv": [
+   "gcp-db.convert"
+  ],
+  "fallback": [
+   "gcp-db.fallback"
+  ],
+  "deploy": [
+   "gcp-db.deploy"
+  ],
+  "replica": [
+   "gcp-db.replicas"
+  ],
+  "drtest": [
+   "gcp-db.drtest"
+  ]
+ },
+ "timeLimitMin": 120,
+ "simSize": 50,
+ "guideUrl": "https://cloud.google.com/learn/certification/cloud-database-engineer",
+ "guideNote": "Google publishes no date for this guide: the certification page, the English PDF and the Japanese PDF show no date or version, so this is the date the current guide was read and checked. The HTML page lists only the four abilities; the PDF holds the outline and the approximate weights (~32/25/23/20), and the two agree. The current outline includes vector data, databases for generative AI and session poolers. The page gives 50-60 questions; these practice exams use 50."
+}

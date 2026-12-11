@@ -1,0 +1,47 @@
+{
+ "facts": [
+  "Question count not published (practice exams use 50)",
+  "100 minutes",
+  "Pass mark 700 of 1000 (scaled)"
+ ],
+ "domains": {
+  "1": "Plan and implement data platform resources",
+  "2": "Implement a secure environment",
+  "3": "Monitor, configure, and optimize database resources",
+  "4": "Configure and manage automation of tasks",
+  "5": "Plan and configure a high availability and disaster recovery (HA/DR) environment"
+ },
+ "domainWeights": {
+  "1": 18,
+  "2": 22,
+  "3": 22,
+  "4": 16,
+  "5": 22
+ },
+ "docPlatforms": [
+  "azure",
+  "general"
+ ],
+ "topicTags": {
+  "deploy": ["azure.sqladmin-deploy", "azure.sql-family"],
+  "scale": ["azure.sqladmin-scale"],
+  "migrate": ["azure.sqladmin-migrate"],
+  "auth": ["azure.sqladmin-auth"],
+  "protect": ["azure.sqladmin-protect"],
+  "comply": ["azure.sqladmin-comply", "azure.sql-ai-security"],
+  "monitor": ["azure.sqladmin-monitor"],
+  "query": ["azure.sqladmin-query", "azure.sql-ai-perf"],
+  "tune": ["azure.sqladmin-tune"],
+  "agent": ["azure.sqladmin-agent"],
+  "iac": ["azure.sqladmin-iac"],
+  "jobs": ["azure.sqladmin-jobs"],
+  "hadr": ["azure.sqladmin-hadr"],
+  "backup": ["azure.sqladmin-backup"],
+  "repl": ["azure.sqladmin-repl"]
+ },
+ "timeLimitMin": 100,
+ "simSize": 50,
+ "guideUpdated": "2026-10-27",
+ "guideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-300",
+ "guideNote": "Skills measured as of October 27, 2026 (minor change to data at rest and in transit); the exam is active with no retirement announced"
+}
