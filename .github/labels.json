@@ -17,5 +17,5 @@
     {"name": "good first issue", "color": "7057ff", "description": "Good for newcomers"},
     {"name": "help wanted", "color": "008672", "description": "Extra attention is needed"}
   ],
-  "delete": ["bug", "enhancement", "documentation", "duplicate", "invalid", "question", "wontfix"]
+  "delete": ["bug", "enhancement", "documentation", "duplicate", "invalid", "question", "wontfix", "accessibility"]
 }
