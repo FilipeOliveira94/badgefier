@@ -1,0 +1,40 @@
+{
+ "facts": [
+  "59 scored questions",
+  "120 minutes",
+  "Pass mark not published"
+ ],
+ "domains": {
+  "1": "Model Development",
+  "2": "MLOps",
+  "3": "Model Deployment"
+ },
+ "domainWeights": {
+  "1": 44,
+  "2": 44,
+  "3": 12
+ },
+ "docPlatforms": [
+  "databricks",
+  "general"
+ ],
+ "topicTags": {
+  "sparkml": ["ml-pipelines", "dbx.ml-scale"],
+  "scale": ["dbx.ml-scale", "ml-tuning"],
+  "mlflow": ["dbx.mlflow"],
+  "fs": ["dbx.feature-store"],
+  "life": ["dbx.mlops"],
+  "test": ["dbx.testing"],
+  "env": ["dbx.ml-env", "dbx.cicd"],
+  "retrain": ["dbx.ml-retrain"],
+  "drift": ["dbx.ml-monitoring"],
+  "health": ["dbx.ml-health"],
+  "rollout": ["dbx.ml-rollout"],
+  "custom": ["dbx.custom-model", "dbx.model-serving"]
+ },
+ "timeLimitMin": 120,
+ "simSize": 59,
+ "guideUpdated": "2025-09-30",
+ "guideUrl": "https://www.databricks.com/learn/certification/machine-learning-professional",
+ "guideNote": "Exam guide for the version published 30 September 2025 (still current in December 2026); it uses the older names Lakehouse Monitoring (now data profiling) and Databricks Asset Bundles (now Declarative Automation Bundles)"
+}

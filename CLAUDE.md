@@ -188,8 +188,8 @@ Lessons live in `content/lessons/<id>/` and are loaded on demand by `#lesson-<id
 
 ## Known gaps / roadmap
 
-- Docs exist for Microsoft Fabric, Databricks (associate and `dbx-pro-*` professional), Azure Databricks, AWS data engineering, Google Cloud data engineering and cloud engineering (`gcp-ace-*`), Azure data fundamentals (`azure-data-*`), Power BI (`pbi-*`), Databricks analyst and ML (`dbx-da-*`, `dbx-ml-*`), Claude in production and general data engineering.
-- Question banks (8 exams each): `dp700`, `dp600`, `dp900`, `dp750`, `dbx-dea` (45 questions per exam), `dbx-dep` (60), `dbx-da` (45), `dbx-mla` (45), `gcp-pde`, `gcp-ace`, `dea-c01`, `ccdv-p` (50 unless noted). Other catalog tracks are placeholders.
+- Docs exist for Microsoft Fabric, Databricks (associate and `dbx-pro-*` professional), Azure Databricks, AWS data engineering, Google Cloud data engineering and cloud engineering (`gcp-ace-*`), Azure data fundamentals (`azure-data-*`), Power BI (`pbi-*`), Databricks analyst and ML (`dbx-da-*`, `dbx-ml-*`, `dbx-mlp-*`), AWS AI and ML (`aws-ai-*`, `aws-ml-*`), Azure MLOps and GenAIOps (`azure-mlops-*`), Claude in production and general data engineering.
+- Question banks (8 exams each): `dp700`, `dp600`, `dp900`, `dp750`, `dbx-dea` (45 questions per exam), `dbx-dep` (60), `dbx-da` (45), `dbx-mla` (45), `dbx-mlp` (59), `gcp-pde`, `gcp-ace`, `dea-c01`, `aif-c01`, `mla-c02`, `ai300`, `ccdv-p` (50 unless noted). Other catalog tracks are placeholders.
 - `docs.json` is a single file; split per platform with a search index once it grows past a few MB.
 - Lessons exist for general data engineering and Fabric only; `docs/LESSONS.md` lists the backlog.
 - Product renames to keep in mind when writing questions (Dec 2026): Dataproc → Managed Service for Apache Spark, Cloud Composer → Managed Service for Apache Airflow, Dataplex Universal Catalog → Knowledge Catalog, Vertex AI → Gemini Enterprise Agent Platform, Delta Sharing → OpenSharing, Databricks Asset Bundles → Declarative Automation Bundles, Delta Live Tables → Lakeflow Spark Declarative Pipelines.

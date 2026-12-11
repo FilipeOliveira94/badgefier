@@ -1,0 +1,47 @@
+{
+ "facts": [
+  "About 50 questions (count not published)",
+  "120 minutes",
+  "Pass mark 700 of 1000 (scaled)"
+ ],
+ "domains": {
+  "1": "Design and implement an MLOps infrastructure",
+  "2": "Implement machine learning model lifecycle and operations",
+  "3": "Design and implement a GenAIOps infrastructure",
+  "4": "Implement generative AI quality assurance and observability",
+  "5": "Optimize generative AI systems and model performance"
+ },
+ "domainWeights": {
+  "1": 18,
+  "2": 30,
+  "3": 24,
+  "4": 14,
+  "5": 14
+ },
+ "docPlatforms": [
+  "azure",
+  "general",
+  "databricks"
+ ],
+ "topicTags": {
+  "ws": ["azure.ml-workspace"],
+  "assets": ["azure.ml-assets"],
+  "iac": ["azure.ml-iac"],
+  "train": ["azure.ml-training", "ml-tuning"],
+  "reg": ["azure.ml-registry", "ml-explain"],
+  "deploy": ["azure.ml-deploy"],
+  "mon": ["azure.ml-monitoring"],
+  "fdy": ["azure.foundry-platform"],
+  "models": ["azure.foundry-models"],
+  "prompt": ["azure.foundry-prompts"],
+  "geval": ["azure.genai-eval"],
+  "obs": ["azure.genai-observability"],
+  "rag": ["azure.rag"],
+  "ft": ["azure.fine-tuning"]
+ },
+ "timeLimitMin": 120,
+ "simSize": 50,
+ "guideUpdated": "2026-11-23",
+ "guideUrl": "https://learn.microsoft.com/en-gb/credentials/certifications/resources/study-guides/ai-300",
+ "guideNote": "Live exam (no longer marked beta; earned the Machine Learning Operations Engineer Associate). Study guide page last updated 23 Nov 2026; it shows no separate skills-measured date"
+}
