@@ -1,0 +1,87 @@
+{
+ "facts": [
+  "50 scored questions (65 in total, 15 unscored)",
+  "90 minutes",
+  "Pass mark 700 of 1000 (scaled)",
+  "Multiple choice and multiple response"
+ ],
+ "domains": {
+  "1": "Cloud Concepts",
+  "2": "Security and Compliance",
+  "3": "Cloud Technology and Services",
+  "4": "Billing, Pricing, and Support"
+ },
+ "domainWeights": {
+  "1": 24,
+  "2": 30,
+  "3": 34,
+  "4": 12
+ },
+ "docPlatforms": [
+  "aws",
+  "general"
+ ],
+ "topicTags": {
+  "value": [
+   "aws-cp.concepts"
+  ],
+  "econ": [
+   "aws-cp.economics"
+  ],
+  "waf": [
+   "aws-cp.wellarch"
+  ],
+  "migrate": [
+   "aws-cp.migration"
+  ],
+  "shared": [
+   "aws-cp.shared"
+  ],
+  "iam": [
+   "aws-cp.iam"
+  ],
+  "secsvc": [
+   "aws-cp.security",
+   "aws-cp.compliance"
+  ],
+  "govern": [
+   "aws-cp.governance"
+  ],
+  "infra": [
+   "aws-cp.infra"
+  ],
+  "compute": [
+   "aws-cp.compute"
+  ],
+  "db": [
+   "aws-cp.database"
+  ],
+  "net": [
+   "aws-cp.network"
+  ],
+  "storage": [
+   "aws-cp.storage"
+  ],
+  "aiml": [
+   "aws-cp.ai",
+   "aws-cp.analytics"
+  ],
+  "other": [
+   "aws-cp.services"
+  ],
+  "pricing": [
+   "aws-cp.pricing"
+  ],
+  "billing": [
+   "aws-cp.billing"
+  ],
+  "support": [
+   "aws-cp.support"
+  ]
+ },
+ "timeLimitMin": 90,
+ "simSize": 50,
+ "guideUpdated": "2025-12-01",
+ "guideUrl": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html",
+ "guideNote": "The guide page shows no date; it already lists the support plans AWS introduced in December 2025 (Business Support+, Enterprise Support, Unified Operations), so it was revised after that. CLF-C02 is current and no CLF-C03 has been announced (checked December 2026). The German and Italian versions of the exam retire after December 31, 2026."
+}

@@ -179,6 +179,8 @@ def check_lock(track_id, td, rows):
     """questions.lock.json records every published question (id, exam, rev, answer key, stem hash).
     A question may change wording freely; changing its answer needs a rev bump; removing it needs DROP (retired)."""
     path = os.path.join(td, 'questions.lock.json')
+    if not rows and not os.path.isfile(path):
+        return  # no questions yet (e.g. an exams/ folder holding only __pycache__): nothing to lock
     old = {r['id']: r for r in json.load(open(path, encoding='utf-8'))} if os.path.isfile(path) else {}
     new = {r['id']: r for r in rows}
     if len(new) != len(rows):

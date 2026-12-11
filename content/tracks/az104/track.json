@@ -1,0 +1,48 @@
+{
+ "facts": [
+  "About 40-60 questions, may include a case study",
+  "100 minutes",
+  "Pass mark 700 of 1000 (scaled)"
+ ],
+ "domains": {
+  "1": "Manage Azure identities and governance",
+  "2": "Implement and manage storage",
+  "3": "Deploy and manage Azure compute resources",
+  "4": "Implement and manage virtual networking",
+  "5": "Monitor and maintain Azure resources"
+ },
+ "domainWeights": {
+  "1": 24,
+  "2": 18,
+  "3": 24,
+  "4": 20,
+  "5": 14
+ },
+ "docPlatforms": [
+  "azure",
+  "general"
+ ],
+ "topicTags": {
+  "entra": ["azure.admin-entra"],
+  "rbac": ["azure.admin-rbac"],
+  "gov": ["azure.admin-gov"],
+  "cost": ["azure.admin-cost"],
+  "stacc": ["azure.admin-storage-access"],
+  "stor": ["azure.admin-storage"],
+  "blob": ["azure.admin-blob-files", "azure.storage"],
+  "iac": ["azure.admin-iac"],
+  "vm": ["azure.admin-vm"],
+  "ctr": ["azure.admin-containers"],
+  "app": ["azure.admin-appservice"],
+  "vnet": ["azure.admin-vnet"],
+  "netsec": ["azure.admin-netsec"],
+  "dnslb": ["azure.admin-dns-lb"],
+  "mon": ["azure.admin-monitor"],
+  "bkp": ["azure.admin-backup"]
+ },
+ "timeLimitMin": 100,
+ "simSize": 50,
+ "guideUpdated": "2026-04-17",
+ "guideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+ "guideNote": "Skills measured as of April 17, 2026"
+}
