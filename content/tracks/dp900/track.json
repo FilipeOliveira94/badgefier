@@ -1,0 +1,45 @@
+{
+ "facts": [
+  "About 40-60 questions",
+  "45 minutes",
+  "Pass mark 700 of 1000 (scaled)"
+ ],
+ "domains": {
+  "1": "Describe core data concepts",
+  "2": "Identify considerations for relational data on Azure",
+  "3": "Describe considerations for working with non-relational data on Azure",
+  "4": "Describe an analytics workload"
+ },
+ "domainWeights": {
+  "1": 28,
+  "2": 24,
+  "3": 18,
+  "4": 30
+ },
+ "docPlatforms": [
+  "azure",
+  "microsoft-fabric",
+  "general"
+ ],
+ "topicTags": {
+  "repr": ["azure.data-concepts"],
+  "store": ["azure.data-formats"],
+  "work": ["azure.data-workloads"],
+  "roles": ["azure.data-roles"],
+  "rel": ["azure.relational", "sql"],
+  "azsql": ["azure.sql-family"],
+  "oss": ["azure.oss-db"],
+  "stor": ["azure.storage"],
+  "cosmos": ["azure.cosmos"],
+  "ingest": ["azure.analytics-ingest"],
+  "astore": ["azure.analytics-stores", "modeling"],
+  "svc": ["azure.analytics-services"],
+  "rt": ["azure.realtime", "streaming", "fabric.real-time"],
+  "pbi": ["powerbi.basics", "powerbi.model", "powerbi.visuals"]
+ },
+ "timeLimitMin": 45,
+ "simSize": 50,
+ "guideUpdated": "2026-07-21",
+ "guideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900",
+ "guideNote": "Minor changes to data representation, Azure storage and real-time analytics skills"
+}

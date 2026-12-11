@@ -1,15 +1,73 @@
 {
- "docTags": [
-  "fabric.ingestion",
-  "fabric.warehouse",
-  "fabric.security",
-  "fabric.lifecycle",
-  "fabric.optimization",
-  "modeling",
-  "sql",
-  "pyspark",
-  "delta",
-  "fabric.kql"
+ "facts": [
+  "About 50 questions, including a case study",
+  "100 minutes",
+  "Pass mark 700 of 1000 (scaled)"
  ],
- "_comment": "No question bank yet. docTags lists doc tags this exam covers; used for Exam docs and cross-exam overlap. Replace with topicTags when exams are added."
+ "domains": {
+  "1": "Maintain a data analytics solution",
+  "2": "Prepare data",
+  "3": "Implement and manage semantic models"
+ },
+ "domainWeights": {
+  "1": 26,
+  "2": 46,
+  "3": 28
+ },
+ "docPlatforms": [
+  "microsoft-fabric",
+  "power-bi",
+  "general"
+ ],
+ "topicTags": {
+  "access": [
+   "fabric.security",
+   "pbi.security"
+  ],
+  "gov": [
+   "fabric.governance"
+  ],
+  "alm": [
+   "fabric.lifecycle",
+   "pbi.lifecycle"
+  ],
+  "reuse": [
+   "pbi.lifecycle"
+  ],
+  "get": [
+   "fabric.ingestion",
+   "fabric.discover"
+  ],
+  "xf": [
+   "fabric.ae-transform",
+   "fabric.dataflows",
+   "modeling",
+   "sql"
+  ],
+  "query": [
+   "fabric.ae-query",
+   "fabric.kql",
+   "pbi.dax"
+  ],
+  "model": [
+   "pbi.model",
+   "modeling"
+  ],
+  "dax": [
+   "pbi.dax",
+   "pbi.calc"
+  ],
+  "perf": [
+   "pbi.perf",
+   "pbi.refresh"
+  ],
+  "dl": [
+   "pbi.directlake"
+  ]
+ },
+ "timeLimitMin": 100,
+ "simSize": 50,
+ "guideUpdated": "2026-10-19",
+ "guideUrl": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-600",
+ "guideNote": "Minor change to the Query and analyze data skills"
 }

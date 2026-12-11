@@ -1,7 +1,55 @@
 {
- "docTags": [
-  "sql",
-  "modeling"
+ "facts": [
+  "45 scored questions (plus up to 10 unscored)",
+  "90 minutes",
+  "Pass mark not published"
  ],
- "_comment": "No question bank yet. docTags lists doc tags this exam covers; used for Exam docs and cross-exam overlap. Replace with topicTags when exams are added."
+ "domains": {
+  "1": "Databricks Data Intelligence Platform",
+  "2": "Managing data",
+  "3": "Importing data",
+  "4": "Executing queries with Databricks SQL and SQL warehouses",
+  "5": "Analyzing queries",
+  "6": "Dashboards and visualizations",
+  "7": "Genie Agents (Genie spaces)",
+  "8": "Data modeling with Databricks SQL",
+  "9": "Securing data"
+ },
+ "domainWeights": {
+  "1": 11,
+  "2": 8,
+  "3": 5,
+  "4": 20,
+  "5": 15,
+  "6": 16,
+  "7": 12,
+  "8": 5,
+  "9": 8
+ },
+ "docPlatforms": [
+  "databricks",
+  "general"
+ ],
+ "topicTags": {
+  "plat": ["dbx.platform", "dbx.discovery"],
+  "objects": ["dbx.modeling", "dbx.discovery"],
+  "discover": ["dbx.discovery"],
+  "clean": ["dbx.dbsql"],
+  "import": ["dbx.ingest"],
+  "wh": ["dbx.sql-warehouse"],
+  "query": ["dbx.dbsql", "sql"],
+  "tables": ["dbx.dbsql", "delta"],
+  "perf": ["dbx.query-perf"],
+  "layout": ["dbx.query-perf", "dbx.optimize"],
+  "dash": ["dbx.dashboards"],
+  "share": ["dbx.dashboards", "dbx.monitoring"],
+  "genie": ["dbx.genie"],
+  "model": ["modeling", "dbx.modeling"],
+  "sec": ["dbx.governance", "dbx.security"]
+ },
+ "timeLimitMin": 90,
+ "simSize": 45,
+ "guideUpdated": "2026-10-08",
+ "guideUrl": "https://www.databricks.com/learn/certification/data-analyst-associate",
+ "guideNote": "Exam guide updated 8 Oct 2026 (terminology); exam version live from 19 Oct 2026"
 }
