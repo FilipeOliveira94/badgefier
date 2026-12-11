@@ -1,0 +1,45 @@
+{
+ "facts": [
+  "About 40-60 questions",
+  "45 minutes",
+  "Pass mark 700 of 1000 (scaled)"
+ ],
+ "domains": {
+  "1": "Describe cloud concepts",
+  "2": "Describe Azure architecture and services",
+  "3": "Describe Azure management and governance"
+ },
+ "domainWeights": {
+  "1": 28,
+  "2": 38,
+  "3": 34
+ },
+ "docPlatforms": [
+  "azure",
+  "general"
+ ],
+ "topicTags": {
+  "cloud": ["azure.cloud-concepts"],
+  "models": ["azure.cloud-models"],
+  "consume": ["azure.pricing-models"],
+  "benefits": ["azure.cloud-benefits"],
+  "types": ["azure.service-types"],
+  "arch": ["azure.regions"],
+  "hier": ["azure.hierarchy"],
+  "compute": ["azure.compute"],
+  "net": ["azure.networking"],
+  "storage": ["azure.storage", "azure.storage-redundancy"],
+  "migrate": ["azure.migration"],
+  "identity": ["azure.identity"],
+  "security": ["azure.security-posture"],
+  "cost": ["azure.cost-management"],
+  "gov": ["azure.governance"],
+  "tools": ["azure.mgmt-tools"],
+  "monitor": ["azure.monitoring"]
+ },
+ "timeLimitMin": 45,
+ "simSize": 50,
+ "guideUpdated": "2026-07-20",
+ "guideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900",
+ "guideNote": "Skills measured as of July 20, 2026: adds cloud pricing models, serverless, and public and private endpoints"
+}

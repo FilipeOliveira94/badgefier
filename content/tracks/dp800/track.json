@@ -1,0 +1,40 @@
+{
+ "facts": [
+  "Question count not published (practice exams use 50)",
+  "120 minutes",
+  "Pass mark 700 of 1000 (scaled)"
+ ],
+ "domains": {
+  "1": "Design and develop database solutions",
+  "2": "Secure, optimize, and deploy database solutions",
+  "3": "Implement AI capabilities in database solutions"
+ },
+ "domainWeights": {
+  "1": 37,
+  "2": 37,
+  "3": 26
+ },
+ "docPlatforms": [
+  "azure",
+  "microsoft-fabric",
+  "general"
+ ],
+ "topicTags": {
+  "tables": ["azure.sql-ai-objects"],
+  "prog": ["azure.sql-ai-prog"],
+  "tsql": ["azure.sql-ai-tsql"],
+  "aitools": ["azure.sql-ai-aitools"],
+  "sec": ["azure.sql-ai-security", "fabric.security"],
+  "perf": ["azure.sql-ai-perf"],
+  "cicd": ["azure.sql-ai-cicd", "fabric.lifecycle"],
+  "integ": ["azure.sql-ai-integ"],
+  "models": ["azure.sql-ai-models"],
+  "search": ["azure.sql-ai-search"],
+  "rag": ["azure.sql-ai-rag"]
+ },
+ "timeLimitMin": 120,
+ "simSize": 50,
+ "guideUpdated": "2026-03-12",
+ "guideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-800",
+ "guideNote": "Skills measured as of March 12, 2026; the exam is live (not beta) and offered in 10 languages"
+}

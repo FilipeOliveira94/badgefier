@@ -1,0 +1,49 @@
+{
+ "facts": [
+  "50-60 questions (multiple choice and multiple select)",
+  "90 minutes",
+  "Pass mark not published",
+  "Registration fee USD 99; valid 3 years; no prerequisites"
+ ],
+ "domains": {
+  "1": "Digital transformation with Google Cloud",
+  "2": "Exploring data transformation with Google Cloud",
+  "3": "Innovating with Google Cloud artificial intelligence",
+  "4": "Modernize infrastructure and applications with Google Cloud",
+  "5": "Trust and security with Google Cloud",
+  "6": "Scaling with Google Cloud operations"
+ },
+ "domainWeights": {
+  "1": 18,
+  "2": 18,
+  "3": 18,
+  "4": 18,
+  "5": 18,
+  "6": 10
+ },
+ "docPlatforms": [
+  "gcp",
+  "general"
+ ],
+ "topicTags": {
+  "xform": ["gcp.cdl-transform"],
+  "concepts": ["gcp.cdl-concepts"],
+  "dataval": ["gcp.cdl-data"],
+  "dataprod": ["gcp.cdl-data"],
+  "analytics": ["gcp.cdl-analytics"],
+  "aifund": ["gcp.cdl-ai"],
+  "aiprod": ["gcp.cdl-ai", "gcp.ml"],
+  "migrate": ["gcp.cdl-modernize"],
+  "infra": ["gcp.cdl-modernize", "gcp.serverless", "gcp.containers"],
+  "api": ["gcp.cdl-api"],
+  "secfund": ["gcp.cdl-security"],
+  "secgoog": ["gcp.cdl-trust"],
+  "cost": ["gcp.cdl-cost", "gcp.billing"],
+  "ops": ["gcp.cdl-ops", "gcp.reliability"]
+ },
+ "timeLimitMin": 90,
+ "simSize": 50,
+ "guideUpdated": "2026-08-12",
+ "guideUrl": "https://cloud.google.com/learn/certification/cloud-digital-leader",
+ "guideNote": "The English exam guide PDF linked from the certification page carries the footer 'Cloud Digital Leader exam guide - launched on August 12, 2026'. Section weights are approximate (~18% each for sections 1-5, ~10% for section 6). The HTML guide page on cloud.google.com still shows the older outline; the PDF is the current one."
+}
