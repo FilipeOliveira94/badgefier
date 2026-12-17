@@ -2,6 +2,7 @@ from common import Q
 
 # Every question cites the specific public page it was written from, and carries one rationale per option.
 VERIFIED = "2026-12"
+REVIEWED = "2026-12"  # a person worked through every question against its cited source (see CONTRIBUTING.md)
 
 TITLE = "Practice Exam 6"
 CASE_NAME = "Fabrikam Logistics"

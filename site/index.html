@@ -139,6 +139,7 @@ select.dd{font:13px "JetBrains Mono",monospace;background:#1c2430;color:#f2c14e;
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ok);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;z-index:20;box-shadow:0 8px 24px rgb(0 0 0/.35);max-width:calc(100vw - 32px)}
 .readybox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin:4px 0 14px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 8%,transparent)}
 .readybox .big{font-size:40px}.verified{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 9px;display:inline-block}.verified.stale{color:var(--flag);border-color:var(--flag)}
+.revb{margin-top:6px;border-radius:12px;white-space:normal}.revb.ok{color:var(--ink);border-color:var(--acc)}.revb a{color:inherit}
 .ovl{display:grid;gap:8px}.ovl a{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:4px 10px;text-decoration:none;color:var(--ink);font-size:14px}.ovl a b{text-align:right}
 </style>
 <main id="app"><div class="band wrap"><p class="mute">Loading…</p></div></main>
@@ -339,6 +340,7 @@ en:{lessons:'Lessons',docs:'Docs',reviews:'Reviews',lib:'Docs library',ilessons:
  howSure:'How sure are you?',sure:'Sure',unsure:'Unsure',prev:'Previous',next:'Next',flagQ:'Flag for review',flaggedQ:'Flagged for review',
  yes:'Yes',no:'No',correctIs:'Correct: {v}',rightL:'Right',wrongL:'Wrong',partlyL:'Partly right',notAns:'Not answered',
  correctAns:'Correct answer',yourAns:'Your answer',studyL:'Study:',tryL:'Try:',source:'Source',sourceOutline:'Source (exam outline)',report:'Report this question',verifiedL:'verified {d}',
+ revYes:'Reviewed by a person ({d}): answers checked against public docs',revTip:'A person took this practice exam and checked each answer and explanation against the public page it cites. It is not a comparison with the real exam.',revNo:'Not yet reviewed by a person',revReport:'report anything wrong',revNoTip:'Written with AI assistance from public docs and not yet worked through by a person. If an answer looks wrong, report it with its public source.',
  orderHint:'Drag the items, or use the arrows, into the right order.',keepOrder:'Use this order',correctOrder:'Correct order: {o}',
  caseH:'Case study: {k} (questions 1–{n})',
  finishH:'Finish exam {n}?',unans:'{n} unanswered ({l}): they\'ll count as wrong.',allAns:'All questions answered.',finishP:'Marking the exam complete locks your answers and opens the review.',
@@ -388,6 +390,7 @@ pt:{lessons:'Lições',docs:'Docs',reviews:'Revisões',lib:'Biblioteca de docs',
  howSure:'Qual sua certeza?',sure:'Certeza',unsure:'Sem certeza',prev:'Anterior',next:'Próxima',flagQ:'Marcar para revisar',flaggedQ:'Marcada para revisar',
  yes:'Sim',no:'Não',correctIs:'Correta: {v}',rightL:'Certa',wrongL:'Errada',partlyL:'Parcialmente certa',notAns:'Não respondida',
  correctAns:'Resposta correta',yourAns:'Sua resposta',studyL:'Estude:',tryL:'Pratique:',source:'Fonte',sourceOutline:'Fonte (guia da prova)',report:'Reportar esta questão',verifiedL:'verificada em {d}',
+ revYes:'Revisado por uma pessoa ({d}): respostas conferidas com a documentação pública',revTip:'Uma pessoa fez este simulado e conferiu cada resposta e explicação com a página pública citada. Não é uma comparação com a prova real.',revNo:'Ainda não revisado por uma pessoa',revReport:'relate qualquer erro',revNoTip:'Escrito com apoio de IA a partir da documentação pública e ainda não conferido por uma pessoa. Se uma resposta parecer errada, relate com a fonte pública.',
  orderHint:'Arraste os itens, ou use as setas, até a ordem certa.',keepOrder:'Usar esta ordem',correctOrder:'Ordem correta: {o}',
  caseH:'Estudo de caso: {k} (questões 1–{n})',
  finishH:'Finalizar o simulado {n}?',unans:'{n} sem resposta ({l}): contam como erradas.',allAns:'Todas as questões respondidas.',finishP:'Concluir trava as respostas e abre a revisão.',
@@ -512,6 +515,9 @@ const guideNote=tr=>{if(!tr.guideUpdated)return '';const g=new Date(tr.guideUpda
   return `<div class="pnote gd ${cls}" role="note"><b>${t('guideH')}</b><span>${t('guideP',{g:gd,v:tr.verified?fmtMonth(tr.verified):'—'})}${tr.guideNote?` ${esc(tr.guideNote)}.`:''} <a href="${esc(tr.guideUrl||tr.outline||'#')}" target="_blank" rel="noopener">${t('guideLink')}</a>${cls?`<br><b class="gdw">${cls==='bad'?t('guideAfter'):t('guideClose',{d:days})}</b>`:''}</span></div>`};
 const isExp=tr=>!!tr&&tr.vendor==='anthropic';
 const policyNote=()=>`<div class="pnote" role="note"><b>${t('polH')}</b><span>${t('polP')} <a href="#about">${t('aboutL')}</a></span></div>`;
+const revBadge=(tr,e)=>{if(!e)return '';if(e.reviewed)return `<span class="verified revb ok" title="${esc(t('revTip'))}">✓ ${esc(t('revYes',{d:fmtMonth(e.reviewed)}))}</span>`;
+  const repo=(CAT.site||{}).repo,u=repo?`${repo.replace(/\/$/,'')}/issues/new?template=question-error.yml&title=${encodeURIComponent(`[${tr.code} exam ${e.n}] `)}&ref=${encodeURIComponent(`${tr.id} exam ${e.n}`)}`:'';
+  return `<span class="verified revb" title="${esc(t('revNoTip'))}">${esc(t('revNo'))}${u?`: <a href="${esc(u)}" target="_blank" rel="noopener">${esc(t('revReport'))}</a>`:''}</span>`};
 const expNote=tr=>isExp(tr)?`<div class="pnote exp" role="note"><b>${t('expH')}</b><span>${t('expP',{v:esc(tr.verified||'—')})}</span></div>`:'';
 const STAR='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
 const starBtn=()=>{const r=(CAT.site||{}).repo;return r?`<a class="star" href="${esc(r)}" target="_blank" rel="noopener">${STAR}${t('starL')}</a>`:''};
@@ -618,7 +624,7 @@ async function viewTrack(tr){
   const exams=tr.exams.map(e=>{const st=getSt(tr,e.n),r=lat[e.n],a=Object.keys(st.ans).length;
     const status=st.done&&r?t('statusDone',{p:Math.round(r.score/r.count*100),s:r.score,c:r.count}):a?t('statusProg',{a,c:e.count}):(e.caseName?t('statusNew',{c:e.count,k:esc(e.caseName)}):t('statusNew',{c:e.count,k:''}).replace(/ · [^·]*: ?$/,''));
     const acts=st.done?`<a class="btn pri" href="#${tr.id}-review-${e.n}">${t('review')}</a><a class="btn" href="#${tr.id}-pack-${e.n}">${t('pack')}</a>`:`<a class="btn ${a?'pri':''}" href="#${tr.id}-exam-${e.n}">${a?t('cont'):t('start')}</a>`;
-    return `<div class="card ex ${st.done?'done':''}"><span class="num">${e.n}</span><div><b>${esc(e.title)}</b><div class="small">${status}</div></div><div class="acts">${acts}</div></div>`}).join('');
+    return `<div class="card ex ${st.done?'done':''}"><span class="num">${e.n}</span><div><b>${esc(e.title)}</b><div class="small">${status}</div>${revBadge(tr,e)}</div><div class="acts">${acts}</div></div>`}).join('');
   const topicRows=Object.entries(m).map(([k,[s,c]])=>[tr.topics[k]||k,s,c]).sort((a,b)=>a[1]/a[2]-b[1]/b[2]);
   app.innerHTML=`<section class="band"><div class="wrap">${head}${guideNote(tr)}${expNote(tr)}${policyNote()}
   ${tr.tips?`<details class="tips card"><summary>${t('cues')}</summary><div class="doc" style="border:0;padding:0;background:none">${tr.tips}</div></details>`:''}
@@ -650,7 +656,8 @@ async function viewExam(tr,n,mode){
   if(mode==='take'){let ch=0;st.chg=st.chg||{};for(const q of ex.qs)if(chg(st,q)){const k=qk(q);delete st.ans[k];delete st.conf[k];delete st.rv[k];st.chg[k]=1;ch++}if(ch)S.set(stK(tr.id,n),st)}
   X={tr,n,ex,key,DOCS,st,mode,cur:mode==='take'?Math.min(st.cur||0,ex.qs.length-1):0,filter:'all',search:'',tab:0};
   crumb([[tr.id,tr.code],['',`${exLabel(n)}${mode==='review'?' · '+t('review'):''}`]]);
-  app.innerHTML=`<section class="band">${isExp(tr)||LANG==='pt'?`<div class="wrap" style="padding-bottom:0">${expNote(tr)}${LANG==='pt'?`<p class="small" style="margin:0 0 8px">${t('contentEn')}</p>`:''}</div>`:''}<div class="wrap room"><section class="sheet" id="sheet" aria-live="polite"></section><aside class="side" id="side"></aside></div></section>`;
+  const rb=revBadge(tr,(tr.exams||[]).find(e=>String(e.n)===String(n)));
+  app.innerHTML=`<section class="band">${isExp(tr)||LANG==='pt'||rb?`<div class="wrap" style="padding-bottom:0">${expNote(tr)}${LANG==='pt'?`<p class="small" style="margin:0 0 8px">${t('contentEn')}</p>`:''}${rb?`<div style="margin:0 0 8px">${rb}</div>`:''}</div>`:''}<div class="wrap room"><section class="sheet" id="sheet" aria-live="polite"></section><aside class="side" id="side"></aside></div></section>`;
   side();renderQ();if(mode==='take'){startClock();if(st.paused)setPaused(true)}
   if(mode==='review'&&!st.seenSummary){st.seenSummary=true;S.set(stK(tr.id,n),st);resultsDlg()}
 }
@@ -801,6 +808,7 @@ en:(repo,contact,mt)=>`<h1 class="h1">About Badgefier</h1>
 <li>Drafts are written with AI assistance, then checked against the cited pages and reviewed before publishing. Errors can still slip through: report them and they get fixed.</li>
 <li>Content may be incomplete or out of date. Always confirm details in the official documentation.</li>
 <li>Claude tracks are experimental: the products change fast and the exams are new, so treat them as an early branch.</li></ul>
+<h2>What “reviewed by a person” means</h2><p>Each practice exam shows whether a person has reviewed it. A reviewed exam is one a person took and checked: every question's answer and explanation agree with the public page it cites, and the exam was useful for studying. The date is when that person last worked through every question. Exams not yet reviewed were drafted with AI assistance from public docs; report anything that looks wrong.</p><p>“Reviewed” never means the questions match, resemble or were checked against the real exam. Reviewers do not compare questions with what they saw in a real exam, do not add anything recalled from one, and never report “this was on the exam”: certification candidate agreements forbid sharing exam content.</p>
 <h2>Open for contribution</h2><p>Anyone can fix a question, add an exam, write a doc or build a lesson.${repo?` The code and content live at <a href="${repo}" target="_blank" rel="noopener">${repo.replace(/^https?:\/\//,'')}</a>; start with CONTRIBUTING.md.`:''} Contributions must be your own work and follow the content rules. The code is MIT licensed; questions, docs and lessons are CC BY-SA 4.0.</p>
 <h2>Not affiliated</h2><p>Badgefier is independent. It is not affiliated with, sponsored by or endorsed by Anthropic, Microsoft, Amazon Web Services, Google or Databricks. Product and certification names are trademarks of their owners and are used only to identify which exam a track prepares for. No vendor logos or badge images are used.</p>
 <h2>Privacy</h2><p>There are no accounts, ads or tracking. Your answers and progress stay only in this browser's local storage and are never synced: export a backup regularly, because clearing site data or changing browser or device loses them. Fonts are served from this site. The “Post to LinkedIn” button only opens LinkedIn with text you can edit before posting.</p>
@@ -818,6 +826,7 @@ pt:(repo,contact,mt)=>`<h1 class="h1">Sobre o Badgefier</h1>
 <li>Os rascunhos são escritos com ajuda de IA, depois conferidos com as páginas citadas e revisados antes de publicar. Erros ainda podem passar: relate e eles são corrigidos.</li>
 <li>O conteúdo pode estar incompleto ou desatualizado. Sempre confirme os detalhes na documentação oficial.</li>
 <li>As trilhas Claude são experimentais: os produtos mudam rápido e as provas são novas, então trate-as como um ramo inicial.</li></ul>
+<h2>O que significa “revisado por uma pessoa”</h2><p>Cada simulado mostra se uma pessoa já o revisou. Um simulado revisado é um que uma pessoa fez e conferiu: a resposta e a explicação de cada questão batem com a página pública citada, e o simulado foi útil para estudar. A data é quando essa pessoa passou por todas as questões pela última vez. Os simulados ainda não revisados foram escritos com apoio de IA a partir da documentação pública; relate qualquer coisa que pareça errada.</p><p>“Revisado” nunca significa que as questões são iguais, parecidas ou foram conferidas com a prova real. Quem revisa não compara as questões com o que viu em uma prova real, não acrescenta nada lembrado de uma e nunca relata “isto caiu na prova”: os acordos de candidato das certificações proíbem compartilhar conteúdo da prova.</p>
 <h2>Aberto a contribuições</h2><p>Qualquer pessoa pode corrigir uma questão, adicionar um simulado, escrever um doc ou criar uma lição.${repo?` O código e o conteúdo ficam em <a href="${repo}" target="_blank" rel="noopener">${repo.replace(/^https?:\/\//,'')}</a>; comece pelo CONTRIBUTING.md.`:''} Contribuições precisam ser trabalho seu e seguir as regras de conteúdo. O código usa a licença MIT; questões, docs e lições usam CC BY-SA 4.0.</p>
 <h2>Sem afiliação</h2><p>O Badgefier é independente. Não é afiliado, patrocinado nem endossado por Anthropic, Microsoft, Amazon Web Services, Google ou Databricks. Nomes de produtos e certificações são marcas de seus donos e são usados só para identificar a prova de cada trilha. Nenhum logo de fornecedor ou imagem de badge é usado.</p>
 <h2>Privacidade</h2><p>Não há contas, anúncios nem rastreamento. Suas respostas e seu progresso ficam só no armazenamento local deste navegador e nunca são sincronizados: exporte um backup com frequência, porque limpar os dados do site ou trocar de navegador ou aparelho os apaga. As fontes são servidas por este site. O botão “Publicar no LinkedIn” só abre o LinkedIn com um texto que você pode editar antes de publicar.</p>
