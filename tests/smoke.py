@@ -42,6 +42,44 @@ for t in cat['tracks']:
     if not os.path.isfile(os.path.join(SITE, 'p', f"{t['id']}.html")):
         errors.append(f"short link target p/{t['id']}.html is missing")
 
+
+# schema-1 fixture: dp700 exam 2 saved by display number; the expected ids come from the built exam
+old = json.load(open(os.path.join(ROOT, 'tests', 'fixtures', 'schema1-dp700.json')))
+idmap = {str(q['n']): q.get('id') or str(q['n']) for q in json.load(open(os.path.join(SITE, 'data', 'dp700', 'exam2.json')))['qs']}
+remap = lambda o: {idmap[k]: v for k, v in o.items()}
+
+
+def check_migrated(page, w, how):
+    """Saved data after migration 2: exam state, history and review cards keyed by question id; review and track page open."""
+    get = lambda k: page.evaluate(f"JSON.parse(localStorage.getItem('{k}'))")
+    fail = lambda msg: errors.append(f'{w}px schema-1 {how}: {msg}')
+    ks = {k: json.loads(v) for k, v in old['keys'].items()}
+    if get('bf-schema') != 2:
+        fail(f"bf-schema is {get('bf-schema')}")
+    st, st0 = get('dp700-e2') or {}, ks['dp700-e2']
+    for f in ('ans', 'flag', 'conf', 'qt'):
+        if st.get(f) != remap(st0[f]):
+            fail(f'exam state {f} = {st.get(f)}, want {remap(st0[f])}')
+    if st.get('rv') != {k: 1 for k in remap(st0['ans'])}:
+        fail(f"exam state rv = {st.get('rv')}")
+    h, h0 = (get('dp700-hist') or [{}])[0], ks['dp700-hist'][0]
+    if h.get('wrong') != [idmap[str(x)] for x in h0['wrong']] or h.get('qt') != remap(h0['qt']):
+        fail(f"history wrong/qt = {h.get('wrong')} / {h.get('qt')}")
+    if 'qr' in h:
+        fail('history gained qr')
+    want = {(f'dp700|2|{idmap[k.split("|")[2]]}' if not k.startswith('_') else k): v for k, v in ks['bf-srs'].items()}
+    got = {k: v for k, v in (get('bf-srs') or {}).items() if k.startswith('dp700|') or k == '_seeded_dp700'}
+    if got != want:
+        fail(f'bf-srs = {got}, want {want}')
+    # JS errors on these pages land in `errors` through the pageerror handler
+    page.goto(f'{base}#dp700-review-2'); page.wait_for_timeout(600); page.keyboard.press('Escape')
+    if not page.query_selector('.why'):
+        fail('review shows no explanation')
+    page.goto(f'{base}#dp700'); page.wait_for_timeout(500)
+    if not page.query_selector('[data-act=newsim]'):
+        fail('track page did not render')
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
     for w, h in [(1280, 900), (390, 844)]:
@@ -147,6 +185,17 @@ with sync_playwright() as p:
                 errors.append(f'{w}px: LinkedIn button opened {u}')
         except Exception as ex:
             errors.append(f'{w}px: LinkedIn button did not open a page ({ex})')
+        # schema-1 progress (number-keyed, no history qr): migrated on load and after importing it as a backup
+        page.goto(f'{base}#about'); page.wait_for_timeout(300)
+        page.evaluate('localStorage.clear()')
+        page.evaluate('ks => { for (const [k, v] of Object.entries(ks)) localStorage.setItem(k, v) }', old['keys'])
+        page.reload(); page.wait_for_timeout(1500)
+        check_migrated(page, w, 'load')
+        page.evaluate('localStorage.clear()')
+        page.goto(f'{base}#home'); page.wait_for_timeout(400)
+        page.click('[data-act=backup] >> nth=0'); page.wait_for_timeout(200)
+        page.fill('#code', json.dumps(old)); page.click('[data-act=import]'); page.wait_for_timeout(2000)
+        check_migrated(page, w, 'import')
     browser.close()
 srv.shutdown()
 print(f'{len(routes)} routes x 2 widths checked')
