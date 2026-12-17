@@ -1,0 +1,16 @@
+# AGENTS.md — Badgefier
+
+Project guide for coding agents: see `CLAUDE.md`.
+
+## Agent workflow
+
+Language, size and risk, review gates and model policy: `~/.agents/claude/workflow.md` (repo `FilipeOliveira94/agent-config`).
+
+- **Profile:** solo
+- **Language:** English for everything; the interface is bilingual (en + pt-BR) through `STR.en` / `STR.pt`
+- **Hi risk here:** saved-data migrations (`MIGRATIONS`, localStorage keys, questions lock); new exams or tracks not in `content/catalog.json`; changes in exam coverage (domains, topics, domain weights); new content sources (`content/source-domains.json`); deploy (`.github/workflows/deploy.yml`, Cloudflare Pages config `site/_headers`, `site/_redirects`)
+- **Skip review:** n/a (solo)
+- **Plan stops:** above Sm + Lo (the default)
+- **Model exceptions:** none
+- **Framework:** none
+- **Actions minutes:** public (free)
