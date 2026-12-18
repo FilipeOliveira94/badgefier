@@ -76,6 +76,9 @@ def build_exam(exam_dir, n, domains):
         sys.modules.pop(m, None)
     common = importlib.import_module('common')
     m = importlib.import_module(f'e{n}')
+    reviewed = getattr(m, 'REVIEWED', '')
+    if reviewed and not re.fullmatch(r'\d{4}-(0[1-9]|1[0-2])', str(reviewed)):
+        sys.exit(f'{exam_dir}/e{n}.py: REVIEWED must be "YYYY-MM", got {reviewed!r}')
     try:
         F = importlib.import_module('fixes').F
     except ModuleNotFoundError:
@@ -166,7 +169,7 @@ def build_exam(exam_dir, n, domains):
         pub.append(dict(n=i, id=q['id'], rev=q['rev'], kind=q['kind'], stem=q['stem'], opts=opts, case=q['case']))
         key.append(dict(n=i, id=q['id'], ans=ans, t=q['t'], d=common.DOMAIN[q['t']], expl=q['expl'], why=why, src=q.get('source') or fallback, specific=bool(q.get('source')), ver=getattr(m, 'VERIFIED', '')))
     lock = [lockrow(n, q) for q in allq] + [dict(lockrow(n, q), retired=True) for q in retired]
-    return dict(id=n, title=m.TITLE, caseName=m.CASE_NAME, case=m.CASE.strip(), qs=pub), key, common, lock
+    return dict(id=n, title=m.TITLE, caseName=m.CASE_NAME, case=m.CASE.strip(), reviewed=reviewed, qs=pub), key, common, lock
 
 
 def lockrow(n, q):
@@ -300,7 +303,7 @@ def main():
                 lockrows += lk
                 json.dump(pub, open(os.path.join(OUT, t['id'], f'exam{n}.json'), 'w', encoding='utf-8'), ensure_ascii=False)
                 json.dump(key, open(os.path.join(OUT, t['id'], f'key{n}.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-                t['exams'].append(dict(n=n, title=pub['title'], caseName=pub['caseName'], count=len(pub['qs'])))
+                t['exams'].append(dict(n=n, title=pub['title'], caseName=pub['caseName'], count=len(pub['qs']), reviewed=pub['reviewed']))
                 vers = [k['ver'] for k in key if k.get('ver')]
                 if vers:
                     t['verified'] = max([t.get('verified', '')] + vers)
@@ -451,7 +454,9 @@ def static_pages(catalog, docs, lessons):
                  + (f' · updated {esc(t["guideUpdated"])}' if t.get('guideUpdated') else '')
                  + (f' · our questions last reviewed {esc(t["verified"])}' if t.get('verified') else '') + '</p>') if t.get('outline') else ''
         exams = ''.join(f'<li><a href="../index.html#{t["id"]}-exam-{e["n"]}">{esc(e["title"])}</a> · {e.get("count", 0)} questions'
-                        + (f' · case study: {esc(e["caseName"])}' if e.get('caseName') else '') + '</li>' for e in t.get('exams') or [])
+                        + (f' · case study: {esc(e["caseName"])}' if e.get('caseName') else '')
+                        + (f' · reviewed by a person ({esc(e["reviewed"])}): answers checked against public docs' if e.get('reviewed') else ' · not yet reviewed by a person')
+                        + '</li>' for e in t.get('exams') or [])
         dw = t.get('domainWeights') or {}
         doms = ''.join(f'<tr><td>{esc(v)}</td>' + (f'<td>{dw.get(k, "")}%</td>' if dw else '') + '</tr>' for k, v in (t.get('domains') or {}).items())
         dmap = {}
