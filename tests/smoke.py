@@ -30,6 +30,18 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 base = f'http://127.0.0.1:{srv.server_address[1]}/index.html'
 
 errors = []
+# short links: badgefier.com/<track> and /<track>/ redirect to an existing static page (Cloudflare Pages reads site/_redirects)
+rules = [l.split() for l in open(os.path.join(SITE, '_redirects'), encoding='utf-8') if l.strip() and not l.startswith('#')]
+srcs = [r[0] for r in rules]
+if len(srcs) != len(set(srcs)):
+    errors.append('_redirects: duplicate source paths')
+for t in cat['tracks']:
+    for s in (f"/{t['id']}", f"/{t['id']}/"):
+        if [s, f"/p/{t['id']}", '301'] not in rules:
+            errors.append(f'_redirects: no short link {s} -> /p/{t["id"]}')
+    if not os.path.isfile(os.path.join(SITE, 'p', f"{t['id']}.html")):
+        errors.append(f"short link target p/{t['id']}.html is missing")
+
 
 # schema-1 fixture: dp700 exam 2 saved by display number; the expected ids come from the built exam
 old = json.load(open(os.path.join(ROOT, 'tests', 'fixtures', 'schema1-dp700.json')))
