@@ -3,6 +3,7 @@ from common import Q
 # Exam-level fallback source: these questions were written from the official skills outline and the
 # Microsoft Fabric documentation. New questions must pass source="<specific docs URL>" to Q().
 VERIFIED = "2026-12"
+REVIEWED = "2026-12"  # a person worked through every question against its cited source (see CONTRIBUTING.md)
 SOURCE = "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-700"
 
 TITLE = "Practice Exam 1"

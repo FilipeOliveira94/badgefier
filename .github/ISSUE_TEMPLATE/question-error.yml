@@ -2,6 +2,10 @@ name: Wrong or outdated question
 description: A question, answer or explanation is wrong, ambiguous or out of date.
 labels: [type:fix, content]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Base your report on public documentation only. Do not include real exam content: no questions or answers recalled from a real exam, and no "this was (or was not) on the exam". Certification candidate agreements forbid sharing exam content, and reports that contain it are removed.
   - type: input
     id: ref
     attributes:
@@ -22,3 +26,10 @@ body:
     attributes:
       label: Official source
       description: Link to vendor documentation that supports the correction.
+  - type: checkboxes
+    id: no-exam-content
+    attributes:
+      label: No real exam content
+      options:
+        - label: This report is based on public documentation and contains nothing recalled from a real exam.
+          required: true

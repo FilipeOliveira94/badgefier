@@ -35,6 +35,17 @@ Progress is saved by permanent question id, so the rules below keep everyone's h
 - **Removing a question**: leave it in place and add its index to `DROP = [...]` in the exam file. It becomes retired: old reviews and history still count correctly, new attempts skip it.
 - Run `python3 build.py` and **commit `content/tracks/<id>/questions.lock.json`**. CI runs `python build.py --check` and fails if the lock is out of date, an answer changed without a rev bump, a question disappeared without DROP, or a retired id came back.
 
+## Reviewing an exam
+
+Each practice exam shows "Reviewed by a person" or "Not yet reviewed by a person". To review one:
+
+1. Take the exam in the app, then go through every question in review.
+2. For each question, open its cited source and check that the answer and every explanation agree with it. Fix or report what doesn't (the rules above apply).
+3. Judge whether the exam was useful for studying.
+4. Set `REVIEWED = "YYYY-MM"` (the month you finished) in the exam file and open a pull request.
+
+**What "reviewed" means, and what it does not.** A reviewed exam is one a person took and checked: every question's answer and explanation agree with its cited public source, and the exam was useful for studying. It never means the questions match, resemble or were checked against the real exam. As a reviewer, do not compare questions with what you saw in a real exam, do not add anything recalled from one, and never report "this was on the exam" (or "this was not"). Certification candidate agreements forbid sharing exam content, and such comments or contributions are removed.
+
 ## What CI checks on your pull request
 
 Every pull request runs `.github/workflows/deploy.yml`: `python build.py --check`, `python tools/check_questions.py` and the Playwright smoke test. Pull requests from branches of this repo also get a preview deployment.
