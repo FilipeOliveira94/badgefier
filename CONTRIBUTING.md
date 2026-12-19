@@ -82,7 +82,10 @@ Take the first type that fits. Sizes: `size:Sm` about one session, `size:Md` one
 pip install -r requirements-dev.txt && playwright install chromium
 python3 build.py
 python3 tools/check_questions.py <track>
+python3 tools/check_questions.py --similar <track>   # near-duplicates, warning only
 python3 tests/smoke.py
 ```
+
+To audit a bank's difficulty, context and repetition, follow `docs/question-rubric.md`; results go in `docs/audits/<track>.md`.
 
 See `CLAUDE.md` for file formats, architecture and the track checklist. Never reorder or delete questions in a published exam file; add a new exam file instead.
