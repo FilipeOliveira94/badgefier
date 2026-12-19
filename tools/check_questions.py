@@ -10,12 +10,89 @@ longest-correct share near 1/number-of-options.
 Exits non-zero when a question lacks per-option rationales (why) or when a correct option is
 much longer than every distractor, or much shorter than every distractor, so CI catches them.
 Longest/shortest shares outside BIAS_RANGE are reported as warnings.
+
+Near-duplicates (no AI, warning only, always exits 0):
+  python3 tools/check_questions.py --similar [--threshold 0.6] [--json pairs.json] [track-id ...]
+compares every pair of questions in a track, within and across its exams: stems by word-trigram
+Jaccard similarity, option sets by Jaccard similarity of the normalised options. A pair is listed
+when either score reaches the threshold (option sets only count with at least 3 options each;
+Yes/No questions compare stem plus statements). It catches literal repeats and reused option
+lists, not paraphrases: judging those is part of the audit in docs/question-rubric.md.
 """
-import collections, json, os, sys
+import argparse, collections, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'site', 'data')
 L = 'ABCDEFGH'
+
+
+def exams(track):
+    """Yield (exam number, exam json, key json) for every built exam of a track."""
+    n = 1
+    while os.path.exists(os.path.join(DATA, track, f'exam{n}.json')):
+        yield n, json.load(open(os.path.join(DATA, track, f'exam{n}.json'))), json.load(open(os.path.join(DATA, track, f'key{n}.json')))
+        n += 1
+
+
+def norm(s):
+    return re.sub(r'[^a-z0-9_.]+', ' ', s.lower().replace('`', ' ')).split()
+
+
+def trigrams(words):
+    return {tuple(words[i:i + 3]) for i in range(len(words) - 2)} or {tuple(words)}
+
+
+def jaccard(a, b):
+    return len(a & b) / len(a | b) if a and b else 0.0
+
+
+def flat_opts(q):
+    """Options as a set of normalised strings; dropdown questions list every choice of every blank."""
+    out = set()
+    for o in q['opts']:
+        for x in (o if isinstance(o, list) else [o]):
+            w = ' '.join(norm(x))
+            if w:
+                out.add(w)
+    return out
+
+
+def similar_pairs(track, threshold):
+    items = []
+    for n, ex, _ in exams(track):
+        for q in ex['qs']:
+            if q['kind'] == 'yn':  # the statements carry the content; the stem is boilerplate
+                items.append((n, q, trigrams(norm(q['stem'] + ' ' + ' '.join(q['opts']))), set()))
+            else:
+                items.append((n, q, trigrams(norm(q['stem'])), flat_opts(q)))
+    pairs = []
+    for i in range(len(items)):
+        n1, q1, s1, o1 = items[i]
+        for n2, q2, s2, o2 in items[i + 1:]:
+            stem = jaccard(s1, s2)
+            opts = jaccard(o1, o2) if len(o1) >= 3 and len(o2) >= 3 else 0.0
+            if stem >= threshold or opts >= threshold:
+                pairs.append({'a': f'e{n1}q{q1["n"]}', 'b': f'e{n2}q{q2["n"]}', 'ida': q1['id'], 'idb': q2['id'],
+                              'stem': round(stem, 2), 'opts': round(opts, 2),
+                              'sa': q1['stem'][:60], 'sb': q2['stem'][:60]})
+    pairs.sort(key=lambda p: -max(p['stem'], p['opts']))
+    return pairs
+
+
+def run_similar(tracks, threshold, json_path):
+    out = {}
+    for track in tracks:
+        pairs = similar_pairs(track, threshold)
+        out[track] = pairs
+        print(f'== {track}: {len(pairs)} near-duplicate pair(s) at threshold {threshold}')
+        for p in pairs:
+            print(f"  {p['a']} ~ {p['b']}  stem {p['stem']:.2f} opts {p['opts']:.2f}  | {p['sa']!r} | {p['sb']!r}")
+        if pairs and os.environ.get('GITHUB_ACTIONS'):  # a warning annotation on the run, never a failure
+            print(f'::warning title=Near-duplicate questions::{track}: {len(pairs)} pair(s) at threshold {threshold}')
+    if json_path:
+        with open(json_path, 'w') as f:
+            json.dump(out, f, indent=1)
+    sys.exit(0)
 
 
 def much_longer(opts, c):
@@ -33,14 +110,19 @@ def much_shorter(opts, c):
 BIAS_RANGE = (0.15, 0.45)
 
 
-tracks = sys.argv[1:] or sorted(d for d in os.listdir(DATA) if os.path.isdir(os.path.join(DATA, d)))
+ap = argparse.ArgumentParser(description='Quality checks for question banks (run after build.py).')
+ap.add_argument('tracks', nargs='*', help='track ids (default: every track with questions)')
+ap.add_argument('--similar', action='store_true', help='list near-duplicate questions instead (warning only)')
+ap.add_argument('--threshold', type=float, default=0.6, help='similarity threshold for --similar (0-1, default 0.6)')
+ap.add_argument('--json', metavar='FILE', help='with --similar, also write the pairs as JSON')
+args = ap.parse_args()
+tracks = args.tracks or sorted(d for d in os.listdir(DATA) if os.path.isdir(os.path.join(DATA, d)))
+if args.similar:
+    run_similar(tracks, args.threshold, args.json)
 problems = 0
 for track in tracks:
     print(f'== {track}')
-    n = 1
-    while os.path.exists(os.path.join(DATA, track, f'exam{n}.json')):
-        ex = json.load(open(os.path.join(DATA, track, f'exam{n}.json')))
-        key = json.load(open(os.path.join(DATA, track, f'key{n}.json')))
+    for n, ex, key in exams(track):
         singles = [(q, k) for q, k in zip(ex['qs'], key) if q['kind'] == 's']
         longest = sum(1 for q, k in singles if max(range(len(q['opts'])), key=lambda i: len(q['opts'][i])) == L.index(k['ans']))
         much = [q['n'] for q, k in singles if much_longer(q['opts'], L.index(k['ans']))]
@@ -63,5 +145,4 @@ for track in tracks:
         if missing:
             print(f"  questions without why: {missing}")
         problems += len(much) + len(short) + len(missing)
-        n += 1
 sys.exit(1 if problems else 0)

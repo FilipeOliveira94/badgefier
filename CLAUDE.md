@@ -11,6 +11,8 @@ python3 build.py                         # content/ -> site/data/ (always run af
 python3 tests/smoke.py                   # every route, desktop + phone; JS errors, overflow, exam flow (needs requirements-dev.txt)
 python3 tests/test_short_links.py        # short links block in site/_redirects and the track-id guard
 python3 tools/check_questions.py dp700   # bank quality: domain balance, answer letters, longest-answer bias
+python3 tools/check_questions.py --similar [--threshold 0.6] dp700   # near-duplicate stems/option sets (warning only; CI: question-audit.yml)
+python3 tools/audit.py dump|report dp700 # question audit against docs/question-rubric.md; reports in docs/audits/<track>.md
 python3 tools/grade.py dp700 < code.txt  # grade an answer code copied from the site
 python3 tools/new_lesson.py <id> <platform> "Title"   # scaffold an interactive lesson
 python3 tools/og_images.py               # re-render link-preview images (after build.py; needs requirements-dev.txt)
