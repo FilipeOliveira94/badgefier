@@ -10,7 +10,7 @@ Outputs
   site/p/doc-<id>.html, site/p/lesson-<id>.html   static, indexable pages (plus sitemap.xml/robots.txt when site.json has "url")
   site/_redirects                   short links badgefier.com/<track> -> /p/<track> (generated block; the file is committed)
 """
-import collections, hashlib, importlib, json, os, random, re, shutil, sys
+import atexit, collections, hashlib, importlib, io, json, os, random, re, shutil, subprocess, sys, tarfile, tempfile
 
 # --check (CI): fail instead of rewriting questions.lock.json or a stale site/_redirects block
 CHECK = '--check' in sys.argv
@@ -170,8 +170,9 @@ def apply_perm(q, perm):
             [why[j] for j in perm] if why else why)
 
 
-def build_exam(exam_dir, n, domains, pins=None):
-    """pins: the track's questions.lock.json rows by id (read_lock); rows with a layout fix that question's place."""
+def load_exam(exam_dir, n):
+    """Import exam n from exam_dir with its rationales and option fixes applied and every question's id and rev set.
+    Returns (exam module, common module)."""
     sys.path.insert(0, exam_dir)
     for m in ['common', 'src', 'fixes', 'formats', 'rationales', f'e{n}']:
         sys.modules.pop(m, None)
@@ -203,6 +204,22 @@ def build_exam(exam_dir, n, domains, pins=None):
         if not q.get('id'):
             j += 1
             q['id'] = f'e{n}q{j}'
+    return m, common
+
+
+def qdata(i, q, perm, domain, fallback, ver):
+    """The public question and its key entry (display number i) for q shown under perm."""
+    opts, ans, why = apply_perm(q, perm)
+    src = q.get('source') or fallback
+    return (dict(n=i, id=q['id'], rev=q['rev'], kind=q['kind'], stem=q['stem'], opts=opts, case=q['case']),
+            dict(n=i, id=q['id'], ans=ans, t=q['t'], d=domain[q['t']], expl=q['expl'], why=why, src=src,
+                 specific=bool(q.get('source')), ver=ver))
+
+
+def build_exam(exam_dir, n, domains, pins=None):
+    """pins: the track's questions.lock.json rows by id (read_lock); rows with a layout fix that question's place."""
+    m, common = load_exam(exam_dir, n)
+    reviewed = getattr(m, 'REVIEWED', '')
     # WORDING: ids whose text changed without a change in meaning, so the rev guard (check_lock) accepts it once.
     wording = set(getattr(m, 'WORDING', []))
     unknown = sorted(wording - {q['id'] for q in m.QS})
@@ -238,14 +255,21 @@ def build_exam(exam_dir, n, domains, pins=None):
     else:
         layout = [(q, perm, i) for i, (q, perm) in enumerate(legacy_layout(n, allq), 1)]
     lock = []
+    ver = getattr(m, 'VERIFIED', '')
     for i, (q, perm, pos) in enumerate(layout, 1):
-        opts, ans, why = apply_perm(q, perm)
-        pub.append(dict(n=i, id=q['id'], rev=q['rev'], kind=q['kind'], stem=q['stem'], opts=opts, case=q['case']))
-        key.append(dict(n=i, id=q['id'], ans=ans, t=q['t'], d=common.DOMAIN[q['t']], expl=q['expl'], why=why, src=q.get('source') or fallback, specific=bool(q.get('source')), ver=getattr(m, 'VERIFIED', '')))
+        p, k = qdata(i, q, perm, common.DOMAIN, fallback, ver)
+        pub.append(p)
+        key.append(k)
         lock.append(dict(lockrow(n, q), kind=q['kind'], pos=pos, perm=perm))
     for q in retired:
         old = {k: mine[q['id']][k] for k in ('kind', 'pos', 'perm')} if q['id'] in mine else {}
-        lock.append(dict(lockrow(n, q), **old, retired=True))
+        row = dict(lockrow(n, q), **old, retired=True)
+        if old:
+            # A retired question stays in its exam file, so review of an attempt that included it renders it from
+            # there, in its pinned layout (_site: read by build_track, never written to the lock).
+            p, k = qdata(old['pos'], q, old['perm'], common.DOMAIN, fallback, ver)
+            row['_site'] = dict(q=p, k=k, case=m.CASE.strip() if q['case'] else '', caseName=m.CASE_NAME, retired=True)
+        lock.append(row)
     for r in lock:
         if r['id'] in wording:
             r['_wording'] = True  # read by check_lock, never written to the lock
@@ -280,6 +304,7 @@ def text_changes(o, r):
 
 LOCK_ERRORS = []
 LOCK_WARNINGS = []
+nat = lambda i: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', i)]
 
 
 def read_lock(td):
@@ -288,13 +313,15 @@ def read_lock(td):
     return {r['id']: r for r in json.load(open(path, encoding='utf-8'))} if os.path.isfile(path) else {}
 
 
-def check_lock(track_id, td, rows):
+def check_lock(track_id, td, rows, arch=None):
     """questions.lock.json records every published question: id, exam, rev, answer key, hashes of the stem and of
     each option as written, and its pinned layout (kind, pos = display order, perm = source option shown in each
     slot, per blank for dd). Changing its answer, kind or number of options needs a rev bump; so does changing keyed
     text (text_changes), unless the exam file lists the id in WORDING because the change is wording only. A WORDING
     entry is used once: when the lock already holds its text, --check fails until it is removed. Stem or
-    distractor edits only warn. Removing a question needs DROP (retired)."""
+    distractor edits only warn. Removing a question needs DROP (retired); a retired question is frozen.
+    A rev bump records the replaced version (rev, answer, hashes, layout) in the row's "was" list; with arch (the
+    track's archive, from archive_versions), every recorded version must have a matching copy (check_archive)."""
     path = os.path.join(td, 'questions.lock.json')
     if not rows and not os.path.isfile(path):
         return  # no questions yet (e.g. an exams/ folder holding only __pycache__): nothing to lock
@@ -309,6 +336,11 @@ def check_lock(track_id, td, rows):
             LOCK_ERRORS.append(f'{track_id}: question {qid} disappeared; keep it in place and add its index to DROP to retire it')
         elif o.get('retired') and not r.get('retired'):
             LOCK_ERRORS.append(f'{track_id}: question {qid} was retired; a retired id cannot come back, add a new question instead')
+        elif r.get('retired') and r['rev'] == o['rev'] and (r['stem'] != o['stem'] or r['opts'] != o.get('opts', r['opts'])):
+            LOCK_ERRORS.append(f'{track_id}: question {qid} is retired, so its text is frozen: reviews of past attempts show it '
+                               f'as it was answered; undo the edit (write a new question instead)')
+        elif o.get('retired') and r['rev'] != o['rev']:
+            LOCK_ERRORS.append(f'{track_id}: question {qid} is retired, so its rev is frozen; write a new question instead')
         elif r['ans'] != o['ans'] and r['rev'] <= o['rev']:
             LOCK_ERRORS.append(f'{track_id}: question {qid} answer changed {o["ans"]} -> {r["ans"]}; bump rev (rev={o["rev"] + 1})')
         elif r['rev'] < o['rev']:
@@ -342,7 +374,15 @@ def check_lock(track_id, td, rows):
         else:
             (LOCK_ERRORS if CHECK else LOCK_WARNINGS).append(
                 f'{track_id}: {r["id"]} is in WORDING in e{r["exam"]}.py but the lock already holds its text; remove it from WORDING')
-    nat = lambda i: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', i)]
+    for qid, r in new.items():
+        o = old.get(qid)
+        was = list(o.get('was', [])) if o else []
+        if o and r['rev'] > o['rev'] and 'perm' in o:
+            was.append(dict(rev=o['rev'], ans=o['ans'], stem=o['stem'], opts=o['opts'], pos=o['pos'], perm=o['perm']))
+        if was:
+            r['was'] = was
+    if arch is not None:
+        check_archive(track_id, td, rows, arch)
     out = sorted(({k: v for k, v in r.items() if not k.startswith('_')} for r in new.values()),
                  key=lambda r: (r['exam'], nat(r['id'])))
     text = '[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in out) + '\n]\n'
@@ -353,6 +393,167 @@ def check_lock(track_id, td, rows):
         elif not LOCK_ERRORS:
             open(path, 'w', encoding='utf-8').write(text)
     return [r['id'] for r in out if r.get('retired')]
+
+
+# Question archive: content/tracks/<id>/archive.json keeps each version a rev bump replaced, as written, with the
+# layout it was shown in, so a past attempt can be reviewed as it was taken. One entry per id@rev, one per line.
+def read_archive(td):
+    path = os.path.join(td, 'archive.json')
+    return {f"{e['id']}@{e['rev']}": e for e in json.load(open(path, encoding='utf-8'))} if os.path.isfile(path) else {}
+
+
+def git(cwd, *args):
+    """Output of a git command, or None when it fails (no git, not a repository, unknown commit)."""
+    try:
+        r = subprocess.run(['git', *args], cwd=cwd, capture_output=True)
+    except OSError:
+        return None
+    return r.stdout if r.returncode == 0 else None
+
+
+_TREES = {}
+
+
+def git_trees(td):
+    """(commit, exams folder) for each commit that changed the track's exam files, newest first, each extracted
+    once into a temp folder. Yields nothing outside a git checkout."""
+    top = git(td, 'rev-parse', '--show-toplevel')
+    if top is None:
+        return
+    top = top.decode().strip()
+    rel = os.path.relpath(os.path.join(td, 'exams'), top)
+    for c in (git(top, 'log', '--format=%H', '-n', '200', 'HEAD', '--', rel) or b'').decode().split():
+        if (c, rel) not in _TREES:
+            tar = git(top, 'archive', '--format=tar', c, rel)
+            if tar is None:
+                continue
+            d = tempfile.mkdtemp(prefix='badgefier-')
+            atexit.register(shutil.rmtree, d, True)
+            with tarfile.open(fileobj=io.BytesIO(tar)) as tf:
+                tf.extractall(d, filter='data')
+            _TREES[(c, rel)] = os.path.join(d, rel)
+        yield c, _TREES[(c, rel)]
+
+
+def archive_entry(n, q, m, common, pos, perm):
+    """Everything review needs to show q as it was: text as written, key, explanation, source, case and layout."""
+    return dict(id=q['id'], rev=q['rev'], exam=n, kind=q['kind'], stem=q['stem'], opts=q['opts'], ans=q['ans'],
+                why=q.get('why'), expl=q['expl'], t=q['t'], d=common.DOMAIN[q['t']],
+                src=q.get('source') or getattr(m, 'SOURCE', None), specific=bool(q.get('source')),
+                ver=getattr(m, 'VERIFIED', ''), case=m.CASE.strip() if q['case'] else '',
+                caseName=m.CASE_NAME if q['case'] else '', pos=pos, perm=perm)
+
+
+def git_version(td, o):
+    """The archive entry for lock row o, from the newest commit whose exam file holds exactly that version
+    (same rev, answer, stem and option hashes); None when git history has no such commit."""
+    for _, ed in git_trees(td):
+        if not os.path.isfile(os.path.join(ed, f'e{o["exam"]}.py')):
+            continue
+        try:
+            m, common = load_exam(ed, o['exam'])
+        except (Exception, SystemExit):
+            continue
+        q = next((q for q in m.QS if q['id'] == o['id']), None)
+        if q and lockrow(o['exam'], q) == {k: o.get(k) for k in ('id', 'exam', 'rev', 'ans', 'stem', 'opts')}:
+            return archive_entry(o['exam'], q, m, common, o['pos'], o['perm'])
+    return None
+
+
+def archive_versions(track_id, td, rows):
+    """The track's archive by id@rev, plus a copy from git of each published version this build replaces with a
+    rev bump. When git cannot provide one, the build stops before writing the lock."""
+    arch, old = read_archive(td), read_lock(td)
+    for r in rows:
+        o = old.get(r['id'])
+        if CHECK or not o or r['rev'] <= o['rev'] or 'perm' not in o or f"{o['id']}@{o['rev']}" in arch:
+            continue
+        e = git_version(td, o)
+        if e:
+            arch[f"{o['id']}@{o['rev']}"] = e
+        else:
+            LOCK_ERRORS.append(f'{track_id}: {o["id"]} rev {o["rev"]} -> {r["rev"]}: the replaced version is not in git '
+                               f'history, so it cannot be archived; run the build in a git checkout whose history holds '
+                               f'it (the last commit before the edit)')
+    return arch
+
+
+def check_archive(track_id, td, rows, arch):
+    """Every version a lock row records under "was" has its copy in archive.json, matching the recorded answer,
+    hashes and layout; the archive holds nothing else. Needs no git history, so CI runs it with --check.
+    Writes archive.json when it changed (with --check, a stale file fails instead)."""
+    need = {f"{r['id']}@{w['rev']}": (r, w) for r in rows for w in r.get('was', [])}
+    for k, (r, w) in sorted(need.items()):
+        e = arch.get(k)
+        if e is None:
+            LOCK_ERRORS.append(f'{track_id}: archive.json has no copy of {k}, the version replaced by rev {r["rev"]}; '
+                               f'run python3 build.py in a git checkout and commit archive.json')
+        elif (e['exam'] != r['exam'] or {k2: v for k2, v in lockrow(e['exam'], e).items() if k2 in w} != {k2: w[k2] for k2 in ('rev', 'ans', 'stem', 'opts')}
+              or (e['pos'], e['perm']) != (w['pos'], w['perm'])):
+            LOCK_ERRORS.append(f'{track_id}: archive.json copy of {k} differs from the version the lock records; '
+                               f'restore it from git history')
+    extra = sorted(set(arch) - set(need), key=nat)
+    if extra:
+        LOCK_ERRORS.append(f'{track_id}: archive.json holds {", ".join(extra)}, which the lock does not record as replaced')
+    path = os.path.join(td, 'archive.json')
+    ents = sorted(arch.values(), key=lambda e: (e['exam'], nat(e['id']), e['rev']))
+    text = '[\n' + ',\n'.join(json.dumps(e, ensure_ascii=False) for e in ents) + '\n]\n' if ents else ''
+    cur = open(path, encoding='utf-8').read() if os.path.isfile(path) else ''
+    if text != cur:
+        if CHECK:
+            LOCK_ERRORS.append(f'{track_id}: archive.json is out of date; run python3 build.py and commit it')
+        elif not LOCK_ERRORS:
+            if text:
+                open(path, 'w', encoding='utf-8').write(text)
+            else:
+                os.remove(path)
+
+
+def site_archive(arch, rows):
+    """site/data/<track>/archive.json: id@rev -> question and key as they were shown (display order), with the
+    case study, for every archived version and every retired question with a pinned layout."""
+    out = {}
+    for k, e in arch.items():
+        q = dict(e, case=bool(e['case']), source=e['src'] if e['specific'] else None)
+        p, key = qdata(e['pos'], q, e['perm'], {e['t']: e['d']}, e['src'], e['ver'])
+        out[k] = dict(q=p, k=key, case=e['case'], caseName=e['caseName'])
+    for r in rows:
+        if '_site' in r:
+            out[f"{r['id']}@{r['rev']}"] = r['_site']
+    return out
+
+
+def case_changes(track_id, td, cases):
+    """Warn when an exam's case study differs from the last commit. A case edit counts as wording; when its meaning
+    changes, the case questions it affects need a rev bump, and their archived copies keep the old case."""
+    top = git(td, 'rev-parse', '--show-toplevel')
+    if top is None or git(td, 'diff', '--quiet', 'HEAD', '--', 'exams') is not None:
+        return  # no git, or the exam files match the last commit
+    head = next(git_trees(td), None)
+    for n, case in sorted(cases.items()):
+        if head and os.path.isfile(os.path.join(head[1], f'e{n}.py')):
+            try:
+                m, _ = load_exam(head[1], n)
+            except (Exception, SystemExit):
+                continue
+            if m.CASE.strip() != case:
+                LOCK_WARNINGS.append(f'{track_id}: the case study of exam {n} changed; fine for wording, but if its '
+                                     f'meaning changed, bump rev on the case questions it affects')
+
+
+def build_track(track_id, td, domains):
+    """Build every exam of a track against its questions lock and archive. Returns ([(n, public exam, key)], common
+    module, retired ids, site archive)."""
+    ed, pins = os.path.join(td, 'exams'), read_lock(td)
+    exams, rows, common = [], [], None
+    for n in sorted(int(f[1:-3]) for f in os.listdir(ed) if re.match(r'e\d+\.py$', f)):
+        pub, key, common, lk = build_exam(ed, n, domains, pins)
+        exams.append((n, pub, key))
+        rows += lk
+    case_changes(track_id, td, {n: pub['case'] for n, pub, _ in exams})
+    arch = archive_versions(track_id, td, rows)
+    retired = check_lock(track_id, td, rows, arch) or []
+    return exams, common, retired, site_archive(arch, rows)
 
 
 SL_BEGIN = '# BEGIN short links: generated by build.py from content/catalog.json, do not edit'
@@ -441,17 +642,15 @@ def main():
         ed = os.path.join(td, 'exams')
         if os.path.isdir(ed):
             os.makedirs(os.path.join(OUT, t['id']), exist_ok=True)
-            lockrows, pins = [], read_lock(td)
-            for n in sorted(int(f[1:-3]) for f in os.listdir(ed) if re.match(r'e\d+\.py$', f)):
-                pub, key, common, lk = build_exam(ed, n, domains, pins)
-                lockrows += lk
+            exams, common, t['retired'], arch = build_track(t['id'], td, domains)
+            json.dump(arch, open(os.path.join(OUT, t['id'], 'archive.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+            for n, pub, key in exams:
                 json.dump(pub, open(os.path.join(OUT, t['id'], f'exam{n}.json'), 'w', encoding='utf-8'), ensure_ascii=False)
                 json.dump(key, open(os.path.join(OUT, t['id'], f'key{n}.json'), 'w', encoding='utf-8'), ensure_ascii=False)
                 t['exams'].append(dict(n=n, title=pub['title'], caseName=pub['caseName'], count=len(pub['qs']), reviewed=pub['reviewed']))
                 vers = [k['ver'] for k in key if k.get('ver')]
                 if vers:
                     t['verified'] = max([t.get('verified', '')] + vers)
-            t['retired'] = check_lock(t['id'], td, lockrows)
             t['topics'], t['topicDomain'] = common.TOPICS, common.DOMAIN
             t['status'] = 'ready' if t['exams'] else 'planned'
             missing = [k for k in t['topics'] if not set(t.get('topicTags', {}).get(k, [])) & all_tags]
