@@ -334,7 +334,14 @@ en:{lessons:'Lessons',docs:'Docs',reviews:'Reviews',lib:'Docs library',ilessons:
  passComf:'comfortably in pass range',passBorder:'borderline pass range',passBelow:'below pass range',
  fAll:'All',fWrong:'Wrong',fSW:'Sure but wrong',fFlag:'Flagged',searchQ:'Search questions, answers, explanations',
  calib:'Sure: {a} answers, {b}% right · Unsure: {c}, {d}% right',
- packBtn:'Study pack',drillBtn:'Reviews',code:'Answer code',retake:'Retake exam',retakeSure:'Click again to clear',
+ packBtn:'Study pack',drillBtn:'Reviews',code:'Answer code',retake:'Retake exam',retakeSure:'Click again to start over',
+ version:'Version',verCur:'Current',verOld:'Earlier',verUpd:'{n} updated',verRet:'{n} retired',verAdd:'{n} added',
+ attemptN:'Attempt of {d}',attemptsEx:'Attempts at this exam',backTrack:'Back to the exam list',
+ attOld:'An earlier attempt ({d}), shown as you took it.',attLatest:'Open your latest attempt',
+ noAnsNote:'This attempt predates full review: your answers were not saved, only which questions you got right.',
+ noQrNote:'This attempt predates per-question review: only its score and topics were saved.',
+ chgNote:'{n} questions changed since you took this exam.',takeCur:'Take the current version',
+ curVer:'Current version of this question',oldVer:'Updated after you took this exam',retQ:'Retired question',noCopy:'Updated since; the version you answered was not kept',
  question:'Question {n} of {m}',tSingle:'Single answer',tTwo:'Choose two',tThree:'Choose three',tYN:'Yes / No',tOrder:'Put in order',tDD:'Complete the code',caseTag:'Case study',flagTag:'Flagged',
  youSure:'You were sure',youUnsure:'You were unsure',selectTwo:'Select two answers.',selectThree:'Select three answers.',
  howSure:'How sure are you?',sure:'Sure',unsure:'Unsure',prev:'Previous',next:'Next',flagQ:'Flag for review',flaggedQ:'Flagged for review',
@@ -384,7 +391,14 @@ pt:{lessons:'Lições',docs:'Docs',reviews:'Revisões',lib:'Biblioteca de docs',
  passComf:'com folga na faixa de aprovação',passBorder:'no limite da aprovação',passBelow:'abaixo da aprovação',
  fAll:'Todas',fWrong:'Erradas',fSW:'Certeza mas errou',fFlag:'Marcadas',searchQ:'Buscar em questões, respostas, explicações',
  calib:'Com certeza: {a} respostas, {b}% certas · Sem certeza: {c}, {d}% certas',
- packBtn:'Pacote de estudo',drillBtn:'Revisões',code:'Código de respostas',retake:'Refazer simulado',retakeSure:'Clique de novo para apagar',
+ packBtn:'Pacote de estudo',drillBtn:'Revisões',code:'Código de respostas',retake:'Refazer simulado',retakeSure:'Clique de novo para recomeçar',
+ version:'Versão',verCur:'Atual',verOld:'Anterior',verUpd:'{n} atualizadas',verRet:'{n} retiradas',verAdd:'{n} novas',
+ attemptN:'Tentativa de {d}',attemptsEx:'Tentativas neste simulado',backTrack:'Voltar à lista de simulados',
+ attOld:'Uma tentativa anterior ({d}), como você a fez.',attLatest:'Abrir sua tentativa mais recente',
+ noAnsNote:'Esta tentativa é anterior à revisão completa: suas respostas não foram salvas, só quais questões você acertou.',
+ noQrNote:'Esta tentativa é anterior à revisão por questão: só a nota e os tópicos foram salvos.',
+ chgNote:'{n} questões mudaram desde que você fez este simulado.',takeCur:'Fazer a versão atual',
+ curVer:'Versão atual desta questão',oldVer:'Atualizada depois que você fez o simulado',retQ:'Questão retirada',noCopy:'Atualizada depois; a versão que você respondeu não foi guardada',
  question:'Questão {n} de {m}',tSingle:'Resposta única',tTwo:'Escolha duas',tThree:'Escolha três',tYN:'Sim / Não',tOrder:'Ordene',tDD:'Complete o código',caseTag:'Estudo de caso',flagTag:'Marcada',
  youSure:'Você tinha certeza',youUnsure:'Você não tinha certeza',selectTwo:'Selecione duas respostas.',selectThree:'Selecione três respostas.',
  howSure:'Qual sua certeza?',sure:'Certeza',unsure:'Sem certeza',prev:'Anterior',next:'Próxima',flagQ:'Marcar para revisar',flaggedQ:'Marcada para revisar',
@@ -479,9 +493,39 @@ async function record(tr,n,st){
     if(c){cal[c][0]++;if(s>=1)cal[c][1]++}
     qr.push([qk(q),q.rev||1,k,r1(s)]);
     if(s<1){wrong.push(qk(q));if(c==='s')sw[k]=(sw[k]||0)+1;srsAdd(tr.id,q.src?q.src[0]:n,qk(q),c==='s')}});
-  const qt=st.qt||{},h=hist(tr.id);h.push({n,qt,date:new Date().toISOString().slice(0,10),score:r1(score),count:ex.qs.length,secs:tlimit(tr)-Math.max(0,st.left),topics,wrong,sw,cal,qr,src:q2src(ex)});
+  // a, cf, fl: the attempt's answers, Sure/Unsure and flags, so it stays reviewable after a retake (schema 3)
+  const qt=st.qt||{},h=hist(tr.id);h.push({n,qt,date:new Date().toISOString().slice(0,10),score:r1(score),count:ex.qs.length,secs:tlimit(tr)-Math.max(0,st.left),topics,wrong,sw,cal,qr,src:q2src(ex),...attAns(st)});
   S.set(tr.id+'-hist',h);st.recorded=true;S.set(stK(tr.id,n),st);
 }
+const attAns=st=>({a:{...st.ans},cf:Object.fromEntries(Object.entries(st.conf||{}).filter(([,v])=>v)),fl:Object.fromEntries(Object.entries(st.flag||{}).filter(([,v])=>v))});
+// The latest history record of exam n and its 1-based place in history (the #<track>-attempt-<i> route).
+const lastRec=(id,n)=>{const h=hist(id);for(let i=h.length-1;i>=0;i--)if(String(h[i].n)===String(n))return[h[i],i+1];return[null,0]};
+// Attempts: a record lists its questions in qr ([id, rev, topic, score]), in the order they were shown. Each one is
+// shown as it was taken: the current question while its rev matches, else the copy in data/<track>/archive.json
+// (versions replaced by a rev bump, and retired questions). Scores come from qr, so review matches the record.
+const ARCH={};
+const archive=tr=>ARCH[tr.id]||(ARCH[tr.id]=J(`data/${tr.id}/archive.json`).catch(()=>({})));
+const curById=bank=>{const m={};for(const x of bank)m[qk(x.q)]=x;return m};
+// What changed since an attempt: questions updated (new rev), retired, and added to the exam (exams only).
+function verDiff(rec,cur){if(!rec||!rec.qr)return null;const seen=new Set(rec.qr.map(r=>r[0]));let upd=0,ret=0;
+  for(const[id,rv]of rec.qr){const c=cur[id];if(!c)ret++;else if((c.q.rev||1)!==rv)upd++}
+  const add=isSim(rec.n)?0:Object.values(cur).filter(x=>String(x.e)===String(rec.n)&&!seen.has(qk(x.q))).length;
+  return{upd,ret,add,n:upd+ret+add}}
+const verLabel=d=>!d?'—':d.n?t('verOld'):t('verCur');
+const verParts=d=>[d.upd&&t('verUpd',{n:d.upd}),d.ret&&t('verRet',{n:d.ret}),d.add&&t('verAdd',{n:d.add})].filter(Boolean).join(' · ');
+async function attemptExam(tr,rec){
+  const bank=await allBank(tr),cur=curById(bank);
+  const arch=rec.qr.some(([id,rv])=>!cur[id]||(cur[id].q.rev||1)!==rv)?await archive(tr):{};
+  const base=isSim(rec.n)?{title:t('simN',{n:String(rec.n).slice(1)})}:(bank.find(x=>String(x.e)===String(rec.n))||{}).ex||{title:exLabel(rec.n)};
+  const qs=[],key=[],fix=[];
+  for(const[id,rv,,s]of rec.qr){const c=cur[id],a=arch[`${id}@${rv}`];let q,k;
+    if(c&&(c.q.rev||1)===rv){q={...c.q,cs:c.ex.case,cn:c.ex.caseName};k=c.k}
+    else if(a){q={...a.q,cs:a.case,cn:a.caseName,old:c?'upd':'ret',now:c||null};k=a.k}
+    else if(c){q={...c.q,cs:c.ex.case,cn:c.ex.caseName,old:'gone'};k=c.k}
+    else continue;
+    const i=qs.length+1;qs.push({...q,n:i});key.push({...k,n:i});fix.push(s)}
+  const cq=qs.find(q=>q.case);
+  return{ex:{title:base.title,caseName:cq?cq.cn:base.caseName,case:cq?cq.cs:base.case||'',qs},key,fix,diff:verDiff(rec,cur)}}
 async function ensureRecorded(tr){for(const n of[...tr.exams.map(e=>e.n),...sims(tr.id).map(k=>'s'+k)]){const st=getSt(tr,n);if(st.done&&!st.recorded)await record(tr,n,st)}srsSeed(tr)}
 const latest=id=>{const m={};for(const h of hist(id))m[h.n]=h;return m};
 // Exam id -> source exam per question (sims mix exams), so per-question results can be matched to retired ids.
@@ -619,12 +663,13 @@ async function viewTrack(tr){
     app.innerHTML=`<section class="band"><div class="wrap">${head}${guideNote(tr)}${expNote(tr)}${policyNote()}<div class="cols"><div><div class="card"><h2 style="font-size:22px">${t('soonH')}</h2><p>${t('soonP')}</p>${nSec?`<a class="btn" href="#${tr.id}-docs">${t('examDocs')} · ${nSec}</a>`:''}</div>${lessonsBlock}</div><div>${overlapHtml(tr,DOCS)}</div></div></div></section>`;return;
   }
   await ensureRecorded(tr);
-  const m=mastery(tr.id),lat=latest(tr.id),h=hist(tr.id),due=srsDue(tr.id).length;
+  const m=mastery(tr.id),lat=latest(tr.id),h=hist(tr.id),due=srsDue(tr.id).length,cur=h.length?curById(await allBank(tr)):{};
   const dom={};for(const[k,[s,c]]of Object.entries(m)){const d=tr.topicDomain[k];dom[d]=dom[d]||[0,0];dom[d][0]+=s;dom[d][1]+=c}
   const exams=tr.exams.map(e=>{const st=getSt(tr,e.n),r=lat[e.n],a=Object.keys(st.ans).length;
     const status=st.done&&r?t('statusDone',{p:Math.round(r.score/r.count*100),s:r.score,c:r.count}):a?t('statusProg',{a,c:e.count}):(e.caseName?t('statusNew',{c:e.count,k:esc(e.caseName)}):t('statusNew',{c:e.count,k:''}).replace(/ · [^·]*: ?$/,''));
-    const acts=st.done?`<a class="btn pri" href="#${tr.id}-review-${e.n}">${t('review')}</a><a class="btn" href="#${tr.id}-pack-${e.n}">${t('pack')}</a>`:`<a class="btn ${a?'pri':''}" href="#${tr.id}-exam-${e.n}">${a?t('cont'):t('start')}</a>`;
-    return `<div class="card ex ${st.done?'done':''}"><span class="num">${e.n}</span><div><b>${esc(e.title)}</b><div class="small">${status}</div>${revBadge(tr,e)}</div><div class="acts">${acts}</div></div>`}).join('');
+    const d=st.done?verDiff(lastRec(tr.id,e.n)[0],cur):null;
+    const acts=st.done?`<a class="btn pri" href="#${tr.id}-review-${e.n}">${t('review')}</a><a class="btn" href="#${tr.id}-pack-${e.n}">${t('pack')}</a>${d&&d.n?`<button class="btn" data-act="retake" data-tr="${tr.id}" data-n="${e.n}">${t('takeCur')}</button>`:''}`:`<a class="btn ${a?'pri':''}" href="#${tr.id}-exam-${e.n}">${a?t('cont'):t('start')}</a>`;
+    return `<div class="card ex ${st.done?'done':''}"><span class="num">${e.n}</span><div><b>${esc(e.title)}</b><div class="small">${status}</div>${d&&d.n?`<div class="small" style="color:var(--flag)">${t('chgNote',{n:d.n})}</div>`:''}${revBadge(tr,e)}</div><div class="acts">${acts}</div></div>`}).join('');
   const topicRows=Object.entries(m).map(([k,[s,c]])=>[tr.topics[k]||k,s,c]).sort((a,b)=>a[1]/a[2]-b[1]/b[2]);
   app.innerHTML=`<section class="band"><div class="wrap">${head}${guideNote(tr)}${expNote(tr)}${policyNote()}
   ${tr.tips?`<details class="tips card"><summary>${t('cues')}</summary><div class="doc" style="border:0;padding:0;background:none">${tr.tips}</div></details>`:''}
@@ -640,29 +685,55 @@ async function viewTrack(tr){
       return `<div class="card ex ${st.done?'done':''}"><span class="num">S${k}</span><div><b>${t('simN',{n:k})}</b><div class="small">${st.done&&r?t('statusDone',{p:Math.round(r.score/r.count*100),s:r.score,c:r.count}):t('statusProg',{a,c:tr.simSize||50})}</div></div><div class="acts">${st.done?`<a class="btn pri" href="#${tr.id}-review-${n}">${t('review')}</a>`:`<a class="btn pri" href="#${tr.id}-exam-${n}">${t('cont')}</a>`}</div></div>`}).join('')}
      <button class="btn pri" data-act="newsim" style="justify-self:start">${t('newSim')}</button></div>${lessonsBlock}</div>
    <div class="sec"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px"><h2 style="margin:0">${t('progress')}</h2>${Object.keys(m).length?`<button class="btn" data-act="shareprog" style="min-height:36px;padding:6px 12px;font-size:14px">${t('shareProg')}</button>`:''}</div>${Object.keys(m).length?`${readinessHtml(tr,m,lat)}<p class="small" style="margin-top:-6px">${t('latestNote')}</p><h3 style="font-size:16px;margin:12px 0 8px">${t('byDomain')}</h3>${bars(Object.entries(dom).sort().map(([d,[s,c]])=>[tr.domains[d],s,c]))}<h3 style="font-size:16px;margin:18px 0 8px">${t('byTopic')}</h3>${bars(topicRows)}`:`<p class="mute">${t('noProgress')}</p>`}
-    ${h.length?`<h3 style="font-size:16px;margin:18px 0 8px">${t('attempts')}</h3><table class="t"><thead><tr><th>${t('exam')}</th><th>${t('date')}</th><th class="r">${t('score')}</th><th class="r">${t('time')}</th></tr></thead><tbody>${h.slice().reverse().map(r=>`<tr><td>${esc(exLabel(r.n))}</td><td>${esc(r.date)}</td><td class="r">${Math.round(r.score/r.count*100)}%</td><td class="r">${Math.round(r.secs/60)}m</td></tr>`).join('')}</tbody></table>`:''}</div>${overlapHtml(tr,DOCS)}</div>
+    ${h.length?`<h3 style="font-size:16px;margin:18px 0 8px">${t('attempts')}</h3><table class="t"><thead><tr><th>${t('exam')}</th><th>${t('date')}</th><th class="r">${t('score')}</th><th class="r">${t('time')}</th><th>${t('version')}</th></tr></thead><tbody>${h.map((r,i)=>[r,i+1]).reverse().map(([r,i])=>`<tr><td><a href="#${tr.id}-attempt-${i}">${esc(exLabel(r.n))}</a></td><td>${esc(r.date)}</td><td class="r">${Math.round(r.score/r.count*100)}%</td><td class="r">${Math.round(r.secs/60)}m</td><td>${verLabel(verDiff(r,cur))}</td></tr>`).join('')}</tbody></table>`:''}</div>${overlapHtml(tr,DOCS)}</div>
   </div></div></section>`;
 }
 
 /* ---------- exam: take + review ---------- */
 async function viewExam(tr,n,mode){
   setBrand(tr.theme);
-  const ex=await loadPublic(tr,n);const st=getSt(tr,n);
+  const st=getSt(tr,n);
   if(mode==='review'&&!st.done){location.hash=`${tr.id}-exam-${n}`;return}
   if(mode==='take'&&st.done){location.hash=`${tr.id}-review-${n}`;return}
-  const key=mode==='review'?(await loadExam(tr,n)).key:null;
-  const DOCS=mode==='review'?await docs().catch(()=>[]):[];
-  if(mode==='review'&&!st.recorded)await record(tr,n,st);
+  let ex=await loadPublic(tr,n),key=null,more={};
+  if(mode==='review'){if(!st.recorded)await record(tr,n,st);key=(await loadExam(tr,n)).key;
+    // the latest attempt, shown as it was taken (a record from before per-question results keeps the current exam)
+    const[rec,ai]=lastRec(tr.id,n);if(rec&&rec.qr){const A=await attemptExam(tr,rec);ex=A.ex;key=A.key;more={rec,ai,fix:A.fix,diff:A.diff}}}
   if(mode==='take'){let ch=0;st.chg=st.chg||{};for(const q of ex.qs)if(chg(st,q)){const k=qk(q);delete st.ans[k];delete st.conf[k];delete st.rv[k];st.chg[k]=1;ch++}if(ch)S.set(stK(tr.id,n),st)}
-  X={tr,n,ex,key,DOCS,st,mode,cur:mode==='take'?Math.min(st.cur||0,ex.qs.length-1):0,filter:'all',search:'',tab:0};
-  crumb([[tr.id,tr.code],['',`${exLabel(n)}${mode==='review'?' · '+t('review'):''}`]]);
-  const rb=revBadge(tr,(tr.exams||[]).find(e=>String(e.n)===String(n)));
-  app.innerHTML=`<section class="band">${isExp(tr)||LANG==='pt'||rb?`<div class="wrap" style="padding-bottom:0">${expNote(tr)}${LANG==='pt'?`<p class="small" style="margin:0 0 8px">${t('contentEn')}</p>`:''}${rb?`<div style="margin:0 0 8px">${rb}</div>`:''}</div>`:''}<div class="wrap room"><section class="sheet" id="sheet" aria-live="polite"></section><aside class="side" id="side"></aside></div></section>`;
-  side();renderQ();if(mode==='take'){startClock();if(st.paused)setPaused(true)}
+  await openRoom(tr,n,mode,ex,key,st,more);
+  if(mode==='take'){startClock();if(st.paused)setPaused(true)}
   if(mode==='review'&&!st.seenSummary){st.seenSummary=true;S.set(stK(tr.id,n),st);resultsDlg()}
 }
+// One earlier attempt (#<track>-attempt-<i>, i = place in history), read-only, from its history record.
+async function viewAttempt(tr,i){
+  setBrand(tr.theme);const rec=hist(tr.id)[i-1];
+  if(!rec){location.hash=tr.id;return}
+  const n=rec.n,[,li]=lastRec(tr.id,n);
+  if(li===i&&getSt(tr,n).done){location.hash=`${tr.id}-review-${n}`;return}
+  if(!rec.qr){crumb([[tr.id,tr.code],['',`${exLabel(n)} · ${t('attemptN',{d:rec.date})}`]]);
+    app.innerHTML=`<section class="band"><div class="wrap"><div class="card" style="max-width:640px"><h2 style="font-size:22px">${esc(exLabel(n))} · ${esc(rec.date)}</h2><div class="big">${Math.round(rec.score/rec.count*100)}%</div><p class="small">${r1(rec.score)} / ${rec.count}</p><p class="small">${t('noQrNote')}</p>${bars(Object.entries(rec.topics||{}).map(([k,[s,c]])=>[tr.topics[k]||k,s,c]))}<p><a class="btn" href="#${tr.id}">${t('backTrack')}</a></p></div></div></section>`;return}
+  const A=await attemptExam(tr,rec),st={ans:rec.a||{},conf:rec.cf||{},flag:rec.fl||{},qt:rec.qt||{},done:true,recorded:true,seenSummary:true};
+  await openRoom(tr,n,'review',A.ex,A.key,st,{rec,ai:i,att:true,fix:A.fix,diff:A.diff});
+}
+async function openRoom(tr,n,mode,ex,key,st,more){
+  const DOCS=mode==='review'?await docs().catch(()=>[]):[];
+  X={tr,n,ex,key,DOCS,st,mode,cur:mode==='take'?Math.min(st.cur||0,ex.qs.length-1):0,filter:'all',search:'',tab:0,...more};
+  crumb([[tr.id,tr.code],['',`${exLabel(n)}${mode==='review'?' · '+(X.att?t('attemptN',{d:X.rec.date}):t('review')):''}`]]);
+  const rb=revBadge(tr,(tr.exams||[]).find(e=>String(e.n)===String(n)));
+  // notes above an attempt: an earlier attempt, one taken before answers were saved, questions changed since
+  const notes=mode!=='review'?'':[X.att?`<div class="pnote stack" role="note"><span>${t('attOld',{d:esc(X.rec.date)})} <a href="#${tr.id}-review-${n}">${t('attLatest')}</a></span></div>`:'',
+    X.rec&&!X.rec.a?`<div class="pnote stack" role="note"><span>${t('noAnsNote')}</span></div>`:'',
+    X.diff&&X.diff.n?`<div class="pnote stack" role="note"><span><b>${t('chgNote',{n:X.diff.upd+X.diff.ret+X.diff.add})}</b> ${esc(verParts(X.diff))}</span>${X.att?'':`<span><button class="btn pri" data-act="retake" data-tr="${tr.id}" data-n="${n}">${t('takeCur')}</button></span>`}</div>`:''].join('');
+  if(mode==='review'){const cur=curById(await allBank(tr));X.atts=hist(tr.id).map((r,i)=>({r,i:i+1,d:verDiff(r,cur)})).filter(x=>String(x.r.n)===String(n))}
+  app.innerHTML=`<section class="band">${isExp(tr)||LANG==='pt'||rb||notes?`<div class="wrap" style="padding-bottom:0">${expNote(tr)}${LANG==='pt'?`<p class="small" style="margin:0 0 8px">${t('contentEn')}</p>`:''}${rb?`<div style="margin:0 0 8px">${rb}</div>`:''}${notes}</div>`:''}<div class="wrap room"><section class="sheet" id="sheet" aria-live="polite"></section><aside class="side" id="side"></aside></div></section>`;
+  side();renderQ();
+}
+// Score of question i in review: from the attempt's record when there is one, else scored now.
+const scAt=i=>X.fix?X.fix[i]:qScore(X.ex.qs[i],X.key[i].ans,X.st.ans[qk(X.ex.qs[i])]);
+// Without a record, a question whose rev changed since it was answered is left out of the score (as before).
+const skipAt=i=>!X.fix&&chg(X.st,X.ex.qs[i]);
 // rv: the question revision each answer was given on, so a later answer-key change can be detected.
-const save=()=>{X.st.cur=X.cur;const rv=X.st.rv=X.st.rv||{};for(const q of X.ex.qs){const k=qk(q);if(X.st.ans[k])rv[k]=rv[k]||q.rev||1;else delete rv[k]}S.set(stK(X.tr.id,X.n),X.st)};
+const save=()=>{if(X.att)return;X.st.cur=X.cur;const rv=X.st.rv=X.st.rv||{};for(const q of X.ex.qs){const k=qk(q);if(X.st.ans[k])rv[k]=rv[k]||q.rev||1;else delete rv[k]}S.set(stK(X.tr.id,X.n),X.st)};
 const chg=(st,q)=>{const r=(st.rv||{})[qk(q)];return !!r&&r!==(q.rev||1)};
 function startClock(){clearInterval(tick);showClock();tick=setInterval(()=>{if(!X||X.mode!=='take'||document.hidden||X.st.paused)return;const qn=X.ex.qs[X.cur].n;X.st.qt=X.st.qt||{};X.st.qt[qn]=(X.st.qt[qn]||0)+1;if(X.st.left>0){X.st.left--;if(X.st.left%10===0)save()}showClock()},1000)}
 const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -677,7 +748,7 @@ function showClock(){const c=$('#clock');if(!c)return;const s=Math.max(0,X.st.le
   pc.innerHTML=`<div class="pbar"><i style="width:${Math.min(100,done/N*100)}%"></i><b style="left:${Math.min(100,el/tot*100)}%"></b></div><div class="small" style="margin-top:4px"><span style="color:var(--${cls});font-weight:600">${lab}</span> · ${t('pTarget',{e:exp,c:X.cur+1})}</div>`}
 function qs(i){const q=X.ex.qs[i];return{q,k:X.key&&X.key[i],a:X.st.ans[qk(q)]||''}}
 function inList(i){
-  if(X.mode!=='review')return true;const{q,k,a}=qs(i),s=qScore(q,k.ans,a);
+  if(X.mode!=='review')return true;const{q,k}=qs(i),s=scAt(i);
   const cf=X.st.conf[qk(q)];
   if((X.filter==='wrong'||X.filter==='sw'||X.filter==='uw')&&s>=1)return false;if(X.filter==='sw'&&cf!=='s')return false;if(X.filter==='flag'&&!X.st.flag[qk(q)])return false;
   if(X.filter==='uw'&&cf!=='u')return false;if(X.filter==='ur'&&(cf!=='u'||s<1))return false;
@@ -692,30 +763,36 @@ function side(){
     <div class="card"><button class="btn pri" data-act="finish" style="width:100%;justify-content:center">${t('finish')}</button><div class="sidebtns"><button class="btn" data-act="pause"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="vertical-align:-1px"><rect x="2" y="1" width="3" height="10" rx="1" fill="currentColor"/><rect x="7" y="1" width="3" height="10" rx="1" fill="currentColor"/></svg> ${t('pause')}</button><button class="btn" data-act="exit">${t('saveExit')}</button></div><p class="small" style="margin:10px 0 0">${t('savesLocal')}</p></div>`;
   }else{
     let tot=0,wr=0,fl=0,sw=0,ur=0,uw=0;const cal={s:[0,0],u:[0,0]};
-    let nc=0;X.ex.qs.forEach((q,i)=>{if(chg(X.st,q)){nc++;return}const s=qScore(q,X.key[i].ans,X.st.ans[qk(q)]),c=X.st.conf[qk(q)];tot+=s;if(s<1)wr++;if(X.st.flag[qk(q)])fl++;if(c){cal[c][0]++;if(s>=1)cal[c][1]++}if(s<1&&c==='s')sw++;if(c==='u'){if(s>=1)ur++;else uw++}});
-    const NN=X.ex.qs.length-nc,pct=Math.round(tot/Math.max(1,NN)*100),pc=x=>x[0]?Math.round(x[1]/x[0]*100):0;
+    let nc=0;X.ex.qs.forEach((q,i)=>{if(skipAt(i)){nc++;return}const s=scAt(i),c=X.st.conf[qk(q)];tot+=s;if(s<1)wr++;if(X.st.flag[qk(q)])fl++;if(c){cal[c][0]++;if(s>=1)cal[c][1]++}if(s<1&&c==='s')sw++;if(c==='u'){if(s>=1)ur++;else uw++}});
+    if(X.rec&&X.fix)tot=X.rec.score;
+    const NN=X.rec&&X.fix?X.rec.count:X.ex.qs.length-nc,pct=Math.round(tot/Math.max(1,NN)*100),pc=x=>x[0]?Math.round(x[1]/x[0]*100):0;
     el.innerHTML=`<div class="card"><div class="small">${t('score')}</div><div class="big">${pct}%</div><div class="small" style="margin-top:4px">${r1(tot)} / ${NN}${nc?` (${t('chgN',{n:nc})})`:''} · ${pct>=80?t('passComf'):pct>=70?t('passBorder'):t('passBelow')}</div>${cal.s[0]+cal.u[0]?`<div class="small" style="margin-top:6px">${t('calib',{a:cal.s[0],b:pc(cal.s),c:cal.u[0],d:pc(cal.u)})}</div>`:''}
      <div class="chips" role="group">${[['all','fAll',X.ex.qs.length],['wrong','fWrong',wr],['sw','fSW',sw],['uw','fUW',uw],['ur','fUR',ur],['flag','fFlag',fl]].map(([f,l,c])=>`<button class="chip" data-filter="${f}" aria-pressed="${X.filter===f}">${t(l)} ${c}</button>`).join('')}</div>
      <input class="search" id="q" type="search" placeholder="${t('searchQ')}" value="${esc(X.search)}" aria-label="${t('searchQ')}">
      <div class="small" id="prog" style="margin-top:8px"></div><div class="grid" id="grid"></div>
      <div class="legend small"><span><i class="dot" style="background:var(--ok)"></i>${t('right')}</span><span><i class="dot" style="background:var(--flag)"></i>${t('partly')}</span><span><i class="dot" style="background:var(--bad)"></i>${t('wrong')}</span></div>
      ${timeSummary()}
-     <div class="racts"><a class="btn" href="#${X.tr.id}-pack-${X.n}">${t('packBtn')}</a><button class="btn" data-act="share">${t('share')}</button><button class="btn" data-act="results">${t('resultsBtn')}</button><button class="btn" data-act="retake">${t('retake')}</button><a class="btn pri wide" href="#${X.tr.id}-drill">▶ ${t('drillWide')}</a><button class="btn wide" data-act="code" style="font-size:13px;padding:6px 10px">${t('code')}</button></div>${saveNote(true)}${starBox()}</div>`;
+     <div class="racts"><a class="btn" href="#${X.tr.id}-pack-${X.n}">${t('packBtn')}</a><button class="btn" data-act="share">${t('share')}</button><button class="btn" data-act="results">${t('resultsBtn')}</button>${X.att?'':`<button class="btn" data-act="retake" data-tr="${X.tr.id}" data-n="${X.n}">${t('retake')}</button>`}<a class="btn pri wide" href="#${X.tr.id}-drill">▶ ${t('drillWide')}</a><button class="btn wide" data-act="code" style="font-size:13px;padding:6px 10px">${t('code')}</button></div>${attemptList()}${saveNote(true)}${starBox()}</div>`;
     $('#q').addEventListener('input',e=>{X.search=e.target.value;const l=list();if(l.length&&!l.includes(X.cur)){X.cur=l[0];renderQ()}else grid()});
   }
 }
+// Every attempt at this exam: date, score and whether it used the current version; each opens its own review.
+function attemptList(){const l=X.atts||[];if(!l.length)return '';
+  return `<h3 style="font-size:15px;margin:14px 0 6px">${t('attemptsEx')}</h3><table class="t"><thead><tr><th>${t('date')}</th><th class="r">${t('score')}</th><th>${t('version')}</th></tr></thead><tbody>${l.slice().reverse().map(({r,i,d})=>`<tr><td>${i===X.ai?`<b>${esc(r.date)}</b>`:`<a href="#${X.tr.id}-attempt-${i}">${esc(r.date)}</a>`}</td><td class="r">${Math.round(r.score/r.count*100)}%</td><td>${verLabel(d)}</td></tr>`).join('')}</tbody></table>`}
 function timeSummary(){const qt=X.st.qt||{},v=Object.entries(qt);if(!v.length)return '';const tot=v.reduce((a,[,x])=>a+x,0),slow=v.sort((a,b)=>b[1]-a[1]).slice(0,3);
   return `<div class="small" style="margin-top:8px">${t('avgTime',{a:mmss(tot/X.ex.qs.length),n:v.filter(([,x])=>x>180).length})} · ${t('slowest')}: ${slow.map(([q,x])=>{const i=X.ex.qs.findIndex(z=>qk(z)==q);return i<0?'':`<button class="lnk" data-g="${i}">Q${X.ex.qs[i].n}</button> ${mmss(x)}`}).join(', ')}</div>`}
 function grid(){
   const l=list(),g=$('#grid');if(!g)return;
   g.innerHTML=X.ex.qs.map((q,i)=>{const a=X.st.ans[qk(q)];let c='';
-    if(X.mode==='take'){c=answered(q,a)?'done':'';if(c&&confOn()&&!X.st.conf[qk(q)])c+=' noconf'}else{const s=qScore(q,X.key[i].ans,a);c=s>=1?'ok':s>0?'part':'bad';if(!l.includes(i))c+=' off'}
+    if(X.mode==='take'){c=answered(q,a)?'done':'';if(c&&confOn()&&!X.st.conf[qk(q)])c+=' noconf'}else{const s=scAt(i);c=s>=1?'ok':s>0?'part':'bad';if(!l.includes(i))c+=' off'}
     return `<button class="cell ${c} ${i===X.cur?'cur':''} ${X.st.flag[qk(q)]?'flag':''}" data-g="${i}" aria-label="${t('question',{n:q.n,m:X.ex.qs.length})}">${q.n}</button>`}).join('');
   $('#prog').textContent=X.mode==='take'?t('nAnswered',{a:X.ex.qs.filter(q=>answered(q,X.st.ans[qk(q)])).length,b:X.ex.qs.length}):t('nMatch',{n:l.length});
 }
 function caseTabs(src){const parts=[];let cur=null;for(const ln of src.split('\n')){const m=ln.match(/^\*\*(.+?)\.?\*\*\s*(.*)$/);if(m){cur={title:m[1],body:m[2]?m[2]+'\n':''};parts.push(cur)}else if(cur)cur.body+=ln+'\n'}return parts.length?parts:[{title:'Case',body:src}]}
+// In a review, each question carries the case study it was answered with (cs, cn), which may be an archived one.
+const caseOf=q=>q&&q.cs!=null?q.cs:X.ex.case;
 function caseBox(ex,q,open){
-  if(!q.case)return '';const tabs=caseTabs(ex.case),i=Math.min(X.tab||0,tabs.length-1);
+  if(!q.case)return '';if(q.cs!=null)ex={...ex,case:q.cs,caseName:q.cn||ex.caseName};const tabs=caseTabs(ex.case),i=Math.min(X.tab||0,tabs.length-1);
   return `<details class="case" ${open?'open':''}><summary>${t('caseH',{k:esc(ex.caseName),n:ex.qs.filter(x=>x.case).length})}</summary><div class="ctabs" role="tablist">${tabs.map((tb,j)=>`<button role="tab" data-tab="${j}" aria-selected="${j===i}">${esc(tb.title)}</button>`).join('')}</div><div class="body">${md(tabs[i].body)}</div></details>`;
 }
 function studyLinks(topic){return secsForTags(X.DOCS,topicTags(X.tr,topic),X.tr).slice(0,6).map(({d,s})=>`<a href="${secLink(d,s)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('')}
@@ -741,7 +818,10 @@ function qBody(q,a,k,reveal){
     if(!reveal)return `<button class="opt" role="${multi?'checkbox':'radio'}" data-o="${c}" aria-checked="${pk}"><span class="l">${c}</span><span>${md(o)}</span></button>`;
     const good=k.ans.includes(c);return `<div class="opt rev ${good?'ok':pk?'bad':''}"><span class="l">${good?'✓':pk?'✗':c}</span><div>${md(o)}${k.why&&k.why[i]?`<div class="ow">${inline(k.why[i])}</div>`:''}${good||pk?`<div class="pills">${good?`<span class="pill ok">${t('correctAns')}</span>`:''}${pk?`<span class="pill ${good?'ok':'bad'}">${t('yourAns')}</span>`:''}</div>`:''}</div></div>`}).join('')+'</div>';
 }
-function whyBox(k,q,a){const s=qScore(q,k.ans,a),nl=studyLinks(k.t),ls=lessonsFor(topicTags(X.tr,k.t)),repo=(CAT.site||{}).repo;
+// The current version of a question the attempt answered in an earlier version: stem, key and explanation.
+function nowBox(q){const c=q.now;if(!c)return '';const a=['yn','order','dd'].includes(c.q.kind)?c.k.ans:'';
+  return `<details class="case"><summary>${t('curVer')}</summary><div class="body"><div class="stem">${c.q.kind==='dd'?ddStem(c.q,a,c.k,true):md(c.q.stem)}</div>${qBody(c.q,a,c.k,true)}<div>${md(c.k.expl)}</div></div></details>`}
+function whyBox(k,q,a,s){if(s==null)s=qScore(q,k.ans,a);const nl=studyLinks(k.t),ls=lessonsFor(topicTags(X.tr,k.t)),repo=(CAT.site||{}).repo;
   const cor=q.kind==='yn'?k.ans:q.kind==='order'||q.kind==='dd'?k.ans:k.ans.split('').map(c=>`${c}) ${q.opts[L.indexOf(c)]}`).join('; ');
   const body=`Question: ${q.stem.replace(/\s+/g,' ').slice(0,400)}\nAnswer key: ${cor}\nMy answer: ${a||'(none)'}\nPage: ${location.href}\n\nWhat's wrong: `;
   const rep=repo?`${repo.replace(/\/$/,'')}/issues/new?template=question-error.yml&title=${encodeURIComponent(`[${X.tr.code} exam ${X.n} Q${q.n}] `)}&ref=${encodeURIComponent(`${X.tr.id} exam ${X.n} question ${q.n} (id ${qk(q)}, rev ${q.rev||1})`)}&problem=${encodeURIComponent(body)}&evidence=${encodeURIComponent(k.src||'')}`:'';
@@ -751,9 +831,9 @@ const typeLabel=q=>({yn:'tYN',order:'tOrder',dd:'tDD',m2:'tTwo',m3:'tThree'})[q.
 function renderQ(){
   const{q,k,a}=qs(X.cur),rev=X.mode==='review',l=list(),pos=l.indexOf(X.cur),c=X.st.conf[qk(q)];
   const prevDis=rev?pos<=0:X.cur===0,nextLbl=!rev&&X.cur===X.ex.qs.length-1?t('finish'):t('next'),nextDis=rev&&(pos<0||pos>=l.length-1);
-  $('#sheet').innerHTML=(rev&&!l.length)?`<p class="mute">${t('noMatch')}</p>`:`${caseBox(X.ex,q,X.st.caseOpen!==false)}<div class="meta"><span class="qn">${t('question',{n:q.n,m:X.ex.qs.length})}</span><span class="tag">${t(typeLabel(q))}</span>${q.case?`<span class="tag">${t('caseTag')}</span>`:''}${rev&&X.st.flag[qk(q)]?`<span class="tag" style="color:var(--flag);border-color:var(--flag)">${t('flagTag')}</span>`:''}${rev&&c?`<span class="tag">${c==='s'?t('youSure'):t('youUnsure')}</span>`:''}${(rev&&chg(X.st,q))||(!rev&&X.st.chg&&X.st.chg[qk(q)]&&!X.st.ans[qk(q)])?`<span class="tag" style="color:var(--flag);border-color:var(--flag)">${rev?t('chgRev'):t('chgTake')}</span>`:''}${rev&&X.st.qt&&X.st.qt[qk(q)]?`<span class="tag">⏱ ${t('qTime',{t:mmss(X.st.qt[qk(q)])})}</span>`:''}</div>
+  $('#sheet').innerHTML=(rev&&!l.length)?`<p class="mute">${t('noMatch')}</p>`:`${caseBox(X.ex,q,X.st.caseOpen!==false)}<div class="meta"><span class="qn">${t('question',{n:q.n,m:X.ex.qs.length})}</span><span class="tag">${t(typeLabel(q))}</span>${q.case?`<span class="tag">${t('caseTag')}</span>`:''}${rev&&X.st.flag[qk(q)]?`<span class="tag" style="color:var(--flag);border-color:var(--flag)">${t('flagTag')}</span>`:''}${rev&&c?`<span class="tag">${c==='s'?t('youSure'):t('youUnsure')}</span>`:''}${rev&&q.old?`<span class="tag" style="color:var(--flag);border-color:var(--flag)">${t({upd:'oldVer',ret:'retQ',gone:'noCopy'}[q.old])}</span>`:''}${(rev&&!X.fix&&chg(X.st,q))||(!rev&&X.st.chg&&X.st.chg[qk(q)]&&!X.st.ans[qk(q)])?`<span class="tag" style="color:var(--flag);border-color:var(--flag)">${rev?t('chgRev'):t('chgTake')}</span>`:''}${rev&&X.st.qt&&X.st.qt[qk(q)]?`<span class="tag">⏱ ${t('qTime',{t:mmss(X.st.qt[qk(q)])})}</span>`:''}</div>
    <div class="stem">${q.kind==='dd'?ddStem(q,a,k,rev):md(q.stem)}</div>${qBody(q,a,k,rev)}
-   ${rev?whyBox(k,q,a):!confOn()?'':`<div class="conf"><span>${t('howSure')}</span><button data-conf="s" aria-pressed="${c==='s'}">${t('sure')}</button><button data-conf="u" aria-pressed="${c==='u'}">${t('unsure')}</button></div>`}
+   ${rev?whyBox(k,q,a,scAt(X.cur))+nowBox(q):!confOn()?'':`<div class="conf"><span>${t('howSure')}</span><button data-conf="s" aria-pressed="${c==='s'}">${t('sure')}</button><button data-conf="u" aria-pressed="${c==='u'}">${t('unsure')}</button></div>`}
    <div class="nav"><button class="btn" data-act="prev" ${prevDis?'disabled':''}>${t('prev')}</button>${rev?'':`<button class="btn flag" data-act="flag" aria-pressed="${!!X.st.flag[qk(q)]}">${X.st.flag[qk(q)]?t('flaggedQ'):t('flagQ')}</button>`}<button class="btn pri" data-act="next" ${nextDis?'disabled':''}>${nextLbl}</button></div>`;
   bindQ();grid();if(X.mode==='take'&&X.st.paused)setPaused(true);
 }
@@ -772,13 +852,14 @@ function code(){const parts=X.ex.qs.map(q=>{let a=X.st.ans[qk(q)]||'';if(q.kind=
 function dialog(html){$('#dlgIn').innerHTML=html;$('#dlg').classList.add('on');const f=$('#dlgIn button');if(f)f.focus()}
 function resultsDlg(){
   const qsx=X.ex.qs,N=qsx.length;let tot=0,ans=0,sw=0,uw=0;const dom={},cal={s:[0,0],u:[0,0]};
-  const live=qsx.map((q,i)=>[q,i]).filter(([q])=>!chg(X.st,q));
-  qsx.forEach((q,i)=>{if(chg(X.st,q))return;const k=X.key[i],s=qScore(q,k.ans,X.st.ans[qk(q)]),c=X.st.conf[qk(q)],d=(X.tr.topicDomain||{})[k.t]||k.d||1;tot+=s;if(answered(q,X.st.ans[qk(q)]))ans++;
+  const live=qsx.map((q,i)=>[q,i]).filter(([,i])=>!skipAt(i));
+  qsx.forEach((q,i)=>{if(skipAt(i))return;const k=X.key[i],s=scAt(i),c=X.st.conf[qk(q)],d=(X.tr.topicDomain||{})[k.t]||k.d||1;tot+=s;if(answered(q,X.st.ans[qk(q)]))ans++;
     dom[d]=dom[d]||[0,0];dom[d][0]+=s;dom[d][1]++;if(c){cal[c][0]++;if(s>=1)cal[c][1]++}if(s<1&&c==='s')sw++;if(s<1&&c==='u')uw++});
-  const NL=live.length||1,pct=Math.round(tot/NL*100),qt=Object.values(X.st.qt||{}),secs=qt.reduce((a,x)=>a+x,0),pc=x=>x[0]?Math.round(x[1]/x[0]*100)+'%':'—';
+  if(X.rec&&X.fix)tot=X.rec.score;
+  const NL=(X.rec&&X.fix?X.rec.count:live.length)||1,pct=Math.round(tot/NL*100),qt=Object.values(X.st.qt||{}),secs=qt.reduce((a,x)=>a+x,0),pc=x=>x[0]?Math.round(x[1]/x[0]*100)+'%':'—';
   dialog(`<h2 id="dlgT" style="font-size:26px">${t('resultsH')}</h2><p class="small">${esc(X.tr.code)} · ${esc(exLabel(X.n))}</p>
    <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><div class="big" style="font-size:56px">${pct}%</div><b style="color:var(--${pct>=80?'ok':pct>=70?'flag':'bad'})">${pct>=80?t('passComf'):pct>=70?t('passBorder'):t('passBelow')}</b></div>
-   <div class="rstat"><div><b>${r1(tot)}/${live.length}</b><span class="small">${t('rsCorrect')}</span></div><div><b>${live.length-ans}</b><span class="small">${t('rsBlank')}</span></div><div><b>${secs?mmss(secs):'—'}</b><span class="small">${t('rsTime')}</span></div>
+   <div class="rstat"><div><b>${r1(tot)}/${X.rec&&X.fix?X.rec.count:live.length}</b><span class="small">${t('rsCorrect')}</span></div><div><b>${live.length-ans}</b><span class="small">${t('rsBlank')}</span></div><div><b>${secs?mmss(secs):'—'}</b><span class="small">${t('rsTime')}</span></div>
    <div><b>${pc(cal.s)}</b><span class="small">${t('rsSureAcc')}</span></div><div><b>${sw}</b><span class="small">${t('fSW')}</span></div><div><b>${uw}</b><span class="small">${t('fUW')}</span></div></div>
    <h3 style="font-size:16px;margin:10px 0 6px">${t('rsDomains')}</h3>${bars(Object.keys(dom).sort().map(d=>[(X.tr.domains||{})[d]||('Domain '+d),r1(dom[d][0]),dom[d][1]]))}
    <div class="row" style="margin-top:16px"><button class="btn pri" data-act="close">${t('rsGo')}</button><a class="btn" href="#${X.tr.id}-pack-${X.n}" data-act="close">${t('packBtn')}</a></div>`);
@@ -1019,7 +1100,7 @@ function postLinkedIn(){
 /* ---------- saved-data schema and migrations ----------
    Every change to how progress is stored gets a numbered step here. Steps run once, in order, on load and after
    importing a backup, so old data (and old backups) keep working. Never rename or reshape a key without a step. */
-const SCHEMA=2;
+const SCHEMA=3;
 const MIGRATIONS={
   // 1 -> 2: progress keyed by display number -> keyed by permanent question id (exam states, history, review cards)
   2:async()=>{
@@ -1032,6 +1113,15 @@ const MIGRATIONS={
       const h=hist(tr.id);for(const r of h){const m=await mapFor(r.n);if(r.wrong)r.wrong=r.wrong.map(x=>m[String(x)]||x);if(r.qt)r.qt=re()(m,r.qt)}S.set(tr.id+'-hist',h);
       const s=srs();for(const k of Object.keys(s)){const[tid,n,q]=k.split('|');if(tid!==tr.id||q===undefined||!/^\d+$/.test(q))continue;const m=await mapFor(n);if(m[q]){s[`${tid}|${n}|${m[q]}`]=s[k];delete s[k]}}S.set('bf-srs',s);
     }
+  },
+  // 2 -> 3: history records keep their attempt's answers (a, cf, fl) so a retake no longer loses them. The answers
+  // of each finished, recorded exam are copied into that exam's latest record; nothing else in history changes.
+  3:async()=>{
+    for(const tr of T){const h=hist(tr.id);if(!h.length)continue;let ch=0;
+      for(const key of Object.keys(progressKeys())){const mm=key.match(new RegExp(`^${tr.id}-e(s?\\d+)$`));if(!mm)continue;
+        const st=S.get(key);if(!st||!st.done||!st.recorded)continue;
+        for(let i=h.length-1;i>=0;i--)if(String(h[i].n)===mm[1]){if(!h[i].a){Object.assign(h[i],attAns(st));ch++}break}}
+      if(ch)S.set(tr.id+'-hist',h)}
   },
 };
 async function migrate(){let v=S.get('bf-schema');if(v==null)v=hasAnyProgress()?1:SCHEMA;
@@ -1064,7 +1154,7 @@ document.addEventListener('click',async e=>{
   if(b.dataset.vf){S.set('bf-home-filter',b.dataset.vf);$('#hs').dispatchEvent(new Event('input'));return}
   if(b.dataset.pf){S.set('bf-docs-platform',b.dataset.pf);$('#ds').dispatchEvent(new Event('input'));return}
   if(b.dataset.lf){S.set('bf-lessons-platform',b.dataset.lf);$('#ls').dispatchEvent(new Event('input'));return}
-  if(b.dataset.tab!=null&&X){X.tab=+b.dataset.tab;const det=b.closest('details');const tabs=caseTabs(X.ex.case);det.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));det.querySelector('.body').innerHTML=md(tabs[X.tab].body);return}
+  if(b.dataset.tab!=null&&X){X.tab=+b.dataset.tab;const det=b.closest('details');const tabs=caseTabs(caseOf(X.ex.qs[X.cur]));det.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));det.querySelector('.body').innerHTML=md(tabs[X.tab].body);return}
   if(act==='backup'){backupDlg();return}
   if(act==='again'&&location.hash===b.getAttribute('href')){e.preventDefault();route();return}
   if(act==='newsim'){const tr=T.find(x=>location.hash.slice(1)===x.id);const l=sims(tr.id),k=(l.length?Math.max(...l):0)+1;l.push(k);S.set(tr.id+'-sims',l);location.hash=`${tr.id}-exam-s${k}`;return}
@@ -1073,7 +1163,7 @@ document.addEventListener('click',async e=>{
   if(act==='exit'&&X){save();location.hash=X.tr.id;return}
   if(act==='results'&&X){resultsDlg();return}
   if(act==='pacing'){S.set('bf-pacing',!pacingOn());b.setAttribute('aria-pressed',pacingOn());b.textContent=`${t('pacing')}: ${pacingOn()?t('pOn'):t('pOff')}`;showClock();return}
-  if(act==='share'&&X){shareDlg(X.tr,{n:X.n,label:`${t('practiceRes')} · ${X.ex.title}`,pct:(()=>{const L2=X.ex.qs.map((q,i)=>[q,i]).filter(([q])=>!chg(X.st,q));return Math.round(L2.reduce((a,[q,i])=>a+qScore(q,X.key[i].ans,X.st.ans[qk(q)]),0)/Math.max(1,L2.length)*100)})(),topics:(latest(X.tr.id)[X.n]||{}).topics||{}});return}
+  if(act==='share'&&X){shareDlg(X.tr,{n:X.n,label:`${t('practiceRes')} · ${X.ex.title}`,pct:(()=>{if(X.rec&&X.fix)return Math.round(X.rec.score/Math.max(1,X.rec.count)*100);const L2=X.ex.qs.map((q,i)=>i).filter(i=>!skipAt(i));return Math.round(L2.reduce((a,i)=>a+scAt(i),0)/Math.max(1,L2.length)*100)})(),topics:(X.rec||latest(X.tr.id)[X.n]||{}).topics||{}});return}
   if(act==='shareprog'){const tr=T.find(x=>location.hash.slice(1)===x.id),r=readiness(tr,mastery(tr.id));shareDlg(tr,{label:t('readyLbl'),pct:Math.round(r.p*100),topics:mastery(tr.id)});return}
   if(act==='linkedin'){postLinkedIn();return}
   if(act==='copyimg'){const c=$('#shareCv');c.toBlob(bl=>{try{navigator.clipboard.write([new ClipboardItem({'image/png':bl})]).then(()=>$('#copied').textContent=t('imgCopied')).catch(()=>$('#copied').textContent=t('imgBlocked'))}catch(err){$('#copied').textContent=t('imgBlocked')}});return}
@@ -1082,6 +1172,10 @@ document.addEventListener('click',async e=>{
   if(act==='import'){doImport();return}
   if(act==='close'){$('#dlg').classList.remove('on');return}
   if(act==='copy'){const v=$('#code').value;navigator.clipboard.writeText(v).then(()=>$('#copied').textContent=t('copied')).catch(()=>{$('#code').select();$('#copied').textContent=t('copyBlocked')});return}
+  // Retake (review, or "Take the current version" on the track page): the finished attempt stays in history with its
+  // answers, so it remains reviewable; the exam starts fresh on the current version. Second click confirms.
+  if(act==='retake'){const tr=T.find(x=>x.id===b.dataset.tr),n=isSim(b.dataset.n)?b.dataset.n:+b.dataset.n;if(!tr)return;
+    if(b.dataset.arm){const st=getSt(tr,n);if(st.done&&!st.recorded)await record(tr,n,st);S.set(stK(tr.id,n),fresh(tr));location.hash=`${tr.id}-exam-${n}`}else{b.dataset.arm='1';b.textContent=t('retakeSure')}return}
   if(D&&X&&X.mode==='drill'){
     const q=D.q;
     if(b.dataset.o){D.a=pick(q,D.a,b.dataset.o);drawReview();return}
@@ -1113,7 +1207,6 @@ document.addEventListener('click',async e=>{
     else{if(act==='next'&&X.cur===X.ex.qs.length-1){finishDlg();return}X.cur=Math.max(0,Math.min(X.ex.qs.length-1,X.cur+(act==='next'?1:-1)));save()}
     renderQ();$('#sheet').scrollIntoView({block:'start'});return}
   if(act==='code'){dialog(`<h2 id="dlgT" style="font-size:26px">${t('code')}</h2><p class="small">${t('codeP')}</p><textarea id="code" readonly>${esc(code())}</textarea><div class="row"><button class="btn pri" data-act="copy">${t('copy')}</button><button class="btn" data-act="close">${t('close')}</button><span class="small" id="copied"></span></div>`);return}
-  if(act==='retake'){if(b.dataset.arm){S.set(stK(X.tr.id,X.n),fresh(X.tr));location.hash=`${X.tr.id}-exam-${X.n}`}else{b.dataset.arm='1';b.textContent=t('retakeSure')}return}
 });
 document.addEventListener('click',e=>{const p=$('#setp');if(p&&p.classList.contains('on')&&!e.target.closest('.set')){p.classList.remove('on');$('[data-act=settings]').setAttribute('aria-expanded','false')}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const p=$('#setp');if(p&&p.classList.contains('on')){p.classList.remove('on');const g=$('[data-act=settings]');g.setAttribute('aria-expanded','false');g.focus()}}});
@@ -1145,6 +1238,7 @@ async function route(){
         else if(!rest||tr.status!=='ready')await viewTrack(tr);
         else if(m=rest.match(/^exam-(s?\d+)$/))await viewExam(tr,isSim(m[1])?m[1]:+m[1],'take');
         else if(m=rest.match(/^review-(s?\d+)$/))await viewExam(tr,isSim(m[1])?m[1]:+m[1],'review');
+        else if(m=rest.match(/^attempt-(\d+)$/))await viewAttempt(tr,+m[1]);
         else if(m=rest.match(/^pack(?:-(s?\d+))?$/))await viewPack(tr,m[1]?(isSim(m[1])?m[1]:+m[1]):null);
         else if(rest==='weak')await viewWeak(tr);
         else if(rest==='drill')await viewReviews(tr);
