@@ -31,7 +31,7 @@ Progress is saved by permanent question id, so the rules below keep everyone's h
 
 - **Exam files are append-only.** Add new questions at the end of `QS`; never reorder or delete. Ids are `e<exam>q<n>` by position (format questions shared across exams set `id=` explicitly).
 - **Wording, typo or explanation fixes**: edit in place; nothing else to do.
-- **Answer or meaning changes**: edit and add `rev=2` (or the next number) to that `Q(...)`. Saved answers given on the old revision are shown as "updated since you answered" and not scored.
+- **Answer or meaning changes**, or a different number of options or question kind: edit and add `rev=2` (or the next number) to that `Q(...)`. Saved answers given on the old revision are shown as "updated since you answered" and not scored.
 - **Removing a question**: leave it in place and add its index to `DROP = [...]` in the exam file. It becomes retired: old reviews and history still count correctly, new attempts skip it.
 - Run `python3 build.py` and **commit `content/tracks/<id>/questions.lock.json`**. CI runs `python build.py --check` and fails if the lock is out of date, an answer changed without a rev bump, a question disappeared without DROP, or a retired id came back.
 
@@ -54,14 +54,15 @@ Every pull request runs `.github/workflows/deploy.yml`: `python build.py --check
 |---|---|---|
 | Fix wording, a typo or an explanation | Run `python3 build.py`, commit the updated `questions.lock.json` | Passes; the lock diff shows only the stem hash changing |
 | Change a correct answer | Add `rev=<next>` to that `Q(...)` | Passes; the lock diff shows `ans` and `rev` changing. Without the rev bump it fails: "answer changed A -> B; bump rev" |
-| Remove a question | Add its index to `DROP` | Passes; the lock marks it `retired`. Deleting it fails: "question disappeared" |
+| Add or remove an option | Add `rev=<next>` to that `Q(...)` | Passes; the lock diff shows `perm` and `rev` changing. Without the rev bump it fails: "changed its kind or number of options; bump rev" |
+| Remove a question | Add its index to `DROP` | Passes; the lock marks it `retired`, and every other question keeps its option order (pinned in the lock). Deleting it fails: "question disappeared" |
 | Add questions or a new exam file | Append, run the build, commit the lock | Passes; new rows in the lock |
 | Re-add a retired question | Add it as a new question instead | Fails |
 | Forget to commit the lock | | Fails: "questions.lock.json is out of date" |
 | Unbalanced options or missing `why`/sources | Rebalance or complete them | `check_questions.py` fails |
 | Change how the app stores progress | Add a numbered step to `MIGRATIONS` in `site/index.html` | Smoke test must pass |
 
-Reviewers: read the `questions.lock.json` diff first. Any change in an `ans` column is an answer-key change and needs a source that supports it.
+Reviewers: read the `questions.lock.json` diff first. Any change in an `ans` column is an answer-key change and needs a source that supports it. A changed `pos` or `perm` on an existing row moves saved answers to other options; it should only appear together with a `rev` bump.
 
 ## Reporting and takedowns
 

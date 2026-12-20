@@ -70,7 +70,108 @@ def parse_doc(path, platform_ids):
                 verified=meta.get('verified', ''), lead=MD(lead), sections=sections)
 
 
-def build_exam(exam_dir, n, domains):
+def shuffled_perm(q, rnd):
+    """A fresh option order for q drawn from rnd: the source index shown in each display slot (per blank for dd).
+    Single-answer questions are placed by the caller (correct answers spread over positions)."""
+    k, n = q['kind'], len(q['opts'])
+    if k == 'yn':
+        return list(range(n))  # statements keep their written order
+    if k == 'order':
+        # written in the correct order; never shown already solved
+        idx = list(range(n))
+        while idx == sorted(idx):
+            rnd.shuffle(idx)
+        return idx
+    if k == 'dd':
+        out = []
+        for choices in q['opts']:
+            idx = list(range(len(choices)))
+            rnd.shuffle(idx)
+            out.append(idx)
+        return out
+    idx = list(range(n))
+    rnd.shuffle(idx)
+    return idx
+
+
+def single_perm(q, tgt, rnd):
+    """Option order for a single-answer question with its correct option shown at display slot tgt."""
+    c = L.index(q['ans'])
+    others = [j for j in range(len(q['opts'])) if j != c]
+    rnd.shuffle(others)
+    return others[:tgt] + [c] + others[tgt:]
+
+
+def legacy_layout(n, allq):
+    """The layout every exam had before layouts were pinned: one Random(700 + n) sequence for the whole exam.
+    Used only for an exam with no pinned layout yet (the first build after pinning, or a new exam file).
+    Any change to the question list changes every later draw, which is why the result is pinned in the lock."""
+    rnd = random.Random(700 + n)
+    qs = [q for q in allq if q['case']]
+    rest = [q for q in allq if not q['case']]
+    rnd.shuffle(rest)
+    qs += rest
+    out, deck = [], []
+    for q in qs:
+        if q['kind'] == 's':
+            if not deck:
+                deck.extend(rnd.sample(range(len(q['opts'])), len(q['opts'])))
+            out.append((q, single_perm(q, deck.pop() % len(q['opts']), rnd)))
+        else:
+            out.append((q, shuffled_perm(q, rnd)))
+    return out
+
+
+def opt_shape(kind, opts):
+    return [len(c) for c in opts] if kind == 'dd' else len(opts)
+
+
+def pinned_layout(n, allq, pins):
+    """Pinned questions keep their position and option order; a reshaped one (kind or option count changed,
+    which needs a rev bump) gets a fresh order in place; new questions go after the existing ones with a
+    fresh order seeded by their id, single-answer ones placing the correct option on the least-used slot."""
+    nxt = max(r['pos'] for r in pins.values()) + 1  # retired rows keep their pos, so it is never reused
+    pins = {i: r for i, r in pins.items() if not r.get('retired')}
+    pos = {q['id']: pins[q['id']]['pos'] for q in allq if q['id'] in pins}
+    for q in allq:
+        if q['id'] not in pos:
+            pos[q['id']] = nxt
+            nxt += 1
+    out, used = [], collections.Counter()
+    for q in sorted(allq, key=lambda q: pos[q['id']]):
+        p = pins.get(q['id'])
+        if p and p['kind'] == q['kind'] and opt_shape(p['kind'], p['perm']) == opt_shape(q['kind'], q['opts']):
+            perm = p['perm']
+        else:
+            rnd = random.Random(f'{700 + n}/{q["id"]}')
+            if q['kind'] == 's':
+                slots = range(len(q['opts']))
+                low = min(used[s] for s in slots)
+                perm = single_perm(q, rnd.choice([s for s in slots if used[s] == low]), rnd)
+            else:
+                perm = shuffled_perm(q, rnd)
+        if q['kind'] == 's':
+            used[perm.index(L.index(q['ans']))] += 1
+        out.append((q, perm, pos[q['id']]))
+    return out
+
+
+def apply_perm(q, perm):
+    """Display options, answer letters and rationales of q under perm."""
+    k, opts, ans, why = q['kind'], q['opts'], q['ans'], q.get('why')
+    if k == 'yn':
+        return opts, ans, why
+    if k == 'order':
+        return [opts[j] for j in perm], ''.join(L[perm.index(j)] for j in range(len(opts))), why
+    if k == 'dd':
+        return ([[ch[j] for j in p] for ch, p in zip(opts, perm)],
+                ''.join(L[p.index(L.index(a))] for a, p in zip(ans, perm)), why)
+    return ([opts[j] for j in perm], ''.join(sorted(L[perm.index(L.index(c))] for c in ans)),
+            [why[j] for j in perm] if why else why)
+
+
+def build_exam(exam_dir, n, domains, pins=None):
+    """pins: the track's questions.lock.json rows by id (read_lock); rows with a layout fix that question's place."""
     sys.path.insert(0, exam_dir)
     for m in ['common', 'src', 'fixes', 'formats', 'rationales', f'e{n}']:
         sys.modules.pop(m, None)
@@ -95,7 +196,7 @@ def build_exam(exam_dir, n, domains):
             assert len(F[f'{n}.{i}']) == len(q['opts'])
             q['opts'] = F[f'{n}.{i}']
     # Stable ids: explicit id (shared questions), else e<exam>q<j> counting only questions without one.
-    # Exam files are append-only, so positions never move; DROP retires a question instead of deleting it.
+    # Exam files are append-only, so ids never move; DROP retires a question instead of deleting it.
     j = 0
     for q in m.QS:
         q.setdefault('rev', 1)
@@ -105,15 +206,9 @@ def build_exam(exam_dir, n, domains):
     drop = set(getattr(m, 'DROP', []))
     retired = [q for i, q in enumerate(m.QS) if i in drop]
     allq = [q for i, q in enumerate(m.QS) if i not in drop]
-    # Deterministic layout: case questions first, rest shuffled; correct answers spread evenly over positions.
-    rnd = random.Random(700 + n)
-    qs = [q for q in allq if q['case']]
-    rest = [q for q in allq if not q['case']]
-    rnd.shuffle(rest)
-    qs += rest
-    pub, key, deck = [], [], []
+    pub, key = [], []
     fallback = getattr(m, 'SOURCE', None)
-    for q in qs:
+    for q in allq:
         k = q['kind']
         if k not in ('s', 'm2', 'm3', 'yn', 'order', 'dd'):
             sys.exit(f'{exam_dir}/e{n}.py: unknown kind {k}')
@@ -131,44 +226,21 @@ def build_exam(exam_dir, n, domains):
         host = re.match(r'https://([^/]+)/', src + '/')
         if not host or host.group(1) not in domains:
             sys.exit(f'{exam_dir}/e{n}.py: source {src} is not https on an allowed domain (content/source-domains.json)')
-    for i, q in enumerate(qs, 1):
-        opts, ans, why = q['opts'], q['ans'], q.get('why')
-        if q['kind'] == 's':
-            if not deck:
-                deck.extend(rnd.sample(range(len(opts)), len(opts)))
-            tgt = deck.pop() % len(opts)
-            c = L.index(ans)
-            others = [j for j in range(len(opts)) if j != c]
-            rnd.shuffle(others)
-            idx = others[:tgt] + [c] + others[tgt:]
-        if q['kind'] == 'order':
-            # opts are written in the correct order; show them shuffled, answer = display letters in correct order
-            idx = list(range(len(opts)))
-            while idx == sorted(idx):
-                rnd.shuffle(idx)
-            ans = ''.join(L[idx.index(j)] for j in range(len(opts)))
-            opts = [opts[j] for j in idx]
-        elif q['kind'] == 'dd':
-            # opts = one list of choices per {{n}} blank; ans = one letter per blank
-            new, newans = [], ''
-            for b, choices in enumerate(opts):
-                idx = list(range(len(choices)))
-                rnd.shuffle(idx)
-                new.append([choices[j] for j in idx])
-                newans += L[idx.index(L.index(ans[b]))]
-            opts, ans = new, newans
-        elif q['kind'] != 'yn':
-            if q['kind'] != 's':
-                idx = list(range(len(opts)))
-                rnd.shuffle(idx)
-            new = [opts[j] for j in idx]
-            ans = ''.join(sorted(L[idx.index(L.index(c))] for c in ans))
-            opts = new
-            if why:
-                why = [why[j] for j in idx]
+    # Layout: pinned in questions.lock.json once published, so saved answers (display letters) keep their meaning.
+    mine = {r['id']: r for r in (pins or {}).values() if r['exam'] == n and 'perm' in r}
+    if any(not r.get('retired') for r in mine.values()):
+        layout = pinned_layout(n, allq, mine)
+    else:
+        layout = [(q, perm, i) for i, (q, perm) in enumerate(legacy_layout(n, allq), 1)]
+    lock = []
+    for i, (q, perm, pos) in enumerate(layout, 1):
+        opts, ans, why = apply_perm(q, perm)
         pub.append(dict(n=i, id=q['id'], rev=q['rev'], kind=q['kind'], stem=q['stem'], opts=opts, case=q['case']))
         key.append(dict(n=i, id=q['id'], ans=ans, t=q['t'], d=common.DOMAIN[q['t']], expl=q['expl'], why=why, src=q.get('source') or fallback, specific=bool(q.get('source')), ver=getattr(m, 'VERIFIED', '')))
-    lock = [lockrow(n, q) for q in allq] + [dict(lockrow(n, q), retired=True) for q in retired]
+        lock.append(dict(lockrow(n, q), kind=q['kind'], pos=pos, perm=perm))
+    for q in retired:
+        old = {k: mine[q['id']][k] for k in ('kind', 'pos', 'perm')} if q['id'] in mine else {}
+        lock.append(dict(lockrow(n, q), **old, retired=True))
     return dict(id=n, title=m.TITLE, caseName=m.CASE_NAME, case=m.CASE.strip(), reviewed=reviewed, qs=pub), key, common, lock
 
 
@@ -179,13 +251,21 @@ def lockrow(n, q):
 LOCK_ERRORS = []
 
 
+def read_lock(td):
+    """The track's questions.lock.json rows by id ({} before its first build)."""
+    path = os.path.join(td, 'questions.lock.json')
+    return {r['id']: r for r in json.load(open(path, encoding='utf-8'))} if os.path.isfile(path) else {}
+
+
 def check_lock(track_id, td, rows):
-    """questions.lock.json records every published question (id, exam, rev, answer key, stem hash).
-    A question may change wording freely; changing its answer needs a rev bump; removing it needs DROP (retired)."""
+    """questions.lock.json records every published question: id, exam, rev, answer key, stem hash and its pinned
+    layout (kind, pos = display order, perm = source option shown in each slot, per blank for dd).
+    A question may change wording freely; changing its answer, kind or number of options needs a rev bump;
+    removing it needs DROP (retired)."""
     path = os.path.join(td, 'questions.lock.json')
     if not rows and not os.path.isfile(path):
         return  # no questions yet (e.g. an exams/ folder holding only __pycache__): nothing to lock
-    old = {r['id']: r for r in json.load(open(path, encoding='utf-8'))} if os.path.isfile(path) else {}
+    old = read_lock(td)
     new = {r['id']: r for r in rows}
     if len(new) != len(rows):
         LOCK_ERRORS.append(f'{track_id}: duplicate question ids')
@@ -199,6 +279,10 @@ def check_lock(track_id, td, rows):
             LOCK_ERRORS.append(f'{track_id}: question {qid} answer changed {o["ans"]} -> {r["ans"]}; bump rev (rev={o["rev"] + 1})')
         elif r['rev'] < o['rev']:
             LOCK_ERRORS.append(f'{track_id}: question {qid} rev went down')
+        elif ('perm' in o and not r.get('retired') and r['rev'] == o['rev']
+              and (r['kind'] != o['kind'] or opt_shape(r['kind'], r['perm']) != opt_shape(o['kind'], o['perm']))):
+            LOCK_ERRORS.append(f'{track_id}: question {qid} changed its kind or number of options, so saved answers no longer fit; '
+                               f'bump rev (rev={o["rev"] + 1}) and it gets a fresh option order in the same place')
     nat = lambda i: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', i)]
     out = sorted(new.values(), key=lambda r: (r['exam'], nat(r['id'])))
     text = '[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in out) + '\n]\n'
@@ -297,9 +381,9 @@ def main():
         ed = os.path.join(td, 'exams')
         if os.path.isdir(ed):
             os.makedirs(os.path.join(OUT, t['id']), exist_ok=True)
-            lockrows = []
+            lockrows, pins = [], read_lock(td)
             for n in sorted(int(f[1:-3]) for f in os.listdir(ed) if re.match(r'e\d+\.py$', f)):
-                pub, key, common, lk = build_exam(ed, n, domains)
+                pub, key, common, lk = build_exam(ed, n, domains, pins)
                 lockrows += lk
                 json.dump(pub, open(os.path.join(OUT, t['id'], f'exam{n}.json'), 'w', encoding='utf-8'), ensure_ascii=False)
                 json.dump(key, open(os.path.join(OUT, t['id'], f'key{n}.json'), 'w', encoding='utf-8'), ensure_ascii=False)
