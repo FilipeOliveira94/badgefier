@@ -31,10 +31,11 @@ Progress is saved by permanent question id, so the rules below keep everyone's h
 
 - **Exam files are append-only.** Add new questions at the end of `QS`; never reorder or delete. Ids are `e<exam>q<n>` by position (format questions shared across exams set `id=` explicitly).
 - **Wording, typo or explanation fixes** in the stem, a wrong option or the explanation: edit in place. The build prints a warning listing the question ids, as a reminder to bump `rev` if the meaning changed.
-- **Answer or meaning changes**, or a different number of options or question kind: edit and add `rev=2` (or the next number) to that `Q(...)`. Saved answers given on the old revision are shown as "updated since you answered" and not scored.
+- **Answer or meaning changes**, or a different number of options or question kind: edit and add `rev=2` (or the next number) to that `Q(...)`. Run `python3 build.py` in a git checkout **before committing the edit**: it copies the replaced version from git history into `content/tracks/<id>/archive.json`, so people who answered it still review it as they took it. Commit `archive.json` with the lock. An exam in progress clears and asks again the answers given on the old revision.
+- **Case-study text**: an edit is treated as wording (the build warns). If it changes what a case question means, bump that question's `rev`; its archived copy keeps the old case.
 - **Editing the text of a keyed option** (a correct option, any Yes/No statement or `order` item, the correct choice of a dropdown) fails the build unless you choose: add `rev=<next>` if the meaning changed, or, for a wording-only fix such as a typo, list the id in the exam file as `WORDING = ["e3q12"]` (the error message names the id). Run `python3 build.py` once with it, then remove the id from `WORDING` before committing: CI fails while an entry the lock already records is still listed, so it can never cover a later edit.
-- **Removing a question**: leave it in place and add its index to `DROP = [...]` in the exam file. It becomes retired: old reviews and history still count correctly, new attempts skip it.
-- Run `python3 build.py` and **commit `content/tracks/<id>/questions.lock.json`**. CI runs `python build.py --check` and fails if the lock is out of date, an answer or keyed text changed without a rev bump (or `WORDING`), a spent `WORDING` entry is still listed, a question disappeared without DROP, or a retired id came back.
+- **Removing a question**: leave it in place and add its index to `DROP = [...]` in the exam file. It becomes retired: old reviews show it from the exam file, history still counts correctly, new attempts skip it. A retired question is frozen: editing its text or rev fails the build.
+- Run `python3 build.py` and **commit `content/tracks/<id>/questions.lock.json`** (and `archive.json` when it changed). CI runs `python build.py --check` and fails if the lock is out of date, an answer or keyed text changed without a rev bump (or `WORDING`), a spent `WORDING` entry is still listed, a question disappeared without DROP, a retired id came back or changed, or `archive.json` lacks or alters a version the lock records as replaced. That check needs no git history.
 
 ## Reviewing an exam
 
@@ -55,8 +56,9 @@ Every pull request runs `.github/workflows/deploy.yml`: `python build.py --check
 |---|---|---|
 | Fix wording in the stem, a wrong option or an explanation | Run `python3 build.py`, commit the updated `questions.lock.json` | Passes (the build warns with the ids); the lock diff shows only `stem` or `opts` hashes changing |
 | Fix a typo in a correct option, a Yes/No statement, an `order` item or a correct dropdown choice | Add the id to `WORDING = [...]`, run `python3 build.py`, remove it again, commit the lock | Passes; the lock diff shows `opts` hashes changing with the same `rev`. Without `WORDING` or a rev bump it fails: "changed the text of a correct option … bump rev … or add it to WORDING" |
-| Change what a correct option, statement or item says | Add `rev=<next>` to that `Q(...)` | Passes; the lock diff shows `opts` and `rev` changing |
-| Change a correct answer | Add `rev=<next>` to that `Q(...)` | Passes; the lock diff shows `ans` and `rev` changing. Without the rev bump it fails: "answer changed A -> B; bump rev" |
+| Change what a correct option, statement or item says | Add `rev=<next>` to that `Q(...)`, run the build before committing, commit the lock and `archive.json` | Passes; the lock diff shows `opts` and `rev` changing and a `was` entry; `archive.json` gains the old version |
+| Change a correct answer | Add `rev=<next>` to that `Q(...)`, as above | Passes; the lock diff shows `ans` and `rev` changing and a `was` entry. Without the rev bump it fails: "answer changed A -> B; bump rev" |
+| Forget to commit `archive.json` after a rev bump | | Fails: "archive.json has no copy of e3q12@1" |
 | Add or remove an option | Add `rev=<next>` to that `Q(...)` | Passes; the lock diff shows `perm` and `rev` changing. Without the rev bump it fails: "changed its kind or number of options; bump rev" |
 | Remove a question | Add its index to `DROP` | Passes; the lock marks it `retired`, and every other question keeps its option order (pinned in the lock). Deleting it fails: "question disappeared" |
 | Add questions or a new exam file | Append, run the build, commit the lock | Passes; new rows in the lock |
@@ -65,7 +67,7 @@ Every pull request runs `.github/workflows/deploy.yml`: `python build.py --check
 | Unbalanced options or missing `why`/sources | Rebalance or complete them | `check_questions.py` fails |
 | Change how the app stores progress | Add a numbered step to `MIGRATIONS` in `site/index.html` | Smoke test must pass |
 
-Reviewers: read the `questions.lock.json` diff first. Any change in an `ans` column is an answer-key change and needs a source that supports it. A changed `pos` or `perm` on an existing row moves saved answers to other options; it should only appear together with a `rev` bump. A changed `opts` hash with the same `rev` is an edit someone declared wording only: check that the new text means the same thing.
+Reviewers: read the `questions.lock.json` diff first. Any change in an `ans` column is an answer-key change and needs a source that supports it. A changed `pos` or `perm` on an existing row moves saved answers to other options; it should only appear together with a `rev` bump. A changed `opts` hash with the same `rev` is an edit someone declared wording only: check that the new text means the same thing. An `archive.json` entry should only appear together with a `rev` bump and the matching `was` entry in the lock; never edit an archived copy.
 
 ## Reporting and takedowns
 

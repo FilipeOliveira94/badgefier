@@ -54,7 +54,7 @@ def check_migrated(page, w, how):
     get = lambda k: page.evaluate(f"JSON.parse(localStorage.getItem('{k}'))")
     fail = lambda msg: errors.append(f'{w}px schema-1 {how}: {msg}')
     ks = {k: json.loads(v) for k, v in old['keys'].items()}
-    if get('bf-schema') != 2:
+    if get('bf-schema') != 3:
         fail(f"bf-schema is {get('bf-schema')}")
     st, st0 = get('dp700-e2') or {}, ks['dp700-e2']
     for f in ('ans', 'flag', 'conf', 'qt'):
@@ -67,6 +67,12 @@ def check_migrated(page, w, how):
         fail(f"history wrong/qt = {h.get('wrong')} / {h.get('qt')}")
     if 'qr' in h:
         fail('history gained qr')
+    # migration 3: the finished exam's answers, Sure/Unsure and flags join its history record; nothing else changes
+    if (h.get('a'), h.get('cf'), h.get('fl')) != (remap(st0['ans']), remap(st0['conf']), remap(st0['flag'])):
+        fail(f"history a/cf/fl = {h.get('a')} / {h.get('cf')} / {h.get('fl')}")
+    keep = ('n', 'date', 'score', 'count', 'secs', 'topics', 'sw', 'cal')
+    if {k: h.get(k) for k in keep} != {k: h0.get(k) for k in keep}:
+        fail('history score, topics or other fields changed')
     want = {(f'dp700|2|{idmap[k.split("|")[2]]}' if not k.startswith('_') else k): v for k, v in ks['bf-srs'].items()}
     got = {k: v for k, v in (get('bf-srs') or {}).items() if k.startswith('dp700|') or k == '_seeded_dp700'}
     if got != want:
@@ -78,6 +84,98 @@ def check_migrated(page, w, how):
     page.goto(f'{base}#dp700'); page.wait_for_timeout(500)
     if not page.query_selector('[data-act=newsim]'):
         fail('track page did not render')
+
+
+# schema-2 fixture: two finished attempts at dp700 exam 2 recorded with qr, no answers in history yet
+ex2 = json.load(open(os.path.join(SITE, 'data', 'dp700', 'exam2.json')))
+key2 = json.load(open(os.path.join(SITE, 'data', 'dp700', 'key2.json')))
+qr2 = [[q['id'], q.get('rev', 1), k['t'], 1 if i < 5 else 0] for i, (q, k) in enumerate(zip(ex2['qs'], key2))]
+rec2 = lambda date: dict(n=2, date=date, score=5, count=len(qr2), secs=3000, topics={}, wrong=[r[0] for r in qr2[5:]], sw={},
+                         cal={'s': [0, 0], 'u': [0, 0]}, qr=qr2, qt={})
+st2 = dict(ans={q['id']: k['ans'] for q, k in list(zip(ex2['qs'], key2))[:5]}, flag={ex2['qs'][0]['id']: True, ex2['qs'][1]['id']: False},
+           conf={ex2['qs'][0]['id']: 's'}, left=0, done=True, recorded=True, seenSummary=True, rv={})
+schema2 = {'bf-schema': '2', 'dp700-bank': '3', 'dp700-hist': json.dumps([rec2('2026-11-01'), rec2('2026-12-01')]), 'dp700-e2': json.dumps(st2)}
+
+
+def check_schema2(page, w, how):
+    """Migration 2 -> 3: the latest record of a finished exam gets its answers; the older one keeps none and says so."""
+    get = lambda k: page.evaluate(f"JSON.parse(localStorage.getItem('{k}'))")
+    fail = lambda msg: errors.append(f'{w}px schema-2 {how}: {msg}')
+    h = get('dp700-hist') or [{}, {}]
+    want = dict(rec2('2026-12-01'), a=st2['ans'], cf=st2['conf'], fl={ex2['qs'][0]['id']: True})
+    if get('bf-schema') != 3 or h[1] != want or h[0] != rec2('2026-11-01'):
+        fail(f"schema {get('bf-schema')}, history {h}")
+    page.goto(f'{base}#dp700-attempt-1'); page.wait_for_timeout(700)
+    if 'answers were not saved' not in page.inner_text('#app'):
+        fail('an attempt without saved answers does not say so')
+    if page.inner_text('.side .big').strip() != f"{round(5 / len(qr2) * 100)}%":
+        fail(f"the older attempt's score is {page.inner_text('.side .big')}")
+
+
+def check_archived(page, w):
+    """A rev bump and a retirement after an attempt: review shows each question as it was taken, from the archive."""
+    fail = lambda msg: errors.append(f'{w}px archived review: {msg}')
+    ex1 = json.load(open(os.path.join(SITE, 'data', 'dp700', 'exam1.json')))
+    key1 = json.load(open(os.path.join(SITE, 'data', 'dp700', 'key1.json')))
+    i = next(j for j, q in enumerate(ex1['qs']) if q['kind'] == 's' and not q['case'])
+    r = next(j for j, q in enumerate(ex1['qs']) if j > i and q['kind'] == 's' and not q['case'])
+    q0, k0, qr0 = ex1['qs'][i], key1[i], ex1['qs'][r]
+    wrong = next(c for c in 'ABCD' if c != k0['ans'])
+    # the site after the change: q0 at rev 2 with a new stem and its options rotated, qr0 retired
+    new_q = dict(q0, rev=2, stem='Rewritten stem for the archive test?', opts=q0['opts'][1:] + q0['opts'][:1])
+    new_k = dict(k0, ans='ABCD'[('ABCD'.index(k0['ans']) - 1) % 4], why=(k0['why'][1:] + k0['why'][:1]) if k0.get('why') else None)
+    ex_now = dict(ex1, qs=[new_q if j == i else q for j, q in enumerate(ex1['qs']) if j != r])
+    key_now = [new_k if j == i else k for j, k in enumerate(key1) if j != r]
+    arch = {f"{q0['id']}@1": dict(q=q0, k=k0, case='', caseName=''),
+            f"{qr0['id']}@1": dict(q=qr0, k=key1[r], case='', caseName='', retired=True)}
+    serve = {'exam1.json': ex_now, 'key1.json': key_now, 'archive.json': arch}
+    page.route('**/data/dp700/*.json', lambda route: route.fulfill(json=serve[route.request.url.rsplit('/', 1)[1]])
+               if route.request.url.rsplit('/', 1)[1] in serve else route.continue_())
+    qr = [[q['id'], q.get('rev', 1), k['t'], 0 if j == i else 1] for j, (q, k) in enumerate(zip(ex1['qs'], key1))]
+    rec = dict(n=1, date='2026-12-01', score=len(qr) - 1, count=len(qr), secs=3000, topics={}, wrong=[q0['id']], sw={},
+               cal={'s': [0, 0], 'u': [0, 0]}, qr=qr, qt={}, a={q0['id']: wrong}, cf={}, fl={})
+    st = dict(ans={q0['id']: wrong}, flag={}, conf={}, left=0, done=True, recorded=True, seenSummary=True, rv={q0['id']: 1})
+    page.goto(f'{base}#about'); page.wait_for_timeout(300)
+    page.evaluate('localStorage.clear()')
+    page.evaluate('ks => { for (const [k, v] of Object.entries(ks)) localStorage.setItem(k, v) }',
+                  {'bf-schema': '3', 'dp700-bank': '3', 'dp700-hist': json.dumps([rec]), 'dp700-e1': json.dumps(st)})
+    page.goto(f'{base}#dp700-review-1'); page.wait_for_timeout(900)
+    want = f"{round(rec['score'] / rec['count'] * 100)}%"
+    if page.inner_text('.side .big').strip() != want:
+        fail(f"review score {page.inner_text('.side .big')} differs from the recorded {want}")
+    if 'questions changed since' not in page.inner_text('#app') or not page.query_selector('.pnote [data-act=retake]'):
+        fail('review does not offer the current version')
+    page.click(f'[data-g="{i}"]'); page.wait_for_timeout(200)
+    sheet = page.inner_text('#sheet')
+    if 'Updated after you took this exam' not in sheet or new_q['stem'] in page.inner_text('#sheet .stem'):
+        fail('the updated question is not shown in its archived version')
+    opts = [page.locator('#sheet .opts .opt').nth(j).inner_text() for j in range(4)]
+    text = lambda o: [x.strip() for x in o.split('\n') if x.strip()][1]  # after the letter or the ✓/✗ mark
+    if not all(text(o).startswith(q0['opts'][j].replace('`', '')[:20]) for j, o in enumerate(opts)):
+        fail(f'archived options are not in their original order: {opts}')
+    mine = page.locator('#sheet .opt.bad').inner_text() if page.query_selector('#sheet .opt.bad') else ''
+    if q0['opts']['ABCD'.index(wrong)].replace('`', '')[:20] not in mine or 'Your answer' not in mine:
+        fail(f'the pick is not shown on the option chosen: {mine!r}')
+    if not page.query_selector('#sheet details summary') or 'Current version' not in sheet:
+        fail('the current version is not offered next to the archived one')
+    page.click(f'[data-g="{r}"]'); page.wait_for_timeout(200)
+    if 'Retired question' not in page.inner_text('#sheet') or qr0['stem'][:30] not in page.inner_text('#sheet'):
+        fail('a retired question is missing from the review')
+    # the exam page offers the current version; retaking keeps the attempt, listed with its version and reviewable
+    page.goto(f'{base}#dp700'); page.wait_for_timeout(700)
+    if not page.query_selector('.exlist [data-act=retake][data-n="1"]'):
+        fail('the exam card does not offer the current version')
+    page.click('.exlist [data-act=retake][data-n="1"]'); page.click('.exlist [data-act=retake][data-n="1"]'); page.wait_for_timeout(600)
+    if not page.url.endswith('#dp700-exam-1') or 'Rewritten stem' not in page.inner_text('#app') and page.query_selector('[data-g]') is None:
+        fail(f'take the current version did not start the exam ({page.url})')
+    page.goto(f'{base}#dp700'); page.wait_for_timeout(700)
+    row = page.inner_text('table.t tbody tr')
+    if '2026-12-01' not in row or 'Earlier' not in row or want not in row:
+        fail(f'the attempt list row is {row!r}')
+    page.click('table.t tbody tr a'); page.wait_for_timeout(800)
+    if not page.url.endswith('#dp700-attempt-1') or page.inner_text('.side .big').strip() != want or 'shown as you took it' not in page.inner_text('#app'):
+        fail(f'the earlier attempt does not open as taken ({page.url})')
+    page.unroute('**/data/dp700/*.json')
 
 
 with sync_playwright() as p:
@@ -185,6 +283,18 @@ with sync_playwright() as p:
                 errors.append(f'{w}px: LinkedIn button opened {u}')
         except Exception as ex:
             errors.append(f'{w}px: LinkedIn button did not open a page ({ex})')
+        check_archived(page, w)
+        # schema-2 progress (history without answers): migration 3 on load and after importing it as a backup
+        page.goto(f'{base}#about'); page.wait_for_timeout(300)
+        page.evaluate('localStorage.clear()')
+        page.evaluate('ks => { for (const [k, v] of Object.entries(ks)) localStorage.setItem(k, v) }', schema2)
+        page.reload(); page.wait_for_timeout(1200)
+        check_schema2(page, w, 'load')
+        page.evaluate('localStorage.clear()')
+        page.goto(f'{base}#home'); page.wait_for_timeout(400)
+        page.click('[data-act=backup] >> nth=0'); page.wait_for_timeout(200)
+        page.fill('#code', json.dumps({'app': 'badgefier', 'version': 2, 'schema': 2, 'keys': schema2})); page.click('[data-act=import]'); page.wait_for_timeout(2000)
+        check_schema2(page, w, 'import')
         # schema-1 progress (number-keyed, no history qr): migrated on load and after importing it as a backup
         page.goto(f'{base}#about'); page.wait_for_timeout(300)
         page.evaluate('localStorage.clear()')
