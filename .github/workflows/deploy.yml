@@ -40,6 +40,7 @@ jobs:
       - run: python build.py --check
       - run: python tools/check_questions.py
       - run: python tests/test_short_links.py
+      - run: python tests/test_layout_pin.py
       - run: python tests/smoke.py
       - uses: actions/upload-artifact@v4
         with:
