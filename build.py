@@ -203,6 +203,11 @@ def build_exam(exam_dir, n, domains, pins=None):
         if not q.get('id'):
             j += 1
             q['id'] = f'e{n}q{j}'
+    # WORDING: ids whose text changed without a change in meaning, so the rev guard (check_lock) accepts it once.
+    wording = set(getattr(m, 'WORDING', []))
+    unknown = sorted(wording - {q['id'] for q in m.QS})
+    if unknown:
+        sys.exit(f'{exam_dir}/e{n}.py: WORDING lists {unknown}, which are not questions of this exam')
     drop = set(getattr(m, 'DROP', []))
     retired = [q for i, q in enumerate(m.QS) if i in drop]
     allq = [q for i, q in enumerate(m.QS) if i not in drop]
@@ -241,14 +246,40 @@ def build_exam(exam_dir, n, domains, pins=None):
     for q in retired:
         old = {k: mine[q['id']][k] for k in ('kind', 'pos', 'perm')} if q['id'] in mine else {}
         lock.append(dict(lockrow(n, q), **old, retired=True))
+    for r in lock:
+        if r['id'] in wording:
+            r['_wording'] = True  # read by check_lock, never written to the lock
     return dict(id=n, title=m.TITLE, caseName=m.CASE_NAME, case=m.CASE.strip(), reviewed=reviewed, qs=pub), key, common, lock
 
 
+def fp(text):
+    return hashlib.sha1(text.encode()).hexdigest()[:10]
+
+
 def lockrow(n, q):
-    return dict(id=q['id'], exam=n, rev=q['rev'], ans=q['ans'], stem=hashlib.sha1(q['stem'].encode()).hexdigest()[:10])
+    """id, exam, rev, written answer, and short hashes of the stem and of each option as written (per blank for dd)."""
+    opts = [[fp(c) for c in ch] for ch in q['opts']] if q['kind'] == 'dd' else [fp(o) for o in q['opts']]
+    return dict(id=q['id'], exam=n, rev=q['rev'], ans=q['ans'], stem=fp(q['stem']), opts=opts)
+
+
+def text_changes(o, r):
+    """(keyed text changed, stem or other option text changed) between the old and new lock rows of one question.
+    Keyed text decides what an answer means: the correct options (s, m2, m3), every statement or item (yn, order),
+    the correct choice of each blank (dd). The answer letters are equal here (a change needs a rev bump)."""
+    k = r['kind']
+    if k == 'dd':
+        new = {(b, j): h for b, ch in enumerate(r['opts']) for j, h in enumerate(ch)}
+        old = {(b, j): h for b, ch in enumerate(o['opts']) for j, h in enumerate(ch)}
+        key = {(b, L.index(a)) for b, a in enumerate(r['ans'])}
+    else:
+        new, old = dict(enumerate(r['opts'])), dict(enumerate(o['opts']))
+        key = set(new) if k in ('yn', 'order') else {L.index(c) for c in r['ans']}
+    diff = {i for i in new.keys() | old.keys() if new.get(i) != old.get(i)}
+    return bool(diff & key), bool(diff - key) or r['stem'] != o['stem']
 
 
 LOCK_ERRORS = []
+LOCK_WARNINGS = []
 
 
 def read_lock(td):
@@ -258,10 +289,12 @@ def read_lock(td):
 
 
 def check_lock(track_id, td, rows):
-    """questions.lock.json records every published question: id, exam, rev, answer key, stem hash and its pinned
-    layout (kind, pos = display order, perm = source option shown in each slot, per blank for dd).
-    A question may change wording freely; changing its answer, kind or number of options needs a rev bump;
-    removing it needs DROP (retired)."""
+    """questions.lock.json records every published question: id, exam, rev, answer key, hashes of the stem and of
+    each option as written, and its pinned layout (kind, pos = display order, perm = source option shown in each
+    slot, per blank for dd). Changing its answer, kind or number of options needs a rev bump; so does changing keyed
+    text (text_changes), unless the exam file lists the id in WORDING because the change is wording only. A WORDING
+    entry is used once: when the lock already holds its text, --check fails until it is removed. Stem or
+    distractor edits only warn. Removing a question needs DROP (retired)."""
     path = os.path.join(td, 'questions.lock.json')
     if not rows and not os.path.isfile(path):
         return  # no questions yet (e.g. an exams/ folder holding only __pycache__): nothing to lock
@@ -269,6 +302,7 @@ def check_lock(track_id, td, rows):
     new = {r['id']: r for r in rows}
     if len(new) != len(rows):
         LOCK_ERRORS.append(f'{track_id}: duplicate question ids')
+    accepted, reworded = [], []
     for qid, o in old.items():
         r = new.get(qid)
         if r is None:
@@ -283,8 +317,34 @@ def check_lock(track_id, td, rows):
               and (r['kind'] != o['kind'] or opt_shape(r['kind'], r['perm']) != opt_shape(o['kind'], o['perm']))):
             LOCK_ERRORS.append(f'{track_id}: question {qid} changed its kind or number of options, so saved answers no longer fit; '
                                f'bump rev (rev={o["rev"] + 1}) and it gets a fresh option order in the same place')
+        elif 'opts' in o and not r.get('retired') and r['rev'] == o['rev']:
+            keyed, other = text_changes(o, r)
+            if r.get('_wording'):
+                if keyed or other:
+                    accepted.append(qid)
+            elif keyed:
+                LOCK_ERRORS.append(f'{track_id}: question {qid} changed the text of a correct option (or a statement, item or '
+                                   f'correct dropdown choice), so saved answers would be scored against a different question; '
+                                   f'bump rev (rev={o["rev"] + 1}) if the meaning changed, or add "{qid}" to WORDING = [...] '
+                                   f'in e{r["exam"]}.py if it is wording only (a typo, a clearer phrase)')
+            elif other:
+                reworded.append(qid)
+    if reworded:
+        LOCK_WARNINGS.append(f'{track_id}: stem or distractor text changed without a rev bump in {", ".join(reworded)}; '
+                             f'fine for wording, but bump rev if the meaning changed')
+    for r in rows:
+        if not r.get('_wording'):
+            continue
+        if r['id'] in accepted:
+            if not CHECK:
+                LOCK_WARNINGS.append(f'{track_id}: wording change of {r["id"]} accepted and recorded in the lock; '
+                                     f'remove it from WORDING in e{r["exam"]}.py before committing')
+        else:
+            (LOCK_ERRORS if CHECK else LOCK_WARNINGS).append(
+                f'{track_id}: {r["id"]} is in WORDING in e{r["exam"]}.py but the lock already holds its text; remove it from WORDING')
     nat = lambda i: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', i)]
-    out = sorted(new.values(), key=lambda r: (r['exam'], nat(r['id'])))
+    out = sorted(({k: v for k, v in r.items() if not k.startswith('_')} for r in new.values()),
+                 key=lambda r: (r['exam'], nat(r['id'])))
     text = '[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in out) + '\n]\n'
     cur = open(path, encoding='utf-8').read() if os.path.isfile(path) else ''
     if text != cur:
@@ -579,5 +639,7 @@ def static_pages(catalog, docs, lessons):
 
 if __name__ == '__main__':
     main()
+    for w in LOCK_WARNINGS:
+        print(f'warning: {w}')
     if LOCK_ERRORS:
         sys.exit('question lock check failed:\n  ' + '\n  '.join(LOCK_ERRORS))
