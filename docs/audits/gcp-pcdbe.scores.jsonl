@@ -1,0 +1,400 @@
+{"exam": 1, "id": "e1q43", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q40", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q5", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q45", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q21", "n": 5, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Three distractors (a log sink, a maintenance notification, a Query Insights tag) are not metric alerting at all and fall without product knowledge; D echoes 'alert on a metric threshold'."}
+{"exam": 1, "id": "e1q27", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q1", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q50", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial", "giveaway"], "note": "Common sense answers it: only timing a real restore measures RTO; B, C and A are not RTO measures and fall without product knowledge."}
+{"exam": 1, "id": "e1q28", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q13", "n": 10, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The key repeats the stem's 'SQL Server' and every other option is another engine the why lines say needs conversion."}
+{"exam": 1, "id": "e1q22", "n": 11, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q47", "n": 12, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: properties of read replicas; acceptable recall because replication mode and HA support drive replica design."}
+{"exam": 1, "id": "e1q24", "n": 13, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q34", "n": 14, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q41", "n": 15, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The key repeats the stem's 'reviewed before they apply' with 'plan and apply'; B and D are manual or drifting options nobody would pick."}
+{"exam": 1, "id": "e1q29", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q37", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q20", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q17", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q49", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q6", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q26", "n": 22, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which usage data a recommender reads."}
+{"exam": 1, "id": "e1q23", "n": 23, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No decision: asks where an AlloyDB restore lands; acceptable recall because it shapes recovery runbooks."}
+{"exam": 1, "id": "e1q4", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q33", "n": 25, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q9", "n": 26, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q30", "n": 27, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q44", "n": 28, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q14", "n": 29, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q11", "n": 30, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q2", "n": 31, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q25", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q10", "n": 33, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q46", "n": 34, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q12", "n": 35, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q19", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q3", "n": 37, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q39", "n": 38, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which Spanner feature the reverse-replication template reads."}
+{"exam": 1, "id": "e1q42", "n": 39, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which Cloud SQL setting is immutable; acceptable recall because it drives provisioning decisions."}
+{"exam": 1, "id": "e1q31", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q15", "n": 41, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q35", "n": 42, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, B and C (IP allowlist, Datastream backfill, source Query Insights) have nothing to do with conversion issues and fall without product knowledge."}
+{"exam": 1, "id": "e1q16", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q38", "n": 44, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks when fallback is configured; acceptable recall because the timing is a cutover-planning rule."}
+{"exam": 1, "id": "e1q36", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q8", "n": 46, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: behaviour of a Cloud SQL HA failover; acceptable recall because it decides whether apps need retry logic."}
+{"exam": 1, "id": "e1q7", "n": 47, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q32", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q18", "n": 49, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q48", "n": 50, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q38", "n": 1, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No decision: asks how a template resolves a conflicting row."}
+{"exam": 2, "id": "e2q26", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q39", "n": 3, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which dead-letter folder holds permanent errors."}
+{"exam": 2, "id": "e2q20", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q42", "n": 5, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which Firestore setting is fixed at creation."}
+{"exam": 2, "id": "e2q11", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q29", "n": 7, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q17", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q46", "n": 9, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No decision: asks Bigtable's conflict-resolution rule; acceptable recall because it decides multi-cluster write design."}
+{"exam": 2, "id": "e2q32", "n": 10, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q34", "n": 11, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q33", "n": 12, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q47", "n": 13, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: properties of Spanner read-only replicas; acceptable recall because voting and edition rules drive topology design."}
+{"exam": 2, "id": "e2q41", "n": 14, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q22", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q4", "n": 16, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q15", "n": 17, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q36", "n": 18, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context", "ambiguous"], "note": "No scenario. B ('Data must be moved by another tool after it') is also true and its why line says DMS moves the data; the stem gives no criterion that makes C the only reason."}
+{"exam": 2, "id": "e2q25", "n": 19, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q48", "n": 20, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q8", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q21", "n": 22, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "'One view of all' databases rules out per-instance Query Insights, Bigtable-only Key Visualizer and raw logs without product knowledge."}
+{"exam": 2, "id": "e2q35", "n": 23, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q43", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q3", "n": 25, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q23", "n": 26, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q40", "n": 27, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q1", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q14", "n": 29, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q44", "n": 30, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q24", "n": 31, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q28", "n": 32, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what an in-place upgrade does automatically."}
+{"exam": 2, "id": "e2q6", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q10", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q31", "n": 35, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which DMS path keeps the engine family."}
+{"exam": 2, "id": "e2q12", "n": 36, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Statements are about pooling modes in general; no situation they depend on."}
+{"exam": 2, "id": "e2q16", "n": 37, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q45", "n": 38, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q5", "n": 39, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: what a Cloud SQL HA instance covers; acceptable recall because it decides HA design."}
+{"exam": 2, "id": "e2q27", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q37", "n": 41, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway"], "note": "No scenario. A, B and D (no log errors, users try the app, job says running) are not data checks and fall without product knowledge."}
+{"exam": 2, "id": "e2q30", "n": 42, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q19", "n": 43, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which edition has a Query Insights feature."}
+{"exam": 2, "id": "e2q13", "n": 44, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q18", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q2", "n": 46, "difficulty": 1, "context": 3, "significance": 2, "flags": ["giveaway"], "note": "Any candidate picks HDD for cold, latency-tolerant data; C and D are plainly more expensive and D is not a Bigtable storage type."}
+{"exam": 2, "id": "e2q9", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q7", "n": 48, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q50", "n": 49, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q49", "n": 50, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q24", "n": 1, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Statements are general Firestore protection facts; no situation they depend on."}
+{"exam": 3, "id": "e3q40", "n": 2, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks when a migration passes the point of no return; acceptable recall because it fixes the fallback window."}
+{"exam": 3, "id": "e3q13", "n": 3, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The key repeats the stem's 'columnar'; B and C (a cache, a non-relational store) fall without product knowledge."}
+{"exam": 3, "id": "e3q37", "n": 4, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A, B and C (export to Avro, recreate the instance, rebuild indexes) cannot cause cutover downtime and fall without product knowledge."}
+{"exam": 3, "id": "e3q36", "n": 5, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A reader who knows Oracle but not DMS picks SCN; C is named as a MySQL concept and D would miss changes."}
+{"exam": 3, "id": "e3q47", "n": 6, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "A bare limit (five secondary clusters) that drives no design decision."}
+{"exam": 3, "id": "e3q29", "n": 7, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #16 (e1q29): a short downtime allowance points to an online migration with initial load plus CDC."}
+{"exam": 3, "id": "e3q12", "n": 8, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q49", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q23", "n": 10, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the default AlloyDB PITR window; acceptable recall because retention bounds recovery."}
+{"exam": 3, "id": "e3q28", "n": 11, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q33", "n": 12, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which engines DMS can migrate into AlloyDB; acceptable recall because it decides the migration path."}
+{"exam": 3, "id": "e3q32", "n": 13, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which DMS connectivity method needs a public destination IP."}
+{"exam": 3, "id": "e3q44", "n": 14, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial"], "note": "Foundational fact: an asynchronous replica can return stale data; the other options are impossible or irrelevant."}
+{"exam": 3, "id": "e3q20", "n": 15, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q18", "n": 16, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q45", "n": 17, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q2", "n": 18, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the maximum-to-minimum ratio of managed autoscaling."}
+{"exam": 3, "id": "e3q48", "n": 19, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No decision: asks what happens to the old primary after a replica failover."}
+{"exam": 3, "id": "e3q50", "n": 20, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q3", "n": 21, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q14", "n": 22, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q41", "n": 23, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q6", "n": 24, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: compares maintenance disruption between two editions."}
+{"exam": 3, "id": "e3q8", "n": 25, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q39", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q30", "n": 27, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q19", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q43", "n": 29, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No decision: asks whether the private IP setting is reversible."}
+{"exam": 3, "id": "e3q9", "n": 30, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q25", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q17", "n": 32, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q11", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q38", "n": 34, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q46", "n": 35, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q35", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q15", "n": 37, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q26", "n": 38, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q34", "n": 39, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which engines DMS converts into PostgreSQL targets."}
+{"exam": 3, "id": "e3q1", "n": 40, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q7", "n": 41, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q22", "n": 42, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q5", "n": 43, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q27", "n": 44, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q16", "n": 45, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which systems can consume Spanner change streams."}
+{"exam": 3, "id": "e3q42", "n": 46, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q31", "n": 47, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q10", "n": 48, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q21", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q4", "n": 50, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q34", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q36", "n": 2, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The key repeats the stem's 'HBase'; A, B and C are Datastream, DMS and the Spanner tool, which a reader can rule out by their purpose."}
+{"exam": 4, "id": "e4q9", "n": 3, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q10", "n": 4, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q4", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q41", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q35", "n": 7, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q42", "n": 8, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "Foundational Terraform fact (state maps configuration to resources); A, C and D are not inputs to Terraform and fall without product knowledge."}
+{"exam": 4, "id": "e4q45", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q47", "n": 10, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #4 (e1q45): a Cloud SQL read pool exposes one read endpoint, so nodes change without new connection strings."}
+{"exam": 4, "id": "e4q44", "n": 11, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q28", "n": 12, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B, C and D (block connections, delete instances, upgrade everything) are not monitoring roles and fall without product knowledge."}
+{"exam": 4, "id": "e4q30", "n": 13, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q5", "n": 14, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q3", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q23", "n": 16, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q18", "n": 17, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q32", "n": 18, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the load order of SQL Server backup files in DMS."}
+{"exam": 4, "id": "e4q16", "n": 19, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which Spanner features need Enterprise edition or higher."}
+{"exam": 4, "id": "e4q19", "n": 20, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q1", "n": 21, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q17", "n": 22, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No decision: asks what serves as the password in manual IAM authentication."}
+{"exam": 4, "id": "e4q22", "n": 23, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q15", "n": 24, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q48", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q31", "n": 26, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which statement is true of a one-time DMS migration."}
+{"exam": 4, "id": "e4q14", "n": 27, "difficulty": 1, "context": 3, "significance": 3, "flags": ["giveaway"], "note": "B, C and D are disk-based stores that fall against 'sub-millisecond'; the key is the only in-memory option."}
+{"exam": 4, "id": "e4q38", "n": 28, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q7", "n": 29, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q33", "n": 30, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Repeats two facts tested earlier: pglogical on the source as in E1 #27 (e1q30) and users not migrated as in E1 #40 (e1q31)."}
+{"exam": 4, "id": "e4q39", "n": 31, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: what the DAG option allows after promotion."}
+{"exam": 4, "id": "e4q26", "n": 32, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q8", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q13", "n": 34, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q6", "n": 35, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which Spanner replica type votes but serves no reads."}
+{"exam": 4, "id": "e4q2", "n": 36, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q50", "n": 37, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "Common sense answers it: B, C and D are plainly not what a runbook needs besides failover steps."}
+{"exam": 4, "id": "e4q43", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q12", "n": 39, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q49", "n": 40, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q29", "n": 41, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #16 (e1q29): minimal downtime points to a continuous DMS job; only the source (Amazon RDS) changed."}
+{"exam": 4, "id": "e4q21", "n": 42, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the Query Insights retention period on Enterprise edition."}
+{"exam": 4, "id": "e4q11", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q27", "n": 44, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q25", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q20", "n": 46, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which Spanner statistics tables link lock conflicts to transactions."}
+{"exam": 4, "id": "e4q37", "n": 47, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which Spanner feature tracks reverse-replication progress."}
+{"exam": 4, "id": "e4q46", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q24", "n": 49, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, B and D (a replica, a deny period, a Query Insights snapshot) are not backups and fall without product knowledge."}
+{"exam": 4, "id": "e4q40", "n": 50, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Statements repeat earlier ones: reverse replication before cutover (E1 #44, e1q38), validate before switching (E2 #41, e2q37) and keep the source as fallback (E2 #27, e2q40)."}
+{"exam": 5, "id": "e5q36", "n": 1, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial", "giveaway"], "note": "Common sense answers it: generated code must be reviewed and tested; A, B and D are plainly bad practice."}
+{"exam": 5, "id": "e5q37", "n": 2, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which Dataflow template name runs reverse replication."}
+{"exam": 5, "id": "e5q35", "n": 3, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks where Datastream CDC lands first in a live migration."}
+{"exam": 5, "id": "e5q5", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q2", "n": 5, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No decision: asks the HDD storage per node in Bigtable; acceptable recall because it sets the node count."}
+{"exam": 5, "id": "e5q33", "n": 6, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q11", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q47", "n": 8, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: what a Cloud SQL replica can be."}
+{"exam": 5, "id": "e5q41", "n": 9, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q24", "n": 10, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q40", "n": 11, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q44", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q10", "n": 13, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q4", "n": 14, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E1 #7 (e1q1): Spanner allows 10 TiB of storage per node."}
+{"exam": 5, "id": "e5q8", "n": 15, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, B and E (machine size, read pool, IAM authentication) have nothing to do with maintenance timing and fall without product knowledge."}
+{"exam": 5, "id": "e5q3", "n": 16, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which storage type the N2 series uses."}
+{"exam": 5, "id": "e5q23", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which statement is true of Bigtable hot backups."}
+{"exam": 5, "id": "e5q14", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q39", "n": 19, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #2 (e1q40) statements 1 and 3: promote only after writes stop and replication has caught up."}
+{"exam": 5, "id": "e5q32", "n": 20, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "Common sense answers it: assessment comes before cutover, decommissioning or tuning."}
+{"exam": 5, "id": "e5q26", "n": 21, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q38", "n": 22, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which feature reverses transformations during fallback."}
+{"exam": 5, "id": "e5q9", "n": 23, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q16", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q49", "n": 25, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what a switchover does to the primary."}
+{"exam": 5, "id": "e5q45", "n": 26, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "A bare limit (24 clusters per instance) that drives no design decision."}
+{"exam": 5, "id": "e5q13", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q25", "n": 28, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q22", "n": 29, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q29", "n": 30, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q18", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q12", "n": 32, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q21", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q42", "n": 34, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial", "giveaway", "duplicate"], "note": "Foundational Terraform fact; A, C and D fall without product knowledge. Same fact as E1 #15 (e1q41), where plan shows changes for review before apply."}
+{"exam": 5, "id": "e5q30", "n": 35, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q6", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #47 (e1q7): 99.999% availability on Spanner needs a dual-region or multi-region configuration."}
+{"exam": 5, "id": "e5q7", "n": 37, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q27", "n": 38, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which AlloyDB standard-tier backup frequencies exist."}
+{"exam": 5, "id": "e5q48", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #50 (e2q49): an AlloyDB switchover moves the primary between regions with zero data loss."}
+{"exam": 5, "id": "e5q34", "n": 40, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "A, C and D (read pool, backup plan, Datastream) are not schema conversion. Same decision as E1 #14 (e1q34): a DMS conversion workspace converts schema and code."}
+{"exam": 5, "id": "e5q15", "n": 41, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q46", "n": 42, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "Cross-region replication is asynchronous is foundational; B and C are not replication at all."}
+{"exam": 5, "id": "e5q31", "n": 43, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q28", "n": 44, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial", "giveaway"], "note": "Foundational SLO versus SLA distinction; A and B fall without product knowledge."}
+{"exam": 5, "id": "e5q43", "n": 45, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, B and C each say 'Only' and are unrelated to scaling a pool; the key is the only option naming two scaling levers."}
+{"exam": 5, "id": "e5q20", "n": 46, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q19", "n": 47, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #43 (e2q19): the Query Insights index advisor is an Enterprise Plus feature."}
+{"exam": 5, "id": "e5q1", "n": 48, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E2 #16 (e2q4): 65% high-priority CPU for regional instances and 45% per region in multi-region."}
+{"exam": 5, "id": "e5q17", "n": 49, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q50", "n": 50, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway"], "note": "No scenario. A, C and D (read-only replicas, nightly backups, CPU targets) fall without product knowledge, and B is the only built-in replication option."}
+{"exam": 6, "id": "e6q29", "n": 1, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q22", "n": 2, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks where a Spanner backup restore lands."}
+{"exam": 6, "id": "e6q47", "n": 3, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact set as E2 #13 (e2q47): Spanner read-only replicas are non-voting and need Enterprise or higher."}
+{"exam": 6, "id": "e6q19", "n": 4, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which Query Insights view shows latency percentiles."}
+{"exam": 6, "id": "e6q34", "n": 5, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: when a conversion workspace first converts."}
+{"exam": 6, "id": "e6q16", "n": 6, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #43 (e1q16): BigQuery federated queries against Spanner should use Data Boost."}
+{"exam": 6, "id": "e6q20", "n": 7, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q23", "n": 8, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: what sets the retention of a final backup."}
+{"exam": 6, "id": "e6q26", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q5", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #33 (e2q6): order of update Week 1 on test and Week 5 on production."}
+{"exam": 6, "id": "e6q49", "n": 11, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario; B, C and D are harmful or disallowed and fall without product knowledge. Same fact as E6 #2 (e6q22): Spanner restores go to a new database."}
+{"exam": 6, "id": "e6q41", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q28", "n": 13, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No decision: asks what Cloud SQL does when an upgrade hits a large-object limit."}
+{"exam": 6, "id": "e6q32", "n": 14, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The key repeats the stem's 'encrypted'; A, B and C (a license, a stream, a PostgreSQL schema) do not relate to reading encrypted backups."}
+{"exam": 6, "id": "e6q11", "n": 15, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q6", "n": 16, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E2 #39 (e2q5): a regional Cloud SQL instance survives a zone loss but not a region loss."}
+{"exam": 6, "id": "e6q46", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: what read pool nodes are."}
+{"exam": 6, "id": "e6q25", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q50", "n": 19, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E4 #33 (e4q8): Bigtable single-cluster routing needs manual failover and multi-cluster routing fails over automatically."}
+{"exam": 6, "id": "e6q7", "n": 20, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q35", "n": 21, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which compatibility interface Spanner offers for Cassandra apps."}
+{"exam": 6, "id": "e6q12", "n": 22, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q14", "n": 23, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q1", "n": 24, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q13", "n": 25, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q9", "n": 26, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q4", "n": 27, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial", "giveaway"], "note": "Common sense: a one-vCPU shared-core machine is not for production; A, B and C are false claims a reader can dismiss."}
+{"exam": 6, "id": "e6q2", "n": 28, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q38", "n": 29, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario; a pipeline that writes back needs write privileges, so C and D fall without product knowledge."}
+{"exam": 6, "id": "e6q30", "n": 30, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q42", "n": 31, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario; A and C are different products and D denies upgrades. Same fact as E1 #1 (e1q43): a Spanner edition upgrade is in place with no downtime."}
+{"exam": 6, "id": "e6q10", "n": 32, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E6 #12 (e6q41): the Cloud KMS key for Cloud SQL CMEK must be in the instance's region."}
+{"exam": 6, "id": "e6q15", "n": 33, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial", "giveaway"], "note": "Foundational managed-service benefit; B, C and D are claims a reader can dismiss without product knowledge."}
+{"exam": 6, "id": "e6q21", "n": 34, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial", "giveaway"], "note": "Common sense: connection refusals point to the connection limit; B, C and D are unrelated settings."}
+{"exam": 6, "id": "e6q24", "n": 35, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Statements are general AlloyDB backup facts; no situation they depend on."}
+{"exam": 6, "id": "e6q18", "n": 36, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q3", "n": 37, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the allowed range of the autoscaler's CPU target."}
+{"exam": 6, "id": "e6q27", "n": 38, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q39", "n": 39, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E2 #3 (e2q39): transient errors go to the retry folder and permanent ones to severe."}
+{"exam": 6, "id": "e6q44", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q45", "n": 41, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which operation multi-cluster routing disallows."}
+{"exam": 6, "id": "e6q8", "n": 42, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: facts about Spanner dual-region; acceptable recall because edition and residency rules drive configuration choice."}
+{"exam": 6, "id": "e6q31", "n": 43, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial", "giveaway", "duplicate"], "note": "Common sense: B and C are reckless and D is dismissed in its why line. Same decision as E5 #20 (e5q32): assess first."}
+{"exam": 6, "id": "e6q36", "n": 44, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q37", "n": 45, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial", "giveaway", "duplicate"], "note": "Common sense: validate data before switching; A, B and C are unrelated or harmful. Same fact as E2 #41 (e2q37)."}
+{"exam": 6, "id": "e6q33", "n": 46, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E2 #35 (e2q31): which DMS migration paths are homogeneous."}
+{"exam": 6, "id": "e6q48", "n": 47, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "B (major upgrade) and D (instance deletion) are not DR drills. Same decision as E1 #50 (e1q48): a switchover suits planned drills."}
+{"exam": 6, "id": "e6q43", "n": 48, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E1 #1 (e1q43): a Cloud SQL or Spanner edition upgrade is allowed after creation."}
+{"exam": 6, "id": "e6q17", "n": 49, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which component refreshes IAM authentication tokens."}
+{"exam": 6, "id": "e6q40", "n": 50, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem asks for no fallback complexity, and three options are named as complex in the stem's own terms while B is the only simple one."}
+{"exam": 7, "id": "e7q40", "n": 1, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Statements repeat earlier facts: the differential backup loads once (E4 #18, e4q32) and promote after replication stops (E1 #2, e1q40)."}
+{"exam": 7, "id": "e7q45", "n": 2, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "The answer is the definition of 'external'; B, C and D name internal placements."}
+{"exam": 7, "id": "e7q42", "n": 3, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which Cloud SQL feature needs Enterprise Plus and the new network architecture."}
+{"exam": 7, "id": "e7q26", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": ["ambiguous", "duplicate"], "note": "D (an identity column) is also defensible: cloud.google.com/spanner/docs/primary-key-default-value shows GENERATED BY DEFAULT AS IDENTITY (BIT_REVERSED_POSITIVE) to avoid hotspots, while D's why line calls it monotonic. Same decision as E1 #32 (e1q25): bit-reversed sequence for a hot integer key."}
+{"exam": 7, "id": "e7q6", "n": 5, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q19", "n": 6, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which load categories Query Insights charts."}
+{"exam": 7, "id": "e7q29", "n": 7, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #16 (e1q29): under a few minutes of downtime points to a continuous DMS job; the VPN connectivity adds nothing that changes the choice."}
+{"exam": 7, "id": "e7q11", "n": 8, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: maps a certificate lifetime to a server CA mode."}
+{"exam": 7, "id": "e7q16", "n": 9, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: general statements about Firestore editions."}
+{"exam": 7, "id": "e7q7", "n": 10, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q50", "n": 11, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which AlloyDB Preview feature promotes a secondary and recreates the old primary."}
+{"exam": 7, "id": "e7q17", "n": 12, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "A bare limit (200 IAM groups per instance) that drives no design decision."}
+{"exam": 7, "id": "e7q49", "n": 13, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial", "giveaway"], "note": "Common sense: A, B and D are plainly not DR metrics, so replication lag is picked without product knowledge."}
+{"exam": 7, "id": "e7q48", "n": 14, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #50 (e1q48): a switchover is the planned, reversible way to run DR drills."}
+{"exam": 7, "id": "e7q10", "n": 15, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q12", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q13", "n": 17, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "The key repeats the stem's 'SQL Server' and 'managed'. Same decision as E1 #10 (e1q13): a managed SQL Server with minimal changes is Cloud SQL for SQL Server."}
+{"exam": 7, "id": "e7q37", "n": 18, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #38 (e1q39): the reverse replication pipeline reads Spanner change streams."}
+{"exam": 7, "id": "e7q27", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #6 (e1q27): schedule Cloud SQL exports with Cloud Scheduler, Pub/Sub and Cloud Run functions."}
+{"exam": 7, "id": "e7q23", "n": 20, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q24", "n": 21, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q31", "n": 22, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "A retirement date for one SQL Server version that drives no migration decision."}
+{"exam": 7, "id": "e7q15", "n": 23, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E1 #41 (e1q15): AlloyDB offers the ScaNN vector index."}
+{"exam": 7, "id": "e7q21", "n": 24, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "Common sense: A, C and D are not vitals, so CPU, memory and storage are picked without product knowledge."}
+{"exam": 7, "id": "e7q9", "n": 25, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which connections an SSL mode accepts."}
+{"exam": 7, "id": "e7q47", "n": 26, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same facts as E1 #28 (e1q44): a cross-region replica gives local reads and a path to regional DR."}
+{"exam": 7, "id": "e7q38", "n": 27, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q28", "n": 28, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q4", "n": 29, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the maximum-to-minimum ratio of Bigtable autoscaling."}
+{"exam": 7, "id": "e7q14", "n": 30, "difficulty": 1, "context": 3, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "A, B and C are disk-based and fall against 'sub-millisecond'. Same decision as E4 #27 (e4q14): an in-memory store for very low latency."}
+{"exam": 7, "id": "e7q25", "n": 31, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q18", "n": 32, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which role may enable fine-grained access control."}
+{"exam": 7, "id": "e7q5", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q3", "n": 34, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E1 #31 (e1q2): Spanner compute is set in steps of 100 PUs below one node and in multiples of 1,000 above."}
+{"exam": 7, "id": "e7q44", "n": 35, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "A bare limit (20 read nodes per secondary cluster) that drives no design decision."}
+{"exam": 7, "id": "e7q32", "n": 36, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The key repeats the stem's 'tunnel'; A, B and D are unrelated components."}
+{"exam": 7, "id": "e7q8", "n": 37, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #47 (e1q7): 99.999% availability on Spanner needs a multi-region (or dual-region) configuration."}
+{"exam": 7, "id": "e7q20", "n": 38, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q36", "n": 39, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E3 #36 (e3q35): the Sourcedb to Spanner template does bulk loads."}
+{"exam": 7, "id": "e7q34", "n": 40, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E3 #27 (e3q30): tables without primary keys may not migrate with DMS."}
+{"exam": 7, "id": "e7q46", "n": 41, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q1", "n": 42, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q43", "n": 43, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The key matches 'global users' with 'several regions'; A, C and D fall without product knowledge."}
+{"exam": 7, "id": "e7q30", "n": 44, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway", "duplicate"], "note": "Foundational: 'copies once and then stops' is the definition of one-time; B and D fall. Same fact as E4 #26 (e4q31)."}
+{"exam": 7, "id": "e7q35", "n": 45, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which migration stage covers application code."}
+{"exam": 7, "id": "e7q33", "n": 46, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: general Datastream facts."}
+{"exam": 7, "id": "e7q22", "n": 47, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: how many automated backups Cloud SQL can retain."}
+{"exam": 7, "id": "e7q41", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E4 #6 (e4q41): upgrade to Enterprise Plus, then move to the multi-region or dual-region configuration."}
+{"exam": 7, "id": "e7q39", "n": 49, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "trivial", "giveaway", "duplicate"], "note": "B is the only decision named; A, C and D are trivia. Same point as E3 #2 (e3q40): when fallback stops being possible."}
+{"exam": 7, "id": "e7q2", "n": 50, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q6", "n": 1, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the default Cloud SQL maintenance window hours."}
+{"exam": 8, "id": "e8q24", "n": 2, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the maximum retention of Bigtable automated backups."}
+{"exam": 8, "id": "e8q20", "n": 3, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q36", "n": 4, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario. B, C and D use absolutes ('Only', 'Every'); A is the only hedged option."}
+{"exam": 8, "id": "e8q31", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #12 (e2q33): PSC interfaces avoid the VPC peering quota for DMS."}
+{"exam": 8, "id": "e8q18", "n": 6, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which permission the Instance User role holds."}
+{"exam": 8, "id": "e8q1", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q35", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #32 (e1q25): replace a monotonic integer key with a bit-reversed sequence or UUID."}
+{"exam": 8, "id": "e8q49", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #20 (e1q49): the Cloud SQL write endpoint keeps the connection name across a regional failover."}
+{"exam": 8, "id": "e8q37", "n": 10, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q11", "n": 11, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q17", "n": 12, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #49 (e1q18): IAM covers login only, so table privileges still need GRANT."}
+{"exam": 8, "id": "e8q7", "n": 13, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q2", "n": 14, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q41", "n": 15, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "Common sense: networking is the only prerequisite named; A, B and C belong to other products."}
+{"exam": 8, "id": "e8q44", "n": 16, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q46", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E1 #34 (e1q46): Spanner read-only replicas serve low-latency stale reads."}
+{"exam": 8, "id": "e8q33", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "A, B and C (delete the source, a weekend outage, CSV exports) contradict 'near-zero downtime'. Same decision as E1 #16 (e1q29): initial load plus CDC."}
+{"exam": 8, "id": "e8q40", "n": 19, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q45", "n": 20, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which statement is true of AlloyDB secondary clusters."}
+{"exam": 8, "id": "e8q12", "n": 21, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q4", "n": 22, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario; B, D and E are irrelevant and fall without product knowledge. Same facts as E1 #7 (e1q1): Spanner compute follows CPU targets and 10 TiB of storage per node."}
+{"exam": 8, "id": "e8q22", "n": 23, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q5", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #21 (e2q8): the Enterprise Plus SLA includes maintenance and is higher than Enterprise."}
+{"exam": 8, "id": "e8q32", "n": 25, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which SQL Server versions DMS supports as sources."}
+{"exam": 8, "id": "e8q30", "n": 26, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E2 #35 (e2q31): PostgreSQL to AlloyDB is the homogeneous DMS path."}
+{"exam": 8, "id": "e8q38", "n": 27, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which roles run Spanner reverse replication."}
+{"exam": 8, "id": "e8q50", "n": 28, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario; B and C ('exactly 1 hour', 'exactly 24 hours') fall without product knowledge. Same fact as E2 #20 (e2q48): a replica failover can lose lagging data."}
+{"exam": 8, "id": "e8q10", "n": 29, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E5 #23 (e5q9): Auth Proxy connections work under TRUSTED_CLIENT_CERTIFICATE_REQUIRED."}
+{"exam": 8, "id": "e8q15", "n": 30, "difficulty": 1, "context": 3, "significance": 2, "flags": ["giveaway", "duplicate"], "note": "The key matches 'PostgreSQL' and 'embeddings'; A, B and D fall. Same decision as E1 #41 (e1q15): AlloyDB with vector indexes next to transactional data."}
+{"exam": 8, "id": "e8q29", "n": 31, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #42 (e2q30): DMS replicates DML only, so schema changes are applied on both sides."}
+{"exam": 8, "id": "e8q34", "n": 32, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway", "duplicate"], "note": "B, C and D name targets that the why lines dismiss as not DMS. Same fact as E3 #39 (e3q34): which heterogeneous sources DMS converts."}
+{"exam": 8, "id": "e8q27", "n": 33, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which maintenance a deny period cannot block."}
+{"exam": 8, "id": "e8q13", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q3", "n": 35, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q26", "n": 36, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q16", "n": 37, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q21", "n": 38, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which Query Insights data is unavailable with pooling."}
+{"exam": 8, "id": "e8q43", "n": 39, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E3 #23 (e3q41): a Terraform replica uses google_sql_database_instance with master_instance_name."}
+{"exam": 8, "id": "e8q14", "n": 40, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q25", "n": 41, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q28", "n": 42, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "A bare limit (four backup schedules per database) that drives no design decision."}
+{"exam": 8, "id": "e8q39", "n": 43, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial", "giveaway", "duplicate"], "note": "Common sense: only counts and aggregates are data checks. Same fact as E2 #41 (e2q37)."}
+{"exam": 8, "id": "e8q47", "n": 44, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: what happens when Bigtable replication is enabled without more nodes."}
+{"exam": 8, "id": "e8q9", "n": 45, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which private connectivity option is the default for new projects."}
+{"exam": 8, "id": "e8q19", "n": 46, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q23", "n": 47, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which Cloud SQL backup type keeps data for 10 years."}
+{"exam": 8, "id": "e8q42", "n": 48, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E1 #39 (e1q42): storage type, region, version and encryption are fixed at creation."}
+{"exam": 8, "id": "e8q48", "n": 49, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E5 #37 (e5q7): an AlloyDB HA primary fails over to its standby in another zone."}
+{"exam": 8, "id": "e8q8", "n": 50, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: write quorum of a regional Spanner configuration; acceptable recall because replica count and quorum drive availability design."}
