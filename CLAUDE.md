@@ -14,6 +14,8 @@ python3 tests/test_layout_pin.py         # DROP and appended questions never mov
 python3 tests/test_rev_guard.py          # keyed text changed without a rev bump (or WORDING) fails the build
 python3 tests/test_archive.py            # a rev bump archives the replaced version from git; --check verifies it without git
 python3 tools/check_questions.py dp700   # bank quality: domain balance, answer letters, longest-answer bias
+python3 tools/check_questions.py --similar [--threshold 0.6] dp700   # near-duplicate stems/option sets (warning only; CI: question-audit.yml)
+python3 tools/audit.py dump|report dp700 # question audit against docs/question-rubric.md; reports in docs/audits/<track>.md
 python3 tools/grade.py dp700 < code.txt  # grade an answer code copied from the site
 python3 tools/new_lesson.py <id> <platform> "Title"   # scaffold an interactive lesson
 python3 tools/og_images.py               # re-render link-preview images (after build.py; needs requirements-dev.txt)

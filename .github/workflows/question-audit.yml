@@ -1,0 +1,30 @@
+name: Question near-duplicates
+
+# Warning only: lists near-duplicate questions (tools/check_questions.py --similar) as annotations.
+# Not a required check, so it may filter by path; the command always exits 0.
+
+on:
+  pull_request:
+    paths: ['content/tracks/**', 'tools/check_questions.py', '.github/workflows/question-audit.yml']
+  push:
+    branches: [main]
+    paths: ['content/tracks/**', 'tools/check_questions.py', '.github/workflows/question-audit.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  similar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python build.py
+      - name: Near-duplicate questions (warning only)
+        run: python tools/check_questions.py --similar
