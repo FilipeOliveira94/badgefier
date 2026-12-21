@@ -198,18 +198,18 @@
 {"exam": 4, "id": "e4q46", "n": 48, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q24", "n": 49, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q40", "n": 50, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 5, "id": "e5q36", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #19 (e1q17): a ranking window function partitioned by group, keeping the top rows per group."}
+{"exam": 5, "id": "e5q36", "n": 1, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": "Rewritten (rev 2): fast p95 over billions of rows with about 0.5% error allowed. PERCENTILE_DISC would be right if an exact value were needed."}
 {"exam": 5, "id": "e5q37", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q35", "n": 3, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q5", "n": 4, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 5, "id": "e5q2", "n": 5, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks how Firehose loads a Redshift cluster (S3 staging plus COPY). A mechanism fact, not a decision."}
+{"exam": 5, "id": "e5q2", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": "Scenario added (the console asks for an S3 bucket). Distractors: backup plus INSERT, Spectrum external tables, snapshots."}
 {"exam": 5, "id": "e5q33", "n": 6, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q11", "n": 7, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q47", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q41", "n": 9, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 5, "id": "e5q24", "n": 10, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks for the Athena DDL property that creates an Iceberg table. Syntax recall of one table property."}
+{"exam": 5, "id": "e5q24", "n": 10, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": "Scenario added (row-level changes need Iceberg). B (CREATE EXTERNAL TABLE with table_type ICEBERG) would be right if EXTERNAL were allowed; Athena rejects it."}
 {"exam": 5, "id": "e5q40", "n": 11, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
-{"exam": 5, "id": "e5q44", "n": 12, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B, C and D grant s3:*, AdministratorAccess or GetObject on every bucket; only A is scoped to the prefix, so least privilege is visible without product knowledge."}
+{"exam": 5, "id": "e5q44", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": "Distractors are near-misses: a wider prefix (raw/*), an extra PutObject, and a bucket-style ARN without /* that matches one object. Least privilege needs the ARN rule, not just elimination."}
 {"exam": 5, "id": "e5q10", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q4", "n": 14, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q8", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
@@ -219,8 +219,8 @@
 {"exam": 5, "id": "e5q39", "n": 19, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q32", "n": 20, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q26", "n": 21, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
-{"exam": 5, "id": "e5q38", "n": 22, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B, C and D (storage, key, crawler) cannot notify anyone; A repeats the stem's email through an SNS email subscription."}
-{"exam": 5, "id": "e5q9", "n": 23, "difficulty": 1, "context": 2, "significance": 1, "flags": ["giveaway"], "note": "A, B and D cannot match typo variants, and D's own why line says it finds exact duplicates only; the stem's 'without exact keys' points at the fuzzy-match option."}
+{"exam": 5, "id": "e5q38", "n": 22, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": "Distractors are an OpsItem (records, no email) and two targets that are not alarm actions (SQS, a log group). The candidate must know what alarm actions can do."}
+{"exam": 5, "id": "e5q9", "n": 23, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": "Distractors all remove exact duplicates (Glue Drop Duplicates, DataBrew) or normalise case (GROUP BY lower(name)); only FindMatches handles typos."}
 {"exam": 5, "id": "e5q16", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q49", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q45", "n": 26, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
@@ -230,9 +230,9 @@
 {"exam": 5, "id": "e5q29", "n": 30, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q18", "n": 31, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q12", "n": 32, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 5, "id": "e5q21", "n": 33, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #36 (e1q19): complex joins and aggregations over large history belong in Redshift, with the other stores as throwaways."}
+{"exam": 5, "id": "e5q21", "n": 33, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": "Rewritten (rev 2): older read-only log indexes in OpenSearch move to UltraWarm. A snapshot plus delete would fit if the logs needn't stay searchable."}
 {"exam": 5, "id": "e5q42", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 5, "id": "e5q30", "n": 35, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario: asks for two Athena practices that read less data. Same decision and answer as E1 #27 (e1q30): partition on a filtered column and use a compressed columnar format."}
+{"exam": 5, "id": "e5q30", "n": 35, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": "Rewritten (rev 2, m2): a sparse GSI. Setting isOpen on every order would be right if the index didn't need to stay small; an LSI keeps the OrderId partition key."}
 {"exam": 5, "id": "e5q6", "n": 36, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q7", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q27", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
@@ -242,22 +242,22 @@
 {"exam": 5, "id": "e5q46", "n": 42, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q31", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q28", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 5, "id": "e5q43", "n": 45, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #39 (e1q42): keep a database password in Secrets Manager with automatic rotation instead of in scripts or plain locations."}
+{"exam": 5, "id": "e5q43", "n": 45, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": "Rewritten (rev 2): sts:ExternalId against the confused deputy when a vendor assumes roles for many customers. Trusting the vendor's account alone looks sufficient but isn't."}
 {"exam": 5, "id": "e5q20", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 5, "id": "e5q19", "n": 47, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which consistency S3 provides after a PUT. A product property that drives no skill line."}
-{"exam": 5, "id": "e5q1", "n": 48, "difficulty": 2, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (a crawler cannot call an API), C (an EC2 server, against 'no servers') and D (a stream read feature) fall on the stem's wording."}
+{"exam": 5, "id": "e5q19", "n": 47, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": "Scenario added (a 60-second sleep before list and read). Distractors are the old eventual-consistency behaviours and a Versioning condition."}
+{"exam": 5, "id": "e5q1", "n": 48, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": "Distractors include an EventBridge API destination on a schedule (calls the API but stores no response) and Firehose with an HTTP endpoint (a destination, not a source)."}
 {"exam": 5, "id": "e5q17", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q50", "n": 50, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q29", "n": 1, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q22", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 6, "id": "e6q47", "n": 3, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "C repeats the stem's 'encrypted on the client'; A, B and D are all server-side or transit options."}
+{"exam": 6, "id": "e6q47", "n": 3, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": "Distractors are SSE-C, SSE-KMS with a customer managed key and DSSE-KMS. SSE-C would fit if S3 could receive the key and plaintext."}
 {"exam": 6, "id": "e6q19", "n": 4, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
-{"exam": 6, "id": "e6q34", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": "rationale: A's why line says the UNION ALL is possible, but stacking four queries returns rows and cannot give one column per quarter."}
+{"exam": 6, "id": "e6q34", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": "Rationale fixed: UNION ALL stacks rows and can't give one column per quarter."}
 {"exam": 6, "id": "e6q16", "n": 6, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q20", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q23", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q26", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 6, "id": "e6q5", "n": 10, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #35 (e1q12): retry a throttled call with exponential backoff, here on DynamoDB and there on Step Functions."}
+{"exam": 6, "id": "e6q5", "n": 10, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": "Rewritten (rev 2): Kinesis PutRecords partial failures return HTTP 200; resend only failed entries. Resending the whole batch would be right if PutRecords were all-or-nothing."}
 {"exam": 6, "id": "e6q49", "n": 11, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q41", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q28", "n": 13, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: three statements about Iceberg schema changes in Athena. Statements 2 and 3 checked against the Athena evolving-schema page: rename and int to bigint are supported."}
@@ -277,7 +277,7 @@
 {"exam": 6, "id": "e6q4", "n": 27, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q2", "n": 28, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q38", "n": 29, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 6, "id": "e6q30", "n": 30, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the default compression behaviour of a new Redshift table (ENCODE AUTO). A default that drives little design decision."}
+{"exam": 6, "id": "e6q30", "n": 30, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": "Scenario added (a reviewer expects uncompressed columns). Distractors: ANALYZE COMPRESSION (reports only), encodings fixed at creation, sort-key columns only."}
 {"exam": 6, "id": "e6q42", "n": 31, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q10", "n": 32, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q15", "n": 33, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
@@ -287,20 +287,20 @@
 {"exam": 6, "id": "e6q3", "n": 37, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q27", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q39", "n": 39, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
-{"exam": 6, "id": "e6q44", "n": 40, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B (superuser) and C (a shared login) are practices nobody would pick, and A is the 'one by one' approach the stem's 'easiest' rules out."}
+{"exam": 6, "id": "e6q44", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": "Distractors: a grant to PUBLIC, per-user grants and a shared login, each ruled out by a stem constraint (others must not read, monthly churn, traceability)."}
 {"exam": 6, "id": "e6q45", "n": 41, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q8", "n": 42, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q31", "n": 43, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q36", "n": 44, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q37", "n": 45, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 6, "id": "e6q33", "n": 46, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B repeats 'inside SageMaker'; A, C and D (file transfer, event routing, schema catalog) are unrelated to visual data preparation."}
+{"exam": 6, "id": "e6q33", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": "DataBrew is a real visual prep tool; the stem's 'without leaving SageMaker' separates it from Data Wrangler. Feature Store and Ground Truth are SageMaker features with other jobs."}
 {"exam": 6, "id": "e6q48", "n": 47, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q43", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q17", "n": 49, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 6, "id": "e6q40", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": ["ambiguous"], "note": "D (WHERE rand() > 0.99) also returns a random 1% and its why line says it works. The stem gives no criterion that separates it from the key."}
+{"exam": 6, "id": "e6q40", "n": 50, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": "Stem now requires each row to have an equal, independent chance; D is TABLESAMPLE SYSTEM, which samples whole segments and would be right if speed mattered more than independence."}
 {"exam": 7, "id": "e7q40", "n": 1, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 7, "id": "e7q45", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, D and E (CREATE on the schema, CREATEUSER, ALL on the database) are obviously excessive for a read-only user, so B and C follow by elimination."}
-{"exam": 7, "id": "e7q42", "n": 3, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: three statements comparing managed and unmanaged options. Statement 3 contradicts itself ('self-managed' but 'needs no broker upgrades by you')."}
+{"exam": 7, "id": "e7q45", "n": 2, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": "Distractors are real but broader grants: ALL TABLES IN SCHEMA and ALTER DEFAULT PRIVILEGES. The stem's 'including tables created later' rules both out."}
+{"exam": 7, "id": "e7q42", "n": 3, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": "Rewritten (rev 2): a team's Glue, EMR and self-installed Kafka mapped to the shared responsibility model. Statement 3 (AWS patches the guest OS on their EC2) is consistent and false."}
 {"exam": 7, "id": "e7q26", "n": 4, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 7, "id": "e7q6", "n": 5, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 7, "id": "e7q19", "n": 6, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
@@ -310,7 +310,7 @@
 {"exam": 7, "id": "e7q7", "n": 10, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 7, "id": "e7q50", "n": 11, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 7, "id": "e7q17", "n": 12, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 7, "id": "e7q49", "n": 13, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (Logs Insights on a laptop), B (one Lambda over terabytes) and D (Config rules) are not Spark log processing; only C fits the stem's Spark at TB scale."}
+{"exam": 7, "id": "e7q49", "n": 13, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": "Scenario: existing PySpark code, custom Spark settings, Spot. Distractors: Athena SQL (rewrite), Logs Insights (log groups, not S3), one Lambda (15 minutes)."}
 {"exam": 7, "id": "e7q48", "n": 14, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 7, "id": "e7q10", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 7, "id": "e7q12", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
@@ -318,7 +318,7 @@
 {"exam": 7, "id": "e7q37", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 7, "id": "e7q27", "n": 19, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 7, "id": "e7q23", "n": 20, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the prerequisite step before Lake Formation manages an S3 location. Acceptable recall: a required first step in a permissions setup."}
-{"exam": 7, "id": "e7q24", "n": 21, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "C restates the stem's premise (one table usable from several engines) as 'all read the same Data Catalog'; A, B and D are not real mechanisms."}
+{"exam": 7, "id": "e7q24", "n": 21, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": "Distractors are plausible but wrong mechanisms: an EMR local metastore syncing to Athena, per-engine schema copies, Spectrum exporting schemas."}
 {"exam": 7, "id": "e7q31", "n": 22, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 7, "id": "e7q15", "n": 23, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 7, "id": "e7q21", "n": 24, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
@@ -358,7 +358,7 @@
 {"exam": 8, "id": "e8q35", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 8, "id": "e8q49", "n": 9, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
 {"exam": 8, "id": "e8q37", "n": 10, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 8, "id": "e8q11", "n": 11, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "D repeats the stem's ODBC and Athena; A, B and C (a stream client, a Redshift driver, a local Glue image) are unrelated."}
+{"exam": 8, "id": "e8q11", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": "Distractors: the Athena JDBC driver, the Redshift ODBC driver and the AWS CLI. The stem's ODBC-only constraint and the Athena target separate them."}
 {"exam": 8, "id": "e8q17", "n": 12, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 8, "id": "e8q7", "n": 13, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 8, "id": "e8q2", "n": 14, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
@@ -368,9 +368,9 @@
 {"exam": 8, "id": "e8q33", "n": 18, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
 {"exam": 8, "id": "e8q40", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 8, "id": "e8q45", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 8, "id": "e8q12", "n": 21, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #36 (e2q12): a Step Functions task uses the .sync integration to wait for the launched job or task to finish."}
+{"exam": 8, "id": "e8q12", "n": 21, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": "Rewritten (rev 2): Step Functions HeartbeatSeconds catches a crashed activity worker on 6-hour jobs. TimeoutSeconds 300 would be right if jobs were short."}
 {"exam": 8, "id": "e8q4", "n": 22, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
-{"exam": 8, "id": "e8q22", "n": 23, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (share the bucket), B (email DDL) and C (a public Glue database) are not catalog publishing; D repeats the stem's 'discoverable'."}
+{"exam": 8, "id": "e8q22", "n": 23, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": "Scenario: assets are already in project inventory but not found. Adding the teams as project members would let them see the assets, but publishing is what makes them discoverable to all."}
 {"exam": 8, "id": "e8q5", "n": 24, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
 {"exam": 8, "id": "e8q32", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 8, "id": "e8q30", "n": 26, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
@@ -382,11 +382,11 @@
 {"exam": 8, "id": "e8q34", "n": 32, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 8, "id": "e8q27", "n": 33, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 8, "id": "e8q13", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 8, "id": "e8q3", "n": 35, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (a public subnet with no rules), C (the master password) and D (0.0.0.0/0) fall without product knowledge; only B restricts to the three addresses."}
+{"exam": 8, "id": "e8q3", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": "Distractors: outbound rules (wrong direction), 0.0.0.0/0 with SSL (encrypts but doesn't restrict) and IAM database authentication (logins, not network)."}
 {"exam": 8, "id": "e8q26", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 8, "id": "e8q16", "n": 37, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 8, "id": "e8q21", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 8, "id": "e8q43", "n": 39, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (long-lived keys in scripts), B (root) and D (a KMS key in the profile) are not ways to assume a role; C names role_arn."}
+{"exam": 8, "id": "e8q43", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": "Distractors: role_arn with no credential source, attaching the role's policies to the user, and an ARN as access key. Needs source_profile knowledge."}
 {"exam": 8, "id": "e8q14", "n": 40, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 8, "id": "e8q25", "n": 41, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 8, "id": "e8q28", "n": 42, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
@@ -395,6 +395,6 @@
 {"exam": 8, "id": "e8q9", "n": 45, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 8, "id": "e8q19", "n": 46, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 8, "id": "e8q23", "n": 47, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 8, "id": "e8q42", "n": 48, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (one shared user), C (full admin) and D (repeat per user) are what the stem's 'simplest' and 'staff change often' rule out; only the group fits."}
+{"exam": 8, "id": "e8q42", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": "Distractors: a role with members (roles have none) and an SCP (grants nothing), next to per-user policies."}
 {"exam": 8, "id": "e8q48", "n": 49, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 8, "id": "e8q8", "n": 50, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
