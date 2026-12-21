@@ -1,0 +1,400 @@
+{"exam": 1, "id": "e1q1", "n": 1, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q2", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q3", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q4", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q44", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q38", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q5", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q37", "n": 8, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q26", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "Option D repeats the stem's 'fixed steps' as 'explicit steps'; A, B and C describe open-ended designs that contradict a fixed order."}
+{"exam": 1, "id": "e1q32", "n": 10, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B, C and D (output length, more tools, streaming) have no bearing on label variance, so a reader without product knowledge picks A."}
+{"exam": 1, "id": "e1q25", "n": 11, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q31", "n": 12, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q47", "n": 13, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which skill calls an HTTP endpoint; acceptable recall because the skill is a named enrichment option."}
+{"exam": 1, "id": "e1q48", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q30", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q29", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q27", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q45", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q21", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q10", "n": 20, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q41", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q34", "n": 22, "difficulty": 2, "context": 2, "significance": 1, "flags": ["stale"], "note": "Option C offers dall-e-3 as a working alternative, but learn.microsoft.com/azure/foundry/openai/how-to/dall-e says dall-e-3 was retired on 4 March 2026 and existing deployments no longer work. The key (B) still holds."}
+{"exam": 1, "id": "e1q14", "n": 23, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q13", "n": 24, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q28", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q49", "n": 26, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q18", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q15", "n": 28, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: three statements about guardrail intervention points and actions (statement 3 key unchecked against docs)."}
+{"exam": 1, "id": "e1q6", "n": 29, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q17", "n": 30, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q50", "n": 31, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q9", "n": 32, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q8", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q33", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q24", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q16", "n": 36, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q23", "n": 37, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q7", "n": 38, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway"], "note": "No scenario: asks which tasks suit a Foundry Tool. A, B and C are all creative writing, so the two odd options D and E stand out."}
+{"exam": 1, "id": "e1q46", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q43", "n": 40, "difficulty": 1, "context": 2, "significance": 1, "flags": ["giveaway"], "note": "Options A, C and D (audio length, word count, token usage) are not accuracy measures, so the key is picked without product knowledge."}
+{"exam": 1, "id": "e1q35", "n": 41, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks how an app gets a finished video; acceptable recall because the async create-poll-download flow drives app design."}
+{"exam": 1, "id": "e1q19", "n": 42, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q39", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q20", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B, D and E (different query embedding model, removing citations, temperature 1.5) are not serious options for grounding; A and C stand out."}
+{"exam": 1, "id": "e1q42", "n": 45, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q40", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q12", "n": 47, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which role may request quota; a portal permission detail."}
+{"exam": 1, "id": "e1q11", "n": 48, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "C (tight loop) and D (give up) fall without product knowledge, and the stem names the retry-after-ms header the key honours."}
+{"exam": 1, "id": "e1q36", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q22", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q1", "n": 1, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q2", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q3", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q4", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #37 (e1q23): contracts uploaded during a chat go to file search."}
+{"exam": 2, "id": "e2q21", "n": 5, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which SDK call returns a project-bound client; acceptable recall because it is the entry point for every SDK app."}
+{"exam": 2, "id": "e2q19", "n": 6, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q30", "n": 7, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which message role replaces the system message for reasoning models."}
+{"exam": 2, "id": "e2q15", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q40", "n": 9, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which response attribute holds the parsed object."}
+{"exam": 2, "id": "e2q39", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q43", "n": 11, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q42", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q10", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q49", "n": 14, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q8", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q29", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q48", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which skills can chunk content; acceptable recall because skill choice shapes the skillset."}
+{"exam": 2, "id": "e2q24", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q36", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q38", "n": 20, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (file name and size), B (a long story) and D (pixel positions) are not alt text, so the key falls out without product knowledge."}
+{"exam": 2, "id": "e2q44", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q50", "n": 22, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q12", "n": 23, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q25", "n": 24, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q45", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q33", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q27", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": ["stale"], "note": "The key and explanation treat the 1 December 2026 workflow retirement as upcoming ('is retiring'). learn.microsoft.com/azure/foundry/agents/concepts/workflow (updated 2026-12-18) now says that after that date the designer and in-portal execution are unsupported and calls return 410 workflow_retired; the wording is out of date."}
+{"exam": 2, "id": "e2q5", "n": 28, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B (embedding) and D (image generation) cannot plan a tax calculation, and C is not a reasoning option; the stem names 'multistep' and 'explain each decision', matching the key's description."}
+{"exam": 2, "id": "e2q32", "n": 29, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q46", "n": 30, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q37", "n": 31, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q18", "n": 32, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q7", "n": 33, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q26", "n": 34, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q28", "n": 35, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q14", "n": 36, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The key 'Document processed count' echoes the stem's 'how many documents ... processed'; A, B and C are other metrics."}
+{"exam": 2, "id": "e2q35", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q16", "n": 38, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: three statements about guardrail defaults and inheritance."}
+{"exam": 2, "id": "e2q20", "n": 39, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what AI-assisted evaluators need to run."}
+{"exam": 2, "id": "e2q47", "n": 40, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q9", "n": 41, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q31", "n": 42, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A, C and D (streaming drafts, a longer system message, a higher temperature) do not stop a loop; only B names a stop condition."}
+{"exam": 2, "id": "e2q41", "n": 43, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q34", "n": 44, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q23", "n": 45, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q17", "n": 46, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (wait until end of day), C (temperature zero) and D (new deployment) have no link to deleting stored data."}
+{"exam": 2, "id": "e2q22", "n": 47, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #19 (e1q21): return a function result as a function_call_output item with the call_id."}
+{"exam": 2, "id": "e2q6", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q13", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (one burst), C (retry at once) and D (raise temperature) make throttling worse or are unrelated, so B and E stand out."}
+{"exam": 2, "id": "e2q11", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q1", "n": 1, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #29 (e1q6): a Foundry IQ knowledge base that enforces each user's document permissions at query time."}
+{"exam": 3, "id": "e3q2", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q3", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q4", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q47", "n": 5, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks what a knowledge base retrieve call always returns."}
+{"exam": 3, "id": "e3q15", "n": 6, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q21", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q37", "n": 8, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q39", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q16", "n": 10, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q36", "n": 11, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, D and E (fill gaps with the common product, guess the brand, ignore the image) invite fabrication, so B and C stand out without product knowledge."}
+{"exam": 3, "id": "e3q32", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q49", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q45", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q28", "n": 15, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which SDK succeeds Semantic Kernel and AutoGen."}
+{"exam": 3, "id": "e3q22", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q40", "n": 17, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q27", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q24", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q6", "n": 20, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q48", "n": 21, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q50", "n": 22, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q7", "n": 23, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q18", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q41", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q34", "n": 26, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, B and D all raise size, quality or image count, so only C lowers cost and time."}
+{"exam": 3, "id": "e3q12", "n": 27, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q44", "n": 28, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B (custom voice), C (batch transcription) and D (language detection) do not translate speech live; the stem's 'spoken English into spoken Spanish' maps to 'Speech translation' without product knowledge."}
+{"exam": 3, "id": "e3q23", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q43", "n": 30, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "giveaway"], "note": "No scenario: asks how a backend connects to Voice Live. B (SMTP), C (indexer) and A (batch upload) are not real-time channels."}
+{"exam": 3, "id": "e3q33", "n": 31, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks how an edits request must be sent (multipart form data)."}
+{"exam": 3, "id": "e3q29", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q13", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q10", "n": 34, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which Bicep resource type creates a project."}
+{"exam": 3, "id": "e3q17", "n": 35, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which parameter continues from a stored response."}
+{"exam": 3, "id": "e3q42", "n": 36, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q19", "n": 37, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which evaluators need a ground_truth field."}
+{"exam": 3, "id": "e3q30", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q38", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "C (audio) and D (video) cannot analyse car photos and B (read, no fields) adds no damage tags; only A is an image analyzer."}
+{"exam": 3, "id": "e3q5", "n": 40, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (deploy at once), B (check only context length) and C (cheapest) are not serious steps; D is the only evaluation-based option."}
+{"exam": 3, "id": "e3q11", "n": 41, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q26", "n": 42, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q9", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q31", "n": 44, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q20", "n": 45, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q46", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q35", "n": 47, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q14", "n": 48, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B (indexer schedule), C (semantic configuration) and D (scoring profile) are search relevance features unrelated to logging; only A is a monitoring setting."}
+{"exam": 3, "id": "e3q25", "n": 49, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: three statements about file search limits and defaults (statements 1 to 3 unchecked against the docs)."}
+{"exam": 3, "id": "e3q8", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #5 (e1q44): Voice Live for a low-latency voice agent."}
+{"exam": 4, "id": "e4q1", "n": 1, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q2", "n": 2, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q3", "n": 3, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q4", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q42", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q13", "n": 6, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The key repeats the stem's 'throttled'; A, B and C are metrics for indexing, storage and skills."}
+{"exam": 4, "id": "e4q20", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q32", "n": 8, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q37", "n": 9, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (file name link), B (larger copy) and C (hex colours) are not accessibility descriptions, so D stands out."}
+{"exam": 4, "id": "e4q22", "n": 10, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q30", "n": 11, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (temperature 2), C (remove examples) and D (one-word answer) would not help multistep reasoning; B is the only reasoning aid."}
+{"exam": 4, "id": "e4q47", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q9", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q7", "n": 14, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B (image generation), C (embedding) and D (speech to text) do not describe photos; only the multimodal model fits."}
+{"exam": 4, "id": "e4q23", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q46", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q36", "n": 17, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q45", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q14", "n": 19, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "B, D and E (key in Git, emailed key, key in the prompt) are not serious options. Choice C repeats E1 #3 (e1q3): managed identity with DefaultAzureCredential for keyless access."}
+{"exam": 4, "id": "e4q5", "n": 20, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (reasoning agent), C (Sora prompt) and D (group chat) are far too heavy for a fixed lookup table; B stands out."}
+{"exam": 4, "id": "e4q21", "n": 21, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (friendly tone), B (top_p) and D (skip retrieved text) do not help users verify answers; C is the only traceability step."}
+{"exam": 4, "id": "e4q19", "n": 22, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q35", "n": 23, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q18", "n": 24, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks the default retention period of stored responses."}
+{"exam": 4, "id": "e4q39", "n": 25, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q34", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q12", "n": 27, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which response header shows remaining tokens; acceptable recall because applications monitor it to throttle themselves."}
+{"exam": 4, "id": "e4q40", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q17", "n": 29, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: three statements about guardrail actions. Statements 1 and 3 repeat statements 3 and 1 of E1 #28 (e1q15): annotate-only is for models and tool intervention points are agent-only."}
+{"exam": 4, "id": "e4q43", "n": 30, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q27", "n": 31, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q26", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q8", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q11", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q38", "n": 35, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q10", "n": 36, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q6", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q48", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q50", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q16", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q49", "n": 41, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q33", "n": 42, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks how many images one generation request can return (n from 1 to 10 per the GPT-Image model table)."}
+{"exam": 4, "id": "e4q25", "n": 43, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q15", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q31", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q29", "n": 46, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q24", "n": 47, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q41", "n": 48, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks how LLM translation is billed."}
+{"exam": 4, "id": "e4q28", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": ["stale"], "note": "The stem says 'after the designer retires', but learn.microsoft.com/azure/foundry/agents/concepts/workflow (updated 2026-12-18) shows the 1 December 2026 retirement has taken effect (410 workflow_retired). The key still matches the documented path of deploying the YAML as a hosted agent."}
+{"exam": 4, "id": "e4q44", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q1", "n": 1, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q2", "n": 2, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The key repeats 'self-harm' from the requirement; A, C and D name other risks or the wrong intervention points."}
+{"exam": 5, "id": "e5q3", "n": 3, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q4", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q9", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q48", "n": 6, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which two indexer settings enable image extraction."}
+{"exam": 5, "id": "e5q37", "n": 7, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q43", "n": 8, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q25", "n": 9, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q39", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q36", "n": 11, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q28", "n": 12, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B (200 words), C (more than one user online) and D (reasoning model) are not reasons to split an agent, so A stands out."}
+{"exam": 5, "id": "e5q7", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q45", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q27", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q14", "n": 16, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q8", "n": 17, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks which kinds of content belong in retrieval rather than memory."}
+{"exam": 5, "id": "e5q12", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q6", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q46", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q18", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q41", "n": 22, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q16", "n": 23, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q40", "n": 24, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q30", "n": 25, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E3 #23 (e3q7): run your own framework code on Foundry as a hosted agent."}
+{"exam": 5, "id": "e5q13", "n": 26, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same scenario as E2 #23 (e2q12): a 429 during shared-capacity pressure while under quota, answered with retry and backoff."}
+{"exam": 5, "id": "e5q20", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q50", "n": 28, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which analyzers can be a baseAnalyzerId."}
+{"exam": 5, "id": "e5q33", "n": 29, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The key echoes 'best possible model'; B (Random) is not a real mode and C (Cost) contradicts the stem."}
+{"exam": 5, "id": "e5q17", "n": 30, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q29", "n": 31, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: three statements about Agent Framework packaging and context providers."}
+{"exam": 5, "id": "e5q26", "n": 32, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The stem says staff documents live in SharePoint and the key is the SharePoint tool; A, C and D are unrelated tools."}
+{"exam": 5, "id": "e5q22", "n": 33, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q42", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q15", "n": 35, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q44", "n": 36, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q34", "n": 37, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (model catalog), B (cost analysis) and C (quota page) do not show per-call timing; only tracing does."}
+{"exam": 5, "id": "e5q10", "n": 38, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (annotate only), B (lower TPM) and D (delete the project) do not address a worse agent version; rollback is the only sensible fix."}
+{"exam": 5, "id": "e5q11", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q31", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q49", "n": 41, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q38", "n": 42, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks the default detail value."}
+{"exam": 5, "id": "e5q19", "n": 43, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (translation), B (blob storage) and C (search documents) SDKs have nothing to do with evaluations; only the Foundry SDK fits."}
+{"exam": 5, "id": "e5q47", "n": 44, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q35", "n": 45, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q32", "n": 46, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q24", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q23", "n": 48, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q5", "n": 49, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate", "giveaway"], "note": "Same decision as E1 #7 (e1q5): choose the smallest model that passes the quality tests for a high-volume classifier. A (video) and C (voice) are not text models."}
+{"exam": 5, "id": "e5q21", "n": 50, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E5 #13 (e5q7): code interpreter is the tool that runs Python."}
+{"exam": 6, "id": "e6q1", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #34 (e1q33): an edit mask whose transparent area marks the part to change."}
+{"exam": 6, "id": "e6q2", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q3", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E3 #10 (e3q16): signed C2PA Content Credentials prove an image came from the service."}
+{"exam": 6, "id": "e6q4", "n": 4, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (redraw), B (speech model) and C (embedding comparison) cannot check a poster against rules; D is also the longest and most specific option."}
+{"exam": 6, "id": "e6q29", "n": 5, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: three statements about approval requests. Statement 1 repeats E1 #25 (e1q28), and statements 2 and 3 repeat E2 #35 (e2q28): reply on the same session and loop until no requests remain."}
+{"exam": 6, "id": "e6q25", "n": 6, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The stem names a Microsoft Fabric lakehouse and the key is the Fabric data agent; A, B and D are unrelated tools."}
+{"exam": 6, "id": "e6q39", "n": 7, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (higher temperature and top_p), B (embedding dimension) and C (speech model) do not customise summaries; D is the only option about prompting."}
+{"exam": 6, "id": "e6q24", "n": 8, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q23", "n": 9, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q10", "n": 10, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q46", "n": 11, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q49", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q36", "n": 13, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q43", "n": 14, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (Embeddings), B (Batch) and C (Images) APIs are not conversational audio; the stem's 'two-way spoken conversation' maps to Realtime."}
+{"exam": 6, "id": "e6q20", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q30", "n": 16, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which routing mode is the default."}
+{"exam": 6, "id": "e6q14", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q34", "n": 18, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q38", "n": 19, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (summarization), B (health) and D (entity linking) do not detect language; the stem says 'by their language'."}
+{"exam": 6, "id": "e6q19", "n": 20, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: asks which credentials the v1 endpoint accepts. C (GitHub token), D (Bing key) and E (SAS token) are not credentials for this endpoint."}
+{"exam": 6, "id": "e6q27", "n": 21, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "duplicate"], "note": "No scenario: asks which languages Agent Framework supports. Same fact as E5 #31 (e5q29), statement 3 and its explanation."}
+{"exam": 6, "id": "e6q11", "n": 22, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E6 #15 (e6q20): the agent evaluation action that compares a new version with a baseline."}
+{"exam": 6, "id": "e6q26", "n": 23, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The stem says the partner exposes an 'A2A endpoint' and the key is the A2A tool; A, B and C are unrelated tools."}
+{"exam": 6, "id": "e6q16", "n": 24, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q18", "n": 25, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #30 (e1q17): poll a background response until it finishes."}
+{"exam": 6, "id": "e6q5", "n": 26, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q17", "n": 27, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which API merges Assistants and chat completions features."}
+{"exam": 6, "id": "e6q13", "n": 28, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q8", "n": 29, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #12 (e1q31): one model router deployment for requests of mixed difficulty."}
+{"exam": 6, "id": "e6q6", "n": 30, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q33", "n": 31, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B (newest), C (a few users) and D (longest prompt) are not measurements; A is the only evaluation-based choice."}
+{"exam": 6, "id": "e6q9", "n": 32, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q42", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q15", "n": 34, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (temperature 0), B (n of 5) and D (stream) do not retry calls; only max_retries does."}
+{"exam": 6, "id": "e6q32", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": "tagging: topic is tune but the question is about monitoring token usage per deployment (ops)."}
+{"exam": 6, "id": "e6q28", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #34 (e2q26): agents run in parallel on the same input use the concurrent pattern."}
+{"exam": 6, "id": "e6q22", "n": 37, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway"], "note": "No scenario: asks what belongs in agent instructions. A (user data), C (full policy text) and D (API keys) are things the explanation says to keep out."}
+{"exam": 6, "id": "e6q7", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q31", "n": 39, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (word count) and B (random choice) are not critics, and C reuses the draft prompt; only D is a real evaluator."}
+{"exam": 6, "id": "e6q50", "n": 40, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q45", "n": 41, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q12", "n": 42, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q35", "n": 43, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q40", "n": 44, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q41", "n": 45, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q37", "n": 46, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (only the larger image), B (one per request) and C (merged PDF) cannot compare two photos in one answer; D is the plain choice."}
+{"exam": 6, "id": "e6q48", "n": 47, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q47", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q21", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q44", "n": 50, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks what happens to images when imageAction is unset."}
+{"exam": 7, "id": "e7q1", "n": 1, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q2", "n": 2, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #25 (e1q28): @tool(approval_mode=\"always_require\") in Agent Framework (Python) makes a tool wait for approval."}
+{"exam": 7, "id": "e7q3", "n": 3, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q4", "n": 4, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #43 (e1q39): structured outputs with a strict JSON schema rather than JSON mode or prompting."}
+{"exam": 7, "id": "e7q17", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E2 #8 (e2q15): a typed jailbreak is a user prompt attack, which Prompt Shields detects."}
+{"exam": 7, "id": "e7q33", "n": 6, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q21", "n": 7, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q49", "n": 8, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which custom model types extract fields."}
+{"exam": 7, "id": "e7q30", "n": 9, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "stale", "duplicate"], "note": "No scenario: asks which statement about workflows is correct. The key says workflows 'retire on 1 December 2026' as upcoming, but learn.microsoft.com/azure/foundry/agents/concepts/workflow (updated 2026-12-18) shows the retirement has taken effect. Same fact as E2 #27 (e2q27)."}
+{"exam": 7, "id": "e7q15", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q31", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q35", "n": 12, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q16", "n": 13, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B (429 alert), C (fluency) and D (leaderboard) cannot simulate attacks; only the red teaming agent fits 'simulate adversarial attacks'."}
+{"exam": 7, "id": "e7q20", "n": 14, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "A (creative tone), B (general knowledge) and C (retry) are not grounding fixes. Same decision as E1 #44 (e1q20), choice A: instruct the model to answer only from sources."}
+{"exam": 7, "id": "e7q9", "n": 15, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks when a hosted agent gets its Entra identity."}
+{"exam": 7, "id": "e7q14", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q10", "n": 17, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q11", "n": 18, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "giveaway"], "note": "No scenario: asks which extra resource standard setup needs for secrets. A (Bastion), B (DNS) and C (Front Door) are not secret stores."}
+{"exam": 7, "id": "e7q23", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E6 #17 (e6q14): continuous evaluation samples live traffic and scores it with evaluators."}
+{"exam": 7, "id": "e7q41", "n": 20, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q22", "n": 21, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q28", "n": 22, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q27", "n": 23, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "A (leaderboard), B (instructions) and D (quota page) cannot show which call failed. Same decision as E5 #37 (e5q34): agent traces show each call."}
+{"exam": 7, "id": "e7q19", "n": 24, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: asks whether store=false guarantees no retention. A, B and C are absolute claims; the key D is the only hedged option."}
+{"exam": 7, "id": "e7q42", "n": 25, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks the maximum number of elements for an NMT translate request."}
+{"exam": 7, "id": "e7q32", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q47", "n": 27, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "duplicate"], "note": "No scenario: asks which reasoning effort levels trigger query planning. Same fact as E2 #40 (e2q47): minimal skips planning, low and medium plan."}
+{"exam": 7, "id": "e7q48", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q8", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q18", "n": 30, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q29", "n": 31, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "C (rules engine) and D (batch job) are not designs for autonomous tool choice, and A is contradicted by 'open-ended'; B stands out."}
+{"exam": 7, "id": "e7q13", "n": 32, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q7", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q25", "n": 34, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q50", "n": 35, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q44", "n": 36, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q36", "n": 37, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q12", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q24", "n": 39, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E3 #16 (e3q22): strict=True on FunctionTool makes arguments follow the schema."}
+{"exam": 7, "id": "e7q40", "n": 40, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "duplicate"], "note": "No scenario: asks why high detail costs more tokens. Same relation as E2 #19 (e2q36): detail low cuts image token cost."}
+{"exam": 7, "id": "e7q38", "n": 41, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q46", "n": 42, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which skill finds people, locations and organizations."}
+{"exam": 7, "id": "e7q5", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q34", "n": 44, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "A (model catalog), B (guardrail settings) and D (instructions) do not show usage per step. Same decision as E7 #23 (e7q27): read the run's traces."}
+{"exam": 7, "id": "e7q39", "n": 45, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "duplicate"], "note": "No scenario: three statements about Image Analysis migration. Statement 3 and the OCR and face mappings repeat E3 #8 (e3q37) and E4 #35 (e4q38)."}
+{"exam": 7, "id": "e7q37", "n": 46, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q26", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q45", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #18 (e1q45): the query vectorizer must use the same embedding model as the indexed vectors."}
+{"exam": 7, "id": "e7q43", "n": 49, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q6", "n": 50, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B (embeddings) and D (Whisper) cannot make images and C is named as retired in the explanation; A is the only current image model."}
+{"exam": 8, "id": "e8q1", "n": 1, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E3 #39 (e3q38): a custom image analyzer built from prebuilt-image with a classify field."}
+{"exam": 8, "id": "e8q2", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #5 (e1q44): Voice Live for a low-latency voice agent with barge-in."}
+{"exam": 8, "id": "e8q3", "n": 3, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #35 (e1q24): define shared tools once in a toolbox with central credentials."}
+{"exam": 8, "id": "e8q4", "n": 4, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q10", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q26", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q47", "n": 7, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: asks how hybrid results are merged. B (alphabetical) and C (vector only) are not merge methods; acceptable recall for the hybrid search skill."}
+{"exam": 8, "id": "e8q21", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same reasoning as E1 #23 (e1q14): instructions hidden in content the model reads are indirect attacks."}
+{"exam": 8, "id": "e8q31", "n": 9, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks where reasoning token counts are reported."}
+{"exam": 8, "id": "e8q15", "n": 10, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks whether guardrails filter audio transcription models. Same fact as E5 #36 (e5q44): content filtering is not applied to Whisper-style audio models."}
+{"exam": 8, "id": "e8q5", "n": 11, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The stem says 'without writing code or running containers'; B, C and D need code or containers, so A stands out."}
+{"exam": 8, "id": "e8q37", "n": 12, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (image alone), C (file name) and D (image generation model) cannot answer a chart question; B is the only complete request."}
+{"exam": 8, "id": "e8q38", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E5 #24 (e5q40): generate creates free-form values from video or images, while extract is for documents only."}
+{"exam": 8, "id": "e8q42", "n": 14, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks how the Voice Live pricing tier is chosen."}
+{"exam": 8, "id": "e8q39", "n": 15, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q33", "n": 16, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway", "duplicate"], "note": "A (remove the question), B (GIF) and C (lower detail) would not help. Same decision as E8 #12 (e8q37): a task-specific system message."}
+{"exam": 8, "id": "e8q28", "n": 17, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "stale"], "note": "No scenario: asks for a listed migration option for a retiring workflow. learn.microsoft.com/azure/foundry/agents/concepts/workflow (updated 2026-12-18) shows the 1 December 2026 retirement has already taken effect, so 'retiring' is out of date."}
+{"exam": 8, "id": "e8q45", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q6", "n": 19, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": "rationale: says Document Intelligence suits fixed forms while Content Understanding suits multimodal content, but E2 #33 (e2q7) keys Content Understanding for fixed-field extraction at scale; both services handle documents."}
+{"exam": 8, "id": "e8q22", "n": 20, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which Agent Framework client uses the Responses API (FoundryChatClient confirmed on learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)."}
+{"exam": 8, "id": "e8q24", "n": 21, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q35", "n": 22, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q49", "n": 23, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q16", "n": 24, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q8", "n": 25, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: asks which protocol lets agents call a published agent. A (SNMP), B (SMTP) and D (FTPS) are not agent protocols."}
+{"exam": 8, "id": "e8q9", "n": 26, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "giveaway", "trivial"], "note": "No scenario: asks which command-line tool is listed. A (kubectl), C (terraform plan) and D (dotnet test) are not Azure agent tools; the fact is a tool name that drives no decision."}
+{"exam": 8, "id": "e8q36", "n": 27, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks the default image quality for gpt-image-1."}
+{"exam": 8, "id": "e8q44", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q40", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q50", "n": 30, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (full failure), B (retry until full) and C (ignore warnings) are poor practice; D is the only careful choice."}
+{"exam": 8, "id": "e8q14", "n": 31, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (largest model), B (more examples) and D (higher max output) raise cost, so C and E stand out."}
+{"exam": 8, "id": "e8q19", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E7 #43 (e7q5): connect an agent to an existing Azure AI Search index through Foundry IQ."}
+{"exam": 8, "id": "e8q11", "n": 33, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks the portal menu path to request quota; a screen location that drives no decision."}
+{"exam": 8, "id": "e8q41", "n": 34, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q34", "n": 35, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks which SDK call changes an existing video. Same fact as E2 #37 (e2q35): remix makes targeted changes to a generated video."}
+{"exam": 8, "id": "e8q17", "n": 36, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A, C and E are read-only lookups and B and D are destructive actions, so the two odd options stand out without product knowledge."}
+{"exam": 8, "id": "e8q7", "n": 37, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q30", "n": 38, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q20", "n": 39, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: three statements about evaluators. Statements 1 and 2 repeat E1 #42 (e1q19) and E4 #7 (e4q20), and statement 3 repeats E3 #37 (e3q19)."}
+{"exam": 8, "id": "e8q25", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q18", "n": 41, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which property holds the plain text of a Responses result."}
+{"exam": 8, "id": "e8q29", "n": 42, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q32", "n": 43, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (higher temperature), B (shorter prompt) and D (longest draft) do not check for missing facts; C is the only critique-and-revise loop."}
+{"exam": 8, "id": "e8q43", "n": 44, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "giveaway"], "note": "No scenario: asks which scenarios can use a custom speech model. A, B and C use 'only', so D stands out."}
+{"exam": 8, "id": "e8q48", "n": 45, "difficulty": 1, "context": 2, "significance": 1, "flags": ["giveaway"], "note": "The stem asks about passports and the key is prebuilt-idDocument.passport; A, B and D are unrelated analyzers."}
+{"exam": 8, "id": "e8q13", "n": 46, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The stem says 'slow search' and the key is Search Latency; B, C and D are indexing or storage metrics."}
+{"exam": 8, "id": "e8q23", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q27", "n": 48, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (five agents), B (graph workflow) and C (group chat) are heavy designs for one model call with no fixed steps; D stands out."}
+{"exam": 8, "id": "e8q46", "n": 49, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q12", "n": 50, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
