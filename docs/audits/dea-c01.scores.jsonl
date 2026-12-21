@@ -1,4 +1,4 @@
-{"exam": 1, "id": "e1q43", "n": 1, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial", "giveaway"], "note": "Foundational fact (a function uses its execution role). The distractors (keys in code, root keys, an EC2 key pair) are practices nobody would pick."}
+{"exam": 1, "id": "e1q43", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q40", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q5", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q45", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
@@ -24,23 +24,23 @@
 {"exam": 1, "id": "e1q4", "n": 24, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q33", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q9", "n": 26, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 1, "id": "e1q30", "n": 27, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway"], "note": "No scenario: asks for two Athena performance practices. Options A, B and E are common-sense anti-patterns (SELECT *, 1 KB files, uncompressed CSV) that fall without product knowledge."}
+{"exam": 1, "id": "e1q30", "n": 27, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q44", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 1, "id": "e1q14", "n": 29, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B is the only option about Airflow and repeats the stem's Apache Airflow DAGs; the other options are different orchestration tools."}
+{"exam": 1, "id": "e1q14", "n": 29, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q11", "n": 30, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q2", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q25", "n": 32, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
-{"exam": 1, "id": "e1q10", "n": 33, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, C and D are false statements about Lambda that fall without product depth; only the 15-minute limit fits the stem's 40-minute files."}
+{"exam": 1, "id": "e1q10", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q46", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q12", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 1, "id": "e1q19", "n": 36, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B (archive), C (key-value) and D (cache) are not analytic stores; Redshift is the only warehouse among the options."}
+{"exam": 1, "id": "e1q19", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q3", "n": 37, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q39", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q42", "n": 39, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q31", "n": 40, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q15", "n": 41, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q35", "n": 42, "difficulty": 2, "context": 3, "significance": 1, "flags": [], "note": ""}
-{"exam": 1, "id": "e1q16", "n": 43, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B, C and D are manual or non-repeatable options that fall without product knowledge; the stem's versioned, reviewed, identical wording defines IaC."}
+{"exam": 1, "id": "e1q16", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q38", "n": 44, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q36", "n": 45, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q8", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
@@ -50,83 +50,83 @@
 {"exam": 1, "id": "e1q48", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q38", "n": 1, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q26", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 2, "id": "e2q39", "n": 3, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A repeats the stem's alarm and metric idea; B, C and D (audit trail, PII scan, object listing) are unrelated services."}
-{"exam": 2, "id": "e2q20", "n": 4, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem's 'pay per request without capacity planning' is the definition of on-demand mode, and D is the only option about on-demand; C is not a capacity mode."}
-{"exam": 2, "id": "e2q42", "n": 5, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A shared admin password and root keys (B, D) are practices nobody would pick, and a presigned URL (A) is an S3 feature; C repeats the stem's temporary IAM-based credentials."}
+{"exam": 2, "id": "e2q39", "n": 3, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q20", "n": 4, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q42", "n": 5, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q11", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q29", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q17", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 2, "id": "e2q46", "n": 9, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B, C and D are labelled unrelated to access and fall without product knowledge; A names the Lake Formation grant the stem hints at."}
+{"exam": 2, "id": "e2q46", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q32", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q34", "n": 11, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q33", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 2, "id": "e2q47", "n": 13, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "D repeats the stem's 'rotate automatically'; B and C (a new bucket yearly, versioning) fall without product knowledge."}
-{"exam": 2, "id": "e2q41", "n": 14, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, B and D (fail the job, drop silently, overwrite with zeros) are anti-patterns; C is the only option that keeps good data flowing and the bad records."}
+{"exam": 2, "id": "e2q47", "n": 13, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q41", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q22", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q4", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 2, "id": "e2q15", "n": 17, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (lifecycle rules), B (an infinite-loop Lambda) and D (an audit trail) are not scheduling options; only C schedules."}
+{"exam": 2, "id": "e2q15", "n": 17, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q36", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q25", "n": 19, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
-{"exam": 2, "id": "e2q48", "n": 20, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A repeats the stem's KMS encryption; B, C and D (VPC routing, manual column encryption, a private subnet) are not at-rest encryption."}
+{"exam": 2, "id": "e2q48", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q8", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 2, "id": "e2q21", "n": 22, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A, B and D are object storage, a warehouse and a query engine; only Aurora is a relational OLTP store, and the stem says relational transactions."}
+{"exam": 2, "id": "e2q21", "n": 22, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q35", "n": 23, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 2, "id": "e2q43", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (email), C (long-lived keys) and D (a public bucket) are practices nobody would pick; B is the only secure option."}
+{"exam": 2, "id": "e2q43", "n": 24, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q3", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q23", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 2, "id": "e2q40", "n": 27, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, B and C (storage metrics, PII findings, unusual API activity) cannot suggest data quality rules; D is the only data quality feature."}
+{"exam": 2, "id": "e2q40", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q1", "n": 28, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q14", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q44", "n": 30, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q24", "n": 31, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 2, "id": "e2q28", "n": 32, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B, C and D are plain file formats with no row-level updates; Iceberg is the only table format among the options."}
+{"exam": 2, "id": "e2q28", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q6", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 2, "id": "e2q10", "n": 34, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate", "giveaway"], "note": "Same decision as E1 #48 (e1q32): an S3 upload event invokes Lambda to process each new object. A, B and C (weekly crawler, provisioned warehouse, nightly cluster) fall on the stem's seconds requirement."}
-{"exam": 2, "id": "e2q31", "n": 35, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B repeats the stem's 'try again automatically' as 'number of retries'; A, C and D do not retry."}
+{"exam": 2, "id": "e2q10", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q31", "n": 35, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q12", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 2, "id": "e2q16", "n": 37, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A, B and C are manual or unversioned options that fall without product knowledge; D is the only automated pipeline."}
+{"exam": 2, "id": "e2q16", "n": 37, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q45", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q5", "n": 39, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q27", "n": 40, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q37", "n": 41, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 2, "id": "e2q30", "n": 42, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Combines the two decisions of E1 #9 (e1q28), distribute both tables on the join key, and E1 #16 (e1q29), sort key on the date column filtered by range, with the same answers."}
+{"exam": 2, "id": "e2q30", "n": 42, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q19", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 2, "id": "e2q13", "n": 44, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (picks one branch), B (one item) and D (delays only) fall without product depth; C matches the stem's 'same time, continue when all finish'."}
-{"exam": 2, "id": "e2q18", "n": 45, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A, C and D (RDS, key-value store, deep archive) are not built for full-text search; B is the only search service."}
+{"exam": 2, "id": "e2q13", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q18", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q2", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q9", "n": 47, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q7", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q50", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q49", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q24", "n": 1, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 3, "id": "e3q40", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #2 (e1q40): declarative Glue Data Quality rules evaluated inside the Glue job before loading."}
+{"exam": 3, "id": "e3q40", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q13", "n": 3, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q37", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q36", "n": 5, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q47", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q29", "n": 7, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what schema-on-read means. Acceptable recall: it defines the core data lake model the outline expects candidates to know."}
 {"exam": 3, "id": "e3q12", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 3, "id": "e3q49", "n": 9, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #20 (e1q49): Macie discovers sensitive data such as PII in S3 buckets."}
+{"exam": 3, "id": "e3q49", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q23", "n": 10, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q28", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 3, "id": "e3q33", "n": 12, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, C and D are labelled unrelated and fall without product knowledge; B names the setting the exception refers to."}
-{"exam": 3, "id": "e3q32", "n": 13, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (lifecycle rules), B (a laptop cron job) and C (TTL) are not scheduling options; D is the only built-in scheduler."}
+{"exam": 3, "id": "e3q33", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q32", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q44", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 3, "id": "e3q20", "n": 15, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A is S3-only, B is an audit log and D is a nightly scan that contradicts 'within seconds'; only C processes changes as they happen."}
+{"exam": 3, "id": "e3q20", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q18", "n": 16, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q45", "n": 17, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q2", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 3, "id": "e3q48", "n": 19, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A is S3-only and C and D are capacity features; B is the only connection-security setting."}
-{"exam": 3, "id": "e3q50", "n": 20, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B and C are labelled unrelated and D is backups; A repeats the stem's log of connections and user activity."}
+{"exam": 3, "id": "e3q48", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q50", "n": 20, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q3", "n": 21, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q14", "n": 22, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 3, "id": "e3q41", "n": 23, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate", "giveaway"], "note": "Same decision as E1 #15 (e1q41): DataBrew for no-code profiling of a dataset. B, C and D are unrelated to data statistics."}
-{"exam": 3, "id": "e3q6", "n": 24, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A, B and C (file copy, PII scan, object listing) are not change capture, so the two picks are obvious from the stem."}
+{"exam": 3, "id": "e3q41", "n": 23, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q6", "n": 24, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q8", "n": 25, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 3, "id": "e3q39", "n": 26, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, B and D (PII discovery, S3 request logs, configuration tracking) do not analyse job failures; C is the only troubleshooting feature."}
-{"exam": 3, "id": "e3q30", "n": 27, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario: which file format scans best. Same fact as E1 #27 (e1q30): a compressed columnar format such as Parquet cuts the data Athena scans."}
-{"exam": 3, "id": "e3q19", "n": 28, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B (item-level key-value), C (schema-bound warehouse) and D (instance-bound volumes) are not raw landing stores; A repeats the stem's cheap, any-format idea."}
-{"exam": 3, "id": "e3q43", "n": 29, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (shared keys), B (root) and C (long-term keys) are practices nobody would pick; D repeats the stem's corporate identity provider and temporary access."}
+{"exam": 3, "id": "e3q39", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q30", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q19", "n": 28, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q43", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q9", "n": 30, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q25", "n": 31, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q17", "n": 32, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
@@ -138,12 +138,12 @@
 {"exam": 3, "id": "e3q26", "n": 38, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q34", "n": 39, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q1", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 3, "id": "e3q7", "n": 41, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, B and D are code-first options; C repeats the stem's 'visually'."}
-{"exam": 3, "id": "e3q22", "n": 42, "difficulty": 1, "context": 2, "significance": 3, "flags": ["stale"], "note": "The exam guide names Amazon SageMaker Catalog for business catalogs, and E8 #23 (e8q22) already uses it. Recheck the product name."}
+{"exam": 3, "id": "e3q7", "n": 41, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q22", "n": 42, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q5", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q27", "n": 44, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 3, "id": "e3q16", "n": 45, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate", "giveaway"], "note": "Same decision as E1 #43 (e1q16): define pipeline infrastructure as code (CDK or CloudFormation family) instead of console setup. A, B and D are not deployment options."}
-{"exam": 3, "id": "e3q42", "n": 46, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate", "giveaway"], "note": "Same decision as E1 #39 (e1q42): a Glue job or connection reads its database password from Secrets Manager. A, B and C are plaintext locations."}
+{"exam": 3, "id": "e3q16", "n": 45, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q42", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q31", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q10", "n": 48, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q21", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
@@ -155,12 +155,12 @@
 {"exam": 4, "id": "e4q4", "n": 5, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q41", "n": 6, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q35", "n": 7, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
-{"exam": 4, "id": "e4q42", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (public bucket), C (root keys) and D (plaintext keys in SQL) are practices nobody would pick; B is the only secure option."}
-{"exam": 4, "id": "e4q45", "n": 9, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, B and C (acceleration, versioning, default encryption) have nothing to do with public access, and D's 'Block Public Access' name echoes the stem's 'public'."}
+{"exam": 4, "id": "e4q42", "n": 8, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q45", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q47", "n": 10, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q44", "n": 11, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q28", "n": 12, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 4, "id": "e4q30", "n": 13, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate", "giveaway"], "note": "Same decision and answer as E1 #27 (e1q30): partition on the filter column and use a columnar format to cut Athena scans. A, D and E are anti-patterns (SELECT *, 1 KB files, JSON) that fall without product knowledge."}
+{"exam": 4, "id": "e4q30", "n": 13, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q5", "n": 14, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q3", "n": 15, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q23", "n": 16, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
@@ -169,31 +169,31 @@
 {"exam": 4, "id": "e4q16", "n": 19, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q19", "n": 20, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q1", "n": 21, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 4, "id": "e4q17", "n": 22, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "C (LIMIT 2026 rows) and D (SELECT DISTINCT with a constant) are nonsense, and B is a well-known HAVING misuse; only A is a plausible query."}
-{"exam": 4, "id": "e4q22", "n": 23, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (S3 Inventory) and C (Macie) cannot infer a schema, and D is dismissed by the stem's 'without running a crawler'; B is the only way left."}
-{"exam": 4, "id": "e4q15", "n": 24, "difficulty": 1, "context": 3, "significance": 3, "flags": ["duplicate", "giveaway"], "note": "Same decision as E1 #29 (e1q14): MWAA for existing Airflow DAGs. Three distractors are not serious options (Airflow on a laptop, only S3 events, a full rewrite) and the key echoes the stem's 'existing' DAGs and 'new' team."}
+{"exam": 4, "id": "e4q17", "n": 22, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q22", "n": 23, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q15", "n": 24, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q48", "n": 25, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q31", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 4, "id": "e4q14", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #40 (e1q31): a Glue conditional trigger that waits for two upstream Glue steps to succeed (crawlers here, jobs there)."}
+{"exam": 4, "id": "e4q14", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q38", "n": 28, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q7", "n": 29, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q33", "n": 30, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q39", "n": 31, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q26", "n": 32, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q8", "n": 33, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 4, "id": "e4q13", "n": 34, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #41 (e1q15): an EventBridge rule on S3 Object Created events starts the workflow."}
+{"exam": 4, "id": "e4q13", "n": 34, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q6", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q2", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 4, "id": "e4q50", "n": 37, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E4 #28 (e4q38): CloudTrail records who called an API and when, here for Lake Formation grants and there for Glue DeleteTable."}
+{"exam": 4, "id": "e4q50", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q43", "n": 38, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q12", "n": 39, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q49", "n": 40, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 4, "id": "e4q29", "n": 41, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (delete old customers), B (overwrite) and D (addresses only in facts) are the obvious wrong designs; the stem asks to keep history and C is the only design that does."}
-{"exam": 4, "id": "e4q21", "n": 42, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate", "giveaway"], "note": "Same decision as E2 #32 (e2q28): Apache Iceberg for ACID, evolution and time travel on S3. A, B and C are plain file formats, so Iceberg is the only table format listed."}
+{"exam": 4, "id": "e4q29", "n": 41, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q21", "n": 42, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q11", "n": 43, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q27", "n": 44, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q25", "n": 45, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 4, "id": "e4q20", "n": 46, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #5 (e1q21): Redshift tables plus Spectrum to query S3 history alongside warehouse data."}
+{"exam": 4, "id": "e4q20", "n": 46, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q37", "n": 47, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q46", "n": 48, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q24", "n": 49, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
