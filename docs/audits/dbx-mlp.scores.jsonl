@@ -1,0 +1,472 @@
+{"exam": 1, "id": "e1q54", "n": 1, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario; traffic percentages must sum to 100, and a candidate picks 90 and 10 by common sense."}
+{"exam": 1, "id": "e1q11", "n": 2, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q5", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q2", "n": 4, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q20", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q43", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q34", "n": 7, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "No scenario; fake non-production data is common sense, and A-C fall without product knowledge."}
+{"exam": 1, "id": "e1q44", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q59", "n": 9, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: statements about code_paths and artifacts."}
+{"exam": 1, "id": "e1q1", "n": 10, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q13", "n": 11, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q33", "n": 12, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks which test belongs in staging rather than unit tests."}
+{"exam": 1, "id": "e1q29", "n": 13, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what triggers a deployment job; acceptable recall because the trigger defines how the job behaves."}
+{"exam": 1, "id": "e1q46", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q56", "n": 15, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which MLflow call creates an endpoint; a side detail of deployment."}
+{"exam": 1, "id": "e1q41", "n": 16, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q49", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the Serving UI health view shows."}
+{"exam": 1, "id": "e1q14", "n": 18, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: two true statements about Ray and Spark."}
+{"exam": 1, "id": "e1q42", "n": 19, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which statistic is computed for numeric drift; acceptable recall because it drives monitor interpretation."}
+{"exam": 1, "id": "e1q37", "n": 20, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q26", "n": 21, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: statements about online feature stores."}
+{"exam": 1, "id": "e1q57", "n": 22, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q58", "n": 23, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q6", "n": 24, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q9", "n": 25, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q23", "n": 26, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q52", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q27", "n": 28, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q4", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q40", "n": 30, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q30", "n": 31, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q17", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q22", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q24", "n": 34, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q28", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q21", "n": 36, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q45", "n": 37, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q25", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q53", "n": 39, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q10", "n": 40, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q55", "n": 41, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q39", "n": 42, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: asks the recommended starting point for retraining; A, B and D fall without product knowledge."}
+{"exam": 1, "id": "e1q12", "n": 43, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q19", "n": 44, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q3", "n": 45, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q47", "n": 46, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q50", "n": 47, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q31", "n": 48, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks where to store functions and tests."}
+{"exam": 1, "id": "e1q15", "n": 49, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q35", "n": 50, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q16", "n": 51, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q38", "n": 52, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #28 (e1q27): train from released code in the production environment, since data scientists cannot write to or copy prod data."}
+{"exam": 1, "id": "e1q36", "n": 53, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which command initializes the MLOps Stacks template."}
+{"exam": 1, "id": "e1q51", "n": 54, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q8", "n": 55, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q7", "n": 56, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q32", "n": 57, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q18", "n": 58, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q48", "n": 59, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks which statistics apply to categorical columns. Same table of statistics as E1 #19 (e1q42), whose explanation already lists the categorical ones."}
+{"exam": 2, "id": "e2q21", "n": 1, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q33", "n": 2, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q34", "n": 3, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, B and D are not tests of a deployed endpoint, so the key falls without product knowledge."}
+{"exam": 2, "id": "e2q17", "n": 4, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q40", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q45", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q39", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q24", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q55", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q48", "n": 10, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: two true statements about drift in data profiling."}
+{"exam": 2, "id": "e2q11", "n": 11, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q23", "n": 12, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q14", "n": 13, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: statements about scaling ML on Databricks."}
+{"exam": 2, "id": "e2q57", "n": 14, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q22", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q58", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q32", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: A, B and D are plainly wrong triggers for unit tests."}
+{"exam": 2, "id": "e2q36", "n": 18, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which ML assets a bundle can declare."}
+{"exam": 2, "id": "e2q26", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q54", "n": 20, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q35", "n": 21, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks how environments are separated in one metastore."}
+{"exam": 2, "id": "e2q29", "n": 22, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q44", "n": 23, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q8", "n": 24, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q53", "n": 25, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q4", "n": 26, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q15", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q20", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q41", "n": 29, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q3", "n": 30, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q56", "n": 31, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q43", "n": 32, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q38", "n": 33, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which access data scientists should have to prod."}
+{"exam": 2, "id": "e2q1", "n": 34, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "No scenario: asks what Pipeline.fit() returns, a Spark ML basic that a candidate below this level already knows."}
+{"exam": 2, "id": "e2q42", "n": 35, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q25", "n": 36, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q28", "n": 37, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: only Lakeflow Jobs is an orchestrator among A-D."}
+{"exam": 2, "id": "e2q6", "n": 38, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q10", "n": 39, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q31", "n": 40, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks the drawback of notebook-defined functions with %run. Same fact as E1 #48 (e1q31): keep functions and tests in Python files, not notebooks."}
+{"exam": 2, "id": "e2q12", "n": 41, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q47", "n": 42, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks what column_name = ':table' means in the metrics table; a side detail."}
+{"exam": 2, "id": "e2q16", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q52", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q5", "n": 45, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q27", "n": 46, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: A, C and D are irrelevant checks, so only slice performance is plausible."}
+{"exam": 2, "id": "e2q37", "n": 47, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q30", "n": 48, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which privileges a reviewer needs to approve a version."}
+{"exam": 2, "id": "e2q19", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q46", "n": 50, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q13", "n": 51, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q18", "n": 52, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q50", "n": 53, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q2", "n": 54, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial"], "note": "Foundational Spark ML fact (VectorAssembler builds the features vector); A, C and D are unrelated stages."}
+{"exam": 2, "id": "e2q9", "n": 55, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q7", "n": 56, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q51", "n": 57, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q59", "n": 58, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: statements about deploying custom models."}
+{"exam": 2, "id": "e2q49", "n": 59, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q28", "n": 1, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what updates production jobs in the recommended Git flow."}
+{"exam": 3, "id": "e3q44", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q55", "n": 3, "difficulty": 1, "context": 2, "significance": 1, "flags": ["trivial"], "note": "The stem states that 7 fully replaced 6; the only split that sums to 100 with all traffic on 7 follows by common sense."}
+{"exam": 3, "id": "e3q24", "n": 4, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q46", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q14", "n": 6, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q38", "n": 7, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the three components of an MLOps Stacks project."}
+{"exam": 3, "id": "e3q9", "n": 8, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks how pandas Function APIs differ from Series UDFs."}
+{"exam": 3, "id": "e3q49", "n": 9, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q30", "n": 10, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks why a deployment job keeps max concurrent runs at 1; acceptable recall because it is a documented setting that drives job configuration."}
+{"exam": 3, "id": "e3q3", "n": 11, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q58", "n": 12, "difficulty": 1, "context": 2, "significance": 1, "flags": ["trivial"], "note": "A 404 on a named endpoint means not found; common sense picks A without Databricks knowledge."}
+{"exam": 3, "id": "e3q25", "n": 13, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, B and C are poor practices for a daily-changing table, so a reader without product knowledge picks D."}
+{"exam": 3, "id": "e3q32", "n": 14, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which part of serving is tested in staging."}
+{"exam": 3, "id": "e3q50", "n": 15, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which privileges are needed to enable an inference table."}
+{"exam": 3, "id": "e3q45", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q33", "n": 17, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, C and D are not behaviour tests of the function, so B falls out without product knowledge."}
+{"exam": 3, "id": "e3q52", "n": 18, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q48", "n": 19, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q29", "n": 20, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B, C and D are plainly poor owners; only the least-privilege service principal is reasonable."}
+{"exam": 3, "id": "e3q56", "n": 21, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q18", "n": 22, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #32 (e1q17): ship files a custom pyfunc model needs through its artifacts instead of paths or temp folders."}
+{"exam": 3, "id": "e3q8", "n": 23, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q43", "n": 24, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q36", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q2", "n": 26, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q19", "n": 27, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q39", "n": 28, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #30 (e1q40): a SQL alert calling a webhook starts the training job."}
+{"exam": 3, "id": "e3q20", "n": 29, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q23", "n": 30, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q59", "n": 31, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks where models are registered by default."}
+{"exam": 3, "id": "e3q6", "n": 32, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q53", "n": 33, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q13", "n": 34, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q12", "n": 35, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q54", "n": 36, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, B and C are irrelevant to a canary decision, so D falls without product knowledge."}
+{"exam": 3, "id": "e3q40", "n": 37, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q37", "n": 38, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, C and D are plainly poor identities for CI; only the service principal is plausible."}
+{"exam": 3, "id": "e3q57", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q41", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q17", "n": 41, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q11", "n": 42, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #40 (e1q10): choose Ray for task-parallel simulation workloads."}
+{"exam": 3, "id": "e3q47", "n": 43, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which destinations a SQL alert supports; a side detail of alerting."}
+{"exam": 3, "id": "e3q51", "n": 44, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q35", "n": 45, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q15", "n": 46, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #49 (e1q15): group related runs as nested child runs under one parent."}
+{"exam": 3, "id": "e3q26", "n": 47, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: statements about point-in-time lookups."}
+{"exam": 3, "id": "e3q34", "n": 48, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #48 (e1q31) and E2 #40 (e2q31): keep functions and tests in Python files outside notebooks."}
+{"exam": 3, "id": "e3q1", "n": 49, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q7", "n": 50, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q22", "n": 51, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q5", "n": 52, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q27", "n": 53, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q16", "n": 54, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #51 (e1q16): use MlflowClient with the run ID to change a finished run."}
+{"exam": 3, "id": "e3q42", "n": 55, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q31", "n": 56, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "No scenario: asks the recommended Python test framework; A, C and D are other languages, so pytest falls out without Databricks knowledge."}
+{"exam": 3, "id": "e3q10", "n": 57, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q21", "n": 58, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks how many timestamp keys a time series table has."}
+{"exam": 3, "id": "e3q4", "n": 59, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q15", "n": 1, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #49 (e1q15): group related runs as nested child runs under one parent run."}
+{"exam": 4, "id": "e4q3", "n": 2, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what trainRatio=0.8 does."}
+{"exam": 4, "id": "e4q49", "n": 3, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks the default range of the Serving UI health charts (14 days, as monitor-diagnose-endpoints says); a number that drives no decision."}
+{"exam": 4, "id": "e4q4", "n": 4, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q39", "n": 5, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, C and D (most params, largest file, latest start) are not ways to pick the best model, so B falls without product knowledge."}
+{"exam": 4, "id": "e4q58", "n": 6, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which REST call creates an endpoint; a side detail of deployment."}
+{"exam": 4, "id": "e4q43", "n": 7, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which drift-table column distinguishes baseline from consecutive drift; a column name."}
+{"exam": 4, "id": "e4q36", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #20 (e1q37): override per-target values in one bundle instead of duplicating it."}
+{"exam": 4, "id": "e4q53", "n": 9, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: A, B and C are false claims, and D restates what a canary is."}
+{"exam": 4, "id": "e4q31", "n": 10, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks how SQL functions are tested; A, B and D are other languages."}
+{"exam": 4, "id": "e4q41", "n": 11, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: A, C and D are irrelevant events, so only a drift alert is plausible."}
+{"exam": 4, "id": "e4q7", "n": 12, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q45", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q32", "n": 14, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "No scenario: a CI system running tests is basic; A, C and D are unrelated to running tests."}
+{"exam": 4, "id": "e4q34", "n": 15, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q18", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q5", "n": 17, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q10", "n": 18, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q52", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q9", "n": 20, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q42", "n": 21, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which categorical distance equals half the sum of absolute differences; acceptable recall because the definition identifies the statistic."}
+{"exam": 4, "id": "e4q33", "n": 22, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q38", "n": 23, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q56", "n": 24, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial", "giveaway"], "note": "No scenario: B, C and D create other resources, so serving_endpoints.create falls out without product knowledge."}
+{"exam": 4, "id": "e4q59", "n": 25, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q19", "n": 26, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks why a pyfunc beats caller pre-processing. Same decision as E1 #58 (e1q18): put the logic in the model so every path runs identical code."}
+{"exam": 4, "id": "e4q1", "n": 27, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which Spark ML stage is an estimator."}
+{"exam": 4, "id": "e4q17", "n": 28, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks which PythonModel method runs per call. Same fact as E1 #32 (e1q17): load_context runs once, predict per call."}
+{"exam": 4, "id": "e4q35", "n": 29, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which environment's assets are temporary."}
+{"exam": 4, "id": "e4q28", "n": 30, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: B is the only tracking option; A, C and D name other lifecycle activities."}
+{"exam": 4, "id": "e4q30", "n": 31, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks how a Challenger is compared online."}
+{"exam": 4, "id": "e4q55", "n": 32, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q23", "n": 33, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the data types of a timestamp key."}
+{"exam": 4, "id": "e4q51", "n": 34, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which monitoring component needs delayed labels."}
+{"exam": 4, "id": "e4q22", "n": 35, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q14", "n": 36, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: statements about pandas Function APIs. Statements 1 and 3 repeat E3 #8 (e3q9) and statement 2 repeats E1 #25 (e1q9)."}
+{"exam": 4, "id": "e4q16", "n": 37, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q44", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q26", "n": 39, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: two true statements about point-in-time lookups. The lookback_window offline-only fact repeats E1 #21 (e1q26) statement 3."}
+{"exam": 4, "id": "e4q8", "n": 40, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q13", "n": 41, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #11 (e1q13): MlflowSparkStudy runs Optuna trials on Spark executors."}
+{"exam": 4, "id": "e4q6", "n": 42, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #45 (e2q5): a low-latency per-request score favours a light single-node model behind an endpoint over Spark ML."}
+{"exam": 4, "id": "e4q2", "n": 43, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks how to measure a fitted Spark ML model on a test set."}
+{"exam": 4, "id": "e4q47", "n": 44, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q50", "n": 45, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q12", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q57", "n": 47, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks the CPU deployment timeout (30 minutes); a limit that drives no decision. The key is unchecked: the custom-models and limits pages do not state it."}
+{"exam": 4, "id": "e4q29", "n": 48, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what Approve does in a deployment job."}
+{"exam": 4, "id": "e4q21", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q11", "n": 50, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "No scenario: definition of horizontal scaling, which a candidate below this level already knows."}
+{"exam": 4, "id": "e4q27", "n": 51, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q25", "n": 52, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks the runtime and catalog requirement for on-demand features."}
+{"exam": 4, "id": "e4q20", "n": 53, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q37", "n": 54, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which command validates a bundle."}
+{"exam": 4, "id": "e4q48", "n": 55, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: statements about data profiling output."}
+{"exam": 4, "id": "e4q46", "n": 56, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks the smallest profile granularity; a number that drives no decision."}
+{"exam": 4, "id": "e4q24", "n": 57, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E4 #35 (e4q22): feature table primary key columns must be non-nullable."}
+{"exam": 4, "id": "e4q40", "n": 58, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #13 (e1q29): a deployment job runs on each new model version."}
+{"exam": 4, "id": "e4q54", "n": 59, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q54", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q37", "n": 2, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q22", "n": 3, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks what backs new Online Feature Stores. Same fact as E1 #21 (e1q26) statement 1: new online stores are Lakebase-backed."}
+{"exam": 5, "id": "e5q5", "n": 4, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, C and D are not selection criteria; D picks the highest error, which contradicts the stem's RMSE."}
+{"exam": 5, "id": "e5q56", "n": 5, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which GPU workload type lacks autoscaling; a side detail (create-manage-serving-endpoints says GPU_XLARGE does not support it)."}
+{"exam": 5, "id": "e5q52", "n": 6, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks what health metrics show. Same fact as E1 #17 (e1q49): health metrics are infrastructure signals, not quality."}
+{"exam": 5, "id": "e5q39", "n": 7, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B, C and D are untested or unreleased code, so A falls without product knowledge."}
+{"exam": 5, "id": "e5q59", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #44 (e1q19): Unity Catalog requires a model signature to register a custom model."}
+{"exam": 5, "id": "e5q45", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q10", "n": 10, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what each worker holds in data-parallel training."}
+{"exam": 5, "id": "e5q11", "n": 11, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial", "giveaway"], "note": "No scenario: the ceiling on scaling up is the largest machine, which common sense gives; B-D are unrelated."}
+{"exam": 5, "id": "e5q29", "n": 12, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks how a deployment job identifies its approval task; a naming rule."}
+{"exam": 5, "id": "e5q25", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q4", "n": 14, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q23", "n": 15, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q2", "n": 16, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q53", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the main cost of blue-green deployment."}
+{"exam": 5, "id": "e5q24", "n": 18, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks where a FeatureSpec is stored."}
+{"exam": 5, "id": "e5q42", "n": 19, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q33", "n": 20, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q41", "n": 21, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate", "giveaway"], "note": "Same fact as E2 #46 (e2q27): validate performance on data slices before promotion. B and D are irrelevant, and the stem hints at slices (\"loses badly on one region\")."}
+{"exam": 5, "id": "e5q40", "n": 22, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q8", "n": 23, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #18 (e1q14) option E: ray.data.from_spark is the hand-off from Spark to Ray."}
+{"exam": 5, "id": "e5q16", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q3", "n": 25, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "No scenario: default column names of a Spark ML classifier are a foundational fact; A, B and D are invented names."}
+{"exam": 5, "id": "e5q9", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q14", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #25 (e1q9): applyInPandas loads whole groups into memory, so skewed groups fail and must be split."}
+{"exam": 5, "id": "e5q46", "n": 28, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q38", "n": 29, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "No scenario: a prod job registering into the prod catalog is common sense, and the stem echoes the key."}
+{"exam": 5, "id": "e5q18", "n": 30, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q13", "n": 31, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q58", "n": 32, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which request key is recommended for tables."}
+{"exam": 5, "id": "e5q32", "n": 33, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario: A, C and D defeat the gate. Same fact as E2 #17 (e2q32): failing unit tests reject the pull request."}
+{"exam": 5, "id": "e5q49", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q35", "n": 35, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q26", "n": 36, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: statements about Feature Serving endpoints."}
+{"exam": 5, "id": "e5q36", "n": 37, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q12", "n": 38, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks why MlflowStorage batches writes."}
+{"exam": 5, "id": "e5q21", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q51", "n": 40, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q30", "n": 41, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario: A, B and D are irrelevant. Same fact as E2 #46 (e2q27): validation checks metadata and compliance as well as slice performance."}
+{"exam": 5, "id": "e5q6", "n": 42, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q7", "n": 43, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "duplicate"], "note": "No scenario: a fitted PipelineModel is a transformer, a Spark ML basic. Same fact as E2 #34 (e2q1)."}
+{"exam": 5, "id": "e5q44", "n": 44, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what a baseline table should contain."}
+{"exam": 5, "id": "e5q27", "n": 45, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, C and D are not sensible reactions, so B falls without product knowledge."}
+{"exam": 5, "id": "e5q57", "n": 46, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, B and C cannot install a library at serving time, so D falls without product knowledge."}
+{"exam": 5, "id": "e5q48", "n": 47, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: two true statements about creating a data profile."}
+{"exam": 5, "id": "e5q47", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #6 (e1q43): interpreting PSI against the 0.1 and 0.2 thresholds."}
+{"exam": 5, "id": "e5q34", "n": 49, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, B and D (promote, keep running, route prod traffic) are poor practice for a test endpoint."}
+{"exam": 5, "id": "e5q15", "n": 50, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q55", "n": 51, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #13 (e1q29): a deployment job runs on each new model version."}
+{"exam": 5, "id": "e5q31", "n": 52, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q28", "n": 53, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks who owns the production catalog and release process."}
+{"exam": 5, "id": "e5q43", "n": 54, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q20", "n": 55, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q19", "n": 56, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what type predict receives for a dataframe_split request."}
+{"exam": 5, "id": "e5q1", "n": 57, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #10 (e1q1): use Spark ML to train one model on data too large for a single machine."}
+{"exam": 5, "id": "e5q17", "n": 58, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q50", "n": 59, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": "rationale: the why line gives 40 x 0.05 = 2, but create-manage-serving-endpoints says provisioned concurrency comes in multiples of 4 on CPU, so the smallest valid setting is 4."}
+{"exam": 6, "id": "e6q46", "n": 1, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q38", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q26", "n": 3, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks what happens to the online copy when a feature table is dropped."}
+{"exam": 6, "id": "e6q44", "n": 4, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which profile setting selects quality metrics."}
+{"exam": 6, "id": "e6q29", "n": 5, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: only inference pipelines use a model among A-D."}
+{"exam": 6, "id": "e6q53", "n": 6, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, C and D (outage, all at once, no fallback) are plainly risky, so B falls without product knowledge."}
+{"exam": 6, "id": "e6q22", "n": 7, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q28", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q47", "n": 9, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which profile-metrics column separates baseline from input statistics; a column name."}
+{"exam": 6, "id": "e6q30", "n": 10, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks what staging CI tests run on. Same trade-off as E2 #2 (e2q33): staging uses a sample of production-like data to trade fidelity for cost."}
+{"exam": 6, "id": "e6q20", "n": 11, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks whether a time series feature table supports streaming writes."}
+{"exam": 6, "id": "e6q2", "n": 12, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q52", "n": 13, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: A, C and E are not monitoring tasks, so B and D fall without product knowledge."}
+{"exam": 6, "id": "e6q11", "n": 14, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q49", "n": 15, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q34", "n": 16, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which pytest.main call matches the documented pattern; syntax recall."}
+{"exam": 6, "id": "e6q9", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks how TorchDistributor runs training."}
+{"exam": 6, "id": "e6q5", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q4", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E3 #50 (e3q7): score a single-node model at scale with spark_udf."}
+{"exam": 6, "id": "e6q41", "n": 20, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E4 #31 (e4q30): confirm a Challenger online with a small traffic share or A/B test."}
+{"exam": 6, "id": "e6q59", "n": 21, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "No scenario: Unity Catalog models use three-level names, a basic fact for this level."}
+{"exam": 6, "id": "e6q6", "n": 22, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q45", "n": 23, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q19", "n": 24, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #51 (e1q16): use the client API with a run ID to log to a run that is not active."}
+{"exam": 6, "id": "e6q13", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q42", "n": 26, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q35", "n": 27, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks where per-environment settings live. Same fact as E1 #20 (e1q37): targets in databricks.yml hold per-environment values."}
+{"exam": 6, "id": "e6q23", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q32", "n": 29, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which test is not a unit test."}
+{"exam": 6, "id": "e6q12", "n": 30, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks what DeepSpeed offers. Same fact as E3 #35 (e3q12): DeepSpeed targets memory-bound models."}
+{"exam": 6, "id": "e6q14", "n": 31, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q1", "n": 32, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #2 (e1q11): when data fits on one machine, prefer single-node training over distributed Spark."}
+{"exam": 6, "id": "e6q25", "n": 33, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B, C and D (CSV exports, recomputing, copies) are plainly worse, so one shared table falls out without product knowledge."}
+{"exam": 6, "id": "e6q56", "n": 34, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which call scores a serving endpoint with the deployments client."}
+{"exam": 6, "id": "e6q7", "n": 35, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks which statement about StandardScaler is true. Same concept as E4 #27 (e4q1): estimators are fitted before they transform."}
+{"exam": 6, "id": "e6q54", "n": 36, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks where traffic percentages change. Same fact as E1 #41 (e1q55): update the endpoint configuration."}
+{"exam": 6, "id": "e6q16", "n": 37, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #32 (e1q17): load_context runs once at load, so heavy loading belongs there instead of predict."}
+{"exam": 6, "id": "e6q10", "n": 38, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the difference between n_trials and n_jobs."}
+{"exam": 6, "id": "e6q15", "n": 39, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #27 (e2q15): children link to the parent through the mlflow.parentRunId tag."}
+{"exam": 6, "id": "e6q21", "n": 40, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q24", "n": 41, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #21 (e1q26) statement 3: online lookups use the latest value and ignore lookback_window."}
+{"exam": 6, "id": "e6q18", "n": 42, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what an input_example gives."}
+{"exam": 6, "id": "e6q3", "n": 43, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q27", "n": 44, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: A, B and D are monitoring, orchestration and AutoML, so Unity Catalog falls out."}
+{"exam": 6, "id": "e6q39", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #30 (e1q40): a SQL alert on metric tables triggers retraining."}
+{"exam": 6, "id": "e6q50", "n": 46, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks how service logs can be kept outside the UI."}
+{"exam": 6, "id": "e6q51", "n": 47, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q8", "n": 48, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate", "stale"], "note": "Same decision as E1 #40 (e1q10): choose Ray for task-parallel compute. Option A names Delta Live, the older name of Lakeflow Spark Declarative Pipelines."}
+{"exam": 6, "id": "e6q31", "n": 49, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks the advantage of function and tests in one notebook. Same topic as E1 #48 (e1q31): notebooks versus Python files for functions and tests."}
+{"exam": 6, "id": "e6q36", "n": 50, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks how bundle resource YAML is structured."}
+{"exam": 6, "id": "e6q37", "n": 51, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q33", "n": 52, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #2 (e2q33): a small staging sample lowers fidelity and can hide problems at scale."}
+{"exam": 6, "id": "e6q48", "n": 53, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: statements about drift statistics."}
+{"exam": 6, "id": "e6q55", "n": 54, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q43", "n": 55, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q17", "n": 56, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #58 (e1q18): derive features inside the model so training, batch and serving share one implementation."}
+{"exam": 6, "id": "e6q57", "n": 57, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q58", "n": 58, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, B and C expose or leak the key, so endpoint secrets fall out without product knowledge."}
+{"exam": 6, "id": "e6q40", "n": 59, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario: asks which comparison is fair. Same decision as E1 #16 (e1q41): compare both models on the same data and metric."}
+{"exam": 7, "id": "e7q37", "n": 1, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "stale"], "note": "No scenario: asks what must be enabled before using MLOps Stacks. Option D names Delta Sharing, which docs.databricks.com/aws/en/delta-sharing now titles OpenSharing."}
+{"exam": 7, "id": "e7q59", "n": 2, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial", "giveaway"], "note": "No scenario: custom pyfunc models run arbitrary Python; B, C and D are implausible restrictions."}
+{"exam": 7, "id": "e7q23", "n": 3, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks the default publish mode of publish_table (TRIGGERED, per the online feature store page); a default."}
+{"exam": 7, "id": "e7q17", "n": 4, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q11", "n": 5, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E3 #34 (e3q13): Spark does the large-scale feature engineering and joins before the compute-heavy step."}
+{"exam": 7, "id": "e7q38", "n": 6, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate", "giveaway"], "note": "Same decision as E3 #38 (e3q37): automation authenticates as a service principal via OAuth M2M. C and D are plainly insecure."}
+{"exam": 7, "id": "e7q49", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q40", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q6", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, C and D are regression and clustering metrics, so B falls without product knowledge."}
+{"exam": 7, "id": "e7q31", "n": 10, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks the benefit of tests in files outside notebooks. Same topic as E1 #48 (e1q31): Python files are reusable and testable outside notebooks."}
+{"exam": 7, "id": "e7q50", "n": 11, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q19", "n": 12, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E3 #39 (e3q57): declare inference params in the signature so requests can pass them to predict."}
+{"exam": 7, "id": "e7q26", "n": 13, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: statements about Feature Serving."}
+{"exam": 7, "id": "e7q56", "n": 14, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which served entity setting sets concurrency."}
+{"exam": 7, "id": "e7q10", "n": 15, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #39 (e2q10): data parallelism shortens training of a model that fits on one GPU."}
+{"exam": 7, "id": "e7q46", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q25", "n": 17, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks what fe.write_table returns for a streaming DataFrame."}
+{"exam": 7, "id": "e7q21", "n": 18, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q57", "n": 19, "difficulty": 1, "context": 2, "significance": 1, "flags": ["duplicate"], "note": "Same fact as E2 #14 (e2q57): dataframe_records is a list of row objects."}
+{"exam": 7, "id": "e7q24", "n": 20, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q27", "n": 21, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "stale"], "note": "No scenario: only Data profiling is a monitoring capability. Option B names Delta Sharing, now called OpenSharing at docs.databricks.com/aws/en/delta-sharing."}
+{"exam": 7, "id": "e7q14", "n": 22, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what mapInPandas can return."}
+{"exam": 7, "id": "e7q4", "n": 23, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E3 #11 (e3q3): the spark flavor logs and loads Spark ML PipelineModels."}
+{"exam": 7, "id": "e7q15", "n": 24, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q16", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q9", "n": 26, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #11 (e2q11): setup_ray_cluster takes min and max worker node arguments."}
+{"exam": 7, "id": "e7q45", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #27 (e1q52): unpack the raw inference table JSON into a flat table before profiling."}
+{"exam": 7, "id": "e7q12", "n": 28, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks how MlflowStorage ties an Optuna study to MLflow."}
+{"exam": 7, "id": "e7q13", "n": 29, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #2 (e1q11): do not distribute training when it fits on one machine, because of overhead and complexity."}
+{"exam": 7, "id": "e7q54", "n": 30, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #20 (e2q54): roll back by sending all traffic back to the old version."}
+{"exam": 7, "id": "e7q44", "n": 31, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q53", "n": 32, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks how canary differs from blue-green. Same concept as E1 #39 (e1q53): canary shifts traffic gradually."}
+{"exam": 7, "id": "e7q42", "n": 33, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the KS statistic measures."}
+{"exam": 7, "id": "e7q47", "n": 34, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks where aggregate and derived metrics are stored."}
+{"exam": 7, "id": "e7q29", "n": 35, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks what starts CI unit tests. Same fact as E2 #17 (e2q32): unit tests run on every pull request."}
+{"exam": 7, "id": "e7q58", "n": 36, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E3 #38 (e3q37): production callers authenticate as a service principal with OAuth."}
+{"exam": 7, "id": "e7q7", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q28", "n": 38, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks how to connect a deployment job to a model programmatically."}
+{"exam": 7, "id": "e7q18", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E3 #22 (e3q18): package the fitted scaler and lookup file with the model through artifacts."}
+{"exam": 7, "id": "e7q5", "n": 40, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q3", "n": 41, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks how to add regParam values to a search."}
+{"exam": 7, "id": "e7q52", "n": 42, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks whether inference tables are free; common sense says a logging feature is billed."}
+{"exam": 7, "id": "e7q32", "n": 43, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #12 (e1q33): a test running a pipeline in staging is an integration test."}
+{"exam": 7, "id": "e7q8", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q20", "n": 45, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #5 (e1q20): a point-in-time lookup returns the latest value at or before the event time."}
+{"exam": 7, "id": "e7q51", "n": 46, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks where health metrics can be exported. Same fact as E2 #59 (e2q49): Prometheus and Datadog."}
+{"exam": 7, "id": "e7q36", "n": 47, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks where endpoints are first tested. Same fact as E3 #14 (e3q32): staging creates and tests real-time endpoints."}
+{"exam": 7, "id": "e7q34", "n": 48, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q55", "n": 49, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "duplicate"], "note": "No scenario: asks which traffic split is invalid. Same fact as E1 #1 (e1q54): percentages must be whole numbers summing to 100."}
+{"exam": 7, "id": "e7q1", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q43", "n": 51, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q30", "n": 52, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q35", "n": 53, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q48", "n": 54, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which two are custom metric types."}
+{"exam": 7, "id": "e7q33", "n": 55, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario: B and D are risky production data. Same fact as E1 #7 (e1q34): unit tests use fake data close to production."}
+{"exam": 7, "id": "e7q22", "n": 56, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks the capacity values of create_online_store; a list of constants that drives no decision."}
+{"exam": 7, "id": "e7q41", "n": 57, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario: A, B and D are unrelated claims. Same decision as E2 #5 (e2q40): retraining on noisy alerts wastes resources."}
+{"exam": 7, "id": "e7q39", "n": 58, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: only the deployment pipeline among A-D can change an alias."}
+{"exam": 7, "id": "e7q2", "n": 59, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #2 (e1q11): single-node libraries are the choice when the data fits on one machine and MLlib lacks the algorithm."}
+{"exam": 8, "id": "e8q44", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q6", "n": 2, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E3 #32 (e3q6): a streaming query resumes without reprocessing only if its checkpoint location is kept."}
+{"exam": 8, "id": "e8q50", "n": 3, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial", "giveaway"], "note": "Error rate is the obvious failure signal; the stem echoes \"failures\", and A-C are load and volume metrics."}
+{"exam": 8, "id": "e8q7", "n": 4, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks when Spark ML beats a single-node library. Same decision as E1 #10 (e1q1): Spark ML for data too big for one machine."}
+{"exam": 8, "id": "e8q32", "n": 5, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #48 (e1q31): import tested functions from Python files rather than copying or %run."}
+{"exam": 8, "id": "e8q20", "n": 6, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q35", "n": 7, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q17", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial"], "note": "Parameters are inputs and metrics are results, a basic MLflow distinction below this level."}
+{"exam": 8, "id": "e8q11", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same question as E6 #25 (e6q13): applyInPandas gives each call the whole group, unlike a Series-to-Series UDF."}
+{"exam": 8, "id": "e8q10", "n": 10, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E3 #50 (e3q7): scale out bulk scoring of a single-node model with spark_udf."}
+{"exam": 8, "id": "e8q2", "n": 11, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q24", "n": 12, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #19 (e2q26): a missing lookup is None in batch and NaN online."}
+{"exam": 8, "id": "e8q18", "n": 13, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which log_model argument takes a custom model class."}
+{"exam": 8, "id": "e8q43", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same skill as E2 #35 (e2q42): reading a p-value from a drift test, here KS with a large p-value."}
+{"exam": 8, "id": "e8q1", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E6 #19 (e6q4): wrap a scikit-learn model with spark_udf to score a stream without a rewrite."}
+{"exam": 8, "id": "e8q31", "n": 16, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario: asks which tests run where. Same fact as E1 #12 (e1q33): unit tests on pull requests, integration tests in staging."}
+{"exam": 8, "id": "e8q34", "n": 17, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fix as E1 #57 (e1q32): assert the pytest return code so the job fails."}
+{"exam": 8, "id": "e8q59", "n": 18, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q36", "n": 19, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks what triggers production deployment. Same fact as E3 #1 (e3q28): a release branch drives the prod update."}
+{"exam": 8, "id": "e8q37", "n": 20, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E3 #45 (e3q35): separate catalogs plus workspaces for strong isolation."}
+{"exam": 8, "id": "e8q40", "n": 21, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial", "giveaway", "duplicate"], "note": "A scheduled job for weekly retraining is common sense and B-D fall without product knowledge. Same fact as E1 #42 (e1q39): scheduled retraining is the starting point."}
+{"exam": 8, "id": "e8q58", "n": 22, "difficulty": 1, "context": 2, "significance": 1, "flags": ["trivial", "giveaway"], "note": "An HTTP Authorization bearer header is general REST knowledge, and A, B and D are not authentication headers."}
+{"exam": 8, "id": "e8q47", "n": 23, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #8 (e1q44): detect gradual drift with a fixed baseline instead of the previous window."}
+{"exam": 8, "id": "e8q38", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, C and D are not places to declare bundle resources, so B falls without product knowledge."}
+{"exam": 8, "id": "e8q46", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q51", "n": 26, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks which signals describe model health. Same fact as E1 #17 (e1q49): health metrics are operational, not drift or quality."}
+{"exam": 8, "id": "e8q12", "n": 27, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "stale", "duplicate"], "note": "No scenario: asks what ships in Databricks Runtime ML. Option B names Delta Sharing, now OpenSharing at docs.databricks.com/aws/en/delta-sharing. Same fact as E2 #13 (e2q14) statement 1."}
+{"exam": 8, "id": "e8q4", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q22", "n": 29, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q33", "n": 30, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial", "giveaway"], "note": "A staging test reading staging data is common sense, and the stem repeats \"staging\"."}
+{"exam": 8, "id": "e8q5", "n": 31, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks which stage is fitted. Same concept as E4 #27 (e4q1): estimators learn state, transformers do not."}
+{"exam": 8, "id": "e8q41", "n": 32, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #30 (e1q40): an alert calls a webhook that starts the training job."}
+{"exam": 8, "id": "e8q29", "n": 33, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which component moves code from dev to prod."}
+{"exam": 8, "id": "e8q15", "n": 34, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q52", "n": 35, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #59 (e2q49): export health metrics to an external tool and profile inference data for drift."}
+{"exam": 8, "id": "e8q30", "n": 36, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q45", "n": 37, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q27", "n": 38, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "No scenario: exploring ideas belongs in development; B and D are not exploration spaces."}
+{"exam": 8, "id": "e8q13", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q3", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q26", "n": 41, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q16", "n": 42, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which argument names the model in MLflow 3."}
+{"exam": 8, "id": "e8q21", "n": 43, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which client writes feature tables."}
+{"exam": 8, "id": "e8q57", "n": 44, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial", "giveaway"], "note": "No scenario: Serving, Create endpoint is the only plausible UI path among A-D."}
+{"exam": 8, "id": "e8q49", "n": 45, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q14", "n": 46, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: statements about Spark and Ray. Statements repeat E1 #18 (e1q14): Ray runs on the same cluster as Spark and suits compute, Spark ETL."}
+{"exam": 8, "id": "e8q25", "n": 47, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what is needed before creating a Feature Serving endpoint."}
+{"exam": 8, "id": "e8q28", "n": 48, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q39", "n": 49, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "B, C and D are not quality criteria. Same decision as E3 #37 (e3q40): promote only when the Challenger beats the Champion by a margin on the same data."}
+{"exam": 8, "id": "e8q53", "n": 50, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q9", "n": 51, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q19", "n": 52, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #58 (e1q18): derive request-time features inside the model so every path runs the same code."}
+{"exam": 8, "id": "e8q23", "n": 53, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #34 (e1q24): CONTINUOUS and TRIGGERED publishing require change data feed."}
+{"exam": 8, "id": "e8q42", "n": 54, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #59 (e1q48): the chi-squared test is the categorical drift test."}
+{"exam": 8, "id": "e8q54", "n": 55, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q48", "n": 56, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: statements about data profiling alerts. Statement 3 repeats E3 #43 (e3q47): alerts can notify through webhooks, Slack and more."}
+{"exam": 8, "id": "e8q55", "n": 57, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks what clients receive from mirrored traffic. Same fact as E2 #25 (e2q53): shadow traffic never returns the new model's answers."}
+{"exam": 8, "id": "e8q56", "n": 58, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #44 (e1q19): Unity Catalog needs a signature to register a custom model, alongside artifacts."}
+{"exam": 8, "id": "e8q8", "n": 59, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E3 #6 (e3q14): many independent model fits are task-parallel."}
