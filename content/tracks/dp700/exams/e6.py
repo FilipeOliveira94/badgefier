@@ -2,7 +2,6 @@ from common import Q
 
 # Every question cites the specific public page it was written from, and carries one rationale per option.
 VERIFIED = "2026-12"
-REVIEWED = "2026-12"  # a person worked through every question against its cited source (see CONTRIBUTING.md)
 
 TITLE = "Practice Exam 6"
 CASE_NAME = "Fabrikam Logistics"
@@ -136,10 +135,10 @@ Q('sec', 's', "HR_Readers must query dbo.Employees in a warehouse but must never
   ["GRANT SELECT on every column except Salary", "A default() masking function on Salary", "A security policy with a filter predicate", "Share the warehouse with Read all data permission"],
   "A", "Column-level security grants SELECT on specific columns; querying Salary then fails for that group.", source=CLS,
   why=["Column grants block Salary entirely.", "Masking still lets them select the column (obfuscated).", "Filter predicates restrict rows, not columns.", "Read all data grants every table and column."]),
-Q('sec', 's', "A semantic model must be marked as an authoritative source that only people approved by the Fabric admin can flag that way. Which endorsement should you apply?",
+Q('sec', 's', "A sales semantic model passed the BI team's quality review. It must be shown to meet the organization's quality standards and to be ready for use across the organization, and only people approved by the Fabric admin may apply that mark. Which endorsement should you apply?",
   ["Certified", "Promoted", "Featured", "Master data"],
-  "A", "Certification is restricted to users authorized by the admin; anyone with write access can Promote.", source=ENDORSE,
-  why=["Certified needs admin-authorized certifiers.", "Promoted can be applied by item contributors.", "Featured is a home-page placement, not endorsement.", "Master data endorsement is for core reference data items, not this semantic model case."]),
+  "A", "Certified means an authorized reviewer found the item meets the organization's quality standards and is ready for use; only users the admin specifies can certify. Master data is also admin-restricted, but it marks a core source of business data, not a passed quality review. Anyone with write access can Promote.", source=ENDORSE,
+  why=["Certified needs admin-authorized certifiers and signals a passed quality review.", "Promoted can be applied by item contributors.", "Featured is a home-page placement, not endorsement.", "Master data marks a core source of business data such as customer lists or product codes, not a passed quality review."]),
 Q('sec', 's', "An analyst must read a lakehouse's tables through the SQL analytics endpoint only. She must not read the underlying files with Spark. How should you share the lakehouse?",
   ["Read all with SQL analytics endpoint only", "The Contributor role on the workspace", "Read all with Apache Spark only", "Read only, with no additional permission boxes ticked"],
   "A", "Read all with SQL analytics endpoint grants SQL access to all tables; Read all with Apache Spark grants OneLake/Spark file access, which she must not have.", source=SHARE,
