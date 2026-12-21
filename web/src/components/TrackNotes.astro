@@ -1,0 +1,32 @@
+---
+// Notices at the top of a track page (guideNote, expNote, policyNote in site/index.html).
+// Guide note: amber when the official guide changed less than 2 months before our last review, red when after it.
+import { t, tr as i18n } from '../lib/i18n';
+import { isExp } from '../lib/content';
+import type { Track } from '../lib/data';
+import PolicyNote from './PolicyNote.astro';
+interface Props { tr: Track }
+const { tr } = Astro.props;
+let cls = '', days = 0;
+if (tr.guideUpdated) {
+  const g = new Date(tr.guideUpdated + 'T12:00:00').getTime();
+  const v = tr.verified ? new Date(tr.verified + '-01T12:00:00').getTime() : null;
+  days = v ? Math.round((v - g) / 864e5) : 0;
+  cls = v && g > v ? 'bad' : v && days < 61 ? 'warn' : '';
+}
+const gv = { g: { day: tr.guideUpdated || '' }, v: tr.verified ? { month: tr.verified } : '—' };
+---
+{tr.guideUpdated && (
+  <div class="pnote gd" class:list={[cls]} role="note">
+    <b {...i18n('guideH')}>{t('guideH')}</b>
+    <span>
+      <span {...i18n('guideP', gv)}>{t('guideP', gv)}</span>{tr.guideNote && ` ${tr.guideNote}.`}
+      {' '}<a href={tr.guideUrl || tr.outline || '#'} target="_blank" rel="noopener" {...i18n('guideLink')}>{t('guideLink')}</a>
+      {cls && <><br /><b class="gdw" {...(cls === 'bad' ? i18n('guideAfter') : i18n('guideClose', { d: days }))}>{cls === 'bad' ? t('guideAfter') : t('guideClose', { d: days })}</b></>}
+    </span>
+  </div>
+)}
+{isExp(tr) && (
+  <div class="pnote exp" role="note"><b {...i18n('expH')}>{t('expH')}</b><span {...i18n('expP', { v: tr.verified || '—' })}>{t('expP', { v: tr.verified || '—' })}</span></div>
+)}
+<PolicyNote />

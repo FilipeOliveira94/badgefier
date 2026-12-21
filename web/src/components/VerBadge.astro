@@ -1,0 +1,9 @@
+---
+// "Last verified" date; flagged when older than about 6 months at build time (verBadge in site/index.html).
+import { t, tr as i18n } from '../lib/i18n';
+import { isStale } from '../lib/content';
+interface Props { ym?: string }
+const { ym } = Astro.props;
+const key = isStale(ym) ? 'maybeOld' : 'lastVerified';
+---
+{ym && <span class="verified" class:list={[{ stale: isStale(ym) }]} {...i18n(key, { d: { month: ym } })}>{t(key, { d: { month: ym } })}</span>}

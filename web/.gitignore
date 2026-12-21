@@ -4,3 +4,5 @@ dist/
 # copied from ../site/ by scripts/sync.mjs on every build
 public/data/
 public/fonts/
+public/og/
+public/og.png

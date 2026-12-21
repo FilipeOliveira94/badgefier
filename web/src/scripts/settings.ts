@@ -1,7 +1,7 @@
 // Settings island: theme (dark | light | system) and language (en | pt), on every page.
 // Uses the same localStorage keys as the current app (bf-theme, bf-lang, JSON-encoded), so a choice made on
 // one site holds on the other. The inline script in Base.astro applies bf-theme before first paint.
-import { STR, type Key, type Lang } from '../lib/i18n';
+import { STR, t, type Key, type Lang, type Vars } from '../lib/i18n';
 
 const S = {
   get(k: string): unknown { try { return JSON.parse(localStorage.getItem(k) ?? 'null'); } catch { return null; } },
@@ -14,10 +14,14 @@ const lang = (): Lang => (S.get('bf-lang') === 'pt' ? 'pt' : 'en');
 function applyLang(l: Lang) {
   root.lang = l === 'pt' ? 'pt-BR' : 'en';
   document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
-    const s = STR[l][el.dataset.i18n as Key];
-    if (s) el.textContent = s;
+    const key = el.dataset.i18n as Key;
+    if (!(key in STR[l])) return;
+    let vars: Vars = {};
+    try { vars = JSON.parse(el.dataset.i18nVars || '{}') as Vars; } catch { /* keep the key's raw text */ }
+    el.textContent = t(key, vars, l);
   });
-  // data-i18n-attr="aria-label:settings title:settings"
+  // long bilingual blocks (About): one element per language, the other hidden
+  document.querySelectorAll<HTMLElement>('[data-lang-block]').forEach((el) => { el.hidden = el.dataset.langBlock !== l; });  // data-i18n-attr="aria-label:settings title:settings"
   document.querySelectorAll<HTMLElement>('[data-i18n-attr]').forEach((el) => {
     for (const pair of (el.dataset.i18nAttr || '').split(' ')) {
       const [attr, key] = pair.split(':');

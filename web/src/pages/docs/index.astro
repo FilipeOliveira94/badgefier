@@ -1,10 +1,40 @@
 ---
+// Docs library (viewDocs in site/index.html): every doc as a card, grouped by platform. The platform filter and
+// the search over every section are a script (src/scripts/filters.ts, which fetches /data/docs.json on first search).
 import Base from '../../layouts/Base.astro';
-import Placeholder from '../../components/Placeholder.astro';
-import { docs, platformName } from '../../lib/data';
+import VerBadge from '../../components/VerBadge.astro';
+import { catalog, docsFull, platformName } from '../../lib/data';
+import { t, tr as i18n } from '../../lib/i18n';
+import { DOCS_IMAGE } from '../../lib/content';
+const count = (id: string) => docsFull.filter((d) => id === 'all' || d.platform === id).length;
+const by = catalog.platforms.map((p) => ({ p, ds: docsFull.filter((d) => d.platform === p.id) })).filter((x) => x.ds.length);
 ---
-<Base title="Docs library">
-  <Placeholder heading="Docs library" route="/docs/" legacy="#docs">
-    <ul>{docs.map((d) => <li><a href={`/docs/${d.id}/`}>{d.title}</a> <span class="small">{platformName(d.platform)}</span></li>)}</ul>
-  </Placeholder>
+<Base title="Docs library" description={`${docsFull.length} reference docs for cloud and data certifications, each section with key points first. Shared by every exam on Badgefier.`}
+  image={DOCS_IMAGE()} ogType="website">
+  <span slot="crumb" {...i18n('lib')}>{t('lib')}</span>
+  <div class="docw">
+    <h1 class="h1" {...i18n('lib')}>{t('lib')}</h1>
+    <p class="mute" {...i18n('docsP')}>{t('docsP')}</p>
+    <div class="toolbar" data-filters="docs" hidden>
+      <span class="lbl" {...i18n('platformL')}>{t('platformL')}</span>
+      <div class="chips" role="group" aria-label={t('platformL')} data-i18n-attr="aria-label:platformL">
+        <button class="chip" data-pf="all" aria-pressed="true"><span {...i18n('all')}>{t('all')}</span> {count('all')}</button>
+        {catalog.platforms.filter((p) => count(p.id)).map((p) => <button class="chip" data-pf={p.id} aria-pressed="false">{p.name} {count(p.id)}</button>)}
+      </div>
+      <span class="lbl" aria-hidden="true">⌕</span>
+      <input class="search" id="ds" type="search" placeholder={t('searchDocs')} aria-label={t('searchDocs')} data-i18n-attr="placeholder:searchDocs aria-label:searchDocs">
+    </div>
+    <div id="dres">
+      {by.map(({ p, ds }) => (
+        <div data-p={p.id}>
+          <h2 style="font-size:20px;margin-top:24px">{platformName(p.id)}</h2>
+          <div class="dgrid">{ds.map((d) => (
+            <a class="dcard" href={`/docs/${d.id}/`}><b>{d.title}</b><span>{d.summary}</span><span class="small"><span {...i18n('nSections', { n: d.sections.length })}>{t('nSections', { n: d.sections.length })}</span> <VerBadge ym={d.verified} /></span></a>
+          ))}</div>
+        </div>
+      ))}
+    </div>
+    <div id="dhits" hidden></div>
+  </div>
 </Base>
+<script>import '../../scripts/filters.ts';</script>

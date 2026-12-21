@@ -1,6 +1,21 @@
 ---
+// About (viewAbout in site/index.html). Both languages are in the HTML; English shows by default (and with
+// JavaScript off), settings.ts swaps to the Portuguese block when bf-lang is "pt".
 import Base from '../layouts/Base.astro';
-import Placeholder from '../components/Placeholder.astro';
-import PolicyNote from '../components/PolicyNote.astro';
+import { site } from '../lib/data';
+import { t, tr as i18n } from '../lib/i18n';
+import { ABOUT } from '../lib/about';
+const args = [site.repo || '', site.contact || '', site.maintainer || ''] as const;
 ---
-<Base title="About"><Placeholder heading="About Badgefier" route="/about/" legacy="#about"><PolicyNote /></Placeholder></Base>
+<Base title="About" description="What Badgefier is, how its original practice content is made, what “reviewed by a person” means, privacy, and how to report a problem.">
+  <span slot="crumb" {...i18n('aboutL')}>{t('aboutL')}</span>
+  <div class="docw about">
+    <div data-lang-block="en" lang="en"><Fragment set:html={ABOUT.en(...args)} /></div>
+    <div data-lang-block="pt" lang="pt-BR" hidden><Fragment set:html={ABOUT.pt(...args)} /></div>
+    {site.repo && (
+      <div class="card starbox"><span {...i18n('starP')}>{t('starP')}</span>
+        <a class="star" href={site.repo} target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><span {...i18n('starL')}>{t('starL')}</span></a>
+      </div>
+    )}
+  </div>
+</Base>

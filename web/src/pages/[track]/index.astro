@@ -1,23 +1,121 @@
 ---
+// Track page (viewTrack in site/index.html) for every catalog track: header and facts, guide, experimental and
+// policy notes, exam cues, practice exams grouped by level, study tools, simulation, lessons, domains, overlap.
+// Everything that depends on saved progress (exam status, progress, readiness, attempts, the "carry over" line,
+// due reviews) sits in a [data-slot] that step 6 (#67) fills in the browser; the static text is its empty state.
 import Base from '../../layouts/Base.astro';
-import Placeholder from '../../components/Placeholder.astro';
-import PolicyNote from '../../components/PolicyNote.astro';
-import { catalog, ready, theme, type Track } from '../../lib/data';
+import TrackNotes from '../../components/TrackNotes.astro';
+import LvlTag from '../../components/LvlTag.astro';
+import { catalog, ready, theme, site, type Track, type Exam } from '../../lib/data';
+import { t, tr as i18n } from '../../lib/i18n';
+import { LEVELS, isExp, secsForTags, trackTags, lessonsFor, overlapRows, trackImage } from '../../lib/content';
 export function getStaticPaths() {
   return catalog.tracks.map((tr) => ({ params: { track: tr.id }, props: { tr } }));
 }
 const { tr } = Astro.props as { tr: Track };
 const p = `/${tr.id}`;
+const isReady = ready(tr);
+const nSec = secsForTags(trackTags(tr), tr).length;
+const tls = lessonsFor(trackTags(tr));
+const ovl = overlapRows(tr);
+const domains = Object.entries(tr.domains || {}).sort(([a], [b]) => +a - +b);
+const repo = site.repo?.replace(/\/$/, '');
+const reportUrl = (e: Exam) => repo ? `${repo}/issues/new?template=question-error.yml&title=${encodeURIComponent(`[${tr.code} exam ${e.n}] `)}&ref=${encodeURIComponent(`${tr.id} exam ${e.n}`)}` : '';
+const status = (e: Exam) => e.caseName ? (['statusNew', { c: e.count, k: e.caseName }] as const) : (['statusNew0', { c: e.count }] as const);
+const desc = isReady
+  ? `${tr.exams!.length} free practice exams for ${tr.code} ${tr.name}, with explanations, study packs and the docs each topic needs.`
+  : `${tr.code} ${tr.name}: exam facts and the docs library sections that cover its topics. Practice questions coming soon.`;
 ---
-<Base title={`${tr.code} · ${tr.name}`} description={`Practice for ${tr.code} ${tr.name}.`} brand={theme(tr)}>
-  <Placeholder heading={`${tr.code} · ${tr.name}`} route="/<track>/" legacy={tr.id}>
-    <PolicyNote />
-    {ready(tr) ? (
-      <ul>
-        {tr.exams!.map((e) => <li><a href={`${p}/exam/${e.n}/`}>{e.title}</a> · <a href={`${p}/review/${e.n}/`}>review</a></li>)}
-        <li><a href={`${p}/exam/s1/`}>Simulation 1</a></li>
-        <li><a href={`${p}/pack/`}>Study pack</a> · <a href={`${p}/drill/`}>Drill</a> · <a href={`${p}/weak/`}>Weak topics</a> · <a href={`${p}/docs/`}>Exam docs</a></li>
-      </ul>
-    ) : <p>Questions coming soon. <a href={`${p}/docs/`}>Exam docs</a></p>}
-  </Placeholder>
+<Base title={`${tr.code} · ${tr.name}`} description={desc} brand={theme(tr)} image={trackImage(tr)} imageAlt={`${tr.code} on Badgefier`}>
+  <span slot="crumb">{tr.code}</span>
+  <div class="thead">
+    <div>
+      <div class="code">{tr.code}{isExp(tr) && <span class="xtag" {...i18n('expTag')}>{t('expTag')}</span>}</div>
+      <h1>{tr.name}</h1>
+      <div class="facts"><LvlTag level={tr.level} />{(tr.facts || []).map((f) => <span>{f}</span>)}</div>
+    </div>
+    {tr.outline && <a class="btn" href={tr.outline} target="_blank" rel="noopener" {...i18n('examPage')}>{t('examPage')}</a>}
+  </div>
+  <TrackNotes tr={tr} />
+  {tr.tips && <details class="tips card"><summary {...i18n('cues')}>{t('cues')}</summary><div class="doc" style="border:0;padding:0;background:none"><Fragment set:html={tr.tips} /></div></details>}
+  <div class="cols">
+    <div class="sec">
+      {isReady ? (
+        <>
+          <h2 {...i18n('mockExams')}>{t('mockExams')}</h2>
+          {LEVELS.map((lv) => {
+            const es = tr.exams!.filter((e) => (e.level || 'easy') === lv);
+            return (
+              <details class="exgrp" open>
+                <summary><span {...i18n(`lv_${lv}`)}>{t(`lv_${lv}`)}</span> <span class="small">· {es.length}</span></summary>
+                <p class="small" {...i18n(`lvTip_${lv}`)}>{t(`lvTip_${lv}`)}</p>
+                <div class="exlist">
+                  {es.length ? es.map((e) => {
+                    const [k, v] = status(e);
+                    return (
+                      <div class="card ex" data-exam={e.n}>
+                        <span class="num">{e.n}</span>
+                        <div>
+                          <b>{e.title}</b>
+                          <div class="small" data-slot="status" {...i18n(k, v)}>{t(k, v)}</div>
+                          {e.reviewed
+                            ? <span class="verified revb ok" title={t('revTip')} data-i18n-attr="title:revTip">✓ <span {...i18n('revYes', { d: { month: e.reviewed } })}>{t('revYes', { d: { month: e.reviewed } })}</span></span>
+                            : <span class="verified revb" title={t('revNoTip')} data-i18n-attr="title:revNoTip"><span {...i18n('revNo')}>{t('revNo')}</span>{reportUrl(e) && <>: <a href={reportUrl(e)} target="_blank" rel="noopener" {...i18n('revReport')}>{t('revReport')}</a></>}</span>}
+                        </div>
+                        <div class="acts" data-slot="acts"><a class="btn" href={`${p}/exam/${e.n}/`} {...i18n('start')}>{t('start')}</a></div>
+                      </div>
+                    );
+                  }) : <p class="small" {...i18n('lvNone')}>{t('lvNone')}</p>}
+                </div>
+              </details>
+            );
+          })}
+          <h2 style="margin-top:26px" {...i18n('study')}>{t('study')}</h2>
+          <div class="tools">
+            <a class="tool" href={`${p}/docs/`}><b {...i18n('examDocs')}>{t('examDocs')}</b><span {...i18n('examDocsD', { n: nSec })}>{t('examDocsD', { n: nSec })}</span></a>
+            <a class="tool" href={`${p}/pack/`}><b {...i18n('pack')}>{t('pack')}</b><span data-slot="pack" {...i18n('packD')}>{t('packD')}</span></a>
+            <a class="tool" href={`${p}/drill/`}><b {...i18n('drill')}>{t('drill')}</b><span data-slot="drill" {...i18n('drill0')}>{t('drill0')}</span></a>
+            <a class="tool" href={`${p}/weak/`}><b {...i18n('weakH')}>{t('weakH')}</b><span data-slot="weak" {...i18n('weakD')}>{t('weakD')}</span></a>
+          </div>
+          <h2 style="margin-top:26px" {...i18n('simH')}>{t('simH')}</h2>
+          <p class="small" style="margin:-6px 0 10px" {...i18n('simD')}>{t('simD')}</p>
+          <div class="exlist" data-slot="sims"><a class="btn pri" href={`${p}/exam/s1/`} style="justify-self:start" {...i18n('newSim')}>{t('newSim')}</a></div>
+        </>
+      ) : (
+        <div class="card">
+          <h2 style="font-size:22px" {...i18n('soonH')}>{t('soonH')}</h2>
+          <p {...i18n('soonP')}>{t('soonP')}</p>
+          {nSec > 0 && <a class="btn" href={`${p}/docs/`}><span {...i18n('examDocs')}>{t('examDocs')}</span> · {nSec}</a>}
+        </div>
+      )}
+      {tls.length > 0 && <>
+        <h2 style="margin-top:26px" {...i18n('ilessonsH')}>{t('ilessonsH')}</h2>
+        <div class="tools">{tls.map((l) => <a class="tool" href={`/lessons/${l.id}/`}><b>{l.title}</b><span>{l.summary}</span></a>)}</div>
+      </>}
+    </div>
+    <div class="sec">
+      {isReady && (
+        <div class="card" data-slot="progress">
+          <h2 style="margin:0 0 10px" {...i18n('progress')}>{t('progress')}</h2>
+          <p class="mute" {...i18n('noProgress')}>{t('noProgress')}</p>
+        </div>
+      )}
+      {domains.length > 0 && (
+        <div class="card" style="margin-top:14px">
+          <h2 style="font-size:20px;margin-bottom:10px" {...i18n('domainsH')}>{t('domainsH')}</h2>
+          <table class="t"><tbody>{domains.map(([d, name]) => <tr><td>{name}</td>{tr.domainWeights && <td class="r">{tr.domainWeights[d]}%</td>}</tr>)}</tbody></table>
+        </div>
+      )}
+      {ovl.length > 0 && (
+        <div class="card" style="margin-top:14px">
+          <h2 style="font-size:20px;margin-bottom:6px" {...i18n('overlap')}>{t('overlap')}</h2>
+          <p class="small" style="margin:0 0 10px" data-slot="carry" hidden></p>
+          <p class="small" style="margin:0 0 8px" {...i18n('overlapNote')}>{t('overlapNote')}</p>
+          <div class="ovl">{ovl.map(({ o, p: pc }) => (
+            <a href={`/${o.id}/`}><span>{o.code} · {o.name}</span><b>{pc}%</b><span class="bar" style="grid-column:1/-1;display:block"><span class="tr" style="display:block"><i style={`width:${pc}%`}></i></span></span></a>
+          ))}</div>
+        </div>
+      )}
+    </div>
+  </div>
 </Base>
