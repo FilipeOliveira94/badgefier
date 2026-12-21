@@ -1,0 +1,400 @@
+{"exam": 1, "id": "e1q1", "n": 1, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q2", "n": 2, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q3", "n": 3, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q4", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q5", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q6", "n": 6, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q45", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q40", "n": 8, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q7", "n": 9, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q39", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q28", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q34", "n": 12, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q27", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q33", "n": 14, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q47", "n": 15, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q48", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q32", "n": 17, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: statements about rebuild and reorganize behaviour."}
+{"exam": 1, "id": "e1q31", "n": 18, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what automatic tuning enables by default; acceptable recall because the default decides whether the feature needs turning on."}
+{"exam": 1, "id": "e1q29", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q46", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q23", "n": 21, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: compares change tracking with change data capture; acceptable recall because the choice between them rests on these facts."}
+{"exam": 1, "id": "e1q12", "n": 22, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q43", "n": 23, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which DTU tier lacks zone redundancy; acceptable recall as it decides which tiers can meet an availability need."}
+{"exam": 1, "id": "e1q36", "n": 24, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q16", "n": 25, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q15", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q30", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q49", "n": 28, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q20", "n": 29, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q17", "n": 30, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q8", "n": 31, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q19", "n": 32, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q50", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q11", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q10", "n": 35, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q35", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q26", "n": 37, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q18", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q25", "n": 39, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks where an Azure SQL Database Extended Events file target can write; acceptable recall because it decides how the session is set up."}
+{"exam": 1, "id": "e1q9", "n": 40, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q37", "n": 41, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q21", "n": 42, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q41", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q22", "n": 44, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q44", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q42", "n": 46, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q14", "n": 47, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q13", "n": 48, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q38", "n": 49, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q24", "n": 50, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q1", "n": 1, "difficulty": 3, "context": 3, "significance": 2, "flags": ["ambiguous"], "note": "D (a runbook that lists databases from the Catalog) also covers every tenant, skips Catalog and picks up new tenants, and its why line says it is possible; the stem states no effort or maintenance criterion that rules it out."}
+{"exam": 2, "id": "e2q2", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q3", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q4", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q5", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q6", "n": 6, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q37", "n": 7, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q38", "n": 8, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks how a database resource names its parent server in Bicep; acceptable recall because it is the syntax every template uses."}
+{"exam": 2, "id": "e2q44", "n": 9, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the longest PITR retention; acceptable recall because the limit decides when long-term retention is needed."}
+{"exam": 2, "id": "e2q17", "n": 10, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q23", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q27", "n": 12, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q35", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q21", "n": 14, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks whether a ledger database can be converted back; acceptable recall because it is a one-way design decision."}
+{"exam": 2, "id": "e2q49", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The key's name (wait for database copy sync) echoes the stem's need; the other three procedures (Query Store flush, job history, session context) are unrelated and fall without product knowledge."}
+{"exam": 2, "id": "e2q10", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q29", "n": 17, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q48", "n": 18, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q40", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q16", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q12", "n": 21, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q26", "n": 22, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q50", "n": 23, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q14", "n": 24, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q45", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q32", "n": 26, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q7", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": ["ambiguous"], "note": "C (Azure SQL Database) can also be mirrored to OneLake near real time without ETL (learn.microsoft.com/fabric/mirroring/azure-sql-database; Managed Instance and VMs have mirroring too), so the why lines claiming a separate pipeline are not accurate; the stem does not say the app must be built on the Fabric database item."}
+{"exam": 2, "id": "e2q31", "n": 28, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: Yes/No statements about TDE defaults and behaviour."}
+{"exam": 2, "id": "e2q46", "n": 29, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q34", "n": 30, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q20", "n": 31, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q9", "n": 32, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q28", "n": 33, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q30", "n": 34, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q41", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q39", "n": 36, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q42", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q18", "n": 38, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q22", "n": 39, "difficulty": 2, "context": 2, "significance": 1, "flags": ["off-outline"], "note": "Microsoft Defender for SQL threat detection has no line in the DP-300 skills measured (compliance controls list classification, audits, change tracking, masking, ledger and row-level security)."}
+{"exam": 2, "id": "e2q47", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q11", "n": 41, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q33", "n": 42, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q43", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q36", "n": 44, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q25", "n": 45, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q19", "n": 46, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The key repeats the stem's subnet; the other options (database IP rule, private DNS zone, Entra admin) are unrelated to a subnet-level block and fall without product knowledge."}
+{"exam": 2, "id": "e2q24", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q8", "n": 48, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q15", "n": 49, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q13", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #37 (e1q26): a log write rate at the tier's cap is the bottleneck and a larger size raises it; here the question asks for the fix instead of the cause."}
+{"exam": 3, "id": "e3q1", "n": 1, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q2", "n": 2, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q3", "n": 3, "difficulty": 3, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision and answer as E2 #38 (e2q18): Always Encrypted with VBS enclaves for range and LIKE queries on an encrypted column. rationale: the why line of A says SGX is for Azure SQL Database DC-series only, but SQL Server also supports SGX enclaves."}
+{"exam": 3, "id": "e3q4", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q5", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q6", "n": 6, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q46", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q36", "n": 8, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q43", "n": 9, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q50", "n": 10, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which jobs run on a log shipping secondary."}
+{"exam": 3, "id": "e3q49", "n": 11, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q23", "n": 12, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: Yes/No statements about Data Discovery and Classification."}
+{"exam": 3, "id": "e3q38", "n": 13, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q35", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q26", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q41", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q34", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q29", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q48", "n": 19, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The stem itself gives both answers: the SECRET is a SAS token (SHARED ACCESS SIGNATURE) and the file is at an https address (FROM URL); TAPE and DISK are not options for a blob."}
+{"exam": 3, "id": "e3q18", "n": 20, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: asks why to avoid the Allow Azure services setting. The key is the only one that matches the setting's name; the other three options (disables IP rules, blocks private endpoints, turns off TDE) are unrelated effects."}
+{"exam": 3, "id": "e3q8", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q9", "n": 22, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q20", "n": 23, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q42", "n": 24, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks why elastic job scripts must be idempotent; acceptable recall because retries decide how scripts are written."}
+{"exam": 3, "id": "e3q45", "n": 25, "difficulty": 2, "context": 3, "significance": 3, "flags": ["giveaway"], "note": "The key repeats the stem's customer-managed TDE key; the other options (0.0.0.0 rule, a Managed Instance update policy, Query Store read-only) are unrelated to failover and fall without product knowledge."}
+{"exam": 3, "id": "e3q14", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q47", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q25", "n": 28, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which scope Microsoft recommends for Extended Events sessions on Managed Instance; acceptable recall because it sets how the session is created."}
+{"exam": 3, "id": "e3q44", "n": 29, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q39", "n": 30, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q31", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q15", "n": 32, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q12", "n": 33, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q19", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q17", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q24", "n": 36, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial", "giveaway"], "note": "Common sense: a baseline must cover representative load including peaks. The other three options (error log, file sizes, one quiet snapshot) are not baselines and fall without product knowledge."}
+{"exam": 3, "id": "e3q30", "n": 37, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "All three distractors (longer lock timeout, disabling the deadlock monitor, larger max data size) fall without product knowledge; the two correct picks are general concurrency practice."}
+{"exam": 3, "id": "e3q21", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q32", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q40", "n": 40, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which database can be the elastic job database; acceptable recall because the supported choices decide how the agent is created."}
+{"exam": 3, "id": "e3q7", "n": 41, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q13", "n": 42, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same decision and answer as E1 #2 (e1q2): the Managed Instance link for an online migration with minutes of downtime."}
+{"exam": 3, "id": "e3q28", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q11", "n": 44, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q33", "n": 45, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q22", "n": 46, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q37", "n": 47, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q16", "n": 48, "difficulty": 1, "context": 3, "significance": 3, "flags": ["giveaway"], "note": "Two distractors (db_owner, db_datareader) exceed the stated need to read three views and nothing else, and VIEW DATABASE STATE is about DMVs; the key is the only scoped option and follows from least privilege alone."}
+{"exam": 3, "id": "e3q27", "n": 49, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q10", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q1", "n": 1, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q2", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q3", "n": 3, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q4", "n": 4, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q5", "n": 5, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q6", "n": 6, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q50", "n": 7, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which witness the portal and quickstart availability group deployments configure on Azure VMs."}
+{"exam": 4, "id": "e4q45", "n": 8, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which restore types can target a different logical server."}
+{"exam": 4, "id": "e4q11", "n": 9, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q23", "n": 10, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q8", "n": 11, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q47", "n": 12, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q36", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q12", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q42", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q16", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E2 #24 (e2q14): contained database users keep working after a geo-failover because they are stored in the database, while logins in master are not replicated."}
+{"exam": 4, "id": "e4q37", "n": 17, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q15", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q25", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q24", "n": 20, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks where ledger digests can be stored automatically; acceptable recall because it decides how digest storage is set up."}
+{"exam": 4, "id": "e4q22", "n": 21, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem says the key must be out of reach of administrators, so the two options inside the database (A and D) fall; the TDE certificate is an unrelated key."}
+{"exam": 4, "id": "e4q21", "n": 22, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #32 (e1q19): a VNet service endpoint does not cover on-premises clients, so a private endpoint is needed."}
+{"exam": 4, "id": "e4q32", "n": 23, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q20", "n": 24, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: Yes/No statements about server-level and database-level IP firewall rules."}
+{"exam": 4, "id": "e4q39", "n": 25, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which New-AzSqlServer parameter passes the SQL admin credentials."}
+{"exam": 4, "id": "e4q34", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q14", "n": 27, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q40", "n": 28, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q19", "n": 29, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which key type Managed Instance requires for a customer-managed TDE protector; acceptable recall because the key type decides how the key is created."}
+{"exam": 4, "id": "e4q48", "n": 30, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q29", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q28", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q10", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q13", "n": 34, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q38", "n": 35, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q9", "n": 36, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which components Azure Arc needs on an on-premises server; acceptable recall because they are what you install."}
+{"exam": 4, "id": "e4q7", "n": 37, "difficulty": 1, "context": 2, "significance": 1, "flags": ["giveaway"], "note": "Three of the four options are DTU variants (DTU, eDTU, Basic); the one different option is the key."}
+{"exam": 4, "id": "e4q41", "n": 38, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: asks which failover policy Microsoft recommends. The key echoes the stem's wish to decide when to fail over, and two options (C, D) are not real policies."}
+{"exam": 4, "id": "e4q44", "n": 39, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: asks which factor most affects restore time. Two distractors (firewall rules, logins in master) are unrelated and fall without product knowledge."}
+{"exam": 4, "id": "e4q18", "n": 40, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which Azure roles can enable Microsoft Entra-only authentication."}
+{"exam": 4, "id": "e4q49", "n": 41, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which failover group policy is recommended; acceptable recall because the policy drives data-loss expectations."}
+{"exam": 4, "id": "e4q35", "n": 42, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "giveaway"], "note": "No scenario: asks the Bicep resource type for a single database. The key is the only option named for databases; the others name job agents, pools and managed instances."}
+{"exam": 4, "id": "e4q27", "n": 43, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which statement creates an Extended Events session in Azure SQL Database."}
+{"exam": 4, "id": "e4q17", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q33", "n": 45, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q31", "n": 46, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: Yes/No statements about Query Store defaults and replica behaviour."}
+{"exam": 4, "id": "e4q26", "n": 47, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks which view shows pool resource use as a percentage of pool limits; acceptable recall because it names the monitoring source."}
+{"exam": 4, "id": "e4q43", "n": 48, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q30", "n": 49, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "Three distractors (ignore them, drop the clustered index, create all twelve) fall to common sense; reviewing and consolidating is the only measured option."}
+{"exam": 4, "id": "e4q46", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q1", "n": 1, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same decision and answer as E1 #9 (e1q7): SQL Server enabled by Azure Arc for existing on-premises servers that need Azure-billed pay-as-you-go licensing without migrating."}
+{"exam": 5, "id": "e5q2", "n": 2, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q3", "n": 3, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #37 (e2q42): a passive DR-only secondary can be designated as a license-free DR replica."}
+{"exam": 5, "id": "e5q4", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q5", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #15 (e1q47): backup to URL with a SAS credential uses block blobs, which allows striping; a storage account key writes a single page blob."}
+{"exam": 5, "id": "e5q6", "n": 6, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q36", "n": 7, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q42", "n": 8, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q48", "n": 9, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks how many geo-secondaries active geo-replication allows; acceptable recall because it caps the replica design."}
+{"exam": 5, "id": "e5q45", "n": 10, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: Yes/No statements about automated backup retention, differential frequency and Hyperscale snapshots."}
+{"exam": 5, "id": "e5q27", "n": 11, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Three distractors (idle CPU, lock waits, network bytes) are not memory counters and fall without product knowledge; the key is the only Memory counter."}
+{"exam": 5, "id": "e5q46", "n": 12, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q20", "n": 13, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q9", "n": 14, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q44", "n": 15, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the typical downtime of zone redundancy for a managed instance; acceptable recall because it feeds RTO and RPO planning."}
+{"exam": 5, "id": "e5q35", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q10", "n": 17, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q14", "n": 18, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q8", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q11", "n": 20, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q39", "n": 21, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Repeats two facts already tested: @secure() for a Bicep password parameter (E3 #13, e3q38) and parent for a database resource (E2 #8, e2q38)."}
+{"exam": 5, "id": "e5q41", "n": 22, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q18", "n": 23, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Two distractors (rotation at every restart, customer keys cannot be rotated) are not real behaviours and fall without product knowledge; the key follows from the words customer-managed."}
+{"exam": 5, "id": "e5q29", "n": 24, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #28 (e2q31): wrong estimates after a large load come from stale statistics, fixed by updating statistics."}
+{"exam": 5, "id": "e5q30", "n": 25, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q15", "n": 26, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q22", "n": 27, "difficulty": 2, "context": 2, "significance": 1, "flags": ["off-outline"], "note": "Microsoft Defender for SQL plan enablement has no line in the DP-300 skills measured."}
+{"exam": 5, "id": "e5q50", "n": 28, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks which statements about Managed Instance failover groups are true."}
+{"exam": 5, "id": "e5q32", "n": 29, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q19", "n": 30, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q28", "n": 31, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q24", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q38", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q17", "n": 34, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q16", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q31", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q43", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q12", "n": 38, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #28 (e2q31): update statistics after a large load."}
+{"exam": 5, "id": "e5q13", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q33", "n": 40, "difficulty": 3, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks which IQP features need Query Store."}
+{"exam": 5, "id": "e5q49", "n": 41, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision and answer as E3 #1 (e3q1): a distributed network name avoids a load balancer in a single subnet; this one asks it for an FCI instead of an availability group."}
+{"exam": 5, "id": "e5q40", "n": 42, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "giveaway"], "note": "No scenario: asks which CLI command adds a server firewall rule. The key repeats the stem's firewall rule; the other commands (VNet rule, NSG rule, Entra-only) are different things."}
+{"exam": 5, "id": "e5q21", "n": 43, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q47", "n": 44, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q37", "n": 45, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The stem names a WMI event and the key is the WMI event alert; the other alert types do not mention WMI."}
+{"exam": 5, "id": "e5q34", "n": 46, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q26", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q25", "n": 48, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Three distractors (Business Critical, Query Store off, Entra-only authentication) are unrelated to alert noise and fall without product knowledge."}
+{"exam": 5, "id": "e5q7", "n": 49, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q23", "n": 50, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q1", "n": 1, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q2", "n": 2, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q3", "n": 3, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q4", "n": 4, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q5", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q6", "n": 6, "difficulty": 2, "context": 2, "significance": 1, "flags": ["off-outline"], "note": "Defender for SQL vulnerability assessment scans have no line in the DP-300 skills measured (compliance controls list classification, audits, change tracking, masking, ledger and row-level security)."}
+{"exam": 6, "id": "e6q31", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q27", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q41", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision and answer as E3 #9 (e3q43): a failover group when geo-restore cannot meet the recovery point after a regional outage."}
+{"exam": 6, "id": "e6q26", "n": 10, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks which wait types point to storage I/O latency."}
+{"exam": 6, "id": "e6q25", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q12", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q48", "n": 13, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q49", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q38", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q45", "n": 16, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks how billable backup storage is calculated; acceptable recall because it drives cost estimates."}
+{"exam": 6, "id": "e6q22", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the storage account setting an Extended Events event_file target needs."}
+{"exam": 6, "id": "e6q32", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q16", "n": 19, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q36", "n": 20, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks what the Ignore result means in what-if output; acceptable recall because it is how the output is read."}
+{"exam": 6, "id": "e6q40", "n": 21, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the typical RTO of a Managed Instance failover group; acceptable recall because it feeds RTO and RPO planning."}
+{"exam": 6, "id": "e6q21", "n": 22, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q29", "n": 23, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q13", "n": 24, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks how a replication subscription must be set up. Same fact as E1 #48 (e1q13): SQL Database supports only push subscriptions in transactional replication."}
+{"exam": 6, "id": "e6q28", "n": 25, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Three distractors (Advisor, Resource health, Activity log) are not query tools and fall without product knowledge; the key echoes the stem's top queries."}
+{"exam": 6, "id": "e6q18", "n": 26, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q20", "n": 27, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which service attests Always Encrypted with SGX enclaves in Azure SQL Database."}
+{"exam": 6, "id": "e6q7", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q19", "n": 29, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q15", "n": 30, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q10", "n": 31, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q8", "n": 32, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q35", "n": 33, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "duplicate"], "note": "No scenario: asks which cmdlet adds a server firewall rule. Same task as E5 #42 (e5q40), asked for PowerShell instead of the CLI."}
+{"exam": 6, "id": "e6q11", "n": 34, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which features come with the Business Critical tier."}
+{"exam": 6, "id": "e6q44", "n": 35, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q17", "n": 36, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q34", "n": 37, "difficulty": 1, "context": 2, "significance": 1, "flags": ["duplicate"], "note": "Same decision as E1 #41 (e1q37): preview a deployment's changes with what-if, asked for PowerShell instead of the CLI."}
+{"exam": 6, "id": "e6q30", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q24", "n": 39, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q9", "n": 40, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks which updates Automated Patching installs. Same fact as E1 #31 (e1q8): it installs only Important or Critical updates, not cumulative updates."}
+{"exam": 6, "id": "e6q33", "n": 41, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q50", "n": 42, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q47", "n": 43, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q14", "n": 44, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q37", "n": 45, "difficulty": 2, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: Yes/No statements about elastic job targets, history and identities."}
+{"exam": 6, "id": "e6q42", "n": 46, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q43", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q39", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q23", "n": 49, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The key echoes the stem's best-practices check, and the other options (Advisor score, Query Performance Insight, elastic job assessments) are not VM configuration checks."}
+{"exam": 6, "id": "e6q46", "n": 50, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q1", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision and answer as E3 #50 (e3q10): serverless with auto-pause for databases used a few hours at random times."}
+{"exam": 7, "id": "e7q2", "n": 2, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q3", "n": 3, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q4", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E4 #4 (e4q4): a metric alert on a platform metric with a static threshold; here the metric is log I/O percentage instead of CPU."}
+{"exam": 7, "id": "e7q5", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q6", "n": 6, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same scenario and answer as E3 #17 (e3q34): parameter sensitive plan optimization when one cached plan hurts some parameter values."}
+{"exam": 7, "id": "e7q19", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q34", "n": 8, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q23", "n": 9, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks which principals see unmasked values in a masked column."}
+{"exam": 7, "id": "e7q43", "n": 10, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q32", "n": 11, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which edition newly supports Resource Governor in SQL Server 2025; the edition fact is a side detail of the skill."}
+{"exam": 7, "id": "e7q17", "n": 12, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q30", "n": 13, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q44", "n": 14, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks how often Managed Instance takes log backups; acceptable recall because it sets the recovery point."}
+{"exam": 7, "id": "e7q18", "n": 15, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q22", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q11", "n": 17, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q16", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision and answer as E1 #30 (e1q17): use a Microsoft Entra group so membership changes stay in Entra."}
+{"exam": 7, "id": "e7q12", "n": 19, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q13", "n": 20, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q25", "n": 21, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q42", "n": 22, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q24", "n": 23, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "Three distractors (change tracking version, TDE state, row counts) are not proofs of table integrity and fall without product knowledge; the key repeats the stem's proof request."}
+{"exam": 7, "id": "e7q29", "n": 24, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q35", "n": 25, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q37", "n": 26, "difficulty": 1, "context": 2, "significance": 1, "flags": ["duplicate"], "note": "Same fact as E1 #10 (e1q39): in Complete mode a resource that is not in the template is deleted."}
+{"exam": 7, "id": "e7q33", "n": 27, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q48", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q49", "n": 29, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q10", "n": 30, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks how many HA secondary replicas Hyperscale allows."}
+{"exam": 7, "id": "e7q20", "n": 31, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #32 (e1q19): a private endpoint is reachable from peered networks and on-premises over ExpressRoute, not through service endpoints."}
+{"exam": 7, "id": "e7q31", "n": 32, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q15", "n": 33, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which principals can add a login to a server role."}
+{"exam": 7, "id": "e7q9", "n": 34, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q27", "n": 35, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q50", "n": 36, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q21", "n": 37, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q38", "n": 38, "difficulty": 1, "context": 2, "significance": 1, "flags": ["giveaway"], "note": "The key repeats the stem's logical server; the other cmdlets name an instance, a database and a pool."}
+{"exam": 7, "id": "e7q14", "n": 39, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which login SSMS needs on the source server for a migration."}
+{"exam": 7, "id": "e7q26", "n": 40, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q40", "n": 41, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q46", "n": 42, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: Yes/No statements about backup to URL. Most statements repeat E1 #15 (e1q47): the 195 GB block blob limit and RETAINDAYS not being supported."}
+{"exam": 7, "id": "e7q7", "n": 43, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The key is the only SQL Server specific image; two distractors (generic image with manual setup, an old custom image) fall to the stem's good performance from the start."}
+{"exam": 7, "id": "e7q36", "n": 44, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks what @freq_type = 1 creates in sp_add_schedule."}
+{"exam": 7, "id": "e7q41", "n": 45, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q39", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #1 (e2q1): a target group member that is a server or pool is enumerated at run time, so databases added later are included."}
+{"exam": 7, "id": "e7q28", "n": 47, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The stem names the cause (14 nonclustered indexes); the other options (narrow clustered key, new statistics, Query Store) fall without product knowledge."}
+{"exam": 7, "id": "e7q47", "n": 48, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks who starts failover under the Microsoft-managed failover policy."}
+{"exam": 7, "id": "e7q45", "n": 49, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q8", "n": 50, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q1", "n": 1, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q2", "n": 2, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q3", "n": 3, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q4", "n": 4, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q5", "n": 5, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q6", "n": 6, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q38", "n": 7, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q30", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Option C names WAIT_STATS_CAPTURE_MODE, which echoes the stem's wait statistics; the other options are capture or plan limits that do not match."}
+{"exam": 8, "id": "e8q24", "n": 9, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which DMV shows XE session memory. Docs confirm sys.dm_xe_database_sessions with total_buffer_size and total_target_memory."}
+{"exam": 8, "id": "e8q12", "n": 10, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q7", "n": 11, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks why Business Critical costs about 2.7 times General Purpose; docs confirm the figure."}
+{"exam": 8, "id": "e8q39", "n": 12, "difficulty": 3, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q17", "n": 13, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q43", "n": 14, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks whether serverless General Purpose can be zone-redundant; the Only in pools and Only on Hyperscale options are weak distractors."}
+{"exam": 8, "id": "e8q26", "n": 15, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The key names DTU percentage, echoing the stem's DTU-based database; the other options use implausible thresholds (CPU minimum above 10, storage above 1 GB, any deadlock). Docs confirm DTU Percentage average above 80."}
+{"exam": 8, "id": "e8q40", "n": 16, "difficulty": 2, "context": 2, "significance": 1, "flags": ["off-outline"], "note": "Export of the elastic job database to BACPAC is a niche limitation with no outline line; the distractors are non-answers. Docs confirm the limitation."}
+{"exam": 8, "id": "e8q45", "n": 17, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q23", "n": 18, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q28", "n": 19, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q8", "n": 20, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks how SQL database in Fabric is billed."}
+{"exam": 8, "id": "e8q44", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q47", "n": 22, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q35", "n": 23, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which mail setup Managed Instance Database Mail uses."}
+{"exam": 8, "id": "e8q46", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The stem asks for an option that cuts both time and storage; only compression fits. WITH INIT, NORECOVERY and COPY_ONLY are unrelated to size."}
+{"exam": 8, "id": "e8q18", "n": 25, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q10", "n": 26, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks the maximum number of Hyperscale named replicas (30)."}
+{"exam": 8, "id": "e8q11", "n": 27, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks the allocation unit size for SQL Server VM data disks (64 KB)."}
+{"exam": 8, "id": "e8q19", "n": 28, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which firewall rule Allow Azure services adds."}
+{"exam": 8, "id": "e8q33", "n": 29, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q41", "n": 30, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q50", "n": 31, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the format of a Managed Instance failover group listener name."}
+{"exam": 8, "id": "e8q16", "n": 32, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: true statements about contained database users."}
+{"exam": 8, "id": "e8q21", "n": 33, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks where sp_set_firewall_rule must run."}
+{"exam": 8, "id": "e8q37", "n": 34, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E5 #42 (e5q40): az sql server firewall-rule create with --start-ip-address and --end-ip-address; this version is a dropdown."}
+{"exam": 8, "id": "e8q42", "n": 35, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q36", "n": 36, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks where SSMS shows job step history."}
+{"exam": 8, "id": "e8q13", "n": 37, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks how to cancel a running T-SQL database copy."}
+{"exam": 8, "id": "e8q9", "n": 38, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q32", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q22", "n": 40, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "duplicate", "off-outline"], "note": "Same fact as E1 #21 (e1q23), statement 3: CDC keeps 3 days by default. No scenario; the outline names change tracking, not change data capture."}
+{"exam": 8, "id": "e8q27", "n": 41, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The stem says force plan 17 and the key is sp_query_store_force_plan; the other options are cache or recompile commands."}
+{"exam": 8, "id": "e8q20", "n": 42, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which property marks an enclave-enabled column master key."}
+{"exam": 8, "id": "e8q31", "n": 43, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Yes/No statements about DBCC CHECKDB with no scenario."}
+{"exam": 8, "id": "e8q34", "n": 44, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q49", "n": 45, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q15", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q25", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q29", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q48", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q14", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}

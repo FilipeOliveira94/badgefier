@@ -1,0 +1,400 @@
+{"exam": 1, "id": "e1q43", "n": 1, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q40", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q5", "n": 3, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q45", "n": 4, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q21", "n": 5, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q27", "n": 6, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q1", "n": 7, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q50", "n": 8, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q28", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q13", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q22", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q47", "n": 12, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q24", "n": 13, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q34", "n": 14, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q41", "n": 15, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q29", "n": 16, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q37", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q20", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q17", "n": 19, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: statements about China and US government regions and Entra ID scope; acceptable recall (sovereign regions are an outline line)."}
+{"exam": 1, "id": "e1q49", "n": 20, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q6", "n": 21, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q26", "n": 22, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q23", "n": 23, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q4", "n": 24, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q33", "n": 25, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q9", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q30", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q44", "n": 28, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q14", "n": 29, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q11", "n": 30, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which examples are management of the cloud (as opposed to in the cloud); acceptable recall of a definition."}
+{"exam": 1, "id": "e1q2", "n": 31, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q25", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q10", "n": 33, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q46", "n": 34, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q12", "n": 35, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q19", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q3", "n": 37, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q39", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q42", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q31", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q15", "n": 41, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q35", "n": 42, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q16", "n": 43, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q38", "n": 44, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q36", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q8", "n": 46, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q7", "n": 47, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q32", "n": 48, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 1, "id": "e1q18", "n": 49, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q48", "n": 50, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q38", "n": 1, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q26", "n": 2, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q39", "n": 3, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q20", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q42", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q11", "n": 6, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q29", "n": 7, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial"], "note": "Name of an endpoint segment (queue) that drives no decision; the stem already says Queue Storage."}
+{"exam": 2, "id": "e2q17", "n": 8, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q46", "n": 9, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q32", "n": 10, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q34", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q33", "n": 12, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q47", "n": 13, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q41", "n": 14, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q22", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q4", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q15", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q36", "n": 18, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q25", "n": 19, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q48", "n": 20, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q8", "n": 21, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q21", "n": 22, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q35", "n": 23, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #44 (e1q38) statement 2: deleting a VM does not always delete its disks and public IP."}
+{"exam": 2, "id": "e2q43", "n": 24, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q3", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q23", "n": 26, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q40", "n": 27, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q1", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q14", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q44", "n": 30, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q24", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q28", "n": 32, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q6", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q10", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q31", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q12", "n": 36, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q16", "n": 37, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q45", "n": 38, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q5", "n": 39, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q27", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q37", "n": 41, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q30", "n": 42, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q19", "n": 43, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q13", "n": 44, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q18", "n": 45, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "A nesting limit (six levels) that drives no decision at this level."}
+{"exam": 2, "id": "e2q2", "n": 46, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E1 #7 (e1q1): the shared-responsibility constants (data and identities are the customer's, physical infrastructure is the provider's); E1's distractors already state that physical hosts are always the provider's."}
+{"exam": 2, "id": "e2q9", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q7", "n": 48, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same key as E1 #21 (e1q6): you pay for services as you consume them, the consumption-based model."}
+{"exam": 2, "id": "e2q50", "n": 49, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 2, "id": "e2q49", "n": 50, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q24", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q40", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q13", "n": 3, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 3, "id": "e3q37", "n": 4, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #44 (e1q38) statement 3: Marketplace vendors set their own billing."}
+{"exam": 3, "id": "e3q36", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q47", "n": 6, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q29", "n": 7, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial"], "note": "Name of an endpoint segment (dfs) that drives no decision; same pattern as E2 #7 (e2q29) but a different answer, so not a duplicate."}
+{"exam": 3, "id": "e3q12", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #29 (e1q14): recognise a finished, rented application as SaaS."}
+{"exam": 3, "id": "e3q49", "n": 9, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway"], "note": "Three distractors say \"Only\" (one resource, one service, budgets) and the key is the only broad option; the absolute wording points to A."}
+{"exam": 3, "id": "e3q23", "n": 10, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 3, "id": "e3q28", "n": 11, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 3, "id": "e3q33", "n": 12, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 3, "id": "e3q32", "n": 13, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q44", "n": 14, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 3, "id": "e3q20", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q18", "n": 16, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 3, "id": "e3q45", "n": 17, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q2", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q48", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q50", "n": 20, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 3, "id": "e3q3", "n": 21, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Statements repeat facts tested elsewhere: statement 1 as E2 #25 (e2q3), statement 2 as E1 #31 (e1q2), statement 3 as E2 #46 (e2q2) and E1 #7 (e1q1)."}
+{"exam": 3, "id": "e3q14", "n": 22, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q41", "n": 23, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 3, "id": "e3q6", "n": 24, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q8", "n": 25, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 3, "id": "e3q39", "n": 26, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 3, "id": "e3q30", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q19", "n": 28, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #36 (e1q19): the subscription is the billing and access boundary."}
+{"exam": 3, "id": "e3q43", "n": 29, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 3, "id": "e3q9", "n": 30, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "Common sense answers it: tags, the pricing calculator and a lock note are not places for an uptime guarantee, and the key echoes \"uptime guarantee\"."}
+{"exam": 3, "id": "e3q25", "n": 31, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 3, "id": "e3q17", "n": 32, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q11", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q38", "n": 34, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 3, "id": "e3q46", "n": 35, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 3, "id": "e3q35", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q15", "n": 37, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Most statements repeat earlier facts: updates one region at a time as E1 #43 (e1q16), and regions without a pair as E2 #17 (e2q15)."}
+{"exam": 3, "id": "e3q26", "n": 38, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 3, "id": "e3q34", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q1", "n": 40, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 3, "id": "e3q7", "n": 41, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q22", "n": 42, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 3, "id": "e3q5", "n": 43, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Statements repeat E2 #39 (e2q5): public cloud avoids CapEx and gives less hardware control."}
+{"exam": 3, "id": "e3q27", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q16", "n": 45, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 3, "id": "e3q42", "n": 46, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #15 (e1q41): Purview maps and classifies data across Azure, other clouds and on-premises."}
+{"exam": 3, "id": "e3q31", "n": 47, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 3, "id": "e3q10", "n": 48, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same distinction as E1 #30 (e1q11): management in the cloud versus management of the cloud, with the same option set."}
+{"exam": 3, "id": "e3q21", "n": 49, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 3, "id": "e3q4", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #3 (e1q5): two or more public cloud providers is multicloud."}
+{"exam": 4, "id": "e4q34", "n": 1, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #44 (e1q38) statement 1: the price of the same resource differs by region."}
+{"exam": 4, "id": "e4q36", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E3 #2 (e3q40): require a tag and add it when missing with Azure Policy."}
+{"exam": 4, "id": "e4q9", "n": 3, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 4, "id": "e4q10", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q4", "n": 5, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 4, "id": "e4q41", "n": 6, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same fact as E1 #15 (e1q41): Purview's data map with classification and end-to-end lineage."}
+{"exam": 4, "id": "e4q35", "n": 7, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 4, "id": "e4q42", "n": 8, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Both true statements repeat earlier questions: locks apply to Owners as E1 #2 (e1q40), and locks are inherited as E2 #5 (e2q42)."}
+{"exam": 4, "id": "e4q45", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q47", "n": 10, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same decision as E2 #13 (e2q47): Service Health is the personalised view of the services and regions you use."}
+{"exam": 4, "id": "e4q44", "n": 11, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 4, "id": "e4q28", "n": 12, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same fact as E1 #9 (e1q28): with GRS the secondary is readable only after failover; RA-GRS reads at any time."}
+{"exam": 4, "id": "e4q30", "n": 13, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q5", "n": 14, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same decision as E1 #28 (e1q44): Azure Arc manages resources outside Azure, including other clouds, from Azure."}
+{"exam": 4, "id": "e4q3", "n": 15, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #7 (e1q1): the data is always the customer's responsibility."}
+{"exam": 4, "id": "e4q23", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q18", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "A directory limit (10,000 management groups) that drives no decision at this level."}
+{"exam": 4, "id": "e4q32", "n": 18, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q16", "n": 19, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 4, "id": "e4q19", "n": 20, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 4, "id": "e4q1", "n": 21, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q17", "n": 22, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q22", "n": 23, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 4, "id": "e4q15", "n": 24, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 4, "id": "e4q48", "n": 25, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q31", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q14", "n": 27, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Repeats E1 #31 (e1q2): in PaaS the provider takes over patching the OS and platform; the customer keeps code, data and access."}
+{"exam": 4, "id": "e4q38", "n": 28, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial", "giveaway"], "note": "Common sense answers it: removing unused resources is the only sensible option and echoes \"forgotten resources\"; C (a larger VM size) raises costs."}
+{"exam": 4, "id": "e4q7", "n": 29, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E1 #21 (e1q6): the cloud has no up-front hardware cost, so spend is operational."}
+{"exam": 4, "id": "e4q33", "n": 30, "difficulty": 2, "context": 2, "significance": 1, "flags": ["off-outline"], "note": "Azure Key Vault is not named in the July 2026 skills measured (identity and security lines list Entra ID, MFA, Conditional Access, RBAC, Zero Trust, defense in depth and Defender for Cloud)."}
+{"exam": 4, "id": "e4q39", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q26", "n": 32, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q8", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #5 (e1q21): event-driven, short-running code with per-use billing fits Azure Functions."}
+{"exam": 4, "id": "e4q13", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q6", "n": 35, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Statements repeat E1 #47 (e1q7) for Spot eviction, E2 #21 (e2q8) for savings plans and E2 #33 (e2q6) for reservations."}
+{"exam": 4, "id": "e4q2", "n": 36, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 4, "id": "e4q50", "n": 37, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 4, "id": "e4q43", "n": 38, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 4, "id": "e4q12", "n": 39, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E2 #44 (e2q13): SaaS asks the least of the customer."}
+{"exam": 4, "id": "e4q49", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q29", "n": 41, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 4, "id": "e4q21", "n": 42, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q11", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #26 (e1q9): removing instances is horizontal scaling in."}
+{"exam": 4, "id": "e4q27", "n": 44, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 4, "id": "e4q25", "n": 45, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q20", "n": 46, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q37", "n": 47, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 4, "id": "e4q46", "n": 48, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 4, "id": "e4q24", "n": 49, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 4, "id": "e4q40", "n": 50, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q36", "n": 1, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q37", "n": 2, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same fact as E2 #1 (e2q38) statement 2: the pricing calculator models storage type, tier and redundancy."}
+{"exam": 5, "id": "e5q35", "n": 3, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q5", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #39 (e2q5) statement 3: Azure VMware Solution runs VMware workloads in Azure."}
+{"exam": 5, "id": "e5q2", "n": 5, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E2 #46 (e2q2): physical security and power are always the provider's."}
+{"exam": 5, "id": "e5q33", "n": 6, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q11", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #30 (e1q11): monitoring health and automatically replacing failing resources is management of the cloud."}
+{"exam": 5, "id": "e5q47", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q41", "n": 9, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same fact as E1 #15 (e1q41): Purview maps data across on-premises, multicloud and SaaS sources."}
+{"exam": 5, "id": "e5q24", "n": 10, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q40", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #2 (e1q40): a lock applies regardless of role, so it must be removed first."}
+{"exam": 5, "id": "e5q44", "n": 12, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q10", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #33 (e1q10): recovering from failure and keeping working is reliability."}
+{"exam": 5, "id": "e5q4", "n": 14, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q8", "n": 15, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E2 #33 (e2q6) and E4 #35 (e4q6) statement 1: reservations commit to capacity for one or three years."}
+{"exam": 5, "id": "e5q3", "n": 16, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E1 #7 (e1q1): items that are always the customer's responsibility."}
+{"exam": 5, "id": "e5q23", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q14", "n": 18, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same decision as E1 #29 (e1q14): recognise hosted email and finance apps as SaaS."}
+{"exam": 5, "id": "e5q39", "n": 19, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q32", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q26", "n": 21, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "Name of the routing method (anycast) that drives no decision; the stem's \"closest available name server\" gives it away."}
+{"exam": 5, "id": "e5q38", "n": 22, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q9", "n": 23, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #48 (e2q7): consumption-based billing means you pay only for what you use."}
+{"exam": 5, "id": "e5q16", "n": 24, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q49", "n": 25, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q45", "n": 26, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q13", "n": 27, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q25", "n": 28, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "off-outline"], "note": "Service endpoints are not named in the July 2026 skills; the outline lists public and private endpoints only."}
+{"exam": 5, "id": "e5q22", "n": 29, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q29", "n": 30, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q18", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q12", "n": 32, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #35 (e1q12): IaaS when you want full control of the operating system."}
+{"exam": 5, "id": "e5q21", "n": 33, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "A scale-set instance limit that drives no decision at this level."}
+{"exam": 5, "id": "e5q42", "n": 34, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Repeats E2 #27 (e2q40) (initiatives group definitions) and E3 #2 (e3q40) (remediation)."}
+{"exam": 5, "id": "e5q30", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #27 (e1q30): limited bandwidth and a large data set point to Azure Data Box (here for export)."}
+{"exam": 5, "id": "e5q6", "n": 36, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q7", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E3 #42 (e3q22): Azure Container Apps is the managed container platform with built-in scaling."}
+{"exam": 5, "id": "e5q27", "n": 38, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q48", "n": 39, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q34", "n": 40, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E3 #39 (e3q34): billing zones group regions for data-transfer pricing."}
+{"exam": 5, "id": "e5q15", "n": 41, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "Name fact (which region is the paired-outside-geography exception) that drives no decision."}
+{"exam": 5, "id": "e5q46", "n": 42, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q31", "n": 43, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q28", "n": 44, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q43", "n": 45, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E3 #35 (e3q46): Azure PowerShell cmdlets call the Azure REST API."}
+{"exam": 5, "id": "e5q20", "n": 46, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q19", "n": 47, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q1", "n": 48, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q17", "n": 49, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 5, "id": "e5q50", "n": 50, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 6, "id": "e6q29", "n": 1, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial"], "note": "Name of an endpoint segment (table) that drives no decision; same pattern as E2 #7 (e2q29) but a different answer, so not a duplicate."}
+{"exam": 6, "id": "e6q22", "n": 2, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E4 #23 (e4q22): a VM runs its own OS that you manage while a container does not."}
+{"exam": 6, "id": "e6q47", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #49 (e2q50) statement 1: Azure Status is the global health view."}
+{"exam": 6, "id": "e6q19", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E2 #43 (e2q19) statement 3: an RBAC assignment on a management group is inherited by everything below it."}
+{"exam": 6, "id": "e6q34", "n": 5, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 6, "id": "e6q16", "n": 6, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 6, "id": "e6q20", "n": 7, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 6, "id": "e6q23", "n": 8, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same decision as E3 #15 (e3q20): a virtual machine is the choice when you need control of the OS and hosting environment."}
+{"exam": 6, "id": "e6q26", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q5", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #3 (e1q5) and E3 #50 (e3q4): using two or more public cloud providers is multicloud."}
+{"exam": 6, "id": "e6q49", "n": 11, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 6, "id": "e6q41", "n": 12, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same fact as E2 #14 (e2q41): Purview risk and compliance solutions are built on Microsoft 365 services."}
+{"exam": 6, "id": "e6q28", "n": 13, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q32", "n": 14, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 6, "id": "e6q11", "n": 15, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same decision as E1 #14 (e1q34): the pricing calculator estimates cost before deployment."}
+{"exam": 6, "id": "e6q6", "n": 16, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E1 #21 (e1q6): CapEx is up-front hardware spending, cloud spending is OpEx."}
+{"exam": 6, "id": "e6q46", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 6, "id": "e6q25", "n": 18, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 6, "id": "e6q50", "n": 19, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E1 #8 (e1q50) statement 3: an action group defines who is notified and what runs."}
+{"exam": 6, "id": "e6q7", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q35", "n": 21, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q12", "n": 22, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 6, "id": "e6q14", "n": 23, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 6, "id": "e6q1", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q13", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #25 (e2q3): in SaaS the provider runs the application and the customer keeps users, access and data."}
+{"exam": 6, "id": "e6q9", "n": 26, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate", "giveaway"], "note": "Same fact as E3 #30 (e3q9): uptime guarantees are set out in per-service SLAs. Three distractors use absolute wording (\"same for all\", \"only VMs\", \"never published\"), which points to C."}
+{"exam": 6, "id": "e6q4", "n": 27, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E5 #14 (e5q4) statement 1: hybrid cloud lets you decide where each application runs."}
+{"exam": 6, "id": "e6q2", "n": 28, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Statements repeat earlier facts: accounts and identities are always the customer's as in E1 #7 (e1q1), and SaaS customers keep data and access as in E2 #25 (e2q3)."}
+{"exam": 6, "id": "e6q38", "n": 29, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q30", "n": 30, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q42", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #39 (e1q42): a Delete lock blocks deletion but allows changes."}
+{"exam": 6, "id": "e6q10", "n": 32, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #26 (e1q9): adding and removing resources with demand is scalability."}
+{"exam": 6, "id": "e6q15", "n": 33, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "Naming one region pair (West US and East US) drives no decision; the other options pair different geographies."}
+{"exam": 6, "id": "e6q21", "n": 34, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "Which operating systems App Service supports drives no decision at this level."}
+{"exam": 6, "id": "e6q24", "n": 35, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 6, "id": "e6q18", "n": 36, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Statements repeat earlier facts: a separate invoice per subscription as in E1 #36 (e1q19), and a single parent as in E4 #20 (e4q19) statement 3."}
+{"exam": 6, "id": "e6q3", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #28 (e2q1): in IaaS the customer patches the OS and the software installed on it."}
+{"exam": 6, "id": "e6q27", "n": 38, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same decision as E2 #40 (e2q27): ZRS is the in-region option that survives a zone failure."}
+{"exam": 6, "id": "e6q39", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q44", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #28 (e1q44): use Azure Arc to manage servers and databases that run outside Azure."}
+{"exam": 6, "id": "e6q45", "n": 41, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 6, "id": "e6q8", "n": 42, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 6, "id": "e6q31", "n": 43, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 6, "id": "e6q36", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #14 (e1q34): the pricing calculator estimates planned cost."}
+{"exam": 6, "id": "e6q37", "n": 45, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Statements repeat earlier facts: budget alert emails as in E1 #45 (e1q36), credit alerts for EA as in E2 #41 (e2q37), budget automation as in E3 #36 (e3q35)."}
+{"exam": 6, "id": "e6q33", "n": 46, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q48", "n": 47, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 6, "id": "e6q43", "n": 48, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 6, "id": "e6q17", "n": 49, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 6, "id": "e6q40", "n": 50, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same fact as E6 #31 (e6q42): a Delete lock still allows reading and modifying."}
+{"exam": 7, "id": "e7q40", "n": 1, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 7, "id": "e7q45", "n": 2, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 7, "id": "e7q42", "n": 3, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q26", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q6", "n": 5, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 7, "id": "e7q19", "n": 6, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 7, "id": "e7q29", "n": 7, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 7, "id": "e7q11", "n": 8, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same distinction as E1 #30 (e1q11) and E3 #48 (e3q10): template deployment is management of the cloud."}
+{"exam": 7, "id": "e7q16", "n": 9, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q7", "n": 10, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 7, "id": "e7q50", "n": 11, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Statements repeat earlier facts: Azure Status is global as in E2 #49 (e2q50) statement 1, and Resource Health shows whether a problem is Azure-side as in E1 #50 (e1q48)."}
+{"exam": 7, "id": "e7q17", "n": 12, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same fact as E2 #8 (e2q17): a zone-redundant service is replicated across zones by the platform."}
+{"exam": 7, "id": "e7q49", "n": 13, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same fact as E1 #8 (e1q50) statement 2: Azure Monitor also covers on-premises and multicloud."}
+{"exam": 7, "id": "e7q48", "n": 14, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E3 #6 (e3q47): Log Analytics is the tool to query and analyse log data."}
+{"exam": 7, "id": "e7q10", "n": 15, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 7, "id": "e7q12", "n": 16, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same facts as E1 #35 (e1q12) and E4 #34 (e4q13): lift-and-shift and fast test environments point to IaaS."}
+{"exam": 7, "id": "e7q13", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E4 #27 (e4q14): in PaaS the customer keeps code, data and access, the provider the platform."}
+{"exam": 7, "id": "e7q37", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E2 #23 (e2q35): resources left behind after a VM is deleted keep costing money."}
+{"exam": 7, "id": "e7q27", "n": 19, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same fact as E1 #16 (e1q29) statement 3: the archive tier cannot be the account default."}
+{"exam": 7, "id": "e7q23", "n": 20, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 7, "id": "e7q24", "n": 21, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "off-outline"], "note": "Network virtual appliances are not named in the July 2026 skills (virtual networks, subnets, peering, DNS, VPN Gateway, ExpressRoute, endpoints)."}
+{"exam": 7, "id": "e7q31", "n": 22, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #35 (e2q31): Conditional Access controls sign-in by signals such as location."}
+{"exam": 7, "id": "e7q15", "n": 23, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "Nothing to know: \"one or more\" is the only non-absolute option (the others say always ten, exactly one, exactly three)."}
+{"exam": 7, "id": "e7q21", "n": 24, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same fact as E2 #22 (e2q21): an availability set spreads VMs across fault and update domains."}
+{"exam": 7, "id": "e7q9", "n": 25, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "Common sense answers it: granting everyone Owner, avoiding templates and adding regions are not serious options, and the key echoes \"well managed\" governance."}
+{"exam": 7, "id": "e7q47", "n": 26, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E3 #20 (e3q50) statement 2: the Advisor dashboard covers all subscriptions with filters."}
+{"exam": 7, "id": "e7q38", "n": 27, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 7, "id": "e7q28", "n": 28, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same fact as E1 #6 (e1q27): LRS keeps three copies in one datacenter."}
+{"exam": 7, "id": "e7q4", "n": 29, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "Origin of the private cloud model drives no decision; the other options contradict the definition."}
+{"exam": 7, "id": "e7q14", "n": 30, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #29 (e1q14): a hosted messaging or email app is SaaS."}
+{"exam": 7, "id": "e7q25", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q18", "n": 32, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same fact as E2 #43 (e2q19) statement 1: a resource belongs to exactly one resource group."}
+{"exam": 7, "id": "e7q5", "n": 33, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Statements repeat earlier facts: hybrid bursting as in E1 #24 (e1q4) and the multicloud definition as in E1 #3 (e1q5)."}
+{"exam": 7, "id": "e7q3", "n": 34, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E1 #7 (e1q1): accounts, identities and access are always the customer's."}
+{"exam": 7, "id": "e7q44", "n": 35, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same fact as E4 #14 (e4q5): Arc gives one consistent management approach across environments."}
+{"exam": 7, "id": "e7q32", "n": 36, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 7, "id": "e7q8", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q20", "n": 38, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 7, "id": "e7q36", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q34", "n": 40, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 7, "id": "e7q46", "n": 41, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 7, "id": "e7q1", "n": 42, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E2 #46 (e2q2): physical hosts, datacenter and network are always the provider's."}
+{"exam": 7, "id": "e7q43", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q30", "n": 44, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 7, "id": "e7q35", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #45 (e1q36): a Cost Management budget alert at a threshold."}
+{"exam": 7, "id": "e7q33", "n": 46, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 7, "id": "e7q22", "n": 47, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same decision as E1 #5 (e1q21): short event-driven work fits Azure Functions."}
+{"exam": 7, "id": "e7q41", "n": 48, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same fact as E1 #15 (e1q41): Purview discovers and maps the data estate."}
+{"exam": 7, "id": "e7q39", "n": 49, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 7, "id": "e7q2", "n": 50, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 8, "id": "e8q6", "n": 1, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Statements repeat E1 #21 (e1q6): cloud spending is OpEx and you pay for what you consume, not idle capacity."}
+{"exam": 8, "id": "e8q24", "n": 2, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 8, "id": "e8q20", "n": 3, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 8, "id": "e8q36", "n": 4, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 8, "id": "e8q31", "n": 5, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 8, "id": "e8q18", "n": 6, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #49 (e1q18): deleting a resource group deletes everything in it."}
+{"exam": 8, "id": "e8q1", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E5 #23 (e5q9): scaling down after peak lowers cost because you pay only for what you use."}
+{"exam": 8, "id": "e8q35", "n": 8, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 8, "id": "e8q49", "n": 9, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E1 #20 (e1q49): Application Insights is a feature of Azure Monitor."}
+{"exam": 8, "id": "e8q37", "n": 10, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 8, "id": "e8q11", "n": 11, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E3 #33 (e3q11): load balancing and autoscaling support performance predictability."}
+{"exam": 8, "id": "e8q17", "n": 12, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 8, "id": "e8q7", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #33 (e2q6): a steady, long-running workload fits a commitment model."}
+{"exam": 8, "id": "e8q2", "n": 14, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E3 #40 (e3q1): the OS and applications are what vary between IaaS, PaaS and SaaS."}
+{"exam": 8, "id": "e8q41", "n": 15, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #15 (e1q41): Purview classifies data and finds sensitive content."}
+{"exam": 8, "id": "e8q44", "n": 16, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 8, "id": "e8q46", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E1 #4 (e1q45): ARM templates are declarative JSON."}
+{"exam": 8, "id": "e8q33", "n": 18, "difficulty": 2, "context": 2, "significance": 1, "flags": ["off-outline"], "note": "Encryption in transit versus at rest is not named in the July 2026 skills (identity and security lines list Entra ID, MFA, Conditional Access, RBAC, Zero Trust, defense in depth, Defender for Cloud)."}
+{"exam": 8, "id": "e8q40", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q45", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #34 (e1q46): every tool sends requests through Azure Resource Manager."}
+{"exam": 8, "id": "e8q12", "n": 21, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E7 #50 (e7q2): PaaS is the middle ground between IaaS and SaaS."}
+{"exam": 8, "id": "e8q4", "n": 22, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E4 #5 (e4q4): a private cloud means you buy and maintain the hardware."}
+{"exam": 8, "id": "e8q22", "n": 23, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q5", "n": 24, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E3 #43 (e3q5) and E2 #39 (e2q5): public cloud gives quick provisioning with no CapEx but less hardware control."}
+{"exam": 8, "id": "e8q32", "n": 25, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 8, "id": "e8q30", "n": 26, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 8, "id": "e8q38", "n": 27, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same decision as E2 #11 (e2q34): cost analysis is the Cost Management tool for exploring spend over time."}
+{"exam": 8, "id": "e8q50", "n": 28, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E3 #20 (e3q50) statement 3: Advisor can notify you of new recommendations."}
+{"exam": 8, "id": "e8q10", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #26 (e1q9): adding and removing resources automatically with demand."}
+{"exam": 8, "id": "e8q15", "n": 30, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Statements repeat earlier facts: zone independence as in E2 #40 (e2q27) and cost of inter-zone copies as in E5 #24 (e5q16)."}
+{"exam": 8, "id": "e8q29", "n": 31, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial"], "note": "Name of an endpoint segment (blob) that drives no decision; same pattern as E2 #7 (e2q29) but a different answer, so not a duplicate."}
+{"exam": 8, "id": "e8q34", "n": 32, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "off-outline"], "note": "The TCO calculator is not in the skills measured, which name only the pricing calculator. learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/3-compare-pricing-total-cost-of-ownership-calculators says it has been retired, so the key matches the page."}
+{"exam": 8, "id": "e8q27", "n": 33, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 8, "id": "e8q13", "n": 34, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E5 #5 (e5q2): in IaaS the provider keeps hardware, connectivity and physical security."}
+{"exam": 8, "id": "e8q3", "n": 35, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E2 #25 (e2q3): in SaaS the provider manages nearly the whole stack."}
+{"exam": 8, "id": "e8q26", "n": 36, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same fact as E1 #13 (e1q24): peered traffic stays on the Microsoft backbone."}
+{"exam": 8, "id": "e8q16", "n": 37, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 8, "id": "e8q21", "n": 38, "difficulty": 2, "context": 2, "significance": 1, "flags": ["off-outline"], "note": "Application Gateway and load balancer layers are not named in the July 2026 skills (networking lines list virtual networks, subnets, peering, DNS, VPN Gateway, ExpressRoute, endpoints)."}
+{"exam": 8, "id": "e8q43", "n": 39, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E2 #9 (e2q46): the Azure portal is present in every Azure datacenter."}
+{"exam": 8, "id": "e8q14", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #29 (e1q14): a ready-made application is SaaS."}
+{"exam": 8, "id": "e8q25", "n": 41, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 8, "id": "e8q28", "n": 42, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q39", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q47", "n": 44, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 8, "id": "e8q9", "n": 45, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q19", "n": 46, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the item is or does; acceptable recall."}
+{"exam": 8, "id": "e8q23", "n": 47, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "Nothing to know: Docker is the only container engine among a template language (Bicep), a hypervisor (Hyper-V) and a query engine (Kusto)."}
+{"exam": 8, "id": "e8q42", "n": 48, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Statements repeat E1 #39 (e1q42) and E1 #2 (e1q40): ReadOnly blocks updates, Delete allows reads, locks apply to Owners."}
+{"exam": 8, "id": "e8q48", "n": 49, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E6 #19 (e6q50): the alert rule holds the condition, the action group holds who is notified."}
+{"exam": 8, "id": "e8q8", "n": 50, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E1 #5 (e1q21): Azure Functions on a serverless plan bills only for the time code runs."}
