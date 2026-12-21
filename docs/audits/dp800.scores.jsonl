@@ -1,0 +1,400 @@
+{"exam": 1, "id": "e1q1", "n": 1, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q2", "n": 2, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q3", "n": 3, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B (whole table in the user message), C (larger max_tokens) and D (higher temperature) fall to general LLM knowledge; only A is a grounding mechanism."}
+{"exam": 1, "id": "e1q37", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q25", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q44", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q45", "n": 7, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q4", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q31", "n": 9, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which DMV shows the blocking session; acceptable recall because DMVs for blocking are a named skill."}
+{"exam": 1, "id": "e1q28", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q29", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q42", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q32", "n": 13, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q24", "n": 14, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q49", "n": 15, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q48", "n": 16, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks for the RRF per-list formula; acceptable recall because RRF is a named skill."}
+{"exam": 1, "id": "e1q27", "n": 17, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q23", "n": 18, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q46", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q20", "n": 20, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q33", "n": 21, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q9", "n": 22, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: Yes/No statements about vector column restrictions; acceptable recall because the restrictions drive table design."}
+{"exam": 1, "id": "e1q26", "n": 23, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A, C and D all keep a password, which the stem rules out; only B is passwordless."}
+{"exam": 1, "id": "e1q7", "n": 24, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q13", "n": 25, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q12", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q30", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q36", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q17", "n": 29, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks which regex function returns one row per match; acceptable recall because the regex functions are named in the outline."}
+{"exam": 1, "id": "e1q14", "n": 30, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q5", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q16", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q50", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q8", "n": 34, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q47", "n": 35, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q15", "n": 36, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q22", "n": 37, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q6", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q40", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q43", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q34", "n": 41, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q18", "n": 42, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q38", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q19", "n": 44, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q41", "n": 45, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q39", "n": 46, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what DAB's nextLink contains; acceptable recall, pagination is a named DAB configuration item."}
+{"exam": 1, "id": "e1q11", "n": 47, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q10", "n": 48, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q35", "n": 49, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q21", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q1", "n": 1, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q2", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q3", "n": 3, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q43", "n": 4, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which value equals cosine similarity for normalized vectors; acceptable recall, the relation decides when to normalize."}
+{"exam": 2, "id": "e2q29", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q41", "n": 6, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q23", "n": 7, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q32", "n": 8, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q14", "n": 9, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial"], "note": "Foundational fact: LAG returns the previous row; a T-SQL developer below this level knows it, and the other window functions are named by what they do."}
+{"exam": 2, "id": "e2q31", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q20", "n": 11, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q48", "n": 12, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q42", "n": 13, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q36", "n": 14, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Create, read and update fall to common sense for a stored procedure; only execute fits a procedure."}
+{"exam": 2, "id": "e2q35", "n": 15, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "A, B and C all commit the connection string to the repository; a secret store is the only practice nobody would reject. Common-sense answer."}
+{"exam": 2, "id": "e2q49", "n": 16, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q39", "n": 17, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q25", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q7", "n": 19, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "B, C and D (unique, default, check) clearly do not delete rows; cascading foreign keys are foundational for any database developer."}
+{"exam": 2, "id": "e2q18", "n": 20, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q38", "n": 21, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q28", "n": 22, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q50", "n": 23, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q11", "n": 24, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q24", "n": 25, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q44", "n": 26, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q45", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q6", "n": 28, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q26", "n": 29, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q4", "n": 30, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q37", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q46", "n": 32, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q27", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q17", "n": 34, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q9", "n": 35, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q13", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q34", "n": 37, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q15", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q19", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q47", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q8", "n": 41, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q30", "n": 42, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q40", "n": 43, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q33", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q22", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q16", "n": 46, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q21", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q5", "n": 48, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q12", "n": 49, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q10", "n": 50, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q1", "n": 1, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E2 #39 (e2q19): Copilot agent mode acts with the MSSQL connection's own permissions, so use a least-privilege login."}
+{"exam": 3, "id": "e3q2", "n": 2, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q3", "n": 3, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q39", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q16", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q15", "n": 6, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q27", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q44", "n": 8, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q49", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q26", "n": 10, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q23", "n": 11, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q36", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q21", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q14", "n": 14, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q20", "n": 15, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (query builder), C (formatting) and D (test data) do not relate to security review; the key echoes the stem's security wording."}
+{"exam": 3, "id": "e3q32", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q35", "n": 17, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q40", "n": 18, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q46", "n": 19, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q5", "n": 20, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q48", "n": 21, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q50", "n": 22, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: asks which steps belong to RAG; acceptable recall, RAG architecture is a named skill. A, C and D are not RAG steps for anyone who knows the pattern."}
+{"exam": 3, "id": "e3q6", "n": 23, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: statements about constraint rules; acceptable recall, constraints are a named skill."}
+{"exam": 3, "id": "e3q17", "n": 24, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q41", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q47", "n": 26, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: definitions of recall for approximate search; acceptable recall, evaluating ANN versus exact search is a named skill."}
+{"exam": 3, "id": "e3q11", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q31", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q22", "n": 29, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q43", "n": 30, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B, C and D (vector, JSON, columnstore index) are unrelated to full-text keys; A is the only option describing a key index."}
+{"exam": 3, "id": "e3q33", "n": 31, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q28", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q12", "n": 33, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q9", "n": 34, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q38", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q42", "n": 36, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q18", "n": 37, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q29", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q37", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q4", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q10", "n": 41, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q25", "n": 42, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q8", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q30", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q19", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q45", "n": 46, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q34", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q13", "n": 48, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks which pattern is a correlated subquery; acceptable recall, writing correlated queries is a named skill."}
+{"exam": 3, "id": "e3q24", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q7", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q1", "n": 1, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q2", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #9 (e1q31): blocking_session_id in sys.dm_exec_requests shows the blocker of running queries."}
+{"exam": 4, "id": "e4q3", "n": 3, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E3 #36 (e3q42): asynchronous change tracking with batch re-embedding so writes do not wait for the model."}
+{"exam": 4, "id": "e4q34", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q37", "n": 5, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem says \"no code\": A (SQL Agent job code), C (an API that sends nothing) and D (CLR code) fall on wording alone, leaving Logic Apps."}
+{"exam": 4, "id": "e4q45", "n": 6, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what the RRF constant k does; acceptable recall, RRF is a named skill."}
+{"exam": 4, "id": "e4q21", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q13", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q12", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #48 (e1q10): inline TVF is expanded into the calling query, a multi-statement TVF is not."}
+{"exam": 4, "id": "e4q38", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q31", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q42", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q46", "n": 13, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q8", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q6", "n": 15, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks for the DDL of graph node and edge tables; acceptable recall, graph tables are a named skill."}
+{"exam": 4, "id": "e4q33", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q22", "n": 17, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q36", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q19", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q4", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q20", "n": 21, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q18", "n": 22, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q47", "n": 23, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which DMV shows vector index maintenance; acceptable recall, it is the view used to monitor index upkeep."}
+{"exam": 4, "id": "e4q29", "n": 24, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q17", "n": 25, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q39", "n": 26, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q10", "n": 27, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q11", "n": 28, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q48", "n": 29, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate", "giveaway"], "note": "Same fact as E1 #3 (e1q3): ground the chat model with a system rule to answer only from supplied context. A, D and E are not serious grounding rules."}
+{"exam": 4, "id": "e4q35", "n": 30, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q50", "n": 31, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q26", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q25", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q7", "n": 34, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q16", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q9", "n": 36, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q5", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q41", "n": 38, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks how an external model credential must be named; acceptable recall, a wrong name makes model calls fail."}
+{"exam": 4, "id": "e4q44", "n": 39, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q15", "n": 40, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q49", "n": 41, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q32", "n": 42, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q24", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q14", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q30", "n": 45, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: asks for the benefits of optimized locking; acceptable recall. B, D and E are not plausible benefits."}
+{"exam": 4, "id": "e4q28", "n": 46, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q23", "n": 47, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The key random(5, 25) repeats the stem's range; A, C and D are string or default masks that cannot give values from 5 to 25."}
+{"exam": 4, "id": "e4q40", "n": 48, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q27", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q43", "n": 50, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Statements repeat facts from E1 #22 (e1q9, included column allowed, no memory-optimized) and E1 #6 (e1q44, float16 up to 3,996 dimensions)."}
+{"exam": 5, "id": "e5q1", "n": 1, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q2", "n": 2, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q3", "n": 3, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q8", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q48", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q36", "n": 6, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q42", "n": 7, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q24", "n": 8, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q38", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q35", "n": 10, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks which dab command creates a config file; acceptable recall, creating DAB configuration files is a named skill."}
+{"exam": 5, "id": "e5q27", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q6", "n": 12, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q44", "n": 13, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q26", "n": 14, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q13", "n": 15, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial"], "note": "Foundational fact: LEAD reads the next row; other window functions are named by what they do. Same family as E2 #9 (e2q14) with the direction reversed."}
+{"exam": 5, "id": "e5q7", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q11", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q5", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q45", "n": 19, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E1 #16 (e1q48): RRF works on each list's rank positions, not on scores. No scenario; acceptable recall otherwise."}
+{"exam": 5, "id": "e5q17", "n": 20, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q40", "n": 21, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which MODEL_TYPE value CREATE EXTERNAL MODEL accepts; acceptable recall, it shows external models cover embeddings only."}
+{"exam": 5, "id": "e5q15", "n": 22, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q39", "n": 23, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q29", "n": 24, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q12", "n": 25, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which function form an RLS predicate must use; acceptable recall, the form decides how a predicate is written."}
+{"exam": 5, "id": "e5q19", "n": 26, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B (copy the full style guide), C (rules in HTML comments) and D (long paragraphs) contradict the stem's complaint about long, chatty text; A is the only short-rules option."}
+{"exam": 5, "id": "e5q50", "n": 27, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks the default @method of sp_invoke_external_rest_endpoint; acceptable recall, chat completions need POST."}
+{"exam": 5, "id": "e5q32", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q16", "n": 29, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q28", "n": 30, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q25", "n": 31, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q21", "n": 32, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q41", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q14", "n": 34, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks which operator joins anchor and recursive members; acceptable recall, recursive CTEs are a named skill."}
+{"exam": 5, "id": "e5q43", "n": 35, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q33", "n": 36, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q9", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q10", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q30", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q49", "n": 40, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (drop the system message), C (send the entire table) and D (many calls) increase cost or risk and contradict the stem; B and E are the only cost-reducing options."}
+{"exam": 5, "id": "e5q37", "n": 41, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q18", "n": 42, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q47", "n": 43, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: statements about the ranges of VECTOR_DISTANCE metrics; acceptable recall, metric choice is a named skill."}
+{"exam": 5, "id": "e5q34", "n": 44, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q31", "n": 45, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q46", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q23", "n": 47, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q22", "n": 48, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The key email() echoes the stem's emails; A (random for numbers) and B (default shows xxxx) do not give an email-shaped mask."}
+{"exam": 5, "id": "e5q4", "n": 49, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "A, B and C do not fill a missing value on insert; the DEFAULT constraint is foundational for any database developer."}
+{"exam": 5, "id": "e5q20", "n": 50, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q1", "n": 1, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q2", "n": 2, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #39 (e1q40): change event streaming pushes row changes to Event Hubs or Fabric without polling code."}
+{"exam": 6, "id": "e6q3", "n": 3, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (no policy text sent), B (raw vectors) and D (web search) cannot quote policy wording; only C sends the retrieved clauses."}
+{"exam": 6, "id": "e6q29", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fixes as E2 #42 (e2q30, Query Store hint) and E1 #11 (e1q29, force the earlier plan in Query Store)."}
+{"exam": 6, "id": "e6q25", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q32", "n": 6, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q35", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q23", "n": 8, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B (hashes), C (compression) and D (Base64) are not encryption; the key repeats the stem's encrypts and key."}
+{"exam": 6, "id": "e6q9", "n": 9, "difficulty": 1, "context": 3, "significance": 2, "flags": ["giveaway"], "note": "A (a trigger that hides rows), B (hourly copy) and C (scalar functions per column) are not serious options; the view is the only restriction object."}
+{"exam": 6, "id": "e6q22", "n": 10, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #18 (e1q23): randomized Always Encrypted blocks equality lookups, deterministic allows them."}
+{"exam": 6, "id": "e6q49", "n": 11, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #17 (e1q27): using a credential in sp_invoke_external_rest_endpoint needs REFERENCES on it."}
+{"exam": 6, "id": "e6q28", "n": 12, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q33", "n": 13, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q19", "n": 14, "difficulty": 1, "context": 2, "significance": 1, "flags": ["trivial"], "note": "Keyboard fact: Tab accepts a grey inline suggestion; a candidate one level below knows it from any editor."}
+{"exam": 6, "id": "e6q31", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q13", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q14", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the default columns of OPENJSON without WITH; acceptable recall, it decides how the result is read."}
+{"exam": 6, "id": "e6q38", "n": 18, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q18", "n": 19, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks which regex functions are table-valued; acceptable recall, the outline names these functions."}
+{"exam": 6, "id": "e6q47", "n": 20, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q37", "n": 21, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (VMs you manage), C (batch jobs) and D (data movement) do not fit a managed container; Container Apps is the only container host."}
+{"exam": 6, "id": "e6q10", "n": 22, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q26", "n": 23, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q15", "n": 24, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q17", "n": 25, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q4", "n": 26, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial"], "note": "Foundational fact: nvarchar stores Unicode; B and D cannot hold text in the needed way."}
+{"exam": 6, "id": "e6q16", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q12", "n": 28, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q7", "n": 29, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q5", "n": 30, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q41", "n": 31, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what AI_GENERATE_EMBEDDINGS returns; acceptable recall, it explains the conversion to vector."}
+{"exam": 6, "id": "e6q50", "n": 32, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q8", "n": 33, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q42", "n": 34, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q24", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q27", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q21", "n": 37, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q6", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q30", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q44", "n": 40, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q45", "n": 41, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q11", "n": 42, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q34", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q39", "n": 44, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q40", "n": 45, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (identifiers), B (metadata) and D (numbers) carry no meaning; the stem asks for the meaningful columns and C is the only text option."}
+{"exam": 6, "id": "e6q36", "n": 46, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q48", "n": 47, "difficulty": 1, "context": 2, "significance": 1, "flags": ["giveaway"], "note": "A (max_tokens), B (retries) and C (timeout) cannot affect run-to-run variation; only temperature is about randomness."}
+{"exam": 6, "id": "e6q46", "n": 48, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q20", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q43", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #19 (e1q46): latest-version vector indexes use TOP (N) WITH APPROXIMATE, not TOP_N."}
+{"exam": 7, "id": "e7q1", "n": 1, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #20 (e2q18): OPENJSON with a WITH schema shreds a JSON array into typed rows."}
+{"exam": 7, "id": "e7q2", "n": 2, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (DAB cache), B (failed logins) and D (Git history, when the stem says nobody changed code) do not explain a slowdown; Query Store is the only diagnostic tool offered."}
+{"exam": 7, "id": "e7q3", "n": 3, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E3 #4 (e3q39): pick a multilingual embedding model for text in several languages."}
+{"exam": 7, "id": "e7q30", "n": 4, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway"], "note": "No scenario: statements about unit and integration tests. A (tests on production data) and E (a build replaces tests) are not credible."}
+{"exam": 7, "id": "e7q31", "n": 5, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q49", "n": 6, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same decision as E1 #33 (e1q50): RAG fits private or changing data, while exact lookups are plain queries. No scenario."}
+{"exam": 7, "id": "e7q19", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q21", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q29", "n": 9, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q43", "n": 10, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q14", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q10", "n": 12, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q50", "n": 13, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q15", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q20", "n": 15, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q8", "n": 16, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #24 (e1q7): one SEQUENCE shared by several tables, here as a column default."}
+{"exam": 7, "id": "e7q13", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q9", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q16", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q45", "n": 20, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q22", "n": 21, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what protects Always Encrypted column encryption keys; acceptable recall, the key hierarchy drives key management."}
+{"exam": 7, "id": "e7q27", "n": 22, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q26", "n": 23, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q18", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q34", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q32", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E3 #17 (e3q35): set the project's target platform so the build validates against the right features."}
+{"exam": 7, "id": "e7q47", "n": 27, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #35 (e1q47): hybrid search for exact codes together with plain-language phrases."}
+{"exam": 7, "id": "e7q40", "n": 28, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q7", "n": 29, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q17", "n": 30, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q28", "n": 31, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which view lists current locks; acceptable recall, DMVs for locking are a named skill."}
+{"exam": 7, "id": "e7q12", "n": 32, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A and B are read-only objects and D only numbers rows; only a stored procedure can run several writes."}
+{"exam": 7, "id": "e7q41", "n": 33, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A is the only option about images, which the stem names (photo); B, C and D are unrelated to image input."}
+{"exam": 7, "id": "e7q24", "n": 34, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q6", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q48", "n": 36, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q35", "n": 37, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q11", "n": 38, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q23", "n": 39, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q39", "n": 40, "difficulty": 1, "context": 2, "significance": 1, "flags": ["giveaway"], "note": "The key repeats the stem (create external models); B and D are far too broad and C covers credentials only."}
+{"exam": 7, "id": "e7q37", "n": 41, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q46", "n": 42, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Applies the formula tested in E1 #16 (e1q48): each list adds 1 / (k + rank)."}
+{"exam": 7, "id": "e7q4", "n": 43, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q33", "n": 44, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem rules out a stored password or secret; A, C and D each keep one, leaving only federated identity."}
+{"exam": 7, "id": "e7q38", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q36", "n": 46, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q25", "n": 47, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q44", "n": 48, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q42", "n": 49, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q5", "n": 50, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q1", "n": 1, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q2", "n": 2, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate", "giveaway"], "note": "Same decision as E1 #23 (e1q26): a managed identity with Entra authentication instead of any password. A, B and C all keep a password, which the stem rules out."}
+{"exam": 8, "id": "e8q3", "n": 3, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q9", "n": 4, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: statements about what the json type accepts and indexes; acceptable recall, JSON column design is a named skill."}
+{"exam": 8, "id": "e8q49", "n": 5, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E1 #3 (e1q3): the system message sets the model's role and grounding rules. No scenario."}
+{"exam": 8, "id": "e8q47", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #27 (e2q45): latest-version vector indexes apply WHERE predicates during the search (iterative filtering)."}
+{"exam": 8, "id": "e8q20", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q43", "n": 8, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which vector index types exist; acceptable recall, choosing between index types is a named skill."}
+{"exam": 8, "id": "e8q14", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E3 #48 (e3q13): a correlated subquery that references the outer row."}
+{"exam": 8, "id": "e8q4", "n": 10, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial"], "note": "Foundational fact: varbinary(max) holds large binary data; the other options are text, deprecated or too small."}
+{"exam": 8, "id": "e8q37", "n": 11, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks how CES and CDC relate; acceptable recall, it decides which change feature a database can use."}
+{"exam": 8, "id": "e8q35", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q38", "n": 13, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate", "giveaway"], "note": "Same decision as E4 #5 (e4q37): the Logic Apps SQL connector triggers on new rows. A, C and D are not row event sources."}
+{"exam": 8, "id": "e8q39", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q34", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q44", "n": 16, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The key METRIC = 'cosine' repeats the stem's cosine; B (MAXDOP) is unrelated to a metric."}
+{"exam": 8, "id": "e8q27", "n": 17, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q5", "n": 18, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q21", "n": 19, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway"], "note": "No scenario: asks which practice lowers agent-mode risk. B, C and D (shared admin login, pasted secrets, approvals off) are plainly unsafe."}
+{"exam": 8, "id": "e8q23", "n": 20, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Same facts as E6 #35 (e6q24): masking changes only query results, not storage or predicates. No scenario."}
+{"exam": 8, "id": "e8q41", "n": 21, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q46", "n": 22, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q15", "n": 23, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "No scenario: asks which function validates JSON; the name ISJSON gives it away and a candidate below this level knows it."}
+{"exam": 8, "id": "e8q7", "n": 24, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q25", "n": 25, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q8", "n": 26, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q36", "n": 27, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q33", "n": 28, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q40", "n": 29, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The key Azure OpenAI repeats the stem's Azure OpenAI deployment; B and D are local runtimes."}
+{"exam": 8, "id": "e8q50", "n": 30, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q13", "n": 31, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (ad hoc strings), C (SELECT triggers do not exist) and D (view plus app filter) fall away; a parameterized procedure is the only fit."}
+{"exam": 8, "id": "e8q18", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #30 (e1q14): ROW_NUMBER over a partition, filtered to rn = 1 or rn <= N, for the latest rows per group."}
+{"exam": 8, "id": "e8q32", "n": 33, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which file stores schema compare settings; acceptable recall, it is the artifact for reuse."}
+{"exam": 8, "id": "e8q10", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q30", "n": 35, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E3 #28 (e3q31): read scale-out with ApplicationIntent=ReadOnly to move reads to a replica."}
+{"exam": 8, "id": "e8q16", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #46 (e2q16): REGEXP_REPLACE with a pattern to clean text in one pass."}
+{"exam": 8, "id": "e8q6", "n": 37, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what SCHEMA_AND_DATA durability means; acceptable recall, durability decides when a memory-optimized table fits."}
+{"exam": 8, "id": "e8q29", "n": 38, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which DMV shows missing index suggestions; acceptable recall, DMVs are a named skill."}
+{"exam": 8, "id": "e8q19", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q24", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate", "giveaway"], "note": "Same decision as E2 #29 (e2q26): per-role DAB permissions. A, C and E (dev mode, anonymous all actions, largest page size) are plainly unsafe."}
+{"exam": 8, "id": "e8q17", "n": 41, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Statements repeat E3 #37 (e3q18, bare THROW re-raises) and E1 #44 (e1q19, XACT_STATE -1 is uncommittable). No scenario."}
+{"exam": 8, "id": "e8q28", "n": 42, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem asks for the actual number of rows; only the actual plan carries actual counts and the other options are not plans."}
+{"exam": 8, "id": "e8q31", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #41 (e1q34): load reference data with an idempotent MERGE in the post-deployment script."}
+{"exam": 8, "id": "e8q42", "n": 44, "difficulty": 2, "context": 2, "significance": 1, "flags": ["duplicate"], "note": "Same fact as E2 #13 (e2q42): sql_rest_options retry_count in PARAMETERS retries transient HTTP errors."}
+{"exam": 8, "id": "e8q48", "n": 45, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #33 (e1q50): RAG fits natural-language answers over private or changing data, not plain lookups or aggregates. Also E7 #6 (e7q49)."}
+{"exam": 8, "id": "e8q12", "n": 46, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q22", "n": 47, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #18 (e1q23): deterministic Always Encrypted hides values from DBAs yet allows equality search."}
+{"exam": 8, "id": "e8q26", "n": 48, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Same fact as E1 #21 (e1q33): Query Performance Insight reads Query Store data. No scenario."}
+{"exam": 8, "id": "e8q45", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #2 (e1q2): exact search below about 50,000 vectors; also E4 #13 (e4q46)."}
+{"exam": 8, "id": "e8q11", "n": 50, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "No scenario: asks which function type returns a single value; a definition any T-SQL developer knows."}

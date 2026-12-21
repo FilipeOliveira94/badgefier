@@ -1,0 +1,400 @@
+{"exam": 1, "id": "e1q1", "n": 1, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q2", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q3", "n": 3, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q4", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q5", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q6", "n": 6, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q45", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q40", "n": 8, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q7", "n": 9, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Yes/No statements about RLS behaviour (roles, union, where members are assigned) with no scenario."}
+{"exam": 1, "id": "e1q39", "n": 10, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q28", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q34", "n": 12, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q27", "n": 13, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q33", "n": 14, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q47", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q48", "n": 16, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q32", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q31", "n": 18, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: which operations the SQL analytics endpoint supports. Acceptable recall: the surface area decides where to build views and procedures."}
+{"exam": 1, "id": "e1q29", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q46", "n": 20, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q23", "n": 21, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #18 (e1q31): the SQL analytics endpoint cannot create tables but supports views, so build a view."}
+{"exam": 1, "id": "e1q12", "n": 22, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q43", "n": 23, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q36", "n": 24, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q16", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q15", "n": 26, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q30", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q49", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q20", "n": 29, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q17", "n": 30, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q8", "n": 31, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q19", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q50", "n": 33, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q11", "n": 34, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "Asks which file the default .gitignore excludes; no decision beyond a file name. Acceptable recall for the .pbip skill line."}
+{"exam": 1, "id": "e1q10", "n": 35, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Who can apply the Master data badge; no scenario beyond the ask. Acceptable recall: the endorsement rules decide who may endorse."}
+{"exam": 1, "id": "e1q35", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q26", "n": 37, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q18", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q25", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q9", "n": 40, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "Which export format drops the sensitivity label; a product fact with no situation and a side detail of labelling."}
+{"exam": 1, "id": "e1q37", "n": 41, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q21", "n": 42, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q41", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q22", "n": 44, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q44", "n": 45, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q42", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q14", "n": 47, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q13", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q38", "n": 49, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q24", "n": 50, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q1", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q2", "n": 2, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q3", "n": 3, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q4", "n": 4, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q5", "n": 5, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q6", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q37", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q38", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q44", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q17", "n": 10, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q23", "n": 11, "difficulty": 2, "context": 2, "significance": 2, "flags": ["suspect-key", "stale"], "note": "Key A names a TargetLatencyInMinutes setting. learn.microsoft.com/fabric/real-time-intelligence/event-house-onelake-availability describes near-real-time availability and says tables that still show delays use delayed batching and should have OneLake availability turned off and on again; it does not mention a latency setting or a 3-hour default. Recheck the key and the explanation."}
+{"exam": 2, "id": "e2q27", "n": 12, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q35", "n": 13, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q21", "n": 14, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q49", "n": 15, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks what a Direct Lake refresh does; no scenario. Acceptable recall: framing versus copying drives refresh design."}
+{"exam": 2, "id": "e2q10", "n": 16, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q29", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q48", "n": 18, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q40", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q16", "n": 20, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q12", "n": 21, "difficulty": 2, "context": 3, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q26", "n": 22, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q50", "n": 23, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q14", "n": 24, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q45", "n": 25, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q32", "n": 26, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q7", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q31", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q46", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q34", "n": 30, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q20", "n": 31, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q9", "n": 32, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Yes/No statements comparing RLS and OLS with no scenario."}
+{"exam": 2, "id": "e2q28", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q30", "n": 34, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q41", "n": 35, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q39", "n": 36, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Yes/No statements about the visual query editor with no scenario."}
+{"exam": 2, "id": "e2q42", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q18", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q22", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q47", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q11", "n": 41, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q33", "n": 42, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q43", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q36", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q25", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q19", "n": 46, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q24", "n": 47, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q8", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q15", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q13", "n": 50, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "Which item types Git integration supports; no scenario and a side detail of version control. Acceptable recall."}
+{"exam": 3, "id": "e3q1", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #48 (e1q13): save the model or report as a .pbip project so changes are text files reviewable in Git pull requests."}
+{"exam": 3, "id": "e3q2", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": ["ambiguous"], "note": "B (Direct Lake on OneLake) also fails instead of falling back; its why line admits it, and learn.microsoft.com/fabric/fundamentals/direct-lake-how-it-works says OneLake mode runs exclusively as DirectLakeOnly and is the recommended option for new models. The stem sets no criterion such as least change that rules B out."}
+{"exam": 3, "id": "e3q3", "n": 3, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q4", "n": 4, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q5", "n": 5, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #35 (e1q10): Certified and Master data badges are applied only by users the Fabric admin authorizes, while write permission gives Promoted."}
+{"exam": 3, "id": "e3q6", "n": 6, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q46", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q36", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q43", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q50", "n": 10, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q49", "n": 11, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q23", "n": 12, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q38", "n": 13, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q35", "n": 14, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial", "giveaway"], "note": "Counting different customers maps to COUNT(DISTINCT) from general SQL knowledge; the stem's 'different' echoes the key and B and C (SUM, MAX of an ID) are not serious options."}
+{"exam": 3, "id": "e3q26", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q41", "n": 16, "difficulty": 3, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Yes/No statements about limited relationships; no scenario beyond naming the relationship type."}
+{"exam": 3, "id": "e3q34", "n": 17, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q29", "n": 18, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial"], "note": "A numeric column detected as text is fixed by changing its type to a number; common sense, and the other options are not realistic fixes."}
+{"exam": 3, "id": "e3q48", "n": 19, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q18", "n": 20, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q8", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q9", "n": 22, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q20", "n": 23, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #38 (e2q18): a shortcut exposes data held elsewhere (here a warehouse table) without copying it."}
+{"exam": 3, "id": "e3q42", "n": 24, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q45", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q14", "n": 26, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q47", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q25", "n": 28, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial"], "note": "Casting a valid ISO date string to date needs no product knowledge; the other options (STR, cast to int, FORMAT) are not serious."}
+{"exam": 3, "id": "e3q44", "n": 29, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q39", "n": 30, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q31", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q15", "n": 32, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "Which items a .pbit file contains; no scenario. Acceptable recall for the reusable-assets skill."}
+{"exam": 3, "id": "e3q12", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q19", "n": 34, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #29 (e1q20): OneLake integration exports Delta tables when the model refreshes."}
+{"exam": 3, "id": "e3q17", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q24", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q30", "n": 37, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q21", "n": 38, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q32", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q40", "n": 40, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q7", "n": 41, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q13", "n": 42, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q28", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #39 (e1q25): join the normalized product, subcategory and category tables into one denormalized dimension."}
+{"exam": 3, "id": "e3q11", "n": 44, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q33", "n": 45, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q22", "n": 46, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #42 (e1q21): a source inside your own network needs an on-premises data gateway."}
+{"exam": 3, "id": "e3q37", "n": 47, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q16", "n": 48, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q27", "n": 49, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q10", "n": 50, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q1", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q2", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E3 #41 (e3q7): share the item with the SQL-only read option to give T-SQL access without file access."}
+{"exam": 4, "id": "e4q3", "n": 3, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q4", "n": 4, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q5", "n": 5, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q6", "n": 6, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q50", "n": 7, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q45", "n": 8, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q11", "n": 9, "difficulty": 2, "context": 1, "significance": 1, "flags": ["low-context"], "note": "Yes/No statements about what Git integration commits; no scenario beyond the connected repository."}
+{"exam": 4, "id": "e4q23", "n": 10, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial"], "note": "CASE WHEN is basic SQL conditional logic; B and D are not valid constructs and A misuses CHOOSE."}
+{"exam": 4, "id": "e4q8", "n": 11, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q47", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q36", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q12", "n": 14, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q42", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q16", "n": 16, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q37", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q15", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q25", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q24", "n": 20, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q22", "n": 21, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q21", "n": 22, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q32", "n": 23, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q20", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q39", "n": 25, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q34", "n": 26, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q14", "n": 27, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q40", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q19", "n": 29, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #32 (e1q19): go to Real-Time hub to find and connect streaming sources."}
+{"exam": 4, "id": "e4q48", "n": 30, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q29", "n": 31, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #37 (e1q26): replace NULL with a default value in a view (COALESCE there, ISNULL here)."}
+{"exam": 4, "id": "e4q28", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q10", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #35 (e1q10) and E3 #5 (e3q5): only Promoted needs write permission, while Certified and Master data need admin-authorized users."}
+{"exam": 4, "id": "e4q13", "n": 34, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q38", "n": 35, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q9", "n": 36, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q7", "n": 37, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Yes/No statements about workspace roles with no scenario."}
+{"exam": 4, "id": "e4q41", "n": 38, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q44", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q18", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #38 (e2q18): a shortcut exposes data in external storage to Fabric without copying it."}
+{"exam": 4, "id": "e4q49", "n": 41, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q35", "n": 42, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q27", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q17", "n": 44, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q33", "n": 45, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q31", "n": 46, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #27 (e1q30): a parameterized object usable in FROM is an inline table-valued function."}
+{"exam": 4, "id": "e4q26", "n": 47, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q43", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q30", "n": 49, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks for good star schema practices with no business situation."}
+{"exam": 4, "id": "e4q46", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q1", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q2", "n": 2, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #1 (e1q1): one dynamic RLS role filtering a user-to-region mapping table by USERPRINCIPALNAME()."}
+{"exam": 5, "id": "e5q3", "n": 3, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q4", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q5", "n": 5, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q6", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q36", "n": 7, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q42", "n": 8, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q48", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q45", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q27", "n": 11, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q46", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q20", "n": 13, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q9", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q44", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q35", "n": 16, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q10", "n": 17, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #41 (e2q11): verify what a role member sees with View as / Test as role."}
+{"exam": 5, "id": "e5q14", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q8", "n": 19, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Which actions give Build permission; no scenario. Acceptable recall: item-level access depends on how Build is granted."}
+{"exam": 5, "id": "e5q11", "n": 20, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q39", "n": 21, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E3 #30 (e3q39): to filter by two roles of one dimension at once, add a second copy of the dimension table."}
+{"exam": 5, "id": "e5q41", "n": 22, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q18", "n": 23, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E3 #35 (e3q17): find Fabric events (here workspace item events, there OneLake events) in Real-Time hub to build an alert."}
+{"exam": 5, "id": "e5q29", "n": 24, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q30", "n": 25, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q15", "n": 26, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q22", "n": 27, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks what the OneLake catalog item details show; no scenario. Acceptable recall for discovering data in the catalog."}
+{"exam": 5, "id": "e5q50", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q32", "n": 29, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial"], "note": "Deriving a year from a date with YEAR() needs no product knowledge, and the other options are malformed."}
+{"exam": 5, "id": "e5q19", "n": 30, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q28", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q24", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q38", "n": 33, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q17", "n": 34, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E3 #20 (e3q18): raw files plus Delta tables processed with Spark point to a lakehouse."}
+{"exam": 5, "id": "e5q16", "n": 35, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q31", "n": 36, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial"], "note": "GROUP BY on store and day is basic SQL; the other options are a window clause, a sort and a non-T-SQL construct."}
+{"exam": 5, "id": "e5q43", "n": 37, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q12", "n": 38, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q13", "n": 39, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Yes/No statements about deployment rules with no scenario."}
+{"exam": 5, "id": "e5q33", "n": 40, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q49", "n": 41, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "Yes/No statements about Direct Lake limitations; no scenario. Acceptable recall: the limits decide whether Direct Lake is usable."}
+{"exam": 5, "id": "e5q40", "n": 42, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q21", "n": 43, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "Why share a cloud connection only with trusted users: common sense, no scenario. A, C and D are claims nobody would believe, and B is the only plausible one."}
+{"exam": 5, "id": "e5q47", "n": 44, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E5 #3 (e5q3): process incremental-refresh partitions individually through the XMLA endpoint."}
+{"exam": 5, "id": "e5q37", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #17 (e1q32): a user who does not write SQL builds a query with the visual query editor."}
+{"exam": 5, "id": "e5q34", "n": 46, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q26", "n": 47, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q25", "n": 48, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial"], "note": "SELECT DISTINCT for exact duplicate rows is basic SQL; the other options are not serious."}
+{"exam": 5, "id": "e5q7", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q23", "n": 50, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q1", "n": 1, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #28 (e1q49): tables from several Fabric items in Direct Lake mode need Direct Lake on OneLake."}
+{"exam": 6, "id": "e6q2", "n": 2, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q3", "n": 3, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #40 (e2q47): replace FILTER over a table with a Boolean column filter in CALCULATE."}
+{"exam": 6, "id": "e6q4", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q5", "n": 5, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q6", "n": 6, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q31", "n": 7, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q27", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q41", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q26", "n": 10, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q25", "n": 11, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q12", "n": 12, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q48", "n": 13, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q49", "n": 14, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q38", "n": 15, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #6 (e2q6): reference another item in the same workspace with a three-part name in T-SQL."}
+{"exam": 6, "id": "e6q45", "n": 16, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q22", "n": 17, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "Asks where the OneLake catalog is embedded; no scenario and a side detail of discovery. Acceptable recall at most."}
+{"exam": 6, "id": "e6q32", "n": 18, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q16", "n": 19, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q36", "n": 20, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #24 (e1q36): return sales grouped by a column with EVALUATE SUMMARIZECOLUMNS."}
+{"exam": 6, "id": "e6q40", "n": 21, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q21", "n": 22, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q29", "n": 23, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q13", "n": 24, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same lesson as E2 #24 (e2q14): deployment through Git or a pipeline moves definitions only, so refresh the model in the target."}
+{"exam": 6, "id": "e6q28", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q18", "n": 26, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #30 (e1q17): data written with T-SQL stored procedures belongs in a warehouse."}
+{"exam": 6, "id": "e6q20", "n": 27, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q7", "n": 28, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q19", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q15", "n": 30, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q10", "n": 31, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q8", "n": 32, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q35", "n": 33, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q11", "n": 34, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q44", "n": 35, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q17", "n": 36, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q34", "n": 37, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q30", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E2 #33 (e2q28): left outer keeps every row of the first query (here with full outer as the second correct pick)."}
+{"exam": 6, "id": "e6q24", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q9", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q33", "n": 41, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q50", "n": 42, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q47", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q14", "n": 44, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "Asks how many stages a deployment pipeline can have; a limit that drives no decision and no scenario."}
+{"exam": 6, "id": "e6q37", "n": 45, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q42", "n": 46, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q43", "n": 47, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q39", "n": 48, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q23", "n": 49, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q46", "n": 50, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q1", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #47 (e1q14): run impact analysis on the changed item and notify the contacts of affected items."}
+{"exam": 7, "id": "e7q2", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #31 (e1q8): workspace roles with edit permission bypass RLS, so only Viewers are filtered."}
+{"exam": 7, "id": "e7q3", "n": 3, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #15 (e1q47) option A: remove columns that no report or relationship uses to cut Import model memory."}
+{"exam": 7, "id": "e7q4", "n": 4, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q5", "n": 5, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q6", "n": 6, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q19", "n": 7, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Which two actions Real-Time hub offers; no scenario. Acceptable recall for discovering streams."}
+{"exam": 7, "id": "e7q34", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q23", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #38 (e2q18): use a shortcut to read external data from a lakehouse without copying it."}
+{"exam": 7, "id": "e7q43", "n": 10, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q32", "n": 11, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Which destinations Dataflow Gen2 supports; no scenario. Acceptable recall."}
+{"exam": 7, "id": "e7q17", "n": 12, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q30", "n": 13, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #37 (e1q26): COALESCE returns the first non-null value in a view."}
+{"exam": 7, "id": "e7q44", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q18", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q22", "n": 16, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q11", "n": 17, "difficulty": 2, "context": 1, "significance": 1, "flags": ["low-context"], "note": "Yes/No statements about Fabric domains with no scenario."}
+{"exam": 7, "id": "e7q16", "n": 18, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #20 (e2q16): opening a .pbit prompts for its parameters and loads data with the user's credentials."}
+{"exam": 7, "id": "e7q12", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q13", "n": 20, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "Where a Power BI project stores the model definition; no scenario. Acceptable recall for the .pbip skill line."}
+{"exam": 7, "id": "e7q25", "n": 21, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q42", "n": 22, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "Asks the .pbix upload size limit; no scenario and a side detail of the large model format."}
+{"exam": 7, "id": "e7q24", "n": 23, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: which items the Endorsed view lists first. Same fact as E1 #38 (e1q18), whose explanation says certified items are listed before promoted ones."}
+{"exam": 7, "id": "e7q29", "n": 24, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q35", "n": 25, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q37", "n": 26, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q33", "n": 27, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q48", "n": 28, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "Where Direct Lake framing failures are listed; no scenario and a side detail. Acceptable recall for troubleshooting refresh."}
+{"exam": 7, "id": "e7q49", "n": 29, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q10", "n": 30, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #4 (e1q4): Build permission lets a user author reports on a semantic model."}
+{"exam": 7, "id": "e7q20", "n": 31, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #44 (e1q22): a VNet data gateway reaches an Azure SQL private endpoint without installing software."}
+{"exam": 7, "id": "e7q31", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q15", "n": 33, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q9", "n": 34, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: who can add RLS role members. Also rationale: key B names owners and admins, but learn.microsoft.com/fabric/security/service-admin-row-level-security says workspace Contributor or higher can assign users to roles, as the explanation's own parenthesis admits."}
+{"exam": 7, "id": "e7q27", "n": 35, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q50", "n": 36, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "Yes/No statements about Direct Lake relationship limits; no scenario. Acceptable recall."}
+{"exam": 7, "id": "e7q21", "n": 37, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q38", "n": 38, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q14", "n": 39, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q26", "n": 40, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q40", "n": 41, "difficulty": 2, "context": 2, "significance": 2, "flags": ["suspect-key"], "note": "Key D says Import with Direct Lake is supported only in web modeling. learn.microsoft.com/fabric/fundamentals/direct-lake-overview says Power BI Desktop can live edit a semantic model with Direct Lake tables and Import tables, so the 'only web modeling' claim looks outdated."}
+{"exam": 7, "id": "e7q46", "n": 42, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q7", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q36", "n": 44, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same pattern as E2 #44 (e2q36): summarize an aggregate by a grouping column in KQL; only the aggregate function changes."}
+{"exam": 7, "id": "e7q41", "n": 45, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q39", "n": 46, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #8 (e2q38): TOPN over a table of values after EVALUATE returns the top N by a measure."}
+{"exam": 7, "id": "e7q28", "n": 47, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #39 (e1q25): denormalize a snowflaked lookup into one dimension."}
+{"exam": 7, "id": "e7q47", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same function and use as E2 #43 (e2q43): SELECTEDVALUE returns the single selected value with an optional alternate result."}
+{"exam": 7, "id": "e7q45", "n": 49, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q8", "n": 50, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q1", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q2", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q3", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q4", "n": 4, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #32 (e1q19): Real-Time hub is the place to find and connect streaming sources."}
+{"exam": 8, "id": "e8q5", "n": 5, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #5 (e2q5): ALM Toolkit over the XMLA endpoint to compare and deploy model metadata."}
+{"exam": 8, "id": "e8q6", "n": 6, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as statement 2 of E1 #9 (e1q7): a user in several RLS roles sees the union of their rows."}
+{"exam": 8, "id": "e8q38", "n": 7, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial"], "note": "WHERE filters rows before aggregation is basic SQL; the other options are a join condition, an aggregate clause and invalid syntax."}
+{"exam": 8, "id": "e8q30", "n": 8, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q24", "n": 9, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q12", "n": 10, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q7", "n": 11, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which workspace role can add an Admin. Acceptable recall: role boundaries decide who manages access."}
+{"exam": 8, "id": "e8q39", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q17", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q43", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q26", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E5 #36 (e5q31): GROUP BY collapses rows to the required grain in a view."}
+{"exam": 8, "id": "e8q40", "n": 16, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Yes/No statements about storage modes with no scenario. Acceptable recall."}
+{"exam": 8, "id": "e8q45", "n": 17, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q23", "n": 18, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q28", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #39 (e1q25): join a snowflaked lookup into one denormalized dimension."}
+{"exam": 8, "id": "e8q8", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #48 (e2q8): a OneLake security role gives a Viewer Spark read access to selected tables."}
+{"exam": 8, "id": "e8q44", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #7 (e1q45): ISINSCOPE detects the hierarchy level for a percent-of-parent measure."}
+{"exam": 8, "id": "e8q47", "n": 22, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q35", "n": 23, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q46", "n": 24, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q18", "n": 25, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q10", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q11", "n": 27, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Which item type cannot be endorsed; no scenario. Acceptable recall for the endorsement skill."}
+{"exam": 8, "id": "e8q19", "n": 28, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q33", "n": 29, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same pattern as E2 #44 (e2q36): summarize an aggregate by a grouping column in KQL; only the aggregate function changes."}
+{"exam": 8, "id": "e8q41", "n": 30, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q50", "n": 31, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q16", "n": 32, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #25 (e1q16): a .pbids file holds only the connection, so Desktop asks for credentials and tables."}
+{"exam": 8, "id": "e8q21", "n": 33, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #46 (e2q19): high-volume event or time-series data points to an eventhouse."}
+{"exam": 8, "id": "e8q37", "n": 34, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q42", "n": 35, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q36", "n": 36, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q13", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q9", "n": 38, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q32", "n": 39, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q22", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #30 (e1q17): T-SQL DML needs a warehouse, since the lakehouse SQL analytics endpoint is read-only for tables."}
+{"exam": 8, "id": "e8q27", "n": 41, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial", "duplicate"], "note": "CAST of valid text to a numeric type is basic SQL. Same decision as E3 #28 (e3q25), which casts valid text to date."}
+{"exam": 8, "id": "e8q20", "n": 42, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Which kinds of data Real-Time hub lists; no scenario. Acceptable recall for discovering streams."}
+{"exam": 8, "id": "e8q31", "n": 43, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial"], "note": "An inner join keeps only matching rows; basic SQL with no product knowledge needed."}
+{"exam": 8, "id": "e8q34", "n": 44, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Statements about DAX query syntax with no scenario."}
+{"exam": 8, "id": "e8q49", "n": 45, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q15", "n": 46, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q25", "n": 47, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial"], "note": "NOT LIKE 'TEST%' is basic SQL pattern matching; the other options are wrong clauses or exact matches."}
+{"exam": 8, "id": "e8q29", "n": 48, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #22 (e2q26): Remove duplicates on the key column keeps one row per key."}
+{"exam": 8, "id": "e8q48", "n": 49, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q14", "n": 50, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Yes/No statements about Git integration with no scenario. Acceptable recall."}
