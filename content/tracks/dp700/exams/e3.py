@@ -3,7 +3,6 @@ from common import Q
 # Exam-level fallback source: these questions were written from the official skills outline and the
 # Microsoft Fabric documentation. New questions must pass source="<specific docs URL>" to Q().
 VERIFIED = "2026-12"
-REVIEWED = "2026-12"  # a person worked through every question against its cited source (see CONTRIBUTING.md)
 SOURCE = "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-700"
 
 TITLE = "Practice Exam 3"
@@ -52,9 +51,9 @@ Q('ws','yn', "For each statement about Fabric domains, select Yes if true.",
 Q('ws','s', "A custom Spark pool must scale between 1 and 10 nodes based on workload and release executors when idle within a job. Which two settings achieve this? (Pick the option that lists both.)",
   ["Autoscale and dynamic executor allocation","High concurrency and V-Order","Starter pool and native execution engine","Optimize write and autotune"],
   "A", "Autoscale adjusts node count; dynamic allocation scales executors within a session."),
-Q('ws','s', "A notebook requires Spark runtime 1.3 while the workspace default is 1.2. Other notebooks must stay on 1.2. What should you do?",
-  ["Create an environment with runtime 1.3 and attach it to that notebook","Change the workspace default runtime","Create a new capacity","Use %pip install pyspark==3.5"],
-  "A", "Environments can set their own runtime and be attached per notebook."),
+Q('ws','s', "A notebook requires Spark runtime 2.0 while the workspace default is 1.3. Other notebooks must stay on 1.3. What should you do?",
+  ["Create an environment with runtime 2.0 and attach it to that notebook","Change the workspace default runtime","Create a new capacity","Use %pip install pyspark==4.1"],
+  "A", "Environments can set their own runtime and be attached per notebook.", source="https://learn.microsoft.com/en-us/fabric/data-engineering/runtime"),
 Q('sec','s', "You share a warehouse with an external auditor who must only query data with T-SQL. Which permission option should you select when sharing?",
   ["Read all data using SQL (ReadData)","Read all OneLake data (ReadAll)","Build reports on the default semantic model","No additional permissions"],
   "A", "ReadData grants SELECT on all objects via SQL. ReadAll is for OneLake/Spark access."),

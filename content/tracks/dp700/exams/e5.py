@@ -3,7 +3,6 @@ from common import Q
 # Exam-level fallback source: these questions were written from the official skills outline and the
 # Microsoft Fabric documentation. New questions must pass source="<specific docs URL>" to Q().
 VERIFIED = "2026-12"
-REVIEWED = "2026-12"  # a person worked through every question against its cited source (see CONTRIBUTING.md)
 SOURCE = "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-700"
 
 TITLE = "Practice Exam 5"
@@ -48,16 +47,16 @@ Q('alm','s', "A change was committed and synced in WB-Gold-Dev. How should it re
 # ---- D1
 Q('ws','s', "Spark jobs in a busy workspace are queued because interactive sessions reserve all cores. You want jobs admitted based on their minimum cores so more jobs run concurrently. Which Spark setting governs this?",
   ["'Reserve maximum cores for active Spark jobs' (turn it off for optimistic admission)","V-Order","High concurrency for pipelines","Starter pool node size"],
-  "A", "By default Fabric uses optimistic admission (minimum cores). Reserving maximum cores reduces concurrency."),
+  "A", "By default Fabric uses optimistic admission (minimum cores). Reserving maximum cores reduces concurrency.", source="https://learn.microsoft.com/en-us/fabric/data-engineering/job-admission-management"),
 Q('ws','s', "A workspace must run Spark, pipelines and warehouses. What must the workspace be assigned to?",
-  ["A Fabric capacity (F SKU, or trial/P SKU)","A Power BI Pro license only","A domain","A Git repository"],
-  "A", "Fabric items require the workspace to be on a Fabric-enabled capacity."),
+  ["A Fabric capacity (F SKU, or trial/P SKU)","Power BI Pro licenses for every member","Fabric (Free) licenses for every member","Premium Per User licenses for every member"],
+  "A", "Fabric items require the workspace to be on a Fabric-enabled capacity; per-user licenses (Free, Pro, PPU) don't provision one.", source="https://learn.microsoft.com/en-us/fabric/enterprise/licenses"),
 Q('alm','s', "You need to deploy only one changed notebook from Dev to Test, leaving other items untouched. What should you do?",
   ["Use selective deployment: select the notebook in the deployment pipeline and deploy","Deploy all","Disconnect Git","Recreate the Test workspace"],
   "A", "Deployment pipelines support selecting specific items to deploy."),
 Q('alm','yn', "For each statement about Git integration, select Yes if true.",
-  ["You can commit a subset of changed items rather than all changes.","The workspace and the Git branch must be in the same Azure region.","An item that's modified in both the workspace and Git creates a conflict that must be resolved."],
-  "YNY", "Selective commits are allowed; there's no region coupling; concurrent edits produce conflicts."),
+  ["You can commit a subset of changed items rather than all changes.","When the workspace and its Azure DevOps repo are in different regions, a tenant admin must allow export to other geographic locations.","An item that's modified in both the workspace and Git creates a conflict that must be resolved."],
+  "YYY", "Selective commits are allowed; an Azure DevOps repo in another region needs the tenant's cross-geo export setting (GitHub doesn't); concurrent edits produce conflicts.", source="https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-integration-process", rev=2),
 Q('sec','s', "A partner may view and share a specific report with others, but must not get workspace access. Which item permission should you include when sharing?",
   ["Reshare","Build only","Write","Contributor role"],
   "A", "Reshare lets recipients share the item further."),
@@ -99,9 +98,9 @@ Q('load','s', "A streaming source sends inserts and updates. You must upsert eac
 Q('load','s', "Which Spark SQL statement performs an upsert from staging into a Delta table?",
   ["MERGE INTO dim t USING stg s ON t.id = s.id WHEN MATCHED THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *","INSERT OVERWRITE dim SELECT * FROM stg","UPSERT INTO dim SELECT * FROM stg","REPLACE INTO dim SELECT * FROM stg"],
   "A", "Delta supports MERGE INTO with UPDATE SET * / INSERT *."),
-Q('load','s', "A full load of a 50-row dimension takes seconds. Incremental logic would add complexity. Which pattern should you use?",
+Q('load','s', "A 50-row currency dimension is reloaded nightly from a source that has no modified-date column and no change tracking. Only current values are needed. Which pattern should you use?",
   ["Full load (overwrite) each run","Watermark-based incremental","CDC with Copy job","SCD Type 2 with hashing"],
-  "A", "Small, cheap tables are best fully reloaded; incremental adds complexity without benefit."),
+  "A", "With no modified-date column a watermark can't find changes, and with no change tracking CDC isn't available; a tiny table that only needs current values is simplest to overwrite in full."),
 Q('xf','s', "You read CSV files with PySpark and must use the header row and an explicit schema for performance. Which code is correct?",
   ["spark.read.option('header', True).schema(my_schema).csv('Files/raw/*.csv')","spark.read.csv('Files/raw', inferSchema=True, header=False)","spark.read.json('Files/raw/*.csv')","spark.table('Files/raw')"],
   "A", "Explicit schemas avoid the extra pass of schema inference."),
