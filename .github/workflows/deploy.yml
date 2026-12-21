@@ -89,10 +89,13 @@ jobs:
       - run: python tests/test_ci_docs_skip.py
       - run: python tests/test_deploy_workflow.py
       - run: python tests/smoke.py
+      - run: python tests/golden_capture.py --check
       # the new site (web/) reads the JSON build.py just wrote into site/data/
       - run: npm ci
         working-directory: web
       - run: npm run check
+        working-directory: web
+      - run: npm test
         working-directory: web
       - run: npm run build
         working-directory: web

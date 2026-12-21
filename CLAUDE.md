@@ -25,6 +25,8 @@ python3 tests/test_deploy_workflow.py    # deploy guard: only site/ reaches prod
 cd web && npm ci                         # install (package-lock.json; Astro and TypeScript pinned exactly)
 npm run dev                              # dev server at http://localhost:4321
 npm run check                            # astro check: TypeScript and templates
+npm test                                 # core modules: no-DOM type check, then golden and unit tests (node --test)
+python3 tests/golden_capture.py [--check]   # (repo root) re-capture the core golden fixtures from site/index.html, or verify them
 npm run build                            # copies site/data and site/fonts into web/public/, writes web/dist/
 python3 tests/test_web_build.py          # (repo root) one page per route in web/dist, noindex, canonical, brand, fonts
 python3 tests/web_smoke.py               # (repo root) route types at 1280/390px, theme and language switches persist
@@ -141,6 +143,7 @@ The site is being rebuilt as static-first pages with interactive islands (epic #
 - **Theme**: `web/src/styles/theme.css` holds the same brand variable sets as `site/index.html` (`body[data-brand=…]`, dark by default, `html[data-bf-theme]` light/dark/system); both copies exist until #68 deletes the old file.
 - **i18n**: `web/src/lib/i18n.ts` holds `STR.en`/`STR.pt` (a key missing in `pt` is a type error) and `t(key, vars, lang)`. Pages render English HTML with `data-i18n="<key>"` (and `data-i18n-attr="attr:key …"`) on each translatable element; `web/src/scripts/settings.ts` swaps them when `bf-lang` is `pt`. Later steps move the rest of `STR` here as they port each view.
 - **Saved data**: the new site uses the same localStorage keys as the app (`bf-theme`, `bf-lang` so far, JSON-encoded); localStorage belongs to the origin, so progress carries over at the cutover. Keep every key in "App architecture" stable.
+- **Core logic** (`web/src/lib/core/`, no DOM: its own `tsconfig.json` has no DOM lib): storage keys and the `Store` wrapper, scoring, records, `bf-srs`, mastery and readiness, packs, overlap, sims, weak-topic quiz, attempts (`attemptExam`, `verDiff`), `MIGRATIONS`/`bf-schema` and backup, ported from `site/index.html` with the same results. Views pass storage, a data loader and the clock through `createCore()`. `tests/golden_capture.py` runs the old app's own functions in Chromium over scenarios on a frozen dataset (`web/test/golden/data.json`) and records each result and localStorage write; `web/test/core/` replays them on the modules byte for byte. CI runs `--check` until #68 removes `site/index.html`. A change to saved-data logic in either copy fails one of the two.
 - **Tests**: `tests/test_web_build.py` (every expected page from `catalog.json`/`docs.json` and no extra ones; noindex, canonical, `data-brand`, footer, fonts inside `dist`, no third-party hosts), `tests/web_smoke.py` (Playwright, one page per route type at 1280 and 390px; theme and language switches persist across pages) and `tests/test_deploy_workflow.py` (deploy guard with negative controls).
 
 ## App architecture (`site/index.html`)
