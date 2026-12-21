@@ -1,0 +1,360 @@
+{"exam": 1, "id": "e1q39", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q34", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q1", "n": 3, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q33", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q22", "n": 5, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q28", "n": 6, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q21", "n": 7, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks why Photon speeds up queries; acceptable recall because engine behaviour informs warehouse choice."}
+{"exam": 1, "id": "e1q27", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q42", "n": 9, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks for the catalog.schema.table order. Foundational fact; reversed orders are not serious options."}
+{"exam": 1, "id": "e1q43", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q26", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q25", "n": 12, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which statement about predictive optimization is true; acceptable recall because it decides which tables need manual maintenance."}
+{"exam": 1, "id": "e1q23", "n": 13, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q37", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q17", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q6", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q41", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which data vault table holds descriptive attributes; acceptable recall because the outline asks candidates to describe modeling patterns."}
+{"exam": 1, "id": "e1q30", "n": 18, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q10", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q9", "n": 20, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q24", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q44", "n": 22, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q14", "n": 23, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q11", "n": 24, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q2", "n": 25, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B, C and D (time travel, job scheduling, file ingestion) are other product areas that fall without Genie knowledge, and the stem describes the answer ('ask questions in plain language')."}
+{"exam": 1, "id": "e1q13", "n": 26, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q45", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q5", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q4", "n": 29, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q29", "n": 30, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "C is a throwaway ('images only through an external BI tool') and D is the longest option and repeats the stem's 'pages', 'text' and 'image'."}
+{"exam": 1, "id": "e1q20", "n": 31, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q12", "n": 32, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q19", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q3", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q40", "n": 35, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q31", "n": 36, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Statements about dashboard filters with no situation."}
+{"exam": 1, "id": "e1q15", "n": 37, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q35", "n": 38, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which compute a Genie Agent can use; acceptable recall because it decides the warehouse setup."}
+{"exam": 1, "id": "e1q16", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q38", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q36", "n": 41, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q8", "n": 42, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q7", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q32", "n": 44, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q18", "n": 45, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q17", "n": 1, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Statements about set operators with no situation."}
+{"exam": 2, "id": "e2q15", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q25", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q11", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q35", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q34", "n": 6, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q32", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q23", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q6", "n": 9, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q44", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": "tagging: source cited is the data-lineage page, but the question is about the BROWSE privilege."}
+{"exam": 2, "id": "e2q4", "n": 11, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q26", "n": 12, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": "tagging: domain is 4 (joins), not 5."}
+{"exam": 2, "id": "e2q43", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q20", "n": 14, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Compares object types with no situation."}
+{"exam": 2, "id": "e2q10", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q33", "n": 16, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q29", "n": 17, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q45", "n": 18, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Statements 1 and 2 (SELECT on a schema inherits to later tables; USE CATALOG and USE SCHEMA are required) repeat E1 #10 (e1q43); statement 3 is new."}
+{"exam": 2, "id": "e2q8", "n": 19, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (set order_id NULL), B (a SELECT) and C (truncate everything) fall to common sense once the stem says 'removed permanently from the table'."}
+{"exam": 2, "id": "e2q21", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q40", "n": 21, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q28", "n": 22, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (heatmap), B (line) and D (scatter) are generic chart types that fall to chart knowledge once the stem says drop-off between ordered stages; the stem also defines a funnel."}
+{"exam": 2, "id": "e2q1", "n": 23, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: describes Delta Lake's role; acceptable recall because the outline asks candidates to describe the platform."}
+{"exam": 2, "id": "e2q38", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q41", "n": 25, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which medallion layer holds aggregated tables; acceptable recall because the outline asks candidates to describe modeling patterns."}
+{"exam": 2, "id": "e2q39", "n": 26, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which statement about Genie-generated queries is true; acceptable recall because it sets expectations for what Genie can do."}
+{"exam": 2, "id": "e2q14", "n": 27, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q3", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q22", "n": 29, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q24", "n": 30, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q36", "n": 31, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q31", "n": 32, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q12", "n": 33, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q16", "n": 34, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q42", "n": 35, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q5", "n": 36, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q27", "n": 37, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q37", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q30", "n": 39, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q19", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q13", "n": 41, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q18", "n": 42, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q2", "n": 43, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q9", "n": 44, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q7", "n": 45, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q42", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q11", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q17", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q33", "n": 4, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q35", "n": 5, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the number of tables a Genie Agent can include; acceptable recall because the limit shapes how an agent is scoped."}
+{"exam": 3, "id": "e3q12", "n": 6, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which feature only serverless warehouses have; acceptable recall because it informs the warehouse-type choice."}
+{"exam": 3, "id": "e3q32", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q28", "n": 8, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (pie), B (funnel) and C (counter) fall to general chart knowledge once the stem asks for a daily trend over 90 days."}
+{"exam": 3, "id": "e3q44", "n": 9, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q41", "n": 10, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which models are common in the silver layer; acceptable recall because the outline asks candidates to describe modeling patterns."}
+{"exam": 3, "id": "e3q24", "n": 11, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q18", "n": 12, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q36", "n": 13, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q23", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q20", "n": 15, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q2", "n": 16, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q43", "n": 17, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q45", "n": 18, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "No scenario; A (grant all privileges), B (copy raw tables) and D (put PII in tags) are practices common sense rejects, and the key is the only protective option."}
+{"exam": 3, "id": "e3q3", "n": 19, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which component governs access, auditing and lineage; acceptable recall because describing Unity Catalog is an outline line."}
+{"exam": 3, "id": "e3q14", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q37", "n": 21, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q30", "n": 22, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "No scenario: the page limit of an AI/BI dashboard; a limit that drives no design decision, and 'Unlimited' and 'Exactly 1' are not serious options."}
+{"exam": 3, "id": "e3q8", "n": 23, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": "tagging: the cited source is the coalesce page, but the question is about IS NULL versus = NULL."}
+{"exam": 3, "id": "e3q40", "n": 24, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which data vault table holds business keys; acceptable recall because the outline asks candidates to describe modeling patterns."}
+{"exam": 3, "id": "e3q19", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q39", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q29", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q25", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #12 (e1q25): predictive optimization maintains only managed tables and excludes external ones."}
+{"exam": 3, "id": "e3q9", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q6", "n": 30, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q13", "n": 31, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q38", "n": 32, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: how benchmark answers are rated; acceptable recall because it explains how Genie accuracy is measured."}
+{"exam": 3, "id": "e3q15", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q26", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q34", "n": 35, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q1", "n": 36, "difficulty": 1, "context": 2, "significance": 1, "flags": ["off-outline"], "note": "Lakebase branching is a developer feature for application databases; no skill line for the analyst outline (platform fundamentals) covers it."}
+{"exam": 3, "id": "e3q7", "n": 37, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q22", "n": 38, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: where Photon is on by default; acceptable recall because it explains why SQL warehouses need no engine tuning."}
+{"exam": 3, "id": "e3q5", "n": 39, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: which object types can be certified; the list drives no decision."}
+{"exam": 3, "id": "e3q27", "n": 40, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Statements about DESCRIBE HISTORY with no situation to decide. Statements 1 and 2 (user and operation metrics are recorded) repeat E1 #8 (e1q27)."}
+{"exam": 3, "id": "e3q16", "n": 41, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q31", "n": 42, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q10", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q21", "n": 44, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q4", "n": 45, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q28", "n": 1, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B (line), C (counter) and D (pie) fall to general chart knowledge once the stem asks for a distribution across ranges."}
+{"exam": 4, "id": "e4q9", "n": 2, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway", "trivial"], "note": "Basic SQL (SELECT DISTINCT removes exact duplicates); A (UNION ALL doubles), C (sort) and D (count) are not serious options."}
+{"exam": 4, "id": "e4q16", "n": 3, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q41", "n": 4, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: what PRIMARY KEY and FOREIGN KEY constraints are for in Unity Catalog; acceptable recall because it explains why modelers declare them."}
+{"exam": 4, "id": "e4q32", "n": 5, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q17", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q42", "n": 7, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: which function checks account-group membership in a dynamic view; a side detail of function names."}
+{"exam": 4, "id": "e4q19", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q5", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q31", "n": 10, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Statements about dashboard widgets with no situation. Statements 1 and 2 (text and image widgets exist) repeat the key of E1 #30 (e1q29)."}
+{"exam": 4, "id": "e4q18", "n": 11, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #4 (e2q11): a streaming table over STREAM read_files processes only new data on each refresh."}
+{"exam": 4, "id": "e4q30", "n": 12, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q6", "n": 13, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #16 (e1q6): how a steward marks a table certified (here through the UI, there through the system tag)."}
+{"exam": 4, "id": "e4q45", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q10", "n": 15, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q1", "n": 16, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q15", "n": 17, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q26", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": ["suspect-key"], "note": "Key D (integer division) is wrong for Databricks SQL: docs.databricks.com/aws/en/sql/language-manual/functions/slashsign says / returns DOUBLE for integer operands (3 / 2 returns 1.5), and truncation needs the div operator. INT / INT does not give 0 for most stores. Also, the domain tag should be 4, not 5."}
+{"exam": 4, "id": "e4q14", "n": 19, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: what Genie Code uses for better SQL; B (PDF subscriptions), D (browser cache) and E (auto stop) are not serious options."}
+{"exam": 4, "id": "e4q34", "n": 20, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q43", "n": 21, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "No scenario: who holds all privileges on a table; the answer follows from the word 'owner' and the distractors are not principals that anyone would choose."}
+{"exam": 4, "id": "e4q8", "n": 22, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #42 (e1q8): coalesce returns the first non-NULL argument."}
+{"exam": 4, "id": "e4q35", "n": 23, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q13", "n": 24, "difficulty": 1, "context": 2, "significance": 1, "flags": ["trivial", "giveaway"], "note": "Asks only for the name of the auto-created warehouse; A, B and D are not warehouses, so the stem's 'small warehouse' points at C."}
+{"exam": 4, "id": "e4q38", "n": 25, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which permission generates the Genie embed code; acceptable recall because permission levels decide who can share."}
+{"exam": 4, "id": "e4q23", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q22", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q4", "n": 28, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q7", "n": 29, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q33", "n": 30, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q3", "n": 31, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q2", "n": 32, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which component builds streaming tables and materialized views; acceptable recall because the outline asks candidates to describe the platform."}
+{"exam": 4, "id": "e4q36", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q39", "n": 34, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: what appears on a Genie landing page; a side detail of the interface."}
+{"exam": 4, "id": "e4q12", "n": 35, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q44", "n": 36, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q29", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q21", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q11", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q27", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q25", "n": 41, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: the number of liquid clustering keys; acceptable recall because the limit bounds the choice of keys."}
+{"exam": 4, "id": "e4q20", "n": 42, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: which shorthand reads a table version; a syntax detail."}
+{"exam": 4, "id": "e4q37", "n": 43, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: how CAN VIEW and CAN RUN differ on a Genie Agent; acceptable recall because permission levels decide who can use or edit an agent."}
+{"exam": 4, "id": "e4q24", "n": 44, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q40", "n": 45, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: why BI tools prefer a star schema; acceptable recall because the outline asks candidates to describe modeling patterns."}
+{"exam": 5, "id": "e5q26", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #39 (e1q16): UNION removes duplicates and UNION ALL keeps them."}
+{"exam": 5, "id": "e5q41", "n": 2, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which medallion layer analysts avoid; acceptable recall because the outline asks candidates to describe modeling patterns."}
+{"exam": 5, "id": "e5q43", "n": 3, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q38", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q21", "n": 5, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q29", "n": 6, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The stem asks for a 'page-level filter' and key A is 'Page-level'; the other scopes are described in the stem as not matching."}
+{"exam": 5, "id": "e5q14", "n": 7, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: queries per cluster guidance for min and max clusters; acceptable recall because the rule of thumb sets the cluster range."}
+{"exam": 5, "id": "e5q3", "n": 8, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q39", "n": 9, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: what the knowledge store changes in Unity Catalog; acceptable recall because it sets expectations for what tuning a Genie Agent affects."}
+{"exam": 5, "id": "e5q32", "n": 10, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: who can add subscribers to a schedule; acceptable recall because roles decide who manages schedules."}
+{"exam": 5, "id": "e5q4", "n": 11, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #29 (e1q4): one metric view as the single governed definition reused by dashboards, Genie and SQL."}
+{"exam": 5, "id": "e5q8", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #43 (e1q7): try_cast returns NULL for malformed strings where cast fails."}
+{"exam": 5, "id": "e5q2", "n": 13, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: what a Marketplace consumer gets; acceptable recall because the outline asks candidates to describe Marketplace."}
+{"exam": 5, "id": "e5q5", "n": 14, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E3 #45 (e3q4): a standard view stores only its query and computes on read."}
+{"exam": 5, "id": "e5q37", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q36", "n": 16, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: what hiding a Genie column changes; acceptable recall because it clarifies that hiding is not a security control."}
+{"exam": 5, "id": "e5q12", "n": 17, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q23", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q24", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #23 (e1q14): queuing is fixed by raising the maximum cluster count (here named by the EXCESSIVE_QUEUE_TIME insight)."}
+{"exam": 5, "id": "e5q9", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #44 (e2q9): QUALIFY filters on a window function to keep the newest row per key."}
+{"exam": 5, "id": "e5q16", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q45", "n": 22, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q35", "n": 23, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q13", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The stem says 'analyses complex errors' and key D's why line repeats it; C (Notify on OK) and A (Query History) are other product areas."}
+{"exam": 5, "id": "e5q40", "n": 25, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q22", "n": 26, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which statement about the SQL editor UI cache is true; acceptable recall because cache scope explains why results repeat or not."}
+{"exam": 5, "id": "e5q18", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q33", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q11", "n": 29, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q10", "n": 30, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #24 (e1q11): Lakeflow Connect managed connectors for incremental ingestion with no code (database source here, SaaS there)."}
+{"exam": 5, "id": "e5q25", "n": 31, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q30", "n": 32, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (Genie instruction) and C (Lakeflow job) are not parameter features, and the key echoes the stem's 'fixed set' as 'static value list'."}
+{"exam": 5, "id": "e5q6", "n": 33, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: which icon marks a deprecated table; a screen detail that drives no decision."}
+{"exam": 5, "id": "e5q7", "n": 34, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q27", "n": 35, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q44", "n": 36, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which statement about a row filter is true; acceptable recall because it defines how row filters are built."}
+{"exam": 5, "id": "e5q34", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q15", "n": 38, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": "rationale: the stem's first sentence (employees and manager_id) is unrelated to the shift and store grid it asks about."}
+{"exam": 5, "id": "e5q42", "n": 39, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial", "duplicate"], "note": "No scenario; same fact as E1 #9 (e1q42): the catalog.schema.object namespace, here which level sits between catalog and table."}
+{"exam": 5, "id": "e5q31", "n": 40, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario: what can be a dashboard dataset; B (Lakebase branch), D (query profile) and E (Slack channel) are not serious options."}
+{"exam": 5, "id": "e5q28", "n": 41, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q20", "n": 42, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q19", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q1", "n": 44, "difficulty": 2, "context": 2, "significance": 1, "flags": ["duplicate"], "note": "Same decision as E1 #3 (e1q1): Lakebase as the managed Postgres store for app transactions."}
+{"exam": 5, "id": "e5q17", "n": 45, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "No scenario: which expressions are summary statistics; A, C and D are row-level functions (and coalesce or nullif with one argument are not meaningful), so avg and stddev stand out."}
+{"exam": 6, "id": "e6q25", "n": 1, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which command reclusters existing data after a key change; acceptable recall because it completes the key-change procedure."}
+{"exam": 6, "id": "e6q21", "n": 2, "difficulty": 1, "context": 2, "significance": 1, "flags": ["off-outline"], "note": "Asks how Photon handles the RDD API in a notebook; the outline says the exam tests SQL, not Python or Spark programming, and no skill line covers RDD behavior."}
+{"exam": 6, "id": "e6q35", "n": 3, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "No scenario: how many benchmark questions an agent holds; a limit that drives no decision at this level, and 'Unlimited' and 'Up to 10' are not serious options."}
+{"exam": 6, "id": "e6q20", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #33 (e1q19): a federated table is joined with a Delta table in one query."}
+{"exam": 6, "id": "e6q19", "n": 5, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which statement about materialized views is true; acceptable recall because the outline asks candidates to describe materialized views."}
+{"exam": 6, "id": "e6q6", "n": 6, "difficulty": 1, "context": 2, "significance": 1, "flags": ["duplicate"], "note": "Same decision as E1 #16 (e1q6) and E4 #13 (e4q6): how to mark a table certified, here through SQL."}
+{"exam": 6, "id": "e6q42", "n": 7, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which privilege allows inserting, updating and deleting rows; acceptable recall because privilege names decide grants."}
+{"exam": 6, "id": "e6q44", "n": 8, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #35 (e2q42): workspace objects inherit their folder's permissions."}
+{"exam": 6, "id": "e6q32", "n": 9, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #7 (e2q32): external-user embedding authenticates with a service principal."}
+{"exam": 6, "id": "e6q39", "n": 10, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q16", "n": 11, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #39 (e1q16): UNION deduplicates and UNION ALL keeps duplicates."}
+{"exam": 6, "id": "e6q26", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q10", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q30", "n": 14, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q34", "n": 15, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Statements about alerts with no situation."}
+{"exam": 6, "id": "e6q15", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E3 #41 (e3q16): row conditions go in WHERE and aggregate conditions in HAVING."}
+{"exam": 6, "id": "e6q23", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: what happens to the local result cache when a warehouse stops; acceptable recall because it explains cold-start slowness."}
+{"exam": 6, "id": "e6q7", "n": 18, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: the maximum tags per object; a limit that drives no decision."}
+{"exam": 6, "id": "e6q22", "n": 19, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial", "giveaway"], "note": "Asks only where to click to open the profile; A (DESCRIBE HISTORY), B (PDF) and C (Catalog Explorer) fall without product knowledge."}
+{"exam": 6, "id": "e6q12", "n": 20, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: where serverless warehouse compute runs; acceptable recall because it separates serverless from pro and classic."}
+{"exam": 6, "id": "e6q14", "n": 21, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E4 #19 (e4q14): Genie Code uses Unity Catalog metadata for context."}
+{"exam": 6, "id": "e6q1", "n": 22, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario; same fact as E1 #7 (e1q21): Photon is the vectorized native engine of SQL warehouses."}
+{"exam": 6, "id": "e6q13", "n": 23, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q9", "n": 24, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Statements with no situation. Statements 1 and 2 (coalesce takes the first non-NULL; try_cast returns NULL) repeat E1 #42 (e1q8) and E1 #43 (e1q7)."}
+{"exam": 6, "id": "e6q4", "n": 25, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "giveaway"], "note": "No scenario; A, B and D ('only ...') are too narrow to be serious, so C is the only inclusive option."}
+{"exam": 6, "id": "e6q2", "n": 26, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q29", "n": 27, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: the row limit for most charts; acceptable recall because it explains why large results look truncated."}
+{"exam": 6, "id": "e6q5", "n": 28, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q38", "n": 29, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q11", "n": 30, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q28", "n": 31, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (scatter), C (histogram) and D (line) fall to general chart knowledge once the stem asks for a share of four categories."}
+{"exam": 6, "id": "e6q24", "n": 32, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Key A repeats the insight name's 'clustering keys' and the other options (remove all filters, UNION ALL, disable Photon) are not serious."}
+{"exam": 6, "id": "e6q18", "n": 33, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q3", "n": 34, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "off-outline"], "note": "Lakebase compute autoscaling is an operations detail of an application database; the analyst outline's platform fundamentals line does not cover it."}
+{"exam": 6, "id": "e6q27", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q45", "n": 36, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #32 (e2q31): viewers can reach every column in a dataset, so select only what they should see."}
+{"exam": 6, "id": "e6q41", "n": 37, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q8", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #19 (e2q8): permanently remove rows with DELETE and a predicate (here IS NULL)."}
+{"exam": 6, "id": "e6q31", "n": 39, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario; A (PDF), C (Unity Catalog) and D (dataset SQL) are not places where a viewer's selections could live."}
+{"exam": 6, "id": "e6q36", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q37", "n": 41, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q33", "n": 42, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q43", "n": 43, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "giveaway"], "note": "No scenario; B ('views have no owner'), C and D are not serious reasons, so the security rationale stands out."}
+{"exam": 6, "id": "e6q17", "n": 44, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: which rows a FULL OUTER JOIN returns; acceptable recall because the outline asks candidates to know join types."}
+{"exam": 6, "id": "e6q40", "n": 45, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario; same fact as E4 #45 (e4q40): a snowflake schema needs more joins than a star schema."}
+{"exam": 7, "id": "e7q13", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q29", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q17", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #37 (e1q15): a LEFT JOIN keeps every row of the left table."}
+{"exam": 7, "id": "e7q38", "n": 4, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: when to update a benchmark's ground truth; acceptable recall because it guards the integrity of Genie accuracy tests."}
+{"exam": 7, "id": "e7q26", "n": 5, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q11", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #15 (e2q10): OpenSharing gives read-only access to external data without copying it."}
+{"exam": 7, "id": "e7q27", "n": 7, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which statement about automatic liquid clustering is true; acceptable recall because the prerequisite decides whether it can be used."}
+{"exam": 7, "id": "e7q31", "n": 8, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario; B (string only), C (ignored by the query) and E (notebooks only) are not serious options."}
+{"exam": 7, "id": "e7q12", "n": 9, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which warehouse type is entry-level; acceptable recall because it informs the warehouse-type choice."}
+{"exam": 7, "id": "e7q16", "n": 10, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: how EXCEPT ALL differs from EXCEPT; acceptable recall because set-operator semantics decide results."}
+{"exam": 7, "id": "e7q5", "n": 11, "difficulty": 2, "context": 2, "significance": 1, "flags": ["duplicate"], "note": "Same decision as E1 #29 (e1q4): a metric view stays correct at any grouping."}
+{"exam": 7, "id": "e7q10", "n": 12, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: which statement about the upload page is true; a side detail of the screen."}
+{"exam": 7, "id": "e7q6", "n": 13, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: the privilege needed on the catalog to view lineage; a side detail of lineage access."}
+{"exam": 7, "id": "e7q7", "n": 14, "difficulty": 1, "context": 2, "significance": 1, "flags": ["giveaway"], "note": "The key repeats the stem's 'business area' as 'Domains', and A, B and C (clustering keys, Query History filters, dashboard pages) are other product areas."}
+{"exam": 7, "id": "e7q19", "n": 15, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which command reprocesses all data of a streaming table; acceptable recall because it decides how to rebuild one."}
+{"exam": 7, "id": "e7q36", "n": 16, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q18", "n": 17, "difficulty": 3, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #37 (e2q27): EXCEPT between the current table and an older version lists added rows."}
+{"exam": 7, "id": "e7q24", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q23", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #33 (e2q12): bytes spilled to disk are fixed by a larger warehouse size."}
+{"exam": 7, "id": "e7q15", "n": 20, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same technique as E2 #44 (e2q9): a window function filtered with QUALIFY keeps the top rows per key."}
+{"exam": 7, "id": "e7q37", "n": 21, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: what a user can do with a CSV uploaded in Genie; acceptable recall because it sets expectations for file upload."}
+{"exam": 7, "id": "e7q28", "n": 22, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem says 'flow' and the key is the flow chart; A (histogram), C (box) and D (counter) are generic chart types that do not show flows."}
+{"exam": 7, "id": "e7q42", "n": 23, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario; same decision as E3 #43 (e3q10): a Unity Catalog volume stores governed files."}
+{"exam": 7, "id": "e7q40", "n": 24, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: where measures live in a star schema; acceptable recall because the outline asks candidates to describe modeling patterns."}
+{"exam": 7, "id": "e7q4", "n": 25, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: which statement about certified tables is true; the fact repeats earlier certification questions but frames a different decision."}
+{"exam": 7, "id": "e7q14", "n": 26, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Statements with no situation; each repeats an earlier fact: Photon on all types (E1 #7, e1q21), serverless starts in seconds (E1 #32, e1q12), serverless-only IWM (E3 #6, e3q12)."}
+{"exam": 7, "id": "e7q25", "n": 27, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario; B (DROP TABLE), C (GRANT) and E (RESTORE) are not maintenance operations anyone would pick."}
+{"exam": 7, "id": "e7q9", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q3", "n": 29, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q21", "n": 30, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "No scenario: the main Photon benefit for joins; B is the only option about performance, and A, C and D are unrelated."}
+{"exam": 7, "id": "e7q45", "n": 31, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same scenario and answer as E1 #22 (e1q44): ownership of a table leaves with its owner, so transfer it."}
+{"exam": 7, "id": "e7q44", "n": 32, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q32", "n": 33, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q8", "n": 34, "difficulty": 1, "context": 2, "significance": 1, "flags": ["trivial", "giveaway"], "note": "Basic SQL string cleaning (trim); B (count), C (upper) and D (coalesce) do not remove spaces."}
+{"exam": 7, "id": "e7q20", "n": 35, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: contrasts a dynamic view with a materialized view."}
+{"exam": 7, "id": "e7q34", "n": 36, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q43", "n": 37, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "No scenario; A, B and D (column-level grants, ALL PRIVILEGES, shared admin accounts) are bad practices common sense rejects."}
+{"exam": 7, "id": "e7q1", "n": 38, "difficulty": 1, "context": 2, "significance": 1, "flags": ["giveaway"], "note": "Key D matches the stem's 'forecast' word; A, B and C are text functions that cannot forecast a series."}
+{"exam": 7, "id": "e7q30", "n": 39, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q35", "n": 40, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario; same fact as E6 #40 (e6q36): Genie users need data access but no warehouse permission."}
+{"exam": 7, "id": "e7q33", "n": 41, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q22", "n": 42, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q41", "n": 43, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: how a data vault silver layer feeds gold; a side detail of one modeling pattern."}
+{"exam": 7, "id": "e7q39", "n": 44, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q2", "n": 45, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario; same fact as E2 #23 (e2q1): Unity Catalog governs, Delta Lake is the table format."}
+{"exam": 8, "id": "e8q32", "n": 1, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (copy the SQL), C (clone the warehouse) and D (export the agent) are not ways to get a document of a dashboard."}
+{"exam": 8, "id": "e8q24", "n": 2, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: how long the remote result cache keeps an entry; acceptable recall because retention explains when repeats are fast."}
+{"exam": 8, "id": "e8q18", "n": 3, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which statement about RESTORE TABLE is true; acceptable recall because the file prerequisite decides whether a rollback is possible."}
+{"exam": 8, "id": "e8q6", "n": 4, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: which tag type shows a wrench icon; a screen detail that drives no decision."}
+{"exam": 8, "id": "e8q1", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q33", "n": 6, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario; A (SQL function), C (Lakebase table) and E (volume) are not recipients of a schedule."}
+{"exam": 8, "id": "e8q11", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q37", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #5 (e2q35): a parameterized example SQL query is the verified, reusable logic for a recurring question."}
+{"exam": 8, "id": "e8q20", "n": 9, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which privileges let a non-owner refresh a materialized view; acceptable recall because it decides what to grant."}
+{"exam": 8, "id": "e8q34", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q40", "n": 11, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario; same fact as E4 #45 (e4q40): denormalized star dimensions mean fewer joins."}
+{"exam": 8, "id": "e8q17", "n": 12, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Statements about joins with no situation."}
+{"exam": 8, "id": "e8q22", "n": 13, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "No scenario: which button hands an insight to Genie Code; a screen detail that drives no decision."}
+{"exam": 8, "id": "e8q2", "n": 14, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q38", "n": 15, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: who can delete any conversation in an agent; acceptable recall because roles decide who can manage Genie."}
+{"exam": 8, "id": "e8q44", "n": 16, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway", "duplicate"], "note": "No scenario; same practice as E3 #18 (e3q45): keep PII out of shared data and tags. B, C and D are practices common sense rejects."}
+{"exam": 8, "id": "e8q29", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q41", "n": 18, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: where modeling begins in the medallion architecture; acceptable recall because the outline asks candidates to describe modeling patterns."}
+{"exam": 8, "id": "e8q12", "n": 19, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q4", "n": 20, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario; same fact as E2 #11 (e2q4): dropping an external table leaves its files, while a managed table's files are deleted."}
+{"exam": 8, "id": "e8q5", "n": 21, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: the syntax for creating a metric view from YAML; a syntax detail."}
+{"exam": 8, "id": "e8q13", "n": 22, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q27", "n": 23, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q35", "n": 24, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial"], "note": "No scenario: the instruction limit of a Genie Agent; a limit that drives no decision at this level."}
+{"exam": 8, "id": "e8q45", "n": 25, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Statements with no situation; each repeats an earlier fact: dynamic views redact (E2 #13, e2q43), is_account_group_member is recommended (E4 #7, e4q42), MANAGE delegates grants (E3 #17, e3q43)."}
+{"exam": 8, "id": "e8q10", "n": 26, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: how many Excel files the upload page accepts; a limit that drives no decision."}
+{"exam": 8, "id": "e8q15", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q31", "n": 28, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #6 (e1q28): a counter shows one KPI number."}
+{"exam": 8, "id": "e8q36", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q30", "n": 30, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: which syntax named parameter markers replace; naming a legacy syntax drives no decision."}
+{"exam": 8, "id": "e8q7", "n": 31, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "duplicate"], "note": "No scenario; same fact as E2 #9 (e2q6): external lineage adds outside systems to the lineage graph."}
+{"exam": 8, "id": "e8q3", "n": 32, "difficulty": 1, "context": 2, "significance": 1, "flags": ["duplicate"], "note": "Same decision as E1 #3 (e1q1): Lakebase synced tables serve Unity Catalog tables to apps."}
+{"exam": 8, "id": "e8q26", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same scenario and answer as E1 #8 (e1q27): the history operation metrics show how many rows a DELETE removed."}
+{"exam": 8, "id": "e8q16", "n": 34, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario; same fact as E1 #15 (e1q17): approx_count_distinct gives an estimate with a tunable relativeSD."}
+{"exam": 8, "id": "e8q21", "n": 35, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: which work Photon does not accelerate; acceptable recall because it explains where Photon gives no gain."}
+{"exam": 8, "id": "e8q14", "n": 36, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (schedule), B (Genie Agent) and C (Lakebase branch) do not run BI-tool SQL, so D is the only compute option."}
+{"exam": 8, "id": "e8q25", "n": 37, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: how predictive optimization is billed; acceptable recall because it explains where its cost appears."}
+{"exam": 8, "id": "e8q28", "n": 38, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (pie), C (funnel) and D (counter) fall to general chart knowledge once the stem asks for spread and outliers."}
+{"exam": 8, "id": "e8q39", "n": 39, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #38 (e2q37): primary and foreign keys and join relationships tell Genie how tables connect."}
+{"exam": 8, "id": "e8q43", "n": 40, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario; same fact as E3 #7 (e3q32): individual data permissions apply each viewer's own access."}
+{"exam": 8, "id": "e8q9", "n": 41, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway", "duplicate"], "note": "C (sort), D (SHOW GRANTS) and E (DESCRIBE HISTORY) do not change data. Same decisions as E3 #29 (e3q9) and E2 #19 (e2q8): UPDATE to NULL and DELETE to clean bad rows."}
+{"exam": 8, "id": "e8q19", "n": 42, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q23", "n": 43, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q42", "n": 44, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial", "duplicate"], "note": "No scenario; same fact as E1 #9 (e1q42): the catalog.schema.object namespace, here for a volume."}
+{"exam": 8, "id": "e8q8", "n": 45, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway", "trivial"], "note": "Basic SQL (upper to normalize case); A (try_cast), C (count) and D (nullif) do not change case."}
