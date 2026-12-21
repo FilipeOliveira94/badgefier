@@ -14,3 +14,4 @@ Language, size and risk, review gates and model policy: `~/.agents/claude/workfl
 - **Model exceptions:** none
 - **Framework:** none
 - **Actions minutes:** public (free)
+- **CI docs list:** a pull request that touches only `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `AGENTS.md`, `CLAUDE.md`, `LICENSE`, `LICENSE-CONTENT.md`, `docs/**` or `.claude/**` skips build and preview deploy. Not `**/*.md` and not `content/**`: `content/docs/**/*.md` and `tips.md` are built site content. The list lives in the `changes` job of `.github/workflows/deploy.yml`; the required check is the `ci` job
