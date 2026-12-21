@@ -20,6 +20,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(ROOT, 'content')
 OUT = os.path.join(ROOT, 'site', 'data')
 L = 'ABCDEFGH'
+# Exam difficulty (exam file LEVEL, default easy): short direct stems vs long scenarios. Labels for static pages; the app has its own in STR.
+LEVELS = {'easy': 'Quick practice', 'hard': 'Scenario-based'}
 MD = lambda s: markdown.markdown(s, extensions=['tables', 'fenced_code'])
 strip = lambda h: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h)).strip()
 slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
@@ -181,6 +183,8 @@ def load_exam(exam_dir, n):
     reviewed = getattr(m, 'REVIEWED', '')
     if reviewed and not re.fullmatch(r'\d{4}-(0[1-9]|1[0-2])', str(reviewed)):
         sys.exit(f'{exam_dir}/e{n}.py: REVIEWED must be "YYYY-MM", got {reviewed!r}')
+    if getattr(m, 'LEVEL', 'easy') not in LEVELS:
+        sys.exit(f'{exam_dir}/e{n}.py: LEVEL must be one of {", ".join(map(repr, LEVELS))}, got {m.LEVEL!r}')
     try:
         F = importlib.import_module('fixes').F
     except ModuleNotFoundError:
@@ -273,7 +277,7 @@ def build_exam(exam_dir, n, domains, pins=None):
     for r in lock:
         if r['id'] in wording:
             r['_wording'] = True  # read by check_lock, never written to the lock
-    return dict(id=n, title=m.TITLE, caseName=m.CASE_NAME, case=m.CASE.strip(), reviewed=reviewed, qs=pub), key, common, lock
+    return dict(id=n, title=m.TITLE, caseName=m.CASE_NAME, case=m.CASE.strip(), reviewed=reviewed, level=getattr(m, 'LEVEL', 'easy'), qs=pub), key, common, lock
 
 
 def fp(text):
@@ -647,7 +651,7 @@ def main():
             for n, pub, key in exams:
                 json.dump(pub, open(os.path.join(OUT, t['id'], f'exam{n}.json'), 'w', encoding='utf-8'), ensure_ascii=False)
                 json.dump(key, open(os.path.join(OUT, t['id'], f'key{n}.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-                t['exams'].append(dict(n=n, title=pub['title'], caseName=pub['caseName'], count=len(pub['qs']), reviewed=pub['reviewed']))
+                t['exams'].append(dict(n=n, title=pub['title'], caseName=pub['caseName'], count=len(pub['qs']), reviewed=pub['reviewed'], level=pub['level']))
                 vers = [k['ver'] for k in key if k.get('ver')]
                 if vers:
                     t['verified'] = max([t.get('verified', '')] + vers)
@@ -800,10 +804,13 @@ def static_pages(catalog, docs, lessons):
         guide = (f'<p class="mute">Official exam guide: <a href="{esc(t.get("guideUrl") or t["outline"])}">{esc(t.get("guideUrl") or t["outline"])}</a>'
                  + (f' · updated {esc(t["guideUpdated"])}' if t.get('guideUpdated') else '')
                  + (f' · our questions last reviewed {esc(t["verified"])}' if t.get('verified') else '') + '</p>') if t.get('outline') else ''
-        exams = ''.join(f'<li><a href="../index.html#{t["id"]}-exam-{e["n"]}">{esc(e["title"])}</a> · {e.get("count", 0)} questions'
-                        + (f' · case study: {esc(e["caseName"])}' if e.get('caseName') else '')
-                        + (f' · reviewed by a person ({esc(e["reviewed"])}): answers checked against public docs' if e.get('reviewed') else ' · not yet reviewed by a person')
-                        + '</li>' for e in t.get('exams') or [])
+        exli = lambda e: (f'<li><a href="../index.html#{t["id"]}-exam-{e["n"]}">{esc(e["title"])}</a> · {e.get("count", 0)} questions'
+                          + (f' · case study: {esc(e["caseName"])}' if e.get('caseName') else '')
+                          + (f' · reviewed by a person ({esc(e["reviewed"])}): answers checked against public docs' if e.get('reviewed') else ' · not yet reviewed by a person')
+                          + '</li>')
+        # one group per level, each always shown (an empty one says so), as in the app's track page
+        exams = ''.join(f'<h3>{lab}</h3>' + (f'<ul>{li}</ul>' if (li := "".join(exli(e) for e in t["exams"] if e.get("level", "easy") == lv)) else '<p class="mute">None yet.</p>')
+                        for lv, lab in LEVELS.items()) if t.get('exams') else ''
         dw = t.get('domainWeights') or {}
         doms = ''.join(f'<tr><td>{esc(v)}</td>' + (f'<td>{dw.get(k, "")}%</td>' if dw else '') + '</tr>' for k, v in (t.get('domains') or {}).items())
         dmap = {}
@@ -818,7 +825,7 @@ def static_pages(catalog, docs, lessons):
         exp = ' · experimental' if t['vendor'] == 'anthropic' else ''
         body = (f'<p class="mute">{esc(vn)} · {esc(t["level"])}{exp}</p><h1>{esc(t["code"])}: {esc(t["name"])}</h1><p>{esc(desc)}</p>{cta}'
                 + (f'<h2>About the exam</h2><ul>{facts}</ul>' if facts else '') + guide
-                + (f'<h2>Practice exams</h2><ul>{exams}</ul>' if exams else '')
+                + (f'<h2>Practice exams</h2>{exams}' if exams else '')
                 + (f'<h2>Exam domains</h2><table>{doms}</table>' if doms else '')
                 + (f'<h2>Study docs</h2><ul>{dl}</ul>' if dl else '')
                 + (f'<h2>Interactive lessons</h2><ul>{ll}</ul>' if ll else ''))
