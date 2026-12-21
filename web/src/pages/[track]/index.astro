@@ -82,9 +82,9 @@ const desc = isReady
           <div class="exlist" data-slot="sims"><a class="btn pri" href={`${p}/exam/s1/`} style="justify-self:start" {...i18n('newSim')}>{t('newSim')}</a></div>
         </>
       ) : (
+        <h2 {...i18n('soonH')}>{t('soonH')}</h2>
         <div class="card">
-          <h2 style="font-size:22px" {...i18n('soonH')}>{t('soonH')}</h2>
-          <p {...i18n('soonP')}>{t('soonP')}</p>
+          <p style="margin-top:0" {...i18n('soonP')}>{t('soonP')}</p>
           {nSec > 0 && <a class="btn" href={`${p}/docs/`}><span {...i18n('examDocs')}>{t('examDocs')}</span> · {nSec}</a>}
         </div>
       )}
@@ -93,29 +93,30 @@ const desc = isReady
         <div class="tools">{tls.map((l) => <a class="tool" href={`/lessons/${l.id}/`}><b>{l.title}</b><span>{l.summary}</span></a>)}</div>
       </>}
     </div>
-    <div class="sec">
-      {isReady && (
+    <!-- each section's heading sits above its card, as in the left column, so both columns start on one line -->
+    <div class="sec side">
+      {isReady && <>
+        <h2 {...i18n('progress')}>{t('progress')}</h2>
         <div class="card" data-slot="progress">
-          <h2 style="margin:0 0 10px" {...i18n('progress')}>{t('progress')}</h2>
-          <p class="mute" {...i18n('noProgress')}>{t('noProgress')}</p>
+          <p class="mute" style="margin:0" {...i18n('noProgress')}>{t('noProgress')}</p>
         </div>
-      )}
-      {domains.length > 0 && (
-        <div class="card" style="margin-top:14px">
-          <h2 style="font-size:20px;margin-bottom:10px" {...i18n('domainsH')}>{t('domainsH')}</h2>
+      </>}
+      {domains.length > 0 && <>
+        <h2 {...i18n('domainsH')}>{t('domainsH')}</h2>
+        <div class="card">
           <table class="t"><tbody>{domains.map(([d, name]) => <tr><td>{name}</td>{tr.domainWeights && <td class="r">{tr.domainWeights[d]}%</td>}</tr>)}</tbody></table>
         </div>
-      )}
-      {ovl.length > 0 && (
-        <div class="card" style="margin-top:14px">
-          <h2 style="font-size:20px;margin-bottom:6px" {...i18n('overlap')}>{t('overlap')}</h2>
+      </>}
+      {ovl.length > 0 && <>
+        <h2 {...i18n('overlap')}>{t('overlap')}</h2>
+        <div class="card">
           <p class="small" style="margin:0 0 10px" data-slot="carry" hidden></p>
           <p class="small" style="margin:0 0 8px" {...i18n('overlapNote')}>{t('overlapNote')}</p>
           <div class="ovl">{ovl.map(({ o, p: pc }) => (
             <a href={`/${o.id}/`}><span>{o.code} · {o.name}</span><b>{pc}%</b><span class="bar" style="grid-column:1/-1;display:block"><span class="tr" style="display:block"><i style={`width:${pc}%`}></i></span></span></a>
           ))}</div>
         </div>
-      )}
+      </>}
     </div>
   </div>
 </Base>

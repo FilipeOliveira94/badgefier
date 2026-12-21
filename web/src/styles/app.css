@@ -159,3 +159,4 @@ details.full{margin-top:6px}details.full summary{cursor:pointer;font-weight:600;
 [hidden]{display:none!important}
 .chip,.toc a{min-height:44px;display:inline-flex;align-items:center}
 .hero p:empty{display:none}
+.sec.side>.card+h2{margin-top:26px}
