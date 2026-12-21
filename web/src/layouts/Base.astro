@@ -1,0 +1,65 @@
+---
+// Base layout for every page of the new site: head (title, description, canonical, noindex), theme applied
+// before first paint, top nav with the settings island, footer and disclaimer. Pages pass their brand.
+import '../styles/theme.css';
+import { site } from '../lib/data';
+import { t } from '../lib/i18n';
+
+interface Props { title: string; description?: string; brand?: string; canonical?: boolean }
+const { title, description = 'Free, open, community-built practice for cloud and data certifications.', brand = 'hub', canonical = true } = Astro.props;
+// Until the cutover (#68) the new site is a preview: never indexed (also X-Robots-Tag in public/_headers).
+const NOINDEX = true;
+const url = site.url ? site.url.replace(/\/$/, '') + Astro.url.pathname : '';
+const repo = site.repo;
+const fullTitle = title === 'Badgefier' ? title : `${title} · Badgefier`;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{fullTitle}</title>
+<meta name="description" content={description}>
+{NOINDEX && <meta name="robots" content="noindex">}
+{canonical && url && <link rel="canonical" href={url}>}
+<meta name="theme-color" content="#171a20">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3CclipPath id='c'%3E%3Crect width='40' height='40' rx='11'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='40' height='40' fill='%23f2c14e'/%3E%3Cpath d='M29 0h11v40H29zM0 29h40v11H0z' fill='%23000' fill-opacity='.32'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script is:inline>/* apply the saved theme before first paint (same key as the current app) */try{const m=JSON.parse(localStorage.getItem('bf-theme'));if(m==='light'||m==='dark'||m==='system')document.documentElement.dataset.bfTheme=m}catch(e){}</script>
+</head>
+<body data-brand={brand}>
+<nav class="top" aria-label="Main">
+  <a class="home" href="/"><span class="mark"></span>Badgefier</a>
+  <div class="crumb"><slot name="crumb" /></div>
+  <div class="navr">
+    <a href="/lessons/" data-i18n="lessons">{t('lessons')}</a>
+    <a href="/docs/" data-i18n="docs">{t('docs')}</a>
+    <a href="/reviews/" data-i18n="reviews">{t('reviews')}</a>
+    <div class="set">
+      <button class="gear" data-act="settings" aria-haspopup="true" aria-expanded="false" aria-controls="setp" aria-label={t('settings')} title={t('settings')} data-i18n-attr="aria-label:settings title:settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+      <div class="setp" id="setp" role="group" aria-label={t('settings')} data-i18n-attr="aria-label:settings">
+        <h4 data-i18n="theme">{t('theme')}</h4>
+        <div class="seg">
+          <button data-theme-set="dark" aria-pressed="true" data-i18n="th_dark">{t('th_dark')}</button>
+          <button data-theme-set="light" aria-pressed="false" data-i18n="th_light">{t('th_light')}</button>
+          <button data-theme-set="system" aria-pressed="false" data-i18n="th_system">{t('th_system')}</button>
+        </div>
+        <h4 data-i18n="language">{t('language')}</h4>
+        <div class="seg"><button data-lang="en" aria-pressed="true">English</button><button data-lang="pt" aria-pressed="false">Português</button></div>
+      </div>
+    </div>
+  </div>
+</nav>
+<main class="band"><div class="wrap"><slot /></div></main>
+<footer class="foot">
+  <div class="fl">
+    <a href="/about/" data-i18n="aboutL">{t('aboutL')}</a>
+    {repo && <a href={repo} target="_blank" rel="noopener" data-i18n="contribL">{t('contribL')}</a>}
+    {repo && <a href={repo} target="_blank" rel="noopener">★ <span data-i18n="starL">{t('starL')}</span></a>}
+    {repo && <a href={`${repo}/issues/new?template=content-takedown.yml`} target="_blank" rel="noopener" data-i18n="concernL">{t('concernL')}</a>}
+  </div>
+  <span data-i18n="foot">{t('foot')}</span>
+</footer>
+<script>import '../scripts/settings.ts';</script>
+</body>
+</html>

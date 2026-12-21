@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import PolicyNote from '../../components/PolicyNote.astro';
+import { catalog, ready, theme, type Track } from '../../lib/data';
+export function getStaticPaths() {
+  return catalog.tracks.map((tr) => ({ params: { track: tr.id }, props: { tr } }));
+}
+const { tr } = Astro.props as { tr: Track };
+const p = `/${tr.id}`;
+---
+<Base title={`${tr.code} · ${tr.name}`} description={`Practice for ${tr.code} ${tr.name}.`} brand={theme(tr)}>
+  <Placeholder heading={`${tr.code} · ${tr.name}`} route="/<track>/" legacy={tr.id}>
+    <PolicyNote />
+    {ready(tr) ? (
+      <ul>
+        {tr.exams!.map((e) => <li><a href={`${p}/exam/${e.n}/`}>{e.title}</a> · <a href={`${p}/review/${e.n}/`}>review</a></li>)}
+        <li><a href={`${p}/exam/s1/`}>Simulation 1</a></li>
+        <li><a href={`${p}/pack/`}>Study pack</a> · <a href={`${p}/drill/`}>Drill</a> · <a href={`${p}/weak/`}>Weak topics</a> · <a href={`${p}/docs/`}>Exam docs</a></li>
+      </ul>
+    ) : <p>Questions coming soon. <a href={`${p}/docs/`}>Exam docs</a></p>}
+  </Placeholder>
+</Base>

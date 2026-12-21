@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { catalog } from '../../lib/data';
+---
+<Base title="Interactive lessons">
+  <Placeholder heading="Interactive lessons" route="/lessons/" legacy="#lessons">
+    <ul>{catalog.lessons.map((l) => <li><a href={`/lessons/${l.id}/`}>{l.title}</a></li>)}</ul>
+  </Placeholder>
+</Base>

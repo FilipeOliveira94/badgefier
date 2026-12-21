@@ -1,0 +1,24 @@
+{
+  "name": "badgefier-web",
+  "private": true,
+  "type": "module",
+  "description": "The static-first rebuild of badgefier.com (#41). Reads the JSON build.py writes into ../site/data/.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "dev": "npm run sync && astro dev",
+    "build": "npm run sync && astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "22.20.8",
+    "typescript": "6.0.3"
+  }
+}

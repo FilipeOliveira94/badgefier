@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { docs, platformTheme, platformName, type Doc } from '../../lib/data';
+export function getStaticPaths() {
+  return docs.map((d) => ({ params: { doc: d.id }, props: { d } }));
+}
+const { d } = Astro.props as { d: Doc };
+---
+<Base title={d.title} description={d.summary} brand={platformTheme(d.platform)}>
+  <a slot="crumb" href="/docs/">Docs</a>
+  <Placeholder heading={d.title} route="/docs/<doc-id>/" legacy={`#doc-${d.id}`}>
+    <p>{d.summary}</p><p class="small">{platformName(d.platform)}</p>
+  </Placeholder>
+</Base>

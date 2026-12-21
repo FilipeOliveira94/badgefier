@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Placeholder from '../components/Placeholder.astro';
+import PolicyNote from '../components/PolicyNote.astro';
+import { catalog } from '../lib/data';
+---
+<Base title="Badgefier">
+  <Placeholder heading="Badgefier" route="/" legacy="#home">
+    <PolicyNote />
+    <ul>{catalog.tracks.map((tr) => <li><a href={`/${tr.id}/`}>{tr.code} · {tr.name}</a></li>)}</ul>
+  </Placeholder>
+</Base>

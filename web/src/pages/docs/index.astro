@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { docs, platformName } from '../../lib/data';
+---
+<Base title="Docs library">
+  <Placeholder heading="Docs library" route="/docs/" legacy="#docs">
+    <ul>{docs.map((d) => <li><a href={`/docs/${d.id}/`}>{d.title}</a> <span class="small">{platformName(d.platform)}</span></li>)}</ul>
+  </Placeholder>
+</Base>
