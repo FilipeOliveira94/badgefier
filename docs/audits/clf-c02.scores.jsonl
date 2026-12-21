@@ -1,0 +1,400 @@
+{"exam": 1, "id": "e1q43", "n": 1, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q40", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q5", "n": 3, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q45", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q21", "n": 5, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks which service does a described job; no scenario. Acceptable recall: identifying a security service by function is the outline skill."}
+{"exam": 1, "id": "e1q27", "n": 6, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway"], "note": "No scenario. A, C and E (Amplify, Polly, Lightsail) are unrelated to auditing and fall without product knowledge."}
+{"exam": 1, "id": "e1q1", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q50", "n": 8, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q28", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q13", "n": 10, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks which EC2 task is the customer's; no scenario. Acceptable recall: shared responsibility is a named outline skill."}
+{"exam": 1, "id": "e1q22", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q47", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q24", "n": 13, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks which service manages encryption keys; no scenario. Acceptable recall: identifying security services is an outline skill."}
+{"exam": 1, "id": "e1q34", "n": 14, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q41", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q29", "n": 16, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks what a Region consists of; no scenario. Acceptable recall: global infrastructure is a named outline skill."}
+{"exam": 1, "id": "e1q37", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q20", "n": 18, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q17", "n": 19, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway", "trivial"], "note": "No scenario. B, C and A (root access keys, sharing the password, daily use) are practices nobody would pick, and MFA is widely known as the first protection."}
+{"exam": 1, "id": "e1q49", "n": 20, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which plan has a TAM; no scenario. Acceptable recall: support plan features are an outline skill. rationale: A's why line says Developer Support is discontinued, but support-plans-eos.html says it ends on 2027-01-01."}
+{"exam": 1, "id": "e1q6", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q26", "n": 22, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q23", "n": 23, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q4", "n": 24, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q33", "n": 25, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks which service balances traffic across AZs; no scenario. Acceptable recall: core service positioning."}
+{"exam": 1, "id": "e1q9", "n": 26, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which service runs Well-Architected reviews; no scenario. Acceptable recall: the outline names the tool."}
+{"exam": 1, "id": "e1q30", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q44", "n": 28, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which service provides virtual desktops; no scenario. Acceptable recall: service identification."}
+{"exam": 1, "id": "e1q14", "n": 29, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q11", "n": 30, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q2", "n": 31, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q25", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q10", "n": 33, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which CAF perspective covers culture and skills; no scenario. Acceptable recall: CAF perspectives are named in the outline."}
+{"exam": 1, "id": "e1q46", "n": 34, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which data transfer is free; no scenario. Acceptable recall: the fact drives cost decisions."}
+{"exam": 1, "id": "e1q12", "n": 35, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "giveaway"], "note": "No scenario. B, C and E (fixed prices, no IT staff, zero downtime) are implausible and fall without product knowledge."}
+{"exam": 1, "id": "e1q19", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q3", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q39", "n": 38, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q42", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q31", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q15", "n": 41, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks which statement describes AWS's side; no scenario. Acceptable recall: the model's core split is an outline skill."}
+{"exam": 1, "id": "e1q35", "n": 42, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q16", "n": 43, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Statements about the shared responsibility model; no situation."}
+{"exam": 1, "id": "e1q38", "n": 44, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks which service provides DNS with latency routing; no scenario. Acceptable recall: core service positioning."}
+{"exam": 1, "id": "e1q36", "n": 45, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks which statement about security groups is correct; no scenario. Acceptable recall: security group versus NACL is an outline concept."}
+{"exam": 1, "id": "e1q8", "n": 46, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q7", "n": 47, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which pillar covers recovery; no scenario. Acceptable recall: the pillars are named in the outline."}
+{"exam": 1, "id": "e1q32", "n": 48, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q18", "n": 49, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks which task only root can do; no scenario. Acceptable recall: root user tasks are an outline skill."}
+{"exam": 1, "id": "e1q48", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q38", "n": 1, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q26", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q39", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q20", "n": 4, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario. A, B and E (an agreement, a report, an email) are not credentials and fall without product knowledge."}
+{"exam": 2, "id": "e2q42", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q11", "n": 6, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which CAF perspective aligns investment with business goals; no scenario. Acceptable recall: CAF perspectives are in the outline."}
+{"exam": 2, "id": "e2q29", "n": 7, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario. A, B and D (free support plan, no IAM, no transfer charges) are implausible and fall without product knowledge."}
+{"exam": 2, "id": "e2q17", "n": 8, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway", "trivial"], "note": "No scenario. B, C and D (admin for all, full access, one shared login) are bad practice anyone would reject, and the key restates the principle's name."}
+{"exam": 2, "id": "e2q46", "n": 9, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q32", "n": 10, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q34", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q33", "n": 12, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks what EC2 Auto Scaling provides; no scenario. Acceptable recall: core service function."}
+{"exam": 2, "id": "e2q47", "n": 13, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which service shows 12 months of spend and forecasts; no scenario. Acceptable recall: billing tool positioning."}
+{"exam": 2, "id": "e2q41", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q22", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q4", "n": 16, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which on-premises cost AWS customers do not pay; no scenario. Acceptable recall: a cloud economics concept."}
+{"exam": 2, "id": "e2q15", "n": 17, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks which control is shared; no scenario. Acceptable recall: shared responsibility is a named outline skill."}
+{"exam": 2, "id": "e2q36", "n": 18, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q25", "n": 19, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which service builds a governed multi-account environment; no scenario. Acceptable recall: service identification."}
+{"exam": 2, "id": "e2q48", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q8", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q21", "n": 22, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q35", "n": 23, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q43", "n": 24, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q3", "n": 25, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q23", "n": 26, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks which service discovers PII in S3; no scenario. Acceptable recall: identifying a security service by function."}
+{"exam": 2, "id": "e2q40", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q1", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q14", "n": 29, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q44", "n": 30, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario. B, C and E (Artifact, WorkSpaces, Connect) are unrelated to development and fall without product knowledge."}
+{"exam": 2, "id": "e2q24", "n": 31, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q28", "n": 32, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q6", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q10", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q31", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q12", "n": 36, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q16", "n": 37, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks who configures security group rules; no scenario. Acceptable recall: shared responsibility is a named outline skill."}
+{"exam": 2, "id": "e2q45", "n": 38, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q5", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q27", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q37", "n": 41, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same distinction as E1 #45 (e1q36): stateless subnet-level network ACL versus stateful instance-level security group."}
+{"exam": 2, "id": "e2q30", "n": 42, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks what edge locations do; no scenario. Acceptable recall: global infrastructure terms are in the outline."}
+{"exam": 2, "id": "e2q19", "n": 43, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, C and D (secret in the repo, public bucket, instance tag) fall without product knowledge."}
+{"exam": 2, "id": "e2q13", "n": 44, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks what AWS is responsible for; no scenario. Acceptable recall: shared responsibility is a named outline skill."}
+{"exam": 2, "id": "e2q18", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q2", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q9", "n": 47, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Statements about the Well-Architected Framework; no situation."}
+{"exam": 2, "id": "e2q7", "n": 48, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which pillar owns two named principles; no scenario. Acceptable recall: pillars are in the outline."}
+{"exam": 2, "id": "e2q50", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q49", "n": 50, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which support plan is free; no scenario. Acceptable recall: support plans are an outline skill."}
+{"exam": 3, "id": "e3q24", "n": 1, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario. A, B and D (Snowball, Budgets reports, Polly) are unrelated to security guidance and fall without product knowledge."}
+{"exam": 3, "id": "e3q40", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q13", "n": 3, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks which task is always the customer's; no scenario. Acceptable recall: shared responsibility is a named outline skill."}
+{"exam": 3, "id": "e3q37", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q36", "n": 5, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks which VPC component gives internet access; no scenario. Acceptable recall: core VPC components."}
+{"exam": 3, "id": "e3q47", "n": 6, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which billing data source is most detailed; no scenario. Acceptable recall: billing tool positioning."}
+{"exam": 3, "id": "e3q29", "n": 7, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E1 #16 (e1q29): Availability Zones are isolated, separate facilities within a Region."}
+{"exam": 3, "id": "e3q12", "n": 8, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q49", "n": 9, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q23", "n": 10, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q28", "n": 11, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q33", "n": 12, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q32", "n": 13, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which load balancer type routes by URL path; no scenario. Acceptable recall: load balancer types are a service detail."}
+{"exam": 3, "id": "e3q44", "n": 14, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which service builds web and mobile apps; no scenario. Acceptable recall: service identification."}
+{"exam": 3, "id": "e3q20", "n": 15, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "trivial"], "note": "No scenario. A, B and C (the attached user, Marketplace sellers, root) are implausible, and the key echoes the phrase AWS managed policy."}
+{"exam": 3, "id": "e3q18", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q45", "n": 17, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q2", "n": 18, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q48", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q50", "n": 20, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which service checks best-practice categories; no scenario. Acceptable recall: Trusted Advisor is a named outline tool."}
+{"exam": 3, "id": "e3q3", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q14", "n": 22, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks how customer responsibility changes with managed services; no scenario. Acceptable recall: shared responsibility is a named outline skill."}
+{"exam": 3, "id": "e3q41", "n": 23, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q6", "n": 24, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which licensing model includes the license in the price; no scenario. Acceptable recall: licensing options are in the outline."}
+{"exam": 3, "id": "e3q8", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q39", "n": 26, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q30", "n": 27, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q19", "n": 28, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which IAM report lists credential status; no scenario. Acceptable recall: a named IAM tool."}
+{"exam": 3, "id": "e3q43", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q9", "n": 30, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which principle belongs to Reliability; no scenario. Acceptable recall: pillars and principles are in the outline."}
+{"exam": 3, "id": "e3q25", "n": 31, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q17", "n": 32, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks what an IAM role is; no scenario. Acceptable recall: a core IAM concept."}
+{"exam": 3, "id": "e3q11", "n": 33, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which CAF perspective covers risk and cost; no scenario. Acceptable recall: CAF perspectives are in the outline."}
+{"exam": 3, "id": "e3q38", "n": 34, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q46", "n": 35, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario. A, B and E (support plan, VPC count, IAM users) do not affect S3 storage price and fall without product knowledge."}
+{"exam": 3, "id": "e3q35", "n": 36, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q15", "n": 37, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which control is customer-specific; no scenario. Acceptable recall: control types are named in the shared responsibility model."}
+{"exam": 3, "id": "e3q26", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q34", "n": 39, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks when to choose EC2 over RDS; no scenario, and the three RDS-benefit options mark the key by contrast."}
+{"exam": 3, "id": "e3q1", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q7", "n": 41, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which pillar matches a description; no scenario. Acceptable recall: pillars are in the outline."}
+{"exam": 3, "id": "e3q22", "n": 42, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q5", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q27", "n": 44, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which statement about SCPs is correct; no scenario. Acceptable recall: SCP behaviour is a governance concept."}
+{"exam": 3, "id": "e3q16", "n": 45, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Statements about the customer's share of responsibility; no situation."}
+{"exam": 3, "id": "e3q42", "n": 46, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which service processes real-time streams; no scenario. Acceptable recall: service identification."}
+{"exam": 3, "id": "e3q31", "n": 47, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q10", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q21", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q4", "n": 50, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario. A, B and C (office rent, owned licenses, salaries) are unrelated to hosting. Same decision as E1 #24 (e1q4): fixed capital cost becomes variable."}
+{"exam": 4, "id": "e4q34", "n": 1, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks which service is a managed relational database; no scenario. Acceptable recall: core service positioning."}
+{"exam": 4, "id": "e4q36", "n": 2, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks what Amazon VPC is; no scenario. Acceptable recall: a core networking concept."}
+{"exam": 4, "id": "e4q9", "n": 3, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "giveaway"], "note": "No scenario. B and C (invoice, support case) are unrelated to architecture and fall without product knowledge."}
+{"exam": 4, "id": "e4q10", "n": 4, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which CAF perspective covers platform and modernisation; no scenario. Acceptable recall: CAF perspectives are in the outline."}
+{"exam": 4, "id": "e4q4", "n": 5, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway", "duplicate"], "note": "A, B and C are not on-premises costs and fall without product knowledge. Same decision as E1 #7 (e1q1): sizing for peak wastes capacity, which the cloud avoids."}
+{"exam": 4, "id": "e4q41", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q35", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q42", "n": 8, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q45", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q47", "n": 10, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario. A, B and C (encryption, free Enterprise Support, unlimited quotas) are not billing benefits. Same facts as E2 #20 (e2q48): one bill and pooled usage for volume pricing."}
+{"exam": 4, "id": "e4q44", "n": 11, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which services connect IoT devices or provide desktops; no scenario. Acceptable recall: service identification."}
+{"exam": 4, "id": "e4q28", "n": 12, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks what the AWS CLI is; no scenario. Acceptable recall: ways to access AWS are in the outline."}
+{"exam": 4, "id": "e4q30", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, B and D (Artifact, Glacier, Organizations) have nothing to do with latency and fall without product knowledge."}
+{"exam": 4, "id": "e4q5", "n": 14, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same concept as E1 #24 (e1q4): fixed capital cost versus variable pay-per-use cost."}
+{"exam": 4, "id": "e4q3", "n": 15, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which deployment model is fully in the cloud; no scenario. Acceptable recall: deployment models are in the outline."}
+{"exam": 4, "id": "e4q23", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q18", "n": 17, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q32", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q16", "n": 19, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E2 #44 (e2q13): physical and environmental controls belong fully to AWS."}
+{"exam": 4, "id": "e4q19", "n": 20, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q1", "n": 21, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "trivial"], "note": "No scenario. A, C and D (flat fee, per employee, five-year prepay) are implausible, and the key restates the term pay-as-you-go."}
+{"exam": 4, "id": "e4q17", "n": 22, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks what an IAM policy defines; no scenario. Acceptable recall: a core IAM concept."}
+{"exam": 4, "id": "e4q22", "n": 23, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q15", "n": 24, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q48", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q31", "n": 26, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E1 #48 (e1q32): Lambda bills only while code runs."}
+{"exam": 4, "id": "e4q14", "n": 27, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks which compliance statement is correct; no scenario. Acceptable recall: shared responsibility for compliance is an outline skill."}
+{"exam": 4, "id": "e4q38", "n": 28, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which service creates and secures REST APIs; no scenario. Acceptable recall: service identification."}
+{"exam": 4, "id": "e4q7", "n": 29, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which pillar covers identity and data protection; no scenario. Acceptable recall: pillars are in the outline."}
+{"exam": 4, "id": "e4q33", "n": 30, "difficulty": 2, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The key repeats the stem's word batch, and A, C and D (Amplify, Lightsail, Connect) are unrelated to batch jobs."}
+{"exam": 4, "id": "e4q39", "n": 31, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E2 #3 (e2q39): instance store is temporary and lost when the instance stops, unlike EBS."}
+{"exam": 4, "id": "e4q26", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q8", "n": 33, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which pillar holds a named principle; no scenario. Acceptable recall: pillars and principles are in the outline."}
+{"exam": 4, "id": "e4q13", "n": 34, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E3 #3 (e3q13): access control to data is always the customer's."}
+{"exam": 4, "id": "e4q6", "n": 35, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario. A, B and C are implausible and fall without product knowledge. Same fact as E2 #25 (e2q3): scale lowers AWS prices."}
+{"exam": 4, "id": "e4q2", "n": 36, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway", "duplicate"], "note": "A, C and D (guaranteed success, permanent ownership, fixed pricing) fall without product knowledge. Same benefit as E2 #46 (e2q2): cheap, fast experiments."}
+{"exam": 4, "id": "e4q50", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q43", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q12", "n": 39, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Statements about migration; no situation."}
+{"exam": 4, "id": "e4q49", "n": 40, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which resource offers migration patterns and guides; no scenario. Acceptable recall: AWS resources are named in the outline."}
+{"exam": 4, "id": "e4q29", "n": 41, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The key restates the stem's legal and EU requirement, and A, B and C (edge locations, VPC size, support plan) fall without product knowledge."}
+{"exam": 4, "id": "e4q21", "n": 42, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q11", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q27", "n": 44, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E1 #32 (e1q25): CloudTrail records account activity and API calls."}
+{"exam": 4, "id": "e4q25", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q20", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q37", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q46", "n": 48, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q24", "n": 49, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario. C, D and E are implausible claims that fall without product knowledge."}
+{"exam": 4, "id": "e4q40", "n": 50, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q36", "n": 1, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q37", "n": 2, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which service gives static anycast IPs over the AWS backbone; no scenario. Acceptable recall: service identification."}
+{"exam": 5, "id": "e5q35", "n": 3, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q5", "n": 4, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario. A, B and C describe overprovisioning and fall without product knowledge. Same decision as E1 #3 (e1q5): downsize a lightly used instance."}
+{"exam": 5, "id": "e5q2", "n": 5, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks the difference between scalability and elasticity; no scenario. Acceptable recall: a cloud concept in the outline."}
+{"exam": 5, "id": "e5q33", "n": 6, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario. The key echoes the stem's container images, and A, B and C (Artifact, Glacier, EBS) fall without product knowledge."}
+{"exam": 5, "id": "e5q11", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q47", "n": 8, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #13 (e2q47): Cost Explorer for analysing past costs."}
+{"exam": 5, "id": "e5q41", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q24", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The key echoes the stem's compliance program, and A, C and D (CloudFront, Cost Explorer, Beanstalk) fall without product knowledge."}
+{"exam": 5, "id": "e5q40", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q44", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q10", "n": 13, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which CAF perspective covers service levels; no scenario. Acceptable recall: CAF perspectives are in the outline."}
+{"exam": 5, "id": "e5q4", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": ["giveaway", "duplicate"], "note": "B, C and D are AWS charges, not on-premises costs, and fall without product knowledge. Same fact as E2 #16 (e2q4): power and cooling are on-premises costs."}
+{"exam": 5, "id": "e5q8", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q3", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #27 (e1q30): spread across Availability Zones to survive a data center failure."}
+{"exam": 5, "id": "e5q23", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #5 (e1q21): GuardDuty detects threats from account activity."}
+{"exam": 5, "id": "e5q14", "n": 18, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks who is responsible for the global network; no scenario. Acceptable recall: shared responsibility is a named outline skill."}
+{"exam": 5, "id": "e5q39", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q32", "n": 20, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q26", "n": 21, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario. C, D and E (Inspector, CloudFront, Translate) are unrelated to Organizations. Both correct picks repeat E1 #22 (e1q26) and E2 #20 (e2q48)."}
+{"exam": 5, "id": "e5q38", "n": 22, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks what a subnet is; no scenario. Acceptable recall: a core VPC concept."}
+{"exam": 5, "id": "e5q9", "n": 23, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which are Well-Architected pillars; no scenario. Acceptable recall: the pillars are named in the outline."}
+{"exam": 5, "id": "e5q16", "n": 24, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Statements about EC2 responsibility; no situation. Statement 2 repeats E1 #10 (e1q13): guest OS patching is the customer's."}
+{"exam": 5, "id": "e5q49", "n": 25, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks what happens to two support plans on a date; no scenario. Acceptable recall: support plans are an outline skill. The source states both plans end on 2027-01-01."}
+{"exam": 5, "id": "e5q45", "n": 26, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q13", "n": 27, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same decision as E1 #29 (e1q14): with RDS, AWS patches the engine and the customer keeps users and data."}
+{"exam": 5, "id": "e5q25", "n": 28, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same decision as E2 #2 (e2q26): CloudWatch for monitoring, dashboards and alarms."}
+{"exam": 5, "id": "e5q22", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E4 #37 (e4q50): AWS Marketplace for third-party software."}
+{"exam": 5, "id": "e5q29", "n": 30, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #9 (e1q28): infrastructure as code for repeatable environments."}
+{"exam": 5, "id": "e5q18", "n": 31, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same decision as E1 #49 (e1q18): which tasks only the root user can perform."}
+{"exam": 5, "id": "e5q12", "n": 32, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which statement describes Relocate; no scenario. Acceptable recall: migration strategies are in the outline."}
+{"exam": 5, "id": "e5q21", "n": 33, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same decision as E2 #22 (e2q21): Inspector for vulnerability scanning."}
+{"exam": 5, "id": "e5q42", "n": 34, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which service is a data warehouse; no scenario. Acceptable recall: service identification."}
+{"exam": 5, "id": "e5q30", "n": 35, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial", "giveaway"], "note": "No scenario. The distance between Availability Zones drives no decision, and A, B and C (different continents, one building, exactly 1 km) fall without product knowledge."}
+{"exam": 5, "id": "e5q6", "n": 36, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario. B, C and D are implausible. Same decision as E2 #39 (e2q5): automation cuts idle resources and cost."}
+{"exam": 5, "id": "e5q7", "n": 37, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same decision as E1 #46 (e1q8): Sustainability pillar."}
+{"exam": 5, "id": "e5q27", "n": 38, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same split as E1 #32 (e1q25): CloudTrail records API calls, Config records resource state."}
+{"exam": 5, "id": "e5q48", "n": 39, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "giveaway", "trivial"], "note": "No scenario. The key repeats the stem's created by AWS wording, and the fact drives no decision."}
+{"exam": 5, "id": "e5q34", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "C and D fall without product knowledge (the stem says relational). Same decision as E4 #1 (e4q34): RDS as the managed relational database."}
+{"exam": 5, "id": "e5q15", "n": 41, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E3 #3 (e3q13): data classification and access decisions are always the customer's."}
+{"exam": 5, "id": "e5q46", "n": 42, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario. C and D (IAM users, files written) are unrelated to EBS pricing and fall without product knowledge."}
+{"exam": 5, "id": "e5q31", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q28", "n": 44, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks what AWS Outposts is; no scenario. Acceptable recall: service identification."}
+{"exam": 5, "id": "e5q43", "n": 45, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q20", "n": 46, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks which credential type is temporary; no scenario. Acceptable recall: a core IAM concept."}
+{"exam": 5, "id": "e5q19", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q1", "n": 48, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway", "duplicate"], "note": "A, C and D (fixed capacity, one site, one server) fall without product knowledge. Same benefit as E2 #28 (e2q1): go global in minutes."}
+{"exam": 5, "id": "e5q17", "n": 49, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway", "trivial", "duplicate"], "note": "No scenario. A, B and D (disable MFA, daily use, sharing) are bad practice anyone would reject. Same topic as E1 #19 (e1q17): protecting the root user."}
+{"exam": 5, "id": "e5q50", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q29", "n": 1, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario. A, C and D are implausible and fall without product knowledge. Same decision as E2 #7 (e2q29): reasons to use more than one Region."}
+{"exam": 6, "id": "e6q22", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #31 (e2q24): AWS Certificate Manager for auto-renewed certificates."}
+{"exam": 6, "id": "e6q47", "n": 3, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #50 (e1q48): Pricing Calculator to estimate cost before building."}
+{"exam": 6, "id": "e6q19", "n": 4, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "giveaway"], "note": "No scenario. The key repeats the stem's parameters, and A, B and C (Logs, Artifact, Service Catalog) fall without product knowledge."}
+{"exam": 6, "id": "e6q34", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #23 (e2q35): ElastiCache to cache results and offload a database."}
+{"exam": 6, "id": "e6q16", "n": 6, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E3 #45 (e3q16) statement 1: choosing to encrypt S3 data is the customer's responsibility."}
+{"exam": 6, "id": "e6q20", "n": 7, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway"], "note": "No scenario. B, C and E (admin for everyone, daily root use, keys in code) are bad practice anyone would reject."}
+{"exam": 6, "id": "e6q23", "n": 8, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E1 #23 (e1q23): Shield Standard is automatic and free."}
+{"exam": 6, "id": "e6q26", "n": 9, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario. A, C and D (CloudFront, Beanstalk, Lambda) fall without product knowledge. Same decision as E2 #19 (e2q25): Control Tower for a governed multi-account setup."}
+{"exam": 6, "id": "e6q5", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same scenario and answer as E2 #39 (e2q5): shutting down unused development resources to cut cost."}
+{"exam": 6, "id": "e6q49", "n": 11, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same answer as E1 #20 (e1q49): Enterprise Support has the designated TAM. rationale: D's why line says Developer Support is discontinued, but support-plans-eos.html says it ends on 2027-01-01."}
+{"exam": 6, "id": "e6q41", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q28", "n": 13, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks which statement about Regions is correct; no scenario. Acceptable recall: global infrastructure is a named outline skill."}
+{"exam": 6, "id": "e6q32", "n": 14, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q11", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E3 #48 (e3q10): moving a database to RDS without code changes is Replatform."}
+{"exam": 6, "id": "e6q6", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": ["giveaway", "duplicate"], "note": "B and C (S3 Express One Zone, Lambda SnapStart) fall without product knowledge. Same decision as E2 #33 (e2q6): Dedicated Hosts for per-core licenses."}
+{"exam": 6, "id": "e6q46", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E1 #34 (e1q46): inbound transfer is free and outbound is charged."}
+{"exam": 6, "id": "e6q25", "n": 18, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E1 #32 (e1q25): CloudTrail records API calls."}
+{"exam": 6, "id": "e6q50", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q7", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same practice and pillar as E3 #41 (e3q7): right resource types, reviewed over time, is Performance Efficiency."}
+{"exam": 6, "id": "e6q35", "n": 21, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E2 #36 (e2q12): DMS keeps the source database running."}
+{"exam": 6, "id": "e6q12", "n": 22, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Statements about the CAF; no situation."}
+{"exam": 6, "id": "e6q14", "n": 23, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E3 #3 (e3q13): access management is always the customer's."}
+{"exam": 6, "id": "e6q1", "n": 24, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same scenario and answer as E1 #31 (e1q2): spiky load handled by elasticity."}
+{"exam": 6, "id": "e6q13", "n": 25, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A, B and C all describe customer tasks, so the one AWS task, D, is the only option in the category asked for."}
+{"exam": 6, "id": "e6q9", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q4", "n": 27, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario. The key is the only fixed cost of the four. Same concept as E1 #24 (e1q4): fixed capital cost versus variable cost."}
+{"exam": 6, "id": "e6q2", "n": 28, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario. A, B and C are implausible and fall without product knowledge. Same benefit as E2 #46 (e2q2): agility."}
+{"exam": 6, "id": "e6q38", "n": 29, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E1 #44 (e1q38): Route 53 is the DNS service."}
+{"exam": 6, "id": "e6q30", "n": 30, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E1 #9 (e1q28): CloudFormation provisions from templates."}
+{"exam": 6, "id": "e6q42", "n": 31, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario. A, C and E (Lex, Polly, Connect) are not analytics services and fall without product knowledge."}
+{"exam": 6, "id": "e6q10", "n": 32, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "Asks which CAF transformation phase identifies opportunities; no scenario. Acceptable recall: CAF terms are in the outline; the phase name is a side detail."}
+{"exam": 6, "id": "e6q15", "n": 33, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E1 #10 (e1q13): the customer manages the guest OS on EC2."}
+{"exam": 6, "id": "e6q21", "n": 34, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same decision as E2 #15 (e2q22): AWS WAF filters web requests."}
+{"exam": 6, "id": "e6q24", "n": 35, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario. A, B and C (Lightsail, Cost Explorer, DataSync) fall without product knowledge."}
+{"exam": 6, "id": "e6q18", "n": 36, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which statement about IAM users is correct; no scenario. Acceptable recall: a core IAM concept."}
+{"exam": 6, "id": "e6q3", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #37 (e1q3): on-premises systems connected to AWS are a hybrid deployment."}
+{"exam": 6, "id": "e6q27", "n": 38, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same decision as E3 #38 (e3q26): IAM last accessed information for unused permissions."}
+{"exam": 6, "id": "e6q39", "n": 39, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q44", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q45", "n": 41, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario. A, B and C are implausible. Same fact as E1 #4 (e1q45): Spot is cheap but can be interrupted."}
+{"exam": 6, "id": "e6q8", "n": 42, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which pillar holds two named principles; no scenario. Acceptable recall: pillars and principles are in the outline."}
+{"exam": 6, "id": "e6q31", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #12 (e2q33): EC2 Auto Scaling adds and removes instances with demand."}
+{"exam": 6, "id": "e6q36", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A, B and D (password policy, bucket policy, DNS zone) cannot admit inbound port traffic and fall without product knowledge."}
+{"exam": 6, "id": "e6q37", "n": 45, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #1 (e2q38): Site-to-Site VPN is the quick encrypted link."}
+{"exam": 6, "id": "e6q33", "n": 46, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #35 (e2q31): Fargate for containers without managing instances."}
+{"exam": 6, "id": "e6q48", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q43", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q17", "n": 49, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway"], "note": "No scenario. A, B and D (long-term keys, shared root, MFA off) are bad practice anyone would reject."}
+{"exam": 6, "id": "e6q40", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q40", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q45", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #38 (e2q45): Compute Savings Plans cover Lambda and Fargate."}
+{"exam": 7, "id": "e7q42", "n": 3, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which service runs Spark and Hive; no scenario. Acceptable recall: service identification."}
+{"exam": 7, "id": "e7q26", "n": 4, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which service groups accounts into OUs; no scenario. Acceptable recall: core governance service."}
+{"exam": 7, "id": "e7q6", "n": 5, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E3 #24 (e3q6): license-included pricing bundles the license."}
+{"exam": 7, "id": "e7q19", "n": 6, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks the difference between customer managed and inline policies; no scenario. Acceptable recall: an IAM concept."}
+{"exam": 7, "id": "e7q29", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": ["giveaway", "duplicate"], "note": "A, B and C (Direct Connect, Glacier, Neptune) fall without product knowledge. Same decision as E3 #11 (e3q28): Elastic Beanstalk for uploaded code."}
+{"exam": 7, "id": "e7q11", "n": 8, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #30 (e1q11): unchanged quick move is Rehost."}
+{"exam": 7, "id": "e7q16", "n": 9, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same point as E3 #22 (e3q14): managed services shift more responsibility to AWS."}
+{"exam": 7, "id": "e7q7", "n": 10, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which pillar covers observability and learning; no scenario. Acceptable recall: pillars are in the outline."}
+{"exam": 7, "id": "e7q50", "n": 11, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario. B, C and D (abuse reports, setting prices, publishing compliance reports) are unrelated to integrators and fall without product knowledge."}
+{"exam": 7, "id": "e7q17", "n": 12, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial", "giveaway", "duplicate"], "note": "Foundational fact (a function uses its execution role); A, B and D (root, group, user) are practices nobody would pick. Same decision as E1 #36 (e1q19): a role instead of long-term keys."}
+{"exam": 7, "id": "e7q49", "n": 13, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which plan has the fastest critical response target; no scenario. Acceptable recall: the compare-plans page confirms under 5 minutes for Unified Operations, 15 for Enterprise, 30 for Business Support+."}
+{"exam": 7, "id": "e7q48", "n": 14, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which account pays the consolidated bill; no scenario. Acceptable recall: a billing concept."}
+{"exam": 7, "id": "e7q10", "n": 15, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "Asks which CAF perspective's stakeholders include the CISO; no scenario. Acceptable recall: CAF perspective detail."}
+{"exam": 7, "id": "e7q12", "n": 16, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario. A, B and D (Trusted Advisor, Shield, Budgets) are unrelated to migration guides. Same fact as E4 #40 (e4q49): Prescriptive Guidance."}
+{"exam": 7, "id": "e7q13", "n": 17, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same split as E4 #34 (e4q13): AWS runs S3 infrastructure, the customer controls access and encryption."}
+{"exam": 7, "id": "e7q37", "n": 18, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E2 #41 (e2q37): network ACLs are stateless."}
+{"exam": 7, "id": "e7q27", "n": 19, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which service manages quotas; no scenario. Acceptable recall: service identification."}
+{"exam": 7, "id": "e7q23", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B, C and D (Polly, Batch, Pricing Calculator) cannot check security settings and fall without product knowledge."}
+{"exam": 7, "id": "e7q24", "n": 21, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario. A, C and E are unrelated to web protection. Both picks repeat E2 #15 (e2q22) for WAF and E1 #23 (e1q23) for Shield."}
+{"exam": 7, "id": "e7q31", "n": 22, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which EC2 family balances compute, memory and networking; no scenario. Acceptable recall: instance families are in the outline."}
+{"exam": 7, "id": "e7q15", "n": 23, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "Statements about Lambda responsibility; no situation. Same split as E2 #29 (e2q14): code and IAM are the customer's, the environment is AWS's."}
+{"exam": 7, "id": "e7q21", "n": 24, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E2 #26 (e2q23): Macie discovers sensitive data in S3."}
+{"exam": 7, "id": "e7q9", "n": 25, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same principles as E5 #37 (e5q7): maximise utilisation and use managed services under Sustainability."}
+{"exam": 7, "id": "e7q47", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B, C and D (security groups, subnets, IAM roles) cannot track cost and fall without product knowledge."}
+{"exam": 7, "id": "e7q38", "n": 27, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #17 (e1q37): Direct Connect for dedicated, consistent connectivity."}
+{"exam": 7, "id": "e7q28", "n": 28, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E2 #42 (e2q30): edge locations serve content close to users."}
+{"exam": 7, "id": "e7q4", "n": 29, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same concept as E1 #24 (e1q4): capital expense becomes operating expense."}
+{"exam": 7, "id": "e7q14", "n": 30, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q25", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E4 #32 (e4q26): AWS Config rules evaluate resource compliance."}
+{"exam": 7, "id": "e7q18", "n": 32, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same decision as E1 #49 (e1q18): tasks only the root user can perform."}
+{"exam": 7, "id": "e7q5", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": ["giveaway", "duplicate"], "note": "A, B and D raise cost and fall without product knowledge. Same decision as E2 #39 (e2q5): stop idle resources outside use hours."}
+{"exam": 7, "id": "e7q3", "n": 34, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which property allows growth by adding resources; no scenario. Acceptable recall: a cloud concept in the outline."}
+{"exam": 7, "id": "e7q44", "n": 35, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which service automates release stages; no scenario. Acceptable recall: service identification."}
+{"exam": 7, "id": "e7q32", "n": 36, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks the maximum Lambda run time; no scenario. Acceptable recall: the limit decides whether Lambda fits a task."}
+{"exam": 7, "id": "e7q8", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q20", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q36", "n": 39, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which service gives private access to AWS services; no scenario. Acceptable recall: service identification."}
+{"exam": 7, "id": "e7q34", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #14 (e1q34): DynamoDB for key-value, low-latency workloads."}
+{"exam": 7, "id": "e7q46", "n": 41, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which statement about Convertible RIs is correct; no scenario. Acceptable recall: purchase option features."}
+{"exam": 7, "id": "e7q1", "n": 42, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same benefit as E2 #46 (e2q2): agility, resources in minutes."}
+{"exam": 7, "id": "e7q43", "n": 43, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which service traces requests; no scenario. Acceptable recall: service identification."}
+{"exam": 7, "id": "e7q30", "n": 44, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario. B, A and D are unrelated to AZs. Same decision as E1 #27 (e1q30): multiple AZs survive one AZ failing."}
+{"exam": 7, "id": "e7q35", "n": 45, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E2 #11 (e2q34): Aurora is MySQL and PostgreSQL compatible."}
+{"exam": 7, "id": "e7q33", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q22", "n": 47, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same service decision as E1 #13 (e1q24): AWS KMS manages encryption keys."}
+{"exam": 7, "id": "e7q41", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q39", "n": 49, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks which statement about S3 is correct; no scenario. Acceptable recall: a core service concept."}
+{"exam": 7, "id": "e7q2", "n": 50, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario. B, C and D are implausible. Same benefit as E1 #7 (e1q1): stop guessing capacity."}
+{"exam": 8, "id": "e8q6", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #21 (e1q6): bring your own license to reuse owned licenses."}
+{"exam": 8, "id": "e8q24", "n": 2, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E5 #10 (e5q24): compliance scope differs by service and programs list the services in scope."}
+{"exam": 8, "id": "e8q20", "n": 3, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway", "trivial"], "note": "Foundational practice (remove unused keys). A, C and D (public repo, sharing, attaching to root) are practices nobody would pick."}
+{"exam": 8, "id": "e8q36", "n": 4, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same distinction as E1 #45 (e1q36): security groups are stateful, network ACLs stateless."}
+{"exam": 8, "id": "e8q31", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #10 (e2q32): EKS for managed Kubernetes."}
+{"exam": 8, "id": "e8q18", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q1", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, B and C (free usage, guaranteed lowest prices, dedicated hardware for all) are implausible and fall without product knowledge."}
+{"exam": 8, "id": "e8q35", "n": 8, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E3 #36 (e3q35): Neptune for relationship-heavy graph queries."}
+{"exam": 8, "id": "e8q49", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q37", "n": 10, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E3 #34 (e3q38): CloudFront caches content at the edge."}
+{"exam": 8, "id": "e8q11", "n": 11, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "Asks which CAF phase runs production pilots; no scenario. Acceptable recall: CAF terms are in the outline; the phase name is a side detail."}
+{"exam": 8, "id": "e8q17", "n": 12, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway", "trivial"], "note": "No scenario. A, C and D (two passwords, reused password, key in a file) fall without product knowledge, and a password plus a code is widely known as MFA."}
+{"exam": 8, "id": "e8q7", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q2", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same scenario and answer as E1 #31 (e1q2): automatic scale up and down is elasticity."}
+{"exam": 8, "id": "e8q41", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #39 (e1q42): Athena for SQL on S3 without servers."}
+{"exam": 8, "id": "e8q44", "n": 16, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which service connects IoT devices; no scenario. Acceptable recall: service identification."}
+{"exam": 8, "id": "e8q46", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario. A, B and C (no change, more expensive, free) are implausible and fall without product knowledge."}
+{"exam": 8, "id": "e8q33", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #48 (e1q32): Lambda for event-driven code without servers."}
+{"exam": 8, "id": "e8q40", "n": 19, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q45", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #4 (e1q45): Spot for interruptible workloads."}
+{"exam": 8, "id": "e8q12", "n": 21, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario. B, D and E (Reprice, Reinforce, Rebrand) are not migration strategies and fall without product knowledge."}
+{"exam": 8, "id": "e8q4", "n": 22, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario. A, B and C are costs that remain, so D is the only item of its kind. Same concept as E2 #16 (e2q4): hardware and facility costs are not paid directly on AWS."}
+{"exam": 8, "id": "e8q22", "n": 23, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same decision as E1 #13 (e1q24): AWS KMS manages encryption keys."}
+{"exam": 8, "id": "e8q5", "n": 24, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "No scenario. A, C and D (Artifact, IoT Core, Route 53) are unrelated to cost analysis and fall without product knowledge."}
+{"exam": 8, "id": "e8q32", "n": 25, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same split as E2 #12 (e2q33): Auto Scaling changes capacity, ELB spreads traffic."}
+{"exam": 8, "id": "e8q30", "n": 26, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same scenario and answer as E3 #27 (e3q30): a one-off task suits the console or a single command."}
+{"exam": 8, "id": "e8q38", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q50", "n": 28, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "giveaway"], "note": "No scenario. B, C and D (Shield, Transcribe, VPC peering) are unrelated to Marketplace and fall without product knowledge."}
+{"exam": 8, "id": "e8q10", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q15", "n": 30, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as statement 3 of E1 #43 (e1q16): awareness and training is a shared control."}
+{"exam": 8, "id": "e8q29", "n": 31, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks where Global Accelerator traffic enters AWS; no scenario. Acceptable recall: how the service works."}
+{"exam": 8, "id": "e8q34", "n": 32, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E3 #39 (e3q34): choose EC2 over RDS for OS-level control."}
+{"exam": 8, "id": "e8q27", "n": 33, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario. A, C and D (Amplify, Lex, Polly) are unrelated to governance. Same decision as E2 #19 (e2q25) and E1 #22 (e1q26): Control Tower and Organizations."}
+{"exam": 8, "id": "e8q13", "n": 34, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E1 #41 (e1q15): the infrastructure is AWS's side of the shared responsibility model."}
+{"exam": 8, "id": "e8q3", "n": 35, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Statements about cloud benefits; no situation. Statements 1 and 3 repeat E1 #24 (e1q4) and E2 #28 (e2q1)."}
+{"exam": 8, "id": "e8q26", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #2 (e2q26): CloudWatch alarms on metric thresholds."}
+{"exam": 8, "id": "e8q16", "n": 37, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same split as E1 #10 (e1q13): the customer handles guest-level tasks for an EC2-hosted workload."}
+{"exam": 8, "id": "e8q21", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "B, C and D (Polly, Budgets, Artifact) fall without product knowledge. Same decision as E1 #5 (e1q21): GuardDuty for threat detection."}
+{"exam": 8, "id": "e8q43", "n": 39, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same decision as E1 #1 (e1q43): SQS as the message queue."}
+{"exam": 8, "id": "e8q14", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "A is the only customer-owned item among four AWS-side options. Same point as E2 #29 (e2q14): code and permissions stay with the customer on managed platforms."}
+{"exam": 8, "id": "e8q25", "n": 41, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E2 #40 (e2q27): Config records configuration history."}
+{"exam": 8, "id": "e8q28", "n": 42, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E1 #9 (e1q28): infrastructure as code makes environments repeatable."}
+{"exam": 8, "id": "e8q39", "n": 43, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E1 #2 (e1q40): EFS is the shared NFS file system."}
+{"exam": 8, "id": "e8q47", "n": 44, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E2 #13 (e2q47): Cost Explorer analyses past spend and forecasts."}
+{"exam": 8, "id": "e8q9", "n": 45, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario. Same fact as E5 #23 (e5q9): the six Well-Architected pillars."}
+{"exam": 8, "id": "e8q19", "n": 46, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which service is managed Active Directory; no scenario. Acceptable recall: service identification."}
+{"exam": 8, "id": "e8q23", "n": 47, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "duplicate"], "note": "No scenario. B, C and D are unrelated to security announcements. Same fact as E3 #1 (e3q24): the AWS Security Blog."}
+{"exam": 8, "id": "e8q42", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E3 #23 (e3q41): Rekognition for image and video analysis."}
+{"exam": 8, "id": "e8q48", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, C and D (Health Dashboard, CloudTrail, community threads) do not list prices and fall without product knowledge."}
+{"exam": 8, "id": "e8q8", "n": 50, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which pillar owns two named principles; no scenario. Acceptable recall: pillars and principles are in the outline."}

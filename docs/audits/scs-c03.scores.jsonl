@@ -1,0 +1,400 @@
+{"exam": 1, "id": "e1q43", "n": 1, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q40", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q5", "n": 3, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q45", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q21", "n": 5, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q27", "n": 6, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q1", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q50", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q28", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q13", "n": 10, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q22", "n": 11, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q47", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q24", "n": 13, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: three statements about NACL and security group behaviour; acceptable recall because these properties drive design decisions."}
+{"exam": 1, "id": "e1q34", "n": 14, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #9 (e1q28): require an external ID in the trust policy against the confused deputy; here asked as the condition key."}
+{"exam": 1, "id": "e1q41", "n": 15, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q29", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q37", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q20", "n": 18, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q17", "n": 19, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q49", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q6", "n": 21, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q26", "n": 22, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q23", "n": 23, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q4", "n": 24, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q33", "n": 25, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q9", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q30", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q44", "n": 28, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q14", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q11", "n": 30, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway", "trivial"], "note": "Options C and D (shared long-term credentials, AdministratorAccess for all developers) and A (one VPC) fall without product knowledge; the key repeats the stem's responders and forensic copies. Common sense answers it."}
+{"exam": 1, "id": "e1q2", "n": 31, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q25", "n": 32, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q10", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q46", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q12", "n": 35, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q19", "n": 36, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q3", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q39", "n": 38, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q42", "n": 39, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q31", "n": 40, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q15", "n": 41, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q35", "n": 42, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q16", "n": 43, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q38", "n": 44, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q36", "n": 45, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q8", "n": 46, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q7", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q32", "n": 48, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q18", "n": 49, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q48", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q38", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q26", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q39", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q20", "n": 4, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial"], "note": "Foundational fact (an EC2 instance uses an instance profile role instead of stored keys); the other options all keep keys on the host."}
+{"exam": 2, "id": "e2q42", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q11", "n": 6, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Options A, B and C (dashboards, a wiki checklist, legal agreements) are not automation tools; the key repeats the stem's repeatable steps."}
+{"exam": 2, "id": "e2q29", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q17", "n": 8, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q46", "n": 9, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q32", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q34", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q33", "n": 12, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q47", "n": 13, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q41", "n": 14, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q22", "n": 15, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q4", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q15", "n": 17, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q36", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q25", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q48", "n": 20, "difficulty": 2, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: statements about what CloudFormation Guard validates; side detail of policy-as-code tooling."}
+{"exam": 2, "id": "e2q8", "n": 21, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q21", "n": 22, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q35", "n": 23, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q43", "n": 24, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q3", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q23", "n": 26, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q40", "n": 27, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q1", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q14", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q44", "n": 30, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q24", "n": 31, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q28", "n": 32, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q6", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q10", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q31", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q12", "n": 36, "difficulty": 3, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q16", "n": 37, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q45", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q5", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q27", "n": 40, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q37", "n": 41, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q30", "n": 42, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q19", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q13", "n": 44, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q18", "n": 45, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks how standard WAF charges are handled under a Shield Advanced subscription; a billing detail that drives no design decision."}
+{"exam": 2, "id": "e2q2", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q9", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q7", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q50", "n": 49, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q49", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q24", "n": 1, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: statements about VPC endpoint policies (default policy, no extra grants); acceptable recall because these properties drive endpoint design."}
+{"exam": 3, "id": "e3q40", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q13", "n": 3, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q37", "n": 4, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks for the minimum compliance-mode grace time of AWS Backup Vault Lock; a limit that drives little design."}
+{"exam": 3, "id": "e3q36", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q47", "n": 6, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #13 (e2q47): use Firewall Manager to apply one central policy to all current and future resources, here for DNS Firewall rule groups."}
+{"exam": 3, "id": "e3q29", "n": 7, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q12", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q49", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q23", "n": 10, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q28", "n": 11, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q33", "n": 12, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q32", "n": 13, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q44", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q20", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q18", "n": 16, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q45", "n": 17, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q2", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #38 (e2q45): register a delegated administrator to enable a security service across the organisation and new accounts."}
+{"exam": 3, "id": "e3q48", "n": 19, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q50", "n": 20, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q3", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q14", "n": 22, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q41", "n": 23, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q6", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial"], "note": "Foundational fact that flow logs hold metadata, not payloads; option B is plainly false and a candidate one level below would answer it."}
+{"exam": 3, "id": "e3q8", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #24 (e1q4): only the management account or a delegated administrator manages the organisation trail; members cannot."}
+{"exam": 3, "id": "e3q39", "n": 26, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q30", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q19", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q43", "n": 29, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: statements about CloudHSM. Statement E (single-tenant HSMs) repeats E2 #5 (e2q42), which keys on dedicated HSMs you control."}
+{"exam": 3, "id": "e3q9", "n": 30, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "trivial"], "note": "No scenario. B (disable CloudTrail) and C (long-lived admins) fall without product knowledge, and common sense picks separate accounts."}
+{"exam": 3, "id": "e3q25", "n": 31, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #19 (e2q25): permission set session duration against the access portal session duration in Identity Center."}
+{"exam": 3, "id": "e3q17", "n": 32, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q11", "n": 33, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Options A, B and C (public subnet, deleting the root volume, removing tags) are not serious containment options; the key names the empty security group the stem's isolation asks for."}
+{"exam": 3, "id": "e3q38", "n": 34, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q46", "n": 35, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q35", "n": 36, "difficulty": 3, "context": 3, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q15", "n": 37, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "Statement set repeats the tracked-connection and stateless NACL facts of E1 #35 (e1q12). No scenario beyond an instance under investigation."}
+{"exam": 3, "id": "e3q26", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q34", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #2 (e1q40): the key policy must allow the account root principal for IAM policies to grant key access."}
+{"exam": 3, "id": "e3q1", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q7", "n": 41, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q22", "n": 42, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q5", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q27", "n": 44, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #40 (e2q27): a presigned URL cannot outlive the credentials that signed it, so long validity needs IAM user keys."}
+{"exam": 3, "id": "e3q16", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q42", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q31", "n": 47, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q10", "n": 48, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q21", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q4", "n": 50, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q34", "n": 1, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q36", "n": 2, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q9", "n": 3, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q10", "n": 4, "difficulty": 2, "context": 2, "significance": 1, "flags": ["duplicate"], "note": "Same decision as E1 #33 (e1q10): Security Incident Response containment needs pre-authorisation."}
+{"exam": 4, "id": "e4q4", "n": 5, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks for the folder layout of an organisation trail's log files; a side detail."}
+{"exam": 4, "id": "e4q41", "n": 6, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q35", "n": 7, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q42", "n": 8, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q45", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q47", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #13 (e2q47): Firewall Manager policy applies a protection to new accounts and resources automatically; here with Shield Advanced."}
+{"exam": 4, "id": "e4q44", "n": 11, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q28", "n": 12, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q30", "n": 13, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #48 (e1q32): ABAC with tags lets one policy cover new resources without edits."}
+{"exam": 4, "id": "e4q5", "n": 14, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q3", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #50 (e2q49): a conformance pack deploys Config rules with remediation as one unit."}
+{"exam": 4, "id": "e4q23", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q18", "n": 17, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q32", "n": 18, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q16", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q19", "n": 20, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q1", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q17", "n": 22, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q22", "n": 23, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q15", "n": 24, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q48", "n": 25, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q31", "n": 26, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q14", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q38", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q7", "n": 29, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q33", "n": 30, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q39", "n": 31, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q26", "n": 32, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q8", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #1 (e1q43): only principals with logs:Unmask see unmasked data under a CloudWatch Logs data protection policy."}
+{"exam": 4, "id": "e4q13", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q6", "n": 35, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q2", "n": 36, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q50", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q43", "n": 38, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks which Regions receive multi-Region key replicas; the answer (you choose) drives no decision and the other options fall by common sense."}
+{"exam": 4, "id": "e4q12", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q49", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q29", "n": 41, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q21", "n": 42, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q11", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q27", "n": 44, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks how many session policies a Roles Anywhere profile applies; a limit that drives no decision."}
+{"exam": 4, "id": "e4q25", "n": 45, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what a Cognito user pool returns after sign-in (JWTs)."}
+{"exam": 4, "id": "e4q20", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q37", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q46", "n": 48, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q24", "n": 49, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario: security group statements. Repeats E1 #13 (e1q24): no deny rules and stateful return traffic, contrasted with network ACLs."}
+{"exam": 4, "id": "e4q40", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q36", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q37", "n": 2, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the default encryption of a new bucket; acceptable recall because it drives how encryption requirements are designed."}
+{"exam": 5, "id": "e5q35", "n": 3, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q5", "n": 4, "difficulty": 1, "context": 2, "significance": 1, "flags": ["giveaway"], "note": "Only D is a streaming delivery service; A, B and C are not log destinations at all, so the category cue gives the key."}
+{"exam": 5, "id": "e5q2", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q33", "n": 6, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks the language of Verified Permissions (Cedar); a name that drives no decision."}
+{"exam": 5, "id": "e5q11", "n": 7, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks what starts the documented forensic automation; a detail of one prescriptive pattern."}
+{"exam": 5, "id": "e5q47", "n": 8, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q41", "n": 9, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q24", "n": 10, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q40", "n": 11, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q44", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q10", "n": 13, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #17 (e1q37): S3 Object Lock in compliance mode for records that nobody, including administrators, may alter."}
+{"exam": 5, "id": "e5q4", "n": 14, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q8", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q3", "n": 16, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q23", "n": 17, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E3 #1 (e3q24), statements C and D: a service without endpoint policy support allows full access through the endpoint."}
+{"exam": 5, "id": "e5q14", "n": 18, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks who can close a Security Incident Response case; a console workflow detail that drives no decision."}
+{"exam": 5, "id": "e5q39", "n": 19, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q32", "n": 20, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q26", "n": 21, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q38", "n": 22, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q9", "n": 23, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks the initial response objective (15 minutes) for reactive cases; a number that drives no decision."}
+{"exam": 5, "id": "e5q16", "n": 24, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q49", "n": 25, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks what the console's recommended Security Hub CSPM configuration policy does. rationale: E3 #9 (e3q49) calls central configuration policies legacy, so the two questions disagree about which approach is current; recheck against the Security Hub CSPM documentation."}
+{"exam": 5, "id": "e5q45", "n": 26, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q13", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q25", "n": 28, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q22", "n": 29, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q29", "n": 30, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #16 (e1q29): within one account an allow in either the identity policy or the resource policy is enough."}
+{"exam": 5, "id": "e5q18", "n": 31, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q12", "n": 32, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q21", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q42", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q30", "n": 35, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q6", "n": 36, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q7", "n": 37, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q27", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same principle as E2 #40 (e2q27): a presigned URL lasts only as long as the credential that signed it."}
+{"exam": 5, "id": "e5q48", "n": 39, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #12 (e1q47): a service-managed StackSet with automatic deployment reaches accounts that join the OU."}
+{"exam": 5, "id": "e5q34", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #40 (e1q31): condition role or user creation on the iam:PermissionsBoundary key."}
+{"exam": 5, "id": "e5q15", "n": 41, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Options B, D and E (delete logs, disable GuardDuty, remove root MFA) fall without product knowledge."}
+{"exam": 5, "id": "e5q46", "n": 42, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks what a GuardDuty delegated administrator can do in Organizations; a side detail."}
+{"exam": 5, "id": "e5q31", "n": 43, "difficulty": 3, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E3 #7 (e3q29): a resource policy grant to a role session ARN is not limited by the role's boundary (here the session policy)."}
+{"exam": 5, "id": "e5q28", "n": 44, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "No scenario. Foundational fact that temporary credentials expire; A, B and D fall by common sense and C restates the stem's contrast."}
+{"exam": 5, "id": "e5q43", "n": 45, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "duplicate"], "note": "Statements 2 and 3 repeat E1 #45 (e1q36): ACM certificates are Regional and CloudFront needs us-east-1."}
+{"exam": 5, "id": "e5q20", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q19", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q1", "n": 48, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q17", "n": 49, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q50", "n": 50, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q29", "n": 1, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q22", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q47", "n": 3, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "duplicate"], "note": "No scenario: asks what CloudFormation Guard can validate. Same fact as E2 #20 (e2q48) statement 1: Guard validates Terraform JSON and other structured files."}
+{"exam": 6, "id": "e6q19", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q34", "n": 5, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario: Access Analyzer statements. Statements 1 and 3 repeat E1 #25 (e1q33) (unused access) and E2 #11 (e2q34) (policy generation from CloudTrail); statement 2 repeats E2 #12 (e2q33)."}
+{"exam": 6, "id": "e6q16", "n": 6, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q20", "n": 7, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q23", "n": 8, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q26", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q5", "n": 10, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q49", "n": 11, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q41", "n": 12, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q28", "n": 13, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q32", "n": 14, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E4 #13 (e4q30): under ABAC, new resources and projects that carry matching tags need no policy edits."}
+{"exam": 6, "id": "e6q11", "n": 15, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks what Security Incident Response engineers can collect from EC2 instances; a detail of one service."}
+{"exam": 6, "id": "e6q6", "n": 16, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q46", "n": 17, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q25", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q50", "n": 19, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #20 (e1q49): Config remediation runs Systems Manager Automation documents on noncompliant resources."}
+{"exam": 6, "id": "e6q7", "n": 20, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q35", "n": 21, "difficulty": 2, "context": 2, "significance": 1, "flags": ["duplicate"], "note": "Same fact as E3 #36 (e3q35): hybrid post-quantum key exchange applies to TLS 1.3 only and TLS 1.2 clients stay classical."}
+{"exam": 6, "id": "e6q12", "n": 22, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q14", "n": 23, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q1", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q13", "n": 25, "difficulty": 1, "context": 2, "significance": 1, "flags": ["trivial"], "note": "A timeout value (432000 seconds) that drives no decision; the tracked-connection behaviour itself is tested in E1 #35 (e1q12)."}
+{"exam": 6, "id": "e6q9", "n": 26, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate", "giveaway"], "note": "Same decision as E1 #26 (e1q9): an EventBridge rule triggers automated response. Options B, C and D (reports, dashboard, wrong service) fall without product knowledge."}
+{"exam": 6, "id": "e6q4", "n": 27, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q2", "n": 28, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q38", "n": 29, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q30", "n": 30, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The stem names the policy type (service control policy) and only C repeats it; A, B and D name other policy types."}
+{"exam": 6, "id": "e6q42", "n": 31, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: asks the best use case for multi-Region keys. Same decision as E2 #14 (e2q41): decrypt in another Region during disaster recovery."}
+{"exam": 6, "id": "e6q10", "n": 32, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #30 (e1q11): keep forensic tooling and evidence in a separate security account away from the workload."}
+{"exam": 6, "id": "e6q15", "n": 33, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q21", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q24", "n": 35, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which requirements Network Access Analyzer can verify; acceptable recall because it defines what the tool is for."}
+{"exam": 6, "id": "e6q18", "n": 36, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which origin type OAC cannot be used with; acceptable recall as a limit that decides the design."}
+{"exam": 6, "id": "e6q3", "n": 37, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks where Macie publishes findings; acceptable recall because it drives integration design."}
+{"exam": 6, "id": "e6q27", "n": 38, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q39", "n": 39, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q44", "n": 40, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks how to introduce a new SCP; acceptable recall as a documented best practice."}
+{"exam": 6, "id": "e6q45", "n": 41, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which KMS keys an RCP does not cover; a side detail of one policy type."}
+{"exam": 6, "id": "e6q8", "n": 42, "difficulty": 2, "context": 2, "significance": 1, "flags": ["duplicate"], "note": "Same fact as E2 #21 (e2q8): Session Manager does not log sessions that use SSH or port forwarding."}
+{"exam": 6, "id": "e6q31", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q36", "n": 44, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks the default protection of Session Manager traffic (TLS 1.2)."}
+{"exam": 6, "id": "e6q37", "n": 45, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q33", "n": 46, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks how many managed session policies can be passed (10); a limit that drives no decision."}
+{"exam": 6, "id": "e6q48", "n": 47, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #13 (e2q47): a Firewall Manager policy applies automatically to accounts that join the organisation."}
+{"exam": 6, "id": "e6q43", "n": 48, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: Secrets Manager rotation statements. Statements C and D repeat E2 #24 (e2q43): managed rotation needs no Lambda function."}
+{"exam": 6, "id": "e6q17", "n": 49, "difficulty": 1, "context": 2, "significance": 1, "flags": ["trivial"], "note": "A label detail (XX means unknown country) that drives no decision."}
+{"exam": 6, "id": "e6q40", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q40", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q45", "n": 2, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q42", "n": 3, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks how AWS Private CA is priced; a billing fact that drives no decision."}
+{"exam": 7, "id": "e7q26", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q6", "n": 5, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q19", "n": 6, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Option A repeats the stem's SNS alert and is the only combination of services that notifies; B, C and D (reports, flow logs, Inspector) fall without product knowledge."}
+{"exam": 7, "id": "e7q29", "n": 7, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same rule as E2 #7 (e2q29): an explicit deny overrides any allow. The stem also names the explicit deny."}
+{"exam": 7, "id": "e7q11", "n": 8, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks whether Security Incident Response prefers triage or suppression; a detail of one service."}
+{"exam": 7, "id": "e7q16", "n": 9, "difficulty": 1, "context": 2, "significance": 1, "flags": ["trivial"], "note": "A WCU count (2 plus 30 per custom key) that drives no decision."}
+{"exam": 7, "id": "e7q7", "n": 10, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q50", "n": 11, "difficulty": 1, "context": 2, "significance": 1, "flags": ["duplicate"], "note": "Same fact as E2 #49 (e2q50): AWS Audit Manager is closed to new customers."}
+{"exam": 7, "id": "e7q17", "n": 12, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks which managed rule group Shield Advanced includes at no cost; a billing detail that drives no decision."}
+{"exam": 7, "id": "e7q49", "n": 13, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what a Control Tower detective control on S3 reports; acceptable recall because it defines what detective controls do."}
+{"exam": 7, "id": "e7q48", "n": 14, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #12 (e1q47): a service-managed StackSet with automatic deployment reaches accounts that join the OU later."}
+{"exam": 7, "id": "e7q10", "n": 15, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks what the documented forensic pattern does when collection ends; a detail of one prescriptive pattern."}
+{"exam": 7, "id": "e7q12", "n": 16, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which resources Security Incident Response can contain; a detail of one service."}
+{"exam": 7, "id": "e7q13", "n": 17, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #35 (e1q12): a network ACL change stops an existing connection that security group changes do not."}
+{"exam": 7, "id": "e7q37", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q27", "n": 19, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q23", "n": 20, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "duplicate"], "note": "No scenario: why Verified Access helps against lateral movement. Same fact as E2 #31 (e2q24): per-request evaluation instead of network-level access."}
+{"exam": 7, "id": "e7q24", "n": 21, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Options B and C (Macie, Artifact) fall without product knowledge, and D logs API calls, not traffic; flow logs is the only network-level log offered."}
+{"exam": 7, "id": "e7q31", "n": 22, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks the Security Hub unused access lookback (90 days); a number that drives no decision."}
+{"exam": 7, "id": "e7q15", "n": 23, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Options A, C and D (delete logs, pay and reuse the volumes, disable backup) fall without product knowledge."}
+{"exam": 7, "id": "e7q21", "n": 24, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q9", "n": 25, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks which framework Security Incident Response aligns with (NIST SP 800-61); a name that drives no decision."}
+{"exam": 7, "id": "e7q47", "n": 26, "difficulty": 1, "context": 2, "significance": 1, "flags": ["duplicate"], "note": "Same fact as E4 #25 (e4q48): Firewall Manager policies can be scoped by resource type and tags."}
+{"exam": 7, "id": "e7q38", "n": 27, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what RestrictPublicBuckets does; acceptable recall because the four settings are a core S3 data protection control."}
+{"exam": 7, "id": "e7q28", "n": 28, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q4", "n": 29, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks who can read an organisation trail's bucket by default; a default that drives little design."}
+{"exam": 7, "id": "e7q14", "n": 30, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q25", "n": 31, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q18", "n": 32, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks the WCU cost of a geo match statement; a number that drives no decision."}
+{"exam": 7, "id": "e7q5", "n": 33, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q3", "n": 34, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q44", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same rule as E3 #27 (e3q30): an account gets only what every SCP from the root down allows, so a deny above blocks the action."}
+{"exam": 7, "id": "e7q32", "n": 36, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #42 (e2q30): a cross-account request needs an allow on both the caller side and the resource side."}
+{"exam": 7, "id": "e7q8", "n": 37, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q20", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q36", "n": 39, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks which ALB FIPS policies are legacy only; a policy name detail that drives no decision."}
+{"exam": 7, "id": "e7q34", "n": 40, "difficulty": 2, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: SCP and RCP statements. They repeat E1 #4 (e1q45) and E3 #14 (e3q44): both policies cap and never grant, and the management account is exempt."}
+{"exam": 7, "id": "e7q46", "n": 41, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which account can run privileged root tasks besides the management account."}
+{"exam": 7, "id": "e7q1", "n": 42, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q43", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q30", "n": 44, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which resource types internal access analysis covers; a coverage list."}
+{"exam": 7, "id": "e7q35", "n": 45, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q33", "n": 46, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate", "giveaway"], "note": "No scenario. Same insight as E4 #13 (e4q30) and E1 #48 (e1q32): ABAC needs fewer policies. Options A, C and D contradict what ABAC is, so they fall without product knowledge."}
+{"exam": 7, "id": "e7q22", "n": 47, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks what DNS Firewall and Network Firewall add together; a side detail."}
+{"exam": 7, "id": "e7q41", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #2 (e1q40): a key policy must itself allow access (the account root principal enables IAM policies), or nobody has access."}
+{"exam": 7, "id": "e7q39", "n": 49, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks who can remove a governance-mode Backup Vault Lock; acceptable recall because the mode decides immutability."}
+{"exam": 7, "id": "e7q2", "n": 50, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q6", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q24", "n": 2, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q20", "n": 3, "difficulty": 1, "context": 2, "significance": 1, "flags": ["giveaway"], "note": "Options A, C and D (WAF association, permissions boundary, Config rule identifier) are unrelated to inference calls; only B names the guardrail."}
+{"exam": 8, "id": "e8q36", "n": 4, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E3 #5 (e3q36): ACM certificates are Regional, so each Region needs its own."}
+{"exam": 8, "id": "e8q31", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q18", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q1", "n": 7, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The key (AI Protection) repeats the stem's AI workloads, while A, B and C are other plans for other resource types."}
+{"exam": 8, "id": "e8q35", "n": 8, "difficulty": 1, "context": 2, "significance": 1, "flags": ["trivial"], "note": "A policy name that drives no decision; the PQ and TLS 1.2 behaviour is tested in E3 #36 (e3q35)."}
+{"exam": 8, "id": "e8q49", "n": 9, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks the difference between AWS managed and custom conformance packs; the answer follows from the names."}
+{"exam": 8, "id": "e8q37", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q11", "n": 11, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks how the team is told that a forensic analysis started in the documented pattern."}
+{"exam": 8, "id": "e8q17", "n": 12, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks a statement about rate-based rules (not nestable); a side detail."}
+{"exam": 8, "id": "e8q7", "n": 13, "difficulty": 1, "context": 2, "significance": 1, "flags": ["duplicate"], "note": "Same fact as E7 #29 (e7q4): by default only the management account can access the organisation trail bucket."}
+{"exam": 8, "id": "e8q2", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q41", "n": 15, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q44", "n": 16, "difficulty": 1, "context": 2, "significance": 1, "flags": ["trivial"], "note": "A size-saving tip (remove whitespace) that drives no decision."}
+{"exam": 8, "id": "e8q46", "n": 17, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #38 (e2q45): designate a delegated administrator to manage a security service across the organisation."}
+{"exam": 8, "id": "e8q33", "n": 18, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario: a permissions boundary statement. Same fact as E1 #27 (e1q30): a boundary caps and never grants."}
+{"exam": 8, "id": "e8q40", "n": 19, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the KMS key deletion waiting period; acceptable recall because it limits how fast a key can be removed. The cited source page is about imported key material, not key deletion."}
+{"exam": 8, "id": "e8q45", "n": 20, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks another name for a Control Tower control (guardrail); a naming fact."}
+{"exam": 8, "id": "e8q12", "n": 21, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "duplicate"], "note": "No scenario: asks what Detective finding groups help with. Same feature as E2 #29 (e2q14)."}
+{"exam": 8, "id": "e8q4", "n": 22, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q22", "n": 23, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q5", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #21 (e1q6): Security Lake normalises sources to OCSF and stores Parquet."}
+{"exam": 8, "id": "e8q32", "n": 25, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Options B, C and D (conformance pack, permission set, trust anchor) are concepts of other products; only a policy on the endpoint fits."}
+{"exam": 8, "id": "e8q30", "n": 26, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q38", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E4 #31 (e4q39): a backup job whose retention falls outside the locked vault's bounds fails."}
+{"exam": 8, "id": "e8q50", "n": 28, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks the cost of downloading Artifact reports; a fact that drives no decision."}
+{"exam": 8, "id": "e8q10", "n": 29, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q15", "n": 30, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Options A, D and E (SOC 2 report, Inspector findings, boundary document) do not show role activity and fall without product knowledge."}
+{"exam": 8, "id": "e8q29", "n": 31, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q34", "n": 32, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context", "duplicate"], "note": "No scenario: policy evaluation statements. They repeat E1 #16 (e1q29), E1 #27 (e1q30) and E2 #7 (e2q29): same-account union, boundaries never grant, explicit deny wins."}
+{"exam": 8, "id": "e8q27", "n": 33, "difficulty": 1, "context": 2, "significance": 1, "flags": ["duplicate"], "note": "Same fact as E4 #44 (e4q27): a Roles Anywhere profile limits sessions with one session policy."}
+{"exam": 8, "id": "e8q13", "n": 34, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q3", "n": 35, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks the finding format of Security Hub CSPM (ASFF); a name that drives no decision."}
+{"exam": 8, "id": "e8q26", "n": 36, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: Identity Center and external IdPs. Same fact as E2 #2 (e2q26): SAML cannot look up users and groups, so provisioning such as SCIM is needed."}
+{"exam": 8, "id": "e8q16", "n": 37, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q21", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #36 (e1q19): Session Manager with IAM access instead of SSH keys, open ports or a bastion."}
+{"exam": 8, "id": "e8q43", "n": 39, "difficulty": 2, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: statements about imported KMS key material; a side detail of key import."}
+{"exam": 8, "id": "e8q14", "n": 40, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q25", "n": 41, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same principle as E2 #40 (e2q27): a presigned URL cannot outlive the temporary credentials that signed it."}
+{"exam": 8, "id": "e8q28", "n": 42, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "duplicate"], "note": "No scenario: what a Cognito identity pool needs before issuing credentials. Same fact as E1 #6 (e1q27): identity pools exchange trusted tokens for temporary credentials."}
+{"exam": 8, "id": "e8q39", "n": 43, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q47", "n": 44, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q9", "n": 45, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Options B, C and D (flow logs, bigger instances, Macie) do not mitigate layer 7 floods; the key repeats the stem's layer 7 and automatic response."}
+{"exam": 8, "id": "e8q19", "n": 46, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which resources Inspector scans; acceptable recall because it defines the service's scope."}
+{"exam": 8, "id": "e8q23", "n": 47, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks which element every endpoint policy must include; a syntax detail that drives no decision."}
+{"exam": 8, "id": "e8q42", "n": 48, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "trivial"], "note": "No scenario: asks the custom key store quota per Region; a limit that drives no decision."}
+{"exam": 8, "id": "e8q48", "n": 49, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which policy types Firewall Manager can manage; a coverage list."}
+{"exam": 8, "id": "e8q8", "n": 50, "difficulty": 2, "context": 2, "significance": 1, "flags": [], "note": ""}
