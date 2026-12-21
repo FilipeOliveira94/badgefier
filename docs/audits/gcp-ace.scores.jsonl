@@ -1,0 +1,400 @@
+{"exam": 1, "id": "e1q43", "n": 1, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q40", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q5", "n": 3, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q45", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q21", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q27", "n": 6, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q1", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q50", "n": 8, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: statements about what a service account is and who manages service agents."}
+{"exam": 1, "id": "e1q28", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q13", "n": 10, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q22", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q47", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q24", "n": 13, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q34", "n": 14, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q41", "n": 15, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q29", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q37", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q20", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q17", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q49", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q6", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q26", "n": 22, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q23", "n": 23, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q4", "n": 24, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q33", "n": 25, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q9", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q30", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q44", "n": 28, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks which IAM policy statements are true; acceptable recall because deny order and inheritance drive grant decisions."}
+{"exam": 1, "id": "e1q14", "n": 29, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q11", "n": 30, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q2", "n": 31, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q25", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q10", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q46", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q12", "n": 35, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q19", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q3", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q39", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q42", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q31", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q15", "n": 41, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q35", "n": 42, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q16", "n": 43, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A, B and C are not serious options (a polling VM, a boot-time startup script, a GKE CronJob) and the key echoes the stem's 'new file lands in a bucket'."}
+{"exam": 1, "id": "e1q38", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q36", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q8", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q7", "n": 47, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q32", "n": 48, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q18", "n": 49, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q48", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q38", "n": 1, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q26", "n": 2, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q39", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q20", "n": 4, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q42", "n": 5, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q11", "n": 6, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q29", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q17", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q46", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q32", "n": 10, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q34", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q33", "n": 12, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q47", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q41", "n": 14, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q22", "n": 15, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q4", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q15", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q36", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q25", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q48", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q8", "n": 21, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q21", "n": 22, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q35", "n": 23, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q43", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q3", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q23", "n": 26, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q40", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q1", "n": 28, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q14", "n": 29, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q44", "n": 30, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q24", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q28", "n": 32, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial", "giveaway"], "note": "Foundational command: 'gcloud compute instances list' for listing VMs. A, B and D list other things (feeds, zones, disks) and C echoes the stem's 'running VMs'."}
+{"exam": 2, "id": "e2q6", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q10", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q31", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q12", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q16", "n": 37, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q45", "n": 38, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q5", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q27", "n": 40, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q37", "n": 41, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q30", "n": 42, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q19", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q13", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q18", "n": 45, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q2", "n": 46, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q9", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q7", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q50", "n": 49, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: statements about attaching service accounts to a VM."}
+{"exam": 2, "id": "e2q49", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q24", "n": 1, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q40", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q13", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q37", "n": 4, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q36", "n": 5, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what happens when an allow and a deny rule share a priority; acceptable recall because rule precedence decides how firewall rules are written."}
+{"exam": 3, "id": "e3q47", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q29", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q12", "n": 8, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q49", "n": 9, "difficulty": 1, "context": 1, "significance": 2, "flags": ["duplicate", "low-context"], "note": "No scenario: asks which account type Google manages for services. Same fact as statement 2 of E1 #8 (e1q50)."}
+{"exam": 3, "id": "e3q23", "n": 10, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q28", "n": 11, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q33", "n": 12, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q32", "n": 13, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q44", "n": 14, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q20", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": ["stale"], "note": "Option D offers Pub/Sub Lite as a viable Kafka-client path, but docs.cloud.google.com/pubsub/lite/docs says it is deprecated, closed to new customers and turned down on 2027-01-31."}
+{"exam": 3, "id": "e3q18", "n": 16, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q45", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: statements about IAM role types; acceptable recall because predefined and custom role maintenance drives role choice."}
+{"exam": 3, "id": "e3q2", "n": 18, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q48", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q50", "n": 20, "difficulty": 3, "context": 3, "significance": 2, "flags": ["ambiguous"], "note": "B (an approved, documented key exception) is also defensible: the stem says there is no external identity provider, and a user who impersonates the SA cannot run an unattended on-premises script. The explanation itself calls the exception a last resort, with no criterion in the stem ruling it out."}
+{"exam": 3, "id": "e3q3", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q14", "n": 22, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B, C and D are not serious options for a Windows licence and full admin access: Cloud Run, Cloud Run functions and Autopilot hide the OS, and the key echoes 'full admin access'."}
+{"exam": 3, "id": "e3q41", "n": 23, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q6", "n": 24, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q8", "n": 25, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q39", "n": 26, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q30", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q19", "n": 28, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q43", "n": 29, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q9", "n": 30, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q25", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q17", "n": 32, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The three distractors (VM, GKE cluster, Workstations) are self-managed or unrelated to hosting, and the key repeats the stem's 'agent'."}
+{"exam": 3, "id": "e3q11", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q38", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q46", "n": 35, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The key repeats the stem's 'Three' and 'each needs different access'; A and B are not serious options."}
+{"exam": 3, "id": "e3q35", "n": 36, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q15", "n": 37, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q26", "n": 38, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q34", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q1", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q7", "n": 41, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q22", "n": 42, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q5", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q27", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q16", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q42", "n": 46, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #1 (e1q43): allow grants are additive, so a grant at one level works without matching grants at another."}
+{"exam": 3, "id": "e3q31", "n": 47, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q10", "n": 48, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q21", "n": 49, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q4", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q34", "n": 1, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q36", "n": 2, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q9", "n": 3, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial", "giveaway"], "note": "Common sense answers it: query the exported table grouped by SKU. B, C and D are not serious options (C names a non-existent export), and the key echoes 'export' and 'top 10 by cost'."}
+{"exam": 4, "id": "e4q10", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #47 (e1q7): Billing Account User plus Project Billing Manager to link a project to a billing account."}
+{"exam": 4, "id": "e4q4", "n": 5, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q41", "n": 6, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q35", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q42", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q45", "n": 9, "difficulty": 1, "context": 1, "significance": 2, "flags": ["giveaway", "low-context"], "note": "No scenario: asks who can create deny policies. The key is the only option that is not a role, and it repeats the stem's 'deny'."}
+{"exam": 4, "id": "e4q47", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #20 (e1q49): an external workload gets keyless access through Workload Identity Federation, not Workforce."}
+{"exam": 4, "id": "e4q44", "n": 11, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #4 (e1q45): a time-limited grant is an IAM Condition on the binding."}
+{"exam": 4, "id": "e4q28", "n": 12, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B, C and D are not notebook products (a terminal editor, a cache, batch containers), and the key echoes 'managed notebooks'."}
+{"exam": 4, "id": "e4q30", "n": 13, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q5", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q3", "n": 15, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q23", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q18", "n": 17, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B, C and D are not MySQL-compatible choices, and the key echoes the stem's 'MySQL'."}
+{"exam": 4, "id": "e4q32", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #16 (e1q29): deploy a revision with no traffic, then split a percentage with update-traffic."}
+{"exam": 4, "id": "e4q16", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #17 (e1q37): private VMs or nodes get outbound internet through Cloud NAT."}
+{"exam": 4, "id": "e4q19", "n": 20, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A, B and C are a file service, a cache and a database; any reader knows they are not messaging services."}
+{"exam": 4, "id": "e4q1", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q17", "n": 22, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: compares Cloud Run and GKE Standard in general terms; acceptable recall because the choice of compute platform is a named skill."}
+{"exam": 4, "id": "e4q22", "n": 23, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q15", "n": 24, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "A, B and C all need servers or a poller, against the stem's 'no servers', and the key echoes 'Pub/Sub'. Same decision as E1 #43 (e1q16): a Cloud Run function with a trigger instead of polling."}
+{"exam": 4, "id": "e4q48", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q31", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q14", "n": 27, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q38", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q7", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q33", "n": 30, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q39", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q26", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q8", "n": 33, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B, C and D (a quota, a new billing account, a new organization) are not serious ways to scope a budget, and the key echoes 'scope' and 'BigQuery'."}
+{"exam": 4, "id": "e4q13", "n": 34, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q6", "n": 35, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q2", "n": 36, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q50", "n": 37, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q43", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #28 (e1q44): an inherited allow grant cannot be removed lower down."}
+{"exam": 4, "id": "e4q12", "n": 39, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q49", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q29", "n": 41, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q21", "n": 42, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q11", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q27", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q25", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q20", "n": 46, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q37", "n": 47, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q46", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q24", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q40", "n": 50, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: statements about VPC Flow Logs and firewall logging; acceptable recall because the outline names both log types."}
+{"exam": 5, "id": "e5q36", "n": 1, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q37", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q35", "n": 3, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q5", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q2", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q33", "n": 6, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q11", "n": 7, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which statement about Spot VMs is true; acceptable recall because Spot behaviour (no SLA, no live migration) decides which workloads fit."}
+{"exam": 5, "id": "e5q47", "n": 8, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #12 (e1q47): Service Account User (actAs) lets someone attach a service account, while Token Creator does not."}
+{"exam": 5, "id": "e5q41", "n": 9, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The key is the only option that reduces work; the others (Editor plus deny, basic roles, every permission from scratch) are not serious."}
+{"exam": 5, "id": "e5q24", "n": 10, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q40", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q44", "n": 12, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #38 (e2q45): a deny policy with an exception principal for the break-glass group."}
+{"exam": 5, "id": "e5q10", "n": 13, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q4", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q8", "n": 15, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which billing role changes the payment method; acceptable recall because billing roles decide who gets what access."}
+{"exam": 5, "id": "e5q3", "n": 16, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q23", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q14", "n": 18, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q39", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q32", "n": 20, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q26", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q38", "n": 22, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks the retention of the _Required bucket; acceptable recall because log bucket retention is a named configuration skill."}
+{"exam": 5, "id": "e5q9", "n": 23, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q16", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q49", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as statement 3 of E1 #8 (e1q50): the 1-hour token lifetime can be extended to 12 hours by an organization policy."}
+{"exam": 5, "id": "e5q45", "n": 26, "difficulty": 1, "context": 1, "significance": 3, "flags": ["duplicate", "low-context"], "note": "No scenario: statements about IAM inheritance. Statement 1 repeats E1 #15 (e1q41): a grant on a parent applies to its projects."}
+{"exam": 5, "id": "e5q13", "n": 27, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q25", "n": 28, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A, C and D (Kubernetes packages, config sync, a terminal) are not landing-zone tools, and the key echoes 'landing zone' and 'Terraform'."}
+{"exam": 5, "id": "e5q22", "n": 29, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q29", "n": 30, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q18", "n": 31, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q12", "n": 32, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q21", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q42", "n": 34, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q30", "n": 35, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The key repeats the stem's 'replicas' and '10'; B and D are not serious options for setting a replica count."}
+{"exam": 5, "id": "e5q6", "n": 36, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which statement about Google Cloud Observability is true; acceptable recall because knowing what is automatic decides what to set up."}
+{"exam": 5, "id": "e5q7", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q27", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q48", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q34", "n": 40, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q15", "n": 41, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q46", "n": 42, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, B and C (keep the key forever, email it, grant Owner) are not serious options; only D reduces risk."}
+{"exam": 5, "id": "e5q31", "n": 43, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q28", "n": 44, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q43", "n": 45, "difficulty": 1, "context": 1, "significance": 1, "flags": ["trivial", "low-context"], "note": "No scenario: asks who gets Owner on a new project; common sense points to the creator and the distractors are not serious."}
+{"exam": 5, "id": "e5q20", "n": 46, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q19", "n": 47, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q1", "n": 48, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q17", "n": 49, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q50", "n": 50, "difficulty": 1, "context": 1, "significance": 2, "flags": ["giveaway", "duplicate", "low-context"], "note": "No scenario: asks for good practices. A, C and E (Editor, one shared account, keys in images) are not serious options. B repeats E3 #35 (e3q46) and D repeats E1 #50 (e1q48)."}
+{"exam": 6, "id": "e6q29", "n": 1, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q22", "n": 2, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q47", "n": 3, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q19", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q34", "n": 5, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q16", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q20", "n": 7, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #5 (e1q21): Storage Transfer Service for a large, scheduled, recurring copy, against custom code, an appliance or a manual copy."}
+{"exam": 6, "id": "e6q23", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q26", "n": 9, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q5", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q49", "n": 11, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q41", "n": 12, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q28", "n": 13, "difficulty": 1, "context": 2, "significance": 2, "flags": ["trivial", "giveaway"], "note": "Common sense answers it: filter the VM list by label. A, B and D are not serious options and the key echoes 'label'."}
+{"exam": 6, "id": "e6q32", "n": 14, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #48 (e1q32): GKE nodes pull from Artifact Registry with the node service account, which needs Artifact Registry Reader."}
+{"exam": 6, "id": "e6q11", "n": 15, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q6", "n": 16, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q46", "n": 17, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q25", "n": 18, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q50", "n": 19, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q7", "n": 20, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q35", "n": 21, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B, C and D (a Cloud SQL page, billing reports, a peering page) cannot show a Dataflow job's state, and the key echoes 'Dataflow'."}
+{"exam": 6, "id": "e6q12", "n": 22, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, C and D (a snapshot schedule, a network tag, a label) cannot run commands at boot, and the key echoes 'first boot' as 'startup script'."}
+{"exam": 6, "id": "e6q14", "n": 23, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q1", "n": 24, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q13", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q9", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #48 (e2q7): connect the budget to Pub/Sub so code can act on it."}
+{"exam": 6, "id": "e6q4", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q2", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q38", "n": 29, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q30", "n": 30, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q42", "n": 31, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q10", "n": 32, "difficulty": 1, "context": 2, "significance": 1, "flags": ["duplicate"], "note": "Same fact as E3 #30 (e3q9): only multi-region datasets get the billing export backfill from the start of the previous month."}
+{"exam": 6, "id": "e6q15", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q21", "n": 34, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #45 (e2q18): Spanner for horizontal scale and global strongly consistent writes, against Cloud SQL."}
+{"exam": 6, "id": "e6q24", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q18", "n": 36, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #36 (e1q19): Memorystore as a managed in-memory cache."}
+{"exam": 6, "id": "e6q3", "n": 37, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q27", "n": 38, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #9 (e1q28): a machine image captures the VM configuration and all its disks."}
+{"exam": 6, "id": "e6q39", "n": 39, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q44", "n": 40, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q45", "n": 41, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #30 (e2q44): the IAM recommender finds unused permissions from usage."}
+{"exam": 6, "id": "e6q8", "n": 42, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q31", "n": 43, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #16 (e1q29): update-traffic sets the percentage of traffic per revision."}
+{"exam": 6, "id": "e6q36", "n": 44, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q37", "n": 45, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: statements about Cloud NAT; acceptable recall because Cloud NAT is a named networking skill."}
+{"exam": 6, "id": "e6q33", "n": 46, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q48", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q43", "n": 48, "difficulty": 1, "context": 1, "significance": 1, "flags": ["trivial", "low-context"], "note": "No scenario: asks which newer basic role matches Owner. A naming fact that drives no decision."}
+{"exam": 6, "id": "e6q17", "n": 49, "difficulty": 2, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A, B and C are not Kubernetes platforms, so the stem's 'Helm chart ... CRDs ... StatefulSet' leaves only D."}
+{"exam": 6, "id": "e6q40", "n": 50, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q40", "n": 1, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q45", "n": 2, "difficulty": 1, "context": 1, "significance": 2, "flags": ["duplicate", "low-context"], "note": "No scenario: statements about deny policies. Statement 1 repeats an option of E1 #28 (e1q44) and statement 3 repeats E4 #9 (e4q45)."}
+{"exam": 7, "id": "e7q42", "n": 3, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q26", "n": 4, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B is the only command that signs in; A, C and D (start, copy, email a key) are not serious options and the key echoes 'SSH'."}
+{"exam": 7, "id": "e7q6", "n": 5, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #38 (e1q39): VM memory metrics come from the Ops Agent."}
+{"exam": 7, "id": "e7q19", "n": 6, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which statement about bucket locations is true; acceptable recall because a bucket's location cannot change and drives design."}
+{"exam": 7, "id": "e7q29", "n": 7, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q11", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q16", "n": 9, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A and C are not Cloud Storage events and the key repeats the stem's 'deleted'; only D is a plausible rival."}
+{"exam": 7, "id": "e7q7", "n": 10, "difficulty": 1, "context": 1, "significance": 2, "flags": ["duplicate", "low-context"], "note": "No scenario: statements about billing accounts and projects. Same fact as E6 #20 (e6q7): a project has at most one billing account."}
+{"exam": 7, "id": "e7q50", "n": 11, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #50 (e1q48): impersonate a service account without a key with Token Creator and the gcloud flag."}
+{"exam": 7, "id": "e7q17", "n": 12, "difficulty": 2, "context": 1, "significance": 3, "flags": ["duplicate", "low-context"], "note": "No scenario: asks which workloads fit Cloud Run. B repeats E2 #17 (e2q15) and E must be read with E3 #37 (e3q15): the same two decisions."}
+{"exam": 7, "id": "e7q49", "n": 13, "difficulty": 1, "context": 1, "significance": 2, "flags": ["duplicate", "low-context"], "note": "No scenario: asks which statement about service agents is true. Same fact as E3 #9 (e3q49): Google manages service agents."}
+{"exam": 7, "id": "e7q48", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q10", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #21 (e2q8): a spend cap budget pauses a supported service in one project."}
+{"exam": 7, "id": "e7q12", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q13", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["duplicate", "low-context"], "note": "No scenario: asks which statement about instance templates is true. Same fact as E2 #44 (e2q13): templates are immutable."}
+{"exam": 7, "id": "e7q37", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q27", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #6 (e1q27): a snapshot schedule with a retention period."}
+{"exam": 7, "id": "e7q23", "n": 20, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q24", "n": 21, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q31", "n": 22, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E3 #13 (e3q32): cap Cloud Run max instances to protect a backend."}
+{"exam": 7, "id": "e7q15", "n": 23, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q21", "n": 24, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E4 #17 (e4q18): Cloud SQL as managed relational database for a regional app."}
+{"exam": 7, "id": "e7q9", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #33 (e1q10): export billing data to BigQuery to query costs with SQL."}
+{"exam": 7, "id": "e7q47", "n": 26, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks who can create service account keys; acceptable recall because key creation rights decide who may hold long-lived credentials."}
+{"exam": 7, "id": "e7q38", "n": 27, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A, B and D (Logs Explorer, Profiler, billing export) cannot write metrics, and the key echoes 'vendor-neutral libraries'."}
+{"exam": 7, "id": "e7q28", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q4", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q14", "n": 30, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #29 (e1q14): a custom machine type for an exact vCPU and memory need."}
+{"exam": 7, "id": "e7q25", "n": 31, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q18", "n": 32, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #49 (e1q18): Firestore for a serverless document database for mobile apps."}
+{"exam": 7, "id": "e7q5", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #21 (e1q6): use Cloud Asset Inventory for an organization-wide resource list."}
+{"exam": 7, "id": "e7q3", "n": 34, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #37 (e1q3): enable the product APIs in the project first."}
+{"exam": 7, "id": "e7q44", "n": 35, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q32", "n": 36, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which statement about Cloud Run revisions is true; acceptable recall because immutable revisions underpin traffic splitting and rollback."}
+{"exam": 7, "id": "e7q8", "n": 37, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q20", "n": 38, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q36", "n": 39, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B and D (a route, external IPs) cannot open a port, and the key echoes 'turn off later without deleting it'."}
+{"exam": 7, "id": "e7q34", "n": 40, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q46", "n": 41, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #34 (e1q46): use the VM's attached service account instead of keys or tokens."}
+{"exam": 7, "id": "e7q1", "n": 42, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #7 (e1q1): folders per environment so policies are inherited by projects."}
+{"exam": 7, "id": "e7q43", "n": 43, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q30", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q35", "n": 45, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q33", "n": 46, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q22", "n": 47, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which statement about VPCs and subnets is true; acceptable recall because VPC and subnet scope decides how networks are laid out."}
+{"exam": 7, "id": "e7q41", "n": 48, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #15 (e1q41): a role granted on a folder is inherited by its projects."}
+{"exam": 7, "id": "e7q39", "n": 49, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q2", "n": 50, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which statement about organization policies and IAM is true; acceptable recall because the split decides which control to use."}
+{"exam": 8, "id": "e8q6", "n": 1, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #37 (e1q3): enable the product API in the project; the other half is the billing link."}
+{"exam": 8, "id": "e8q24", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q20", "n": 3, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A and B (a Dataflow pipeline, an appliance) are not serious options for 20 GB, and the key echoes 'simplest'."}
+{"exam": 8, "id": "e8q36", "n": 4, "difficulty": 1, "context": 1, "significance": 3, "flags": ["duplicate", "low-context"], "note": "No scenario: asks which statement about expanding a subnet is true. Same fact as E1 #45 (e1q36): a primary range can be expanded but not shrunk."}
+{"exam": 8, "id": "e8q31", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q18", "n": 6, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which statement about the Archive class is true; acceptable recall because minimum storage durations decide class choice."}
+{"exam": 8, "id": "e8q1", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #7 (e1q1): set the rules on the organization so every project inherits them."}
+{"exam": 8, "id": "e8q35", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Option E repeats E2 #23 (e2q35): the Storage service agent needs Encrypter/Decrypter on the key."}
+{"exam": 8, "id": "e8q49", "n": 9, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q37", "n": 10, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q11", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #35 (e1q12): a regional MIG for survival of a zone outage."}
+{"exam": 8, "id": "e8q17", "n": 12, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A, B and D (CDN, NAT, DNS) are not event routers, and the key echoes 'route these events'."}
+{"exam": 8, "id": "e8q7", "n": 13, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q2", "n": 14, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "No scenario: asks which constraint type takes a list of values; acceptable recall because the constraint type decides how a policy is written."}
+{"exam": 8, "id": "e8q41", "n": 15, "difficulty": 1, "context": 1, "significance": 2, "flags": ["trivial", "low-context"], "note": "No scenario: asks which prefix identifies a group; common sense points to 'group:' and the other prefixes name other principal types."}
+{"exam": 8, "id": "e8q44", "n": 16, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "C and D (a custom role with every permission, Owner) are broader than Editor, and the key repeats the stem's 'replace'."}
+{"exam": 8, "id": "e8q46", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which statement about service account keys is true; acceptable recall because key lifetime drives the keyless guidance."}
+{"exam": 8, "id": "e8q33", "n": 18, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q40", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q45", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #28 (e1q44): a deny policy is checked first and overrides an allow grant."}
+{"exam": 8, "id": "e8q12", "n": 21, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q4", "n": 22, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #3 (e1q5): Workforce Identity Federation for people from an external identity provider with no accounts to sync."}
+{"exam": 8, "id": "e8q22", "n": 23, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #11 (e1q22): a custom mode VPC when you must control subnet ranges."}
+{"exam": 8, "id": "e8q5", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q32", "n": 25, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E3 #32 (e3q17): Agent Runtime hosts, scales and operates the agent."}
+{"exam": 8, "id": "e8q30", "n": 26, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q38", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q50", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E2 #20 (e2q48): Workload Identity Federation for GKE gives each Pod its own keyless identity."}
+{"exam": 8, "id": "e8q10", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #47 (e1q7): Billing Account User is the role for linking projects to a billing account."}
+{"exam": 8, "id": "e8q15", "n": 30, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q29", "n": 31, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial", "giveaway"], "note": "Common sense answers it: kubectl lists nodes, Pods and Services. The other options are CLIs of other products and the key echoes the Kubernetes terms of the stem."}
+{"exam": 8, "id": "e8q34", "n": 32, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q27", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #6 (e1q27): a snapshot schedule with a retention period."}
+{"exam": 8, "id": "e8q13", "n": 34, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q3", "n": 35, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q26", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q16", "n": 37, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q21", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #45 (e2q18): Spanner for strong consistency across regions."}
+{"exam": 8, "id": "e8q43", "n": 39, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q14", "n": 40, "difficulty": 1, "context": 1, "significance": 3, "flags": ["duplicate", "low-context"], "note": "No scenario: statements about Compute Engine options. Statement 1 repeats E1 #30 (e1q11) and statement 3 repeats E1 #29 (e1q14)."}
+{"exam": 8, "id": "e8q25", "n": 41, "difficulty": 1, "context": 1, "significance": 3, "flags": ["duplicate", "low-context"], "note": "No scenario: asks which statement about Infrastructure Manager is true. Same fact as E1 #32 (e1q25): it runs Terraform as a managed service with revisions."}
+{"exam": 8, "id": "e8q28", "n": 42, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q39", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q47", "n": 44, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q9", "n": 45, "difficulty": 1, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E1 #33 (e1q10): the detailed usage cost export carries resource-level rows."}
+{"exam": 8, "id": "e8q19", "n": 46, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #18 (e1q20): Filestore for a shared NFS file system."}
+{"exam": 8, "id": "e8q23", "n": 47, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q42", "n": 48, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q48", "n": 49, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q8", "n": 50, "difficulty": 1, "context": 2, "significance": 1, "flags": [], "note": ""}
