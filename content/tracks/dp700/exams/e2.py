@@ -3,7 +3,6 @@ from common import Q
 # Exam-level fallback source: these questions were written from the official skills outline and the
 # Microsoft Fabric documentation. New questions must pass source="<specific docs URL>" to Q().
 VERIFIED = "2026-12"
-REVIEWED = "2026-12"  # a person worked through every question against its cited source (see CONTRIBUTING.md)
 SOURCE = "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-700"
 
 TITLE = "Practice Exam 2"
@@ -148,7 +147,7 @@ Q('err','s', "A notebook fails with an out-of-memory error on the driver. The co
   "A", "collect() pulls all data to the driver; keep processing distributed."),
 Q('err','s', "An eventstream shows incoming events, but nothing arrives in the eventhouse destination. What should you check first?",
   ["The destination's runtime logs/data insights for ingestion or schema mapping errors","The capacity region","The Git connection","Workspace domain"],
-  "A", "Eventstream exposes data insights and runtime logs per node to diagnose destination errors such as mapping/schema mismatches."),
+  "A", "Eventstream exposes data insights and runtime logs per node to diagnose destination errors such as mapping/schema mismatches.", source="https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/monitor"),
 Q('err','s', "An analyst runs UPDATE dbo.Orders SET Status='X' on a lakehouse SQL analytics endpoint and gets an error. Why?",
   ["The SQL analytics endpoint is read-only for Delta tables; use Spark or a warehouse for DML","UPDATE requires a clustered index","The table needs statistics","The analyst needs the Viewer role"],
   "A", "The lakehouse SQL endpoint supports reads (and views/functions/security), not DML on tables."),
@@ -160,7 +159,7 @@ Q('opt','s', "Warehouse queries became slow after a large data load; the plans s
   "A", "Stale statistics lead to bad estimates; refresh them after big loads."),
 Q('opt','s', "You're designing warehouse tables. Which choice improves query performance?",
   ["Using the narrowest data types that fit (e.g., VARCHAR(50), INT) instead of VARCHAR(8000) and BIGINT everywhere","Storing all columns as VARCHAR(MAX)","Avoiding statistics","Using DECIMAL(38,18) for all numbers"],
-  "A", "Smaller types reduce I/O and memory, improving performance."),
+  "A", "Smaller types reduce I/O and memory, improving performance.", source="https://learn.microsoft.com/en-us/fabric/data-warehouse/guidelines-warehouse-performance"),
 Q('opt','s', "A team runs heavy Spark SQL and DataFrame workloads. You want faster execution without code changes. What should you enable in the environment?",
   ["The native execution engine","Dynamic data masking","Shortcut caching","High concurrency for pipelines"],
   "A", "The native execution engine (vectorized, C++) accelerates Spark SQL/DataFrame queries on Delta/Parquet without code changes."),

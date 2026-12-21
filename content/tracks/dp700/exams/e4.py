@@ -3,7 +3,6 @@ from common import Q
 # Exam-level fallback source: these questions were written from the official skills outline and the
 # Microsoft Fabric documentation. New questions must pass source="<specific docs URL>" to Q().
 VERIFIED = "2026-12"
-REVIEWED = "2026-12"  # a person worked through every question against its cited source (see CONTRIBUTING.md)
 SOURCE = "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-700"
 
 TITLE = "Practice Exam 4"
@@ -144,9 +143,9 @@ Q('mon','yn', "For each statement about capacity throttling, select Yes if true.
 Q('err','s', "COPY INTO from a CSV fails because the first row contains column names. What should you add?",
   ["WITH (FILE_TYPE = 'CSV', FIRSTROW = 2)","WITH (FILE_TYPE = 'PARQUET')","MAXERRORS = 0","A clustered index"],
   "A", "FIRSTROW = 2 skips the header row."),
-Q('err','s', "A Spark session ends while a user is away and they must rerun all cells. What setting controls this?",
-  ["The session timeout (idle) setting for notebooks","V-Order","Shortcut cache retention","Domain settings"],
-  "A", "Sessions expire after an idle timeout (default 20 minutes), which can be adjusted."),
+Q('err','s', "A user steps away from a notebook for half an hour and, on returning, must rerun every cell because the variables are gone. What setting controls this?",
+  ["The session timeout (idle) setting for notebooks","The starter pool's maximum node count","Dynamic executor allocation in the environment","'Reserve maximum cores for active Spark jobs'"],
+  "A", "Interactive Spark sessions expire after the workspace's Spark session timeout (default 20 minutes), which can be adjusted in the Jobs settings.", source="https://learn.microsoft.com/en-us/fabric/data-engineering/workspace-admin-settings"),
 Q('err','s', "A MERGE into a Delta table fails: 'Cannot perform Merge as multiple source rows matched and attempted to modify the same target row'. What should you do?",
   ["Deduplicate the source on the merge key before MERGE","Run VACUUM","Enable optimize write","Increase executors"],
   "A", "Each target row must be matched by at most one source row; dedupe the source."),
@@ -169,8 +168,8 @@ Q('opt','s', "Deletes and updates on a large Delta table rewrite many files, slo
   ["Deletion vectors","V-Order","VACUUM","Z-ORDER"],
   "A", "Deletion vectors mark deleted rows without rewriting whole Parquet files."),
 Q('opt','s', "A warehouse query that filters on a date range scans the whole fact table. Queries rerun with the same parameters return identical results. Which feature can return repeated results faster without rewriting the query?",
-  ["Result set caching","Dynamic data masking","Table clone","Sensitivity labels"],
-  "A", "Result set caching serves repeated identical query results from cache."),
+  ["Result set caching","Query insights views","A zero-copy table clone","A warehouse snapshot"],
+  "A", "Result set caching serves repeated identical query results from cache.", source="https://learn.microsoft.com/en-us/fabric/data-warehouse/result-set-caching"),
 Q('opt','s', "A pipeline copies 2,000 small files one by one with a ForEach and a Copy per file. What is a better design?",
   ["A single Copy activity with a wildcard/folder path copying all files at once","Increase the retry count","A Wait activity per file","Sequential ForEach"],
   "A", "One Copy over a folder/wildcard avoids per-activity overhead."),

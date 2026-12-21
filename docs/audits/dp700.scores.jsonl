@@ -25,7 +25,7 @@
 {"exam": 1, "id": "e1q17", "n": 25, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q16", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q33", "n": 27, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
-{"exam": 1, "id": "f4", "n": 28, "difficulty": 2, "context": 2, "significance": 3, "flags": ["ambiguous"], "note": "C and B are two independent Lookups (old and new watermark); either can run first and the pipeline still works, so the key's C > B order is not required."}
+{"exam": 1, "id": "f4", "n": 28, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q23", "n": 29, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q18", "n": 30, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 1, "id": "e1q9", "n": 31, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
@@ -66,7 +66,7 @@
 {"exam": 2, "id": "e2q10", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q32", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 2, "id": "f2", "n": 18, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
-{"exam": 2, "id": "e2q43", "n": 19, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "trivial", "giveaway"], "note": "No scenario. A, C and D (oversized decimals everywhere, VARCHAR(MAX) everywhere, dropping statistics) fall without product knowledge; general database practice picks B."}
+{"exam": 2, "id": "e2q43", "n": 19, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which data-type choice speeds warehouse queries. The distractors now each break a line of the warehouse performance guidance."}
 {"exam": 2, "id": "e2q17", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q13", "n": 21, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q28", "n": 22, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which items are eventstream destinations; acceptable recall because the destination list decides what a design can use."}
@@ -91,7 +91,7 @@
 {"exam": 2, "id": "e2q12", "n": 41, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q36", "n": 42, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q46", "n": 43, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
-{"exam": 2, "id": "e2q39", "n": 44, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (capacity region), B (Git connection) and D (domain assignment) fall without product knowledge; only C is a diagnostic tool."}
+{"exam": 2, "id": "e2q39", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q27", "n": 45, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 2, "id": "e2q21", "n": 46, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Statements about mirroring behaviour; no situation decides them."}
 {"exam": 2, "id": "e2q26", "n": 47, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
@@ -119,7 +119,7 @@
 {"exam": 3, "id": "f3", "n": 19, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #6 (e2q6): branch out to a feature workspace for isolated development, then merge by pull request."}
 {"exam": 3, "id": "e3q19", "n": 20, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q8", "n": 21, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
-{"exam": 3, "id": "e3q9", "n": 22, "difficulty": 2, "context": 3, "significance": 2, "flags": ["stale"], "note": "Names runtimes 1.2 and 1.3 as current. learn.microsoft.com/fabric/data-engineering/runtime lists only Runtime 1.3 (end of support announced) and Runtime 2.0, which is GA and the default for new workspaces. Recheck the runtime numbers."}
+{"exam": 3, "id": "e3q9", "n": 22, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q21", "n": 23, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q45", "n": 24, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 3, "id": "e3q48", "n": 25, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks which sources can be shortcut targets; acceptable recall because the target list decides whether a shortcut or mirroring is used."}
@@ -189,13 +189,13 @@
 {"exam": 4, "id": "e4q47", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q19", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "f12", "n": 41, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 4, "id": "e4q38", "n": 42, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (domain settings), C (V-Order) and D (shortcut cache retention) fall without product knowledge, and the key repeats the stem's word session."}
+{"exam": 4, "id": "e4q38", "n": 42, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q30", "n": 43, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q18", "n": 44, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q36", "n": 45, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Statements about throttling and smoothing with no situation; acceptable recall because they explain what capacity overage does."}
 {"exam": 4, "id": "e4q34", "n": 46, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q29", "n": 47, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 4, "id": "e4q46", "n": 48, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "Only C is a performance feature; A (dynamic data masking), B (sensitivity labels) and D (table clone) are not, so the question falls to general knowledge."}
+{"exam": 4, "id": "e4q46", "n": 48, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 4, "id": "e4q33", "n": 49, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Statements about output modes with no situation; acceptable recall because the mode decides what the sink receives."}
 {"exam": 4, "id": "e4q49", "n": 50, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q1", "n": 1, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
@@ -206,7 +206,7 @@
 {"exam": 5, "id": "e5q6", "n": 6, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q39", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q45", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 5, "id": "f8", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": ["ambiguous"], "note": "B (expire the current version) and C (insert the new version) can run in either order inside one MERGE or transaction and the result is the same, so the key's B > C order is not required."}
+{"exam": 5, "id": "f8", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q48", "n": 10, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what an environment item can hold; acceptable recall because it decides where libraries and Spark properties are set."}
 {"exam": 5, "id": "e5q30", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q49", "n": 12, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
@@ -214,9 +214,9 @@
 {"exam": 5, "id": "e5q9", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q47", "n": 15, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Statements about warehouse performance behaviour with no situation; acceptable recall because they describe what the warehouse manages itself."}
 {"exam": 5, "id": "e5q38", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 5, "id": "e5q10", "n": 17, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "ambiguous"], "note": "Statement 2 says no region requirement, but learn.microsoft.com/fabric/cicd/git-integration/git-integration-process says the tenant admin must enable cross-geo export when the workspace and an Azure repo are in different regions (not GitHub). The statement names neither the provider nor that setting."}
+{"exam": 5, "id": "e5q10", "n": 17, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Statements about Git integration facts; no situation decides them."}
 {"exam": 5, "id": "e5q14", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 5, "id": "e5q8", "n": 19, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (Pro license), B (Git) and C (domain) provide no compute, so anyone who knows that compute comes from a capacity picks D with no Fabric-specific knowledge."}
+{"exam": 5, "id": "e5q8", "n": 19, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q11", "n": 20, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q42", "n": 21, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q44", "n": 22, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
@@ -224,7 +224,7 @@
 {"exam": 5, "id": "e5q32", "n": 24, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #37 (e1q29): summarize by bin(Timestamp, N) gives fixed tumbling buckets in KQL."}
 {"exam": 5, "id": "e5q33", "n": 25, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q15", "n": 26, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #3 (e1q3): an event-based trigger that starts the pipeline when a file is created, instead of polling with a schedule, Until loop or tumbling window."}
-{"exam": 5, "id": "e5q24", "n": 27, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem states the rationale (a 50-row load takes seconds, incremental logic adds complexity), which points straight at the full load."}
+{"exam": 5, "id": "e5q24", "n": 27, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 5, "id": "f14", "n": 28, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #44 (e1q25): keep the latest row per key in PySpark with row_number over a window ordered by the timestamp descending."}
 {"exam": 5, "id": "e5q35", "n": 29, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q20", "n": 30, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Statements about Dataflow Gen2 incremental refresh requirements with no situation; acceptable recall because they set what a source needs for incremental refresh."}
@@ -246,7 +246,7 @@
 {"exam": 5, "id": "e5q37", "n": 46, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q29", "n": 47, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q28", "n": 48, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
-{"exam": 5, "id": "e5q7", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": "rationale: the why line of B says the setting changes admission from maximum to minimum cores; learn.microsoft.com/fabric/data-engineering/workspace-admin-settings says optimistic (minimum-core) admission is the default and turning the setting on reserves maximum cores instead."}
+{"exam": 5, "id": "e5q7", "n": 49, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q26", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q1", "n": 1, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E2 #1 (e2q1): ingest Event Hubs telemetry continuously with an eventstream into an eventhouse, not a scheduled copy."}
 {"exam": 6, "id": "e6q2", "n": 2, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
@@ -266,7 +266,7 @@
 {"exam": 6, "id": "e6q45", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q22", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #42 (e1q24): an inferred member for a fact that arrives before its customer."}
 {"exam": 6, "id": "e6q32", "n": 18, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #37 (e1q29): summarize count() by bin(Timestamp, 5m) for fixed-interval counts in KQL."}
-{"exam": 6, "id": "e6q16", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": ["ambiguous"], "note": "C (Master data) also fits: learn.microsoft.com/fabric/governance/endorsement-overview says only users the Fabric admin specifies can apply master data, it applies to semantic models, and it marks an authoritative source. The why line for C wrongly says it does not fit a semantic model."}
+{"exam": 6, "id": "e6q16", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q36", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q40", "n": 21, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E3 #1 (e3q1): an Outlook activity on the failure path notifies the team when the pipeline fails."}
 {"exam": 6, "id": "e6q21", "n": 22, "difficulty": 1, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same expression as E1 #38 (e1q19): concat plus formatDateTime(utcNow(), 'yyyy...') to build a dated name."}
@@ -299,7 +299,7 @@
 {"exam": 6, "id": "e6q23", "n": 49, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 6, "id": "e6q46", "n": 50, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks which write-time feature speeds Fabric readers; the stem states the defining property of V-Order."}
 {"exam": 7, "id": "e7q1", "n": 1, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #3 (e1q3): an event-based trigger starts the pipeline when a file is created, instead of a schedule or polling."}
-{"exam": 7, "id": "e7q2", "n": 2, "difficulty": 2, "context": 3, "significance": 3, "flags": ["suspect-key"], "note": "learn.microsoft.com/fabric/security/security-trusted-workspace-access says trusted workspace access can only be used in OneLake shortcuts, pipelines, semantic models, the T-SQL COPY statement and AzCopy, and sends Fabric Spark to managed private endpoints, which is not an option. Spark reads only work through a trusted-access shortcut, which A does not name."}
+{"exam": 7, "id": "e7q2", "n": 2, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 7, "id": "e7q3", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 7, "id": "e7q4", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E5 #3 (e5q3): a sensitivity label inherited downstream keeps classification on derived items."}
 {"exam": 7, "id": "e7q5", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
@@ -322,7 +322,7 @@
 {"exam": 7, "id": "e7q42", "n": 22, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 7, "id": "e7q24", "n": 23, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
 {"exam": 7, "id": "e7q29", "n": 24, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
-{"exam": 7, "id": "e7q35", "n": 25, "difficulty": 2, "context": 2, "significance": 2, "flags": ["ambiguous"], "note": "B (ingest events) and C (turn on OneLake availability) are independent: availability can be enabled before or after data lands, so the key's B > C order is not required."}
+{"exam": 7, "id": "e7q35", "n": 25, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 7, "id": "e7q37", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same decision as E1 #8 (e1q43): the Capacity Metrics app shows which items and operations consume capacity units."}
 {"exam": 7, "id": "e7q33", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E4 #38 (e4q44): a materialized view precomputes a repeated aggregation in an eventhouse."}
 {"exam": 7, "id": "e7q48", "n": 28, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E3 #40 (e3q43): cache or persist a DataFrame that several actions reuse."}

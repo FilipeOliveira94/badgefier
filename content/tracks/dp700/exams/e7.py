@@ -2,7 +2,6 @@ from common import Q
 
 # Every question cites the specific public page it was written from, and carries one rationale per option.
 VERIFIED = "2026-12"
-REVIEWED = "2026-12"  # a person worked through every question against its cited source (see CONTRIBUTING.md)
 
 TITLE = "Practice Exam 7"
 CASE_NAME = "Proseware Health"
@@ -26,6 +25,7 @@ CASE = """
 
 TRIG = "https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-storage-event-triggers"
 TRUSTED = "https://learn.microsoft.com/en-us/fabric/security/security-trusted-workspace-access"
+MPE = "https://learn.microsoft.com/en-us/fabric/security/security-managed-private-endpoints-overview"
 RLS = "https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security"
 LABELS = "https://learn.microsoft.com/en-us/fabric/governance/information-protection"
 GETMETA = "https://learn.microsoft.com/en-us/fabric/data-factory/get-metadata-activity"
@@ -75,10 +75,10 @@ Q('batch', 's', "How should you meet the lab file loading requirement?",
   ["A pipeline with a storage event trigger on file creation in the container", "A pipeline scheduled every 15 minutes that copies the whole container", "A OneLake shortcut that the Silver notebook reads once a night", "A Dataflow Gen2 with incremental refresh every hour"],
   "A", "Event-based triggers start a pipeline when a file is created, so each file loads as it arrives.", case=True, source=TRIG,
   why=["Runs on each file arrival.", "A schedule is exactly what the requirement rules out.", "Nightly reads are not 'as soon as they arrive'.", "Hourly refresh is still a schedule."]),
-Q('ws', 's', "How should Spark notebooks reach the firewall-enabled storage account?",
-  ["Trusted workspace access (workspace identity)", "Allow public network access on the storage account", "Paste the storage account key into a notebook cell", "A starter pool instead of the current custom pool"],
-  "A", "Trusted workspace access lets Fabric reach firewall-enabled ADLS Gen2 using the workspace identity and a resource instance rule.", case=True, source=TRUSTED,
-  why=["Firewall stays on; Fabric is trusted.", "Opening the firewall breaks the requirement.", "Keys in code are a secret leak and don't bypass the firewall.", "Pool type has nothing to do with network access."]),
+Q('ws', 's', "Spark notebook code must read the firewall-enabled storage account directly by its abfss path. What should you set up?",
+  ["A managed private endpoint from the workspace to the storage account", "Allow public network access on the storage account", "An on-premises data gateway in the storage account's VNet", "Trusted workspace access with a resource instance rule"],
+  "A", "Fabric Spark reaches a firewall-enabled storage account through a managed private endpoint, approved by the storage account's admin; the firewall stays on. Trusted workspace access serves shortcuts, pipelines, semantic models, COPY and AzCopy, not Spark code that reads the account directly.", case=True, source=MPE, rev=2,
+  why=["Private connection from the workspace's managed network; the firewall stays on.", "Opening the firewall breaks the requirement.", "Gateways serve pipelines and dataflows, not Spark notebooks.", "Trusted access covers shortcuts, pipelines, semantic models, COPY and AzCopy, not direct Spark reads."]),
 Q('sec', 's', "How should you meet the clinician access requirement?",
   ["An RLS filter predicate joining ClinicianHospital on USER_NAME()", "Dynamic data masking on every column in Patients", "A view per hospital, shared with each hospital's clinicians", "Column-level security that hides the HospitalId column"],
   "A", "Row-level security filters rows per user at query time using a predicate function and a security policy.", case=True, source=RLS,
@@ -209,9 +209,9 @@ Q('stream', 's', "A structured streaming job must upsert each micro-batch into a
   ["foreachBatch running a Delta MERGE", "outputMode('complete') writing to the table", "A continuous trigger on the query", "writeStream with mode('overwrite')"],
   "A", "foreachBatch gives you each micro-batch as a DataFrame so you can run a MERGE.", source=SS,
   why=["MERGE per micro-batch.", "Complete mode rewrites the full aggregate result, not keyed upserts.", "Triggers set timing, not write semantics.", "Overwrite replaces everything."]),
-Q('stream', 'order', "Data in an eventhouse table must be queried from a lakehouse notebook without copying it. Put the steps in order.",
-  ["Ingest events into the eventhouse table", "Turn on OneLake availability for the KQL database or table", "Create a shortcut in the lakehouse to the table", "Query the shortcut table from the notebook"],
-  None, "OneLake availability exposes the KQL table as Delta in OneLake; a lakehouse shortcut then makes it a table for Spark.", source=OLAVAIL),
+Q('stream', 'order', "Sensor events must land in a new eventhouse table and be queried from a lakehouse notebook without copying them. Put the steps in order.",
+  ["Create the table in the eventhouse's KQL database", "Turn on OneLake availability for the table", "Create a shortcut in the lakehouse to the table", "Query the shortcut table from the notebook"],
+  None, "Table-level OneLake availability needs the table to exist; it then exposes the table as Delta in OneLake, and a lakehouse shortcut to that path makes it a table for Spark.", source=OLAVAIL, rev=2),
 
 # ---------------- domain 3
 Q('mon', 's', "A Spark job's one stage runs far longer than the others. You need to see task duration spread and spill for that stage. Where should you look?",

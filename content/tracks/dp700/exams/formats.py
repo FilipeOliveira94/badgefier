@@ -31,11 +31,11 @@ Q('alm', 's', "A shared Dev workspace is connected to the main branch of an Azur
 
 # ---- ordering
 Q('load', 'order', "You build a watermark-based incremental copy pipeline. Put the activities in the order they run.",
-  ["Lookup: read the old watermark from the watermark table",
-   "Lookup: read the new watermark (the maximum modified time in the source)",
+  ["Create the watermark table and seed it with an initial value",
+   "Lookup: read the old watermark and the new watermark (max modified time in the source)",
    "Copy: copy rows changed after the old watermark and up to the new one",
    "Stored procedure: write the new watermark to the watermark table"],
-  None, "Read where you stopped last time, read where you'll stop now, copy the range in between, then store the new position only after the copy succeeds.", source=WM),
+  None, "The watermark table must exist with a starting value before anything reads it. Then look up where you stopped last time and where you'll stop now, copy the range in between, and store the new position only after the copy succeeds.", source=WM, rev=2),
 Q('alm', 'order', "An engineer develops a feature in isolation and gets it into the shared Dev workspace. Put the steps in order.",
   ["Branch out to a new workspace from the source control pane",
    "Make and test the changes in the new workspace",
@@ -59,9 +59,9 @@ Q('sec', 'order', "You implement row-level security in a Fabric warehouse. Put t
 Q('load', 'order', "A customer's city changes and DimCustomer is a Type 2 slowly changing dimension. Put the processing steps in order.",
   ["Stage the incoming customer rows",
    "Detect rows whose tracked attributes differ from the current version",
-   "Expire the current version (set its end date and current flag to false)",
-   "Insert the new version with a new surrogate key and current flag true"],
-  None, "Stage, compare to find real changes, close the old version, then insert the new one so exactly one current row exists per customer.", source=DELTA),
+   "In one MERGE, expire the current version and insert the new one",
+   "Check that each customer has exactly one row with current flag true"],
+  None, "Stage, compare to find real changes, then expire the old version and insert the new one in a single MERGE (an atomic Delta commit), and finally check that exactly one current row exists per customer.", source=DELTA, rev=2),
 
 # ---- dropdowns in code
 Q('xf', 'dd', "Complete the code to upsert `src` into silver.customer: update matching rows, insert new ones.\n```\n(DeltaTable.forName(spark, 'silver.customer').alias('t')\n  .merge(src.alias('s'), 't.id = s.id')\n  .{{1}}()\n  .{{2}}()\n  .execute())\n```",
