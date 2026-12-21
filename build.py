@@ -740,12 +740,16 @@ def static_pages(catalog, docs, lessons):
         b = BR.get(theme or '')
         return f'\n<style>:root{{--bg:{b[0]};--card:{b[1]}55;--line:{b[1]};--ink:{b[3]};--mute:{b[4]};--acc:{b[2]}}}.cta{{color:{b[0]}}}</style>' if b else ''
 
+    def served(path):
+        """The URL path Cloudflare Pages serves a file at: it 308-redirects 'x.html' to 'x' and 'dir/index.html' to 'dir/'."""
+        return path[:-len('index.html')] if path.endswith('index.html') else path[:-5] if path.endswith('.html') else path
+
     def write(name, title, desc, crumb, body, img='og.png', alt=None, theme=None):
         """img: path under site/ of the 1200x630 preview (tools/og_images.py); falls back to og.png."""
         if not os.path.exists(os.path.join(ROOT, 'site', img)):
             img = 'og.png'
-        canon = f'<link rel="canonical" href="{base}/p/{name}">' if base else ''
-        og = (f'\n<meta property="og:type" content="article"><meta property="og:site_name" content="Badgefier"><meta property="og:url" content="{base}/p/{name}">'
+        canon = f'<link rel="canonical" href="{base}/{served(f"p/{name}")}">' if base else ''
+        og = (f'\n<meta property="og:type" content="article"><meta property="og:site_name" content="Badgefier"><meta property="og:url" content="{base}/{served(f"p/{name}")}">'
               f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">'
               f'<meta property="og:image" content="{base}/{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
               f'<meta property="og:image:alt" content="{esc(alt or title)}"><meta name="twitter:card" content="summary_large_image">') if base else ''
@@ -830,7 +834,7 @@ def static_pages(catalog, docs, lessons):
     write('index.html', 'Certifications, docs and lessons', 'Every certification, doc and interactive lesson on Badgefier.', 'Index',
           f'<h1>Certifications, docs and lessons</h1><h2>Certifications</h2>{tl}<h2>Docs and lessons</h2><ul>{dl}</ul>')
     if base:
-        sm = ''.join(f'<url><loc>{base}/{u}</loc></url>' for u in [''] + urls)
+        sm = ''.join(f'<url><loc>{base}/{served(u)}</loc></url>' for u in [''] + urls)
         open(os.path.join(ROOT, 'site', 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
         open(os.path.join(ROOT, 'site', 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n')
     print(f'static pages: {len(urls)} in site/p/' + ('' if base else ' (set "url" in content/site.json for sitemap.xml)'))
