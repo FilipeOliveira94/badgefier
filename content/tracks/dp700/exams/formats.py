@@ -9,10 +9,11 @@ WM = "https://learn.microsoft.com/en-us/fabric/data-factory/tutorial-incremental
 SS = "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html"
 RLS = "https://learn.microsoft.com/en-us/sql/relational-databases/security/row-level-security"
 DELTA = "https://docs.delta.io/latest/delta-update.html"
-ARGMAX = "https://learn.microsoft.com/en-us/kusto/query/arg-max-aggregation-function?view=microsoft-fabric"
-PIPE = "https://learn.microsoft.com/en-us/rest/api/fabric/articles/item-management/definitions/datapipeline-definition"
-WIN = "https://spark.apache.org/docs/latest/sql-ref-syntax-qry-select-window.html"
 INC = "https://learn.microsoft.com/en-us/fabric/data-factory/incremental-copy-job"
+GITSTART = "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-get-started"
+MVEXPAND = "https://learn.microsoft.com/en-us/kusto/query/mv-expand-operator?view=microsoft-fabric"
+NBRUN = "https://learn.microsoft.com/en-us/fabric/data-engineering/notebookutils/notebookutils-notebook-run"
+LAST = "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.last.html"
 
 _ALL = [
 # ---- scenario singles
@@ -24,10 +25,10 @@ Q('batch', 's', "An Azure SQL Database table has change data capture enabled; ro
   ["A Copy job using CDC-based incremental copy", "A Copy job using watermark-based incremental copy on a LastModified column", "A Dataflow Gen2 with Append as the update method", "A OneLake shortcut to the Azure SQL Database"],
   "A", "CDC in Copy job replicates inserts, updates and deletes automatically. Watermark copies only see rows whose watermark column changed, so deletes are missed.", source=CDC,
   why=["CDC replicates inserts, updates and deletes with no code.", "Watermarks never see deleted rows.", "Append can't apply updates or deletes.", "Shortcuts don't target SQL databases."]),
-Q('alm', 's', "A shared Dev workspace is connected to the main branch of an Azure DevOps repo. Each engineer must work on features in isolation from that workspace and merge through pull requests. What should engineers do?",
-  ["Branch out to a feature workspace, then merge by pull request", "Each engineer commits directly to main from the shared Dev workspace", "Copy Dev into a personal stage with a deployment pipeline", "Export items as files and email them for review"],
-  "A", "Branching out creates a feature branch and a workspace connected to it; changes return to main through a pull request.", source=BRANCH,
-  why=["Feature branch + its own workspace, merged by PR.", "No isolation and no review.", "Deployment pipelines promote stages; they don't isolate developers.", "Emailing files isn't source control."]),
+Q('alm', 's', "A Dev workspace is connected to the main branch. You changed two notebooks in it, but the source control pane shows incoming updates, so the normal commit is blocked. Your changes must go to a new Git branch for a pull request, and the workspace must stay on main, unchanged. What should you do?",
+  ["Commit to a new branch from the source control pane", "Switch the workspace to a new branch, then commit", "Branch out to another workspace and commit there", "Select Update all, then commit the two notebooks to main"],
+  "A", "Commit to new branch (a standalone branch) creates a branch from the workspace's last synced state and commits the selected changes to it in one step. It works even when incoming updates block the normal commit, and the workspace stays connected to its branch. Switching branches reconnects the workspace, and branching out creates a new workspace from the branch, which doesn't carry your uncommitted changes.", source=GITSTART, rev=2,
+  why=["Creates a new branch with your changes; the workspace stays on main.", "Switching moves the workspace off main, which must not change.", "The new workspace starts from the branch, without your uncommitted changes.", "Updating first can overwrite your edits, and the changes must not go to main."]),
 
 # ---- ordering
 Q('load', 'order', "You build a watermark-based incremental copy pipeline. Put the activities in the order they run.",
@@ -70,21 +71,21 @@ Q('xf', 'dd', "Complete the code to upsert `src` into silver.customer: update ma
 Q('stream', 'dd', "Events can arrive up to 10 minutes late. Each 5-minute tumbling window must be written once, when it's final. Complete the code.\n```\n(events.withWatermark('event_time', '{{1}}')\n   .groupBy(F.{{2}}('event_time', '5 minutes'))\n   .count()\n   .writeStream.outputMode('{{3}}')\n   .option('checkpointLocation', '/chk/clicks')\n   .toTable('gold.clicks_5m'))\n```",
   [["10 minutes", "5 minutes", "0 seconds"], ["window", "session_window", "bin"], ["append", "complete", "update"]],
   "AAA", "The watermark matches the allowed lateness; window() with one duration is a tumbling window; append mode emits each window once after the watermark passes it.", source=SS),
-Q('xf', 'dd', "Return the latest full row for each device in the last day. Complete the KQL.\n```\nTelemetry\n| where Timestamp > ago(1d)\n| summarize {{1}}(Timestamp, {{2}}) by DeviceId\n```",
-  [["arg_max", "max", "take_any"], ["*", "Timestamp", "DeviceId"]],
-  "AA", "arg_max(Timestamp, *) returns all columns of the row with the latest timestamp per group; max() returns only the value.", source=ARGMAX),
+Q('xf', 'dd', "Each row of the eventhouse table Orders has a dynamic column Items that holds an array such as `[{\"sku\": \"A1\", \"qty\": 2}, …]`. You need the total units sold per SKU. Complete the KQL.\n```\nOrders\n| {{1}} Item = Items\n| extend Sku = tostring(Item.sku), Qty = {{2}}(Item.qty)\n| summarize Units = sum(Qty) by Sku\n```",
+  [["mv-expand", "extend", "parse"], ["toint", "tostring", "todynamic"]],
+  "AA", "mv-expand turns each element of the array into its own row, so Item holds one order line. Expanded values stay dynamic, so qty must be converted to a number with toint() before sum() can add it. extend would keep the whole array in one row, and parse needs a string pattern.", source=MVEXPAND, rev=2),
 Q('sec', 'dd', "Complete the statement to filter dbo.Sales rows by region in a Fabric warehouse and enable it.\n```\nCREATE SECURITY POLICY sec.RegionFilter\nADD {{1}} PREDICATE sec.fn_region(Region) ON dbo.Sales\nWITH (STATE = {{2}});\n```",
   [["FILTER", "BLOCK", "CHECK"], ["ON", "OFF", "TRUE"]],
   "AA", "Filter predicates silently filter rows on reads; STATE = ON enables the policy. Fabric warehouses support filter predicates.", source=RLS),
-Q('orch', 'dd', "A Lookup named GetTables has First row only cleared and returns rows with a column TableName. Complete the ForEach items and the Copy source table expressions.\n```\nForEach items:      @activity('GetTables').{{1}}\nCopy source table:  @item().{{2}}\n```",
-  [["output.value", "output.firstRow", "output.count"], ["TableName", "value", "firstRow"]],
-  "AA", "With First row only off, the rows are an array in output.value; inside ForEach, @item() is the current row, so @item().TableName is its column.", source=PIPE),
-Q('xf', 'dd', "Keep only the most recent row per order. Complete the PySpark.\n```\nw = Window.partitionBy('{{1}}').orderBy(F.col('updated_at').{{2}}())\nlatest = df.withColumn('rn', F.{{3}}().over(w)).filter('rn = 1')\n```",
-  [["order_id", "updated_at", "rn"], ["desc", "asc", "isNull"], ["row_number", "rank", "dense_rank"]],
-  "AAA", "Partition by the key, order newest first, and use row_number so exactly one row per order gets rn = 1 (rank and dense_rank can tie).", source=WIN),
+Q('orch', 'dd', "A driver notebook must run the notebook LoadRegion once per region, pass it the region name, allow each run up to 10 minutes and read the row count it returns. LoadRegion has a parameters cell with `region` and ends with `notebookutils.notebook.exit(str(row_count))`. Complete the code.\n```python\nfor r in ['EU', 'US', 'APAC']:\n    n = notebookutils.notebook.{{1}}('LoadRegion', {{2}}, {{3}})\n    print(r, int(n))\n```",
+  [["run", "exit", "runMultiple"], ["600", "10", "'10m'"], ["{'region': r}", "['region', r]", "'region=' + r"]],
+  "AAA", "notebookutils.notebook.run(path, timeout_seconds, arguments) runs the child notebook and returns the string it passed to exit(). The timeout is in seconds, so 10 minutes is 600, and the arguments are a dictionary whose keys match the child's parameters cell. runMultiple takes a list or a DAG, not a single path with a timeout.", source=NBRUN, rev=2),
+Q('xf', 'dd', "Sensor readings sometimes arrive with a NULL temp when a probe drops a value. For charts, each NULL must show the last temperature that sensor reported before it. Complete the PySpark.\n```python\nw = (Window.partitionBy('sensor_id').orderBy('ts')\n       .rowsBetween(Window.{{1}}, Window.currentRow))\nfilled = df.withColumn('temp', F.{{2}}('temp', ignorenulls={{3}}).over(w))\n```",
+  [["unboundedPreceding", "unboundedFollowing", "currentRow"], ["last", "first", "lag"], ["True", "False", "None"]],
+  "AAA", "The frame from the sensor's first row up to the current row holds every earlier reading. last() with ignorenulls=True returns the latest non-null value in that frame, which fills each gap forward. first() would return the oldest reading, and without ignorenulls a NULL row would return its own NULL.", source=LAST, rev=2),
 
 # ---- choose two
-Q('batch', 'm2', "Which two statements about incremental copy in a Fabric Copy job are true? Each correct answer is a complete solution.",
+Q('batch', 'm2', "You set up a Copy job from Azure SQL Database to a lakehouse. Some tables have a LastModified column that is sometimes NULL, and others have CDC enabled and lose rows to deletes. Before choosing a mode per table, the team checks how incremental copy behaves. Which two statements are true? Each correct answer is a complete solution.",
   ["On subsequent loads, rows with a NULL value in the watermark column are excluded", "CDC-based incremental copy replicates deleted rows", "Watermark-based incremental copy requires CDC enabled on the source", "Copy job must run inside a pipeline", "Watermark columns must be of type string"],
   "AB", "Watermark copies skip NULL watermark values on subsequent loads; CDC replicates inserts, updates and deletes. Watermark copy works without CDC, and Copy job runs without a pipeline.", source=INC,
   why=["Yes: NULL watermark values are skipped on later loads.", "Yes: CDC replicates deletes.", "Watermark copy doesn't need CDC.", "Copy job runs on its own.", "Watermarks can be dates or integers, not only strings."]),
