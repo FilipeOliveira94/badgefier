@@ -153,15 +153,6 @@
   },
   {
    "op": {
-    "op": "import",
-    "text": "not json"
-   },
-   "ret": "Import failed: Unexpected token 'o', \"not json\" is not valid JSON",
-   "set": {},
-   "del": []
-  },
-  {
-   "op": {
     "op": "srsDue"
    },
    "ret": [

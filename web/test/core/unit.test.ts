@@ -3,8 +3,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  answered, backupAge, chg, clearChanged, createCore, exportBackup, fresh, getSt, importBackup, KEYS, MemoryStorage,
-  migrate, qk, qScore, readiness, rng, SCHEMA, shuffle, srsAdd, srsAnswer, srsDue, srsNextDue, stampRv, Store,
+  answered, backupAge, chg, clearChanged, createCore, exportBackup, fresh, getSt, importBackup, KEYS, markBackedUp, MemoryStorage,
+  migrate, qk, qScore, readiness, retake, rng, SCHEMA, shuffle, srsAdd, srsAnswer, srsDue, srsNextDue, stampRv, Store,
   type ExamState, type Loader, type Question, type SrsCard, type StorageLike, type Track,
 } from '../../src/lib/core/index.ts';
 
@@ -109,6 +109,17 @@ test('import refuses what is not a Badgefier backup and leaves storage alone', a
   for (const t of ['null', '{"app":"other","keys":{}}', '{"app":"badgefier"}']) await assert.rejects(importBackup(c, t), /not a Badgefier backup/);
   await assert.rejects(importBackup(c, 'not json'), SyntaxError);
   assert.deepStrictEqual(m.dump(), { 'bf-lang': '"pt"' });
+});
+
+test('retake keeps the finished attempt and starts fresh; a backup stamps bf-last-backup', async () => {
+  const m = new MemoryStorage({ 'dp700-e1': JSON.stringify({ ...fresh(TR), ans: { x: 'A' }, done: true, recorded: true }) }), c = core(m, 5000);
+  await retake(c, TR, 1);
+  assert.equal(m.getItem('dp700-e1'), JSON.stringify(fresh(TR)));
+  assert.equal(m.getItem('dp700-hist'), null, 'already recorded: nothing appended');
+  markBackedUp(c);
+  assert.equal(m.getItem('bf-last-backup'), '5000');
+  srsAdd(c, 'dp700', 1, 'q', false);
+  assert.deepStrictEqual(c.s.get('bf-srs'), { 'dp700|1|q': { box: 1, due: 5000, sw: false } });
 });
 
 test('backup age: nothing to back up, never, today', () => {

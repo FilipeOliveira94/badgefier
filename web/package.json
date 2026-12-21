@@ -4,7 +4,7 @@
   "type": "module",
   "description": "The static-first rebuild of badgefier.com (#41). Reads the JSON build.py writes into ../site/data/.",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
   "scripts": {
     "sync": "node scripts/sync.mjs",

@@ -156,6 +156,7 @@ class Run:
     def reload(self):
         """Load the app: bank resets and MIGRATIONS run, then the About page (no saved-data effects) renders."""
         before, logs = self.page.evaluate('__snap()'), self.logs
+        self.page.goto(BASE + '__seed')  # a real page load, never a same-document hash navigation
         self.page.goto(BASE + 'index.html#about')
         self.page.wait_for_function("window.__bf && document.querySelector('#app h1') && localStorage.getItem('bf-schema')!==null")
         after = self.page.evaluate('__snap()')
@@ -365,7 +366,8 @@ def sc_import(R, data, r, backup):
     R.op(op='import', text=json.dumps(backup))
     R.op(op='export')
     R.op(op='import', text='{"app":"other","keys":{}}')
-    R.op(op='import', text='not json')
+    # (text that isn't JSON fails with the engine's own SyntaxError message; unit.test.ts covers it, so a browser
+    # or Node update can't break the fixtures)
     R.op(op='srsDue')
     R.op(op='mastery', tr=TRACK)
 
