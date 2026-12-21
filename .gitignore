@@ -7,3 +7,4 @@ __pycache__/
 site/p/
 site/sitemap.xml
 site/robots.txt
+.wrangler/
