@@ -136,3 +136,5 @@ Badgefier is an independent, unofficial study aid for learning purposes only, pr
 - Code (`build.py`, `site/index.html`, `tools/`, `tests/`, workflows): MIT, see [LICENSE](LICENSE).
 - Content (`content/`: questions, explanations, docs, lessons): [CC BY-SA 4.0](LICENSE-CONTENT.md). Reuse is welcome with attribution, under the same license.
 - Fonts in `site/fonts/`: SIL Open Font License 1.1.
+
+<!-- CI docs-only skip proof for #37; do not merge -->
