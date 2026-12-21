@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { catalog, platformTheme, type Lesson } from '../../lib/data';
+export function getStaticPaths() {
+  return catalog.lessons.map((l) => ({ params: { lesson: l.id }, props: { l } }));
+}
+const { l } = Astro.props as { l: Lesson };
+---
+<Base title={l.title} description={l.summary} brand={platformTheme(l.platform)}>
+  <a slot="crumb" href="/lessons/">Lessons</a>
+  <Placeholder heading={l.title} route="/lessons/<id>/" legacy={`#lesson-${l.id}`}>{l.summary && <p>{l.summary}</p>}</Placeholder>
+</Base>

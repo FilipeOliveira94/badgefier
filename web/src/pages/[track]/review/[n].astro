@@ -1,0 +1,15 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Placeholder from '../../../components/Placeholder.astro';
+import { catalog, ready, theme, type Track } from '../../../lib/data';
+export function getStaticPaths() {
+  return catalog.tracks.filter(ready).flatMap((tr) => tr.exams!.map((e) => ({ params: { track: tr.id, n: String(e.n) }, props: { tr } })));
+}
+const { tr } = Astro.props as { tr: Track };
+const { n } = Astro.params;
+const title = tr.exams!.find((e) => String(e.n) === n)!.title;
+---
+<Base title={`Review: ${title} · ${tr.code}`} brand={theme(tr)}>
+  <a slot="crumb" href={`/${tr.id}/`}>{tr.code}</a>
+  <Placeholder heading={`${tr.code} · Review of ${title}`} route="/<track>/review/<n>/" legacy={`#${tr.id}-review-${n}`} />
+</Base>

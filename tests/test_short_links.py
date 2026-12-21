@@ -42,7 +42,7 @@ check('clf-c02' not in again and again.count(build.SL_BEGIN) == 1, 'old block no
 check(not refused(['dp700'], out), 'a generated short link was read as a hand-written clash')
 
 # clashes with site paths, generated outputs and hand-written redirect sources
-for bad in ['p', 'og', 'fonts', 'data', 'lessons', 'index', 'sitemap', 'robots', 'docs-index']:
+for bad in ['p', 'og', 'fonts', 'data', 'lessons', 'index', 'sitemap', 'robots', 'docs-index', 'docs', 'about', 'reviews']:
     err = refused(['dp700', bad])
     check(f"'{bad}'" in err and 'clashes' in err, f'{bad!r} was not refused as a clash: {err!r}')
 # ids that would break or escape a _redirects line

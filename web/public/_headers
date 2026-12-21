@@ -1,0 +1,14 @@
+# Cloudflare Pages headers for the new site (web/). Copied to dist/ by the build.
+# Until the cutover (#68) this site lives only under preview aliases (next., web-pr-<N>.) and must stay
+# out of search results: every page also carries <meta name="robots" content="noindex">.
+/*
+  X-Robots-Tag: noindex
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: SAMEORIGIN
+
+/data/*
+  Cache-Control: public, max-age=300, must-revalidate
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
