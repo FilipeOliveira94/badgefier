@@ -1,0 +1,9 @@
+{
+"name":"migration-error",
+"doc":"A migration that throws is logged and skipped; the others still run and bf-schema becomes 3.",
+"t0":1759309200000,
+"steps":[
+{"op":{"op":"seed","keys":{"dp700-bank":"3","dp700-hist":"{\"x\":1}","dp700-e2":"{\"ans\":{\"1\":\"A\",\"3\":\"B\"},\"flag\":{},\"conf\":{},\"done\":false}"}},"ret":null,"set":{"dp700-bank":"3","dp700-e2":"{\"ans\":{\"1\":\"A\",\"3\":\"B\"},\"flag\":{},\"conf\":{},\"done\":false}","dp700-hist":"{\"x\":1}"},"del":[]},
+{"op":{"op":"reload"},"ret":null,"set":{"bf-schema":"3","ccdv-p-hist":"[]","bf-srs":"{}","dp700-e2":"{\"ans\":{\"e2q1\":\"A\",\"e2q3\":\"B\"},\"flag\":{},\"conf\":{},\"done\":false,\"rv\":{\"e2q1\":1,\"e2q3\":1}}"},"del":[],"logs":1}
+]
+}

@@ -4,14 +4,15 @@
   "type": "module",
   "description": "The static-first rebuild of badgefier.com (#41). Reads the JSON build.py writes into ../site/data/.",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
   "scripts": {
     "sync": "node scripts/sync.mjs",
     "dev": "npm run sync && astro dev",
     "build": "npm run sync && astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "test": "tsc -p src/lib/core && node --test \"test/**/*.test.ts\""
   },
   "dependencies": {
     "astro": "7.4.14"
