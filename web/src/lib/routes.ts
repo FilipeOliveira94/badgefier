@@ -14,7 +14,7 @@ export type RoomRoute = { track: string; view: 'exam' | 'review'; n: ExamNo } | 
 
 /** The room page an address names; null for anything else, such as the simulation page's own path (/exam/sim/). */
 export function roomRoute(pathname: string): RoomRoute | null {
-  const m = pathname.match(/^\/([a-z0-9-]+)\/(exam|review|attempt)\/(s?)([1-9]\d*)\/?$/);
+  const m = pathname.match(/^\/([a-z0-9-]+)\/(exam|review|attempt)\/(s?)([1-9]\d{0,5})\/?$/);
   if (!m) return null;
   const [, track, view, sim, num] = m as unknown as [string, string, RoomRoute['view'], string, string];
   if (view === 'attempt') return sim ? null : { track, view, i: +num };

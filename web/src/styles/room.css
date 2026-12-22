@@ -50,3 +50,8 @@ details.case ul{padding-left:20px;margin:4px 0 10px}
 @media(max-width:900px){.room{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}}
 /* 44px touch targets for the controls that answer a question */
 .oitem .mv button{width:44px;height:44px}.conf button,.ctabs button{min-height:44px}select.dd{min-width:44px;min-height:44px;max-width:100%}
+/* page title for screen readers; the breadcrumb shows it */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dlg .pnote>b{white-space:normal}
+/* long code-like words in questions and answers wrap instead of running out of their box on a phone */
+.sheet{overflow-wrap:anywhere}
