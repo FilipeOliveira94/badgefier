@@ -11,14 +11,15 @@
 
   python3 tools/audit.py check <track> <scores.jsonl> [--exams 2,7] [--rubric 2]
       Validates a scores file kept anywhere (a scorer's scratch copy) as report does, writes nothing.
-      Every line must carry the current rubric version and its giveaway record; --rubric 2 checks a
-      file scored under an older version. --exams limits the bank to those exams.
+      Every line must carry the current rubric version and its giveaway record; --rubric 2 or 3
+      checks a file scored under an older version. --exams limits the bank to those exams.
 
   python3 tools/audit.py compare <a.jsonl> <b.jsonl> [--disagreements <out.jsonl>] [--json <out.json>]
                                  [--exclude <id,id,...>]
       Agreement between two scores files of one track, on the questions both scored: per flag the
       share agreeing, Cohen's kappa with a 95% bootstrap interval and the count in each file; per
-      scale the share equal and the share within one point. Also the flag counts of each whole file,
+      scale the share equal and the share within one point. When both files hold giveaway records,
+      also the agreement on `falls` and `stays` per wrong option (interval over questions). Also the flag counts of each whole file,
       for before/after tables. --exclude leaves those question ids out of every number.
       --disagreements writes one line per question where the files differ on any flag or on
       difficulty by 2 or more. Needs no build: it reads only the two files.
@@ -32,7 +33,7 @@ L = 'ABCDEFGH'
 FLAGS = ('suspect-key', 'ambiguous', 'low-context', 'trivial', 'off-outline', 'stale', 'giveaway', 'duplicate')
 SCALES = {'difficulty': (1, 4), 'context': (1, 3), 'significance': (1, 3)}
 THRESHOLD = 0.6
-RUBRIC = 3  # current version of docs/question-rubric.md; from 3 on, a line records its giveaway test
+RUBRIC = 4  # current version of docs/question-rubric.md; from 3 on, a line records its giveaway test, from 4 on also `trivial`
 BOOTSTRAP = 2000
 # tracks whose scores were corrected after a second, independent pass -> the write-up, relative to docs/audits/
 ADJUDICATED = {'dp700': 'poc-2026-12.md', 'dea-c01': 'poc-2026-12.md'}
@@ -115,15 +116,22 @@ def test_errors(q, k, s):
     t = s.get('test')
     if not isinstance(t, dict):
         return ['no giveaway record (`test`)']
-    want = test_lines(q, k)
-    out = [f'test has no line for {x}' for x in want + ['cue'] if x not in t]
-    out += [f'test has a line for {x}, which is not a wrong option, statement or blank' for x in t if x not in want + ['cue']]
+    want, extra = test_lines(q, k), ['cue']
+    if s['rubric'] >= 4 and s.get('difficulty') == 1:
+        extra.append('trivial')
+    out = [f'test has no line for {x}' for x in want + extra if x not in t]
+    out += [f'test has a line for {x}, which is not a wrong option, statement or blank' if x != 'trivial' else
+            'test has a line for trivial, which is only for difficulty 1 from rubric 4 on' for x in t if x not in want + extra]
     out += [f'test {x} must be "falls: <why>" or "stays: <why>"' for x in want
             if x in t and not re.match(r'(falls|stays): *\S', str(t[x]))]
     if 'cue' in t and t['cue'] != 'none' and not re.search(r'\S = \S', str(t['cue'])):
         out.append('test cue must be "none" or "<words of the stem> = <words of the key>"')
+    if 'trivial' in t and 'trivial' in extra and not re.match(r'(yes|no): *\S', str(t['trivial'])):
+        out.append('test trivial must be "yes: <why>" or "no: <why>"')
     if out:
         return out
+    if 'trivial' in extra and str(t['trivial']).startswith('yes') != ('trivial' in s.get('flags', [])):
+        out.append(f'the trivial line says {str(t["trivial"]).split(":")[0]}, the flags say otherwise')
     falls = [t[x].startswith('falls') for x in want]
     give = t['cue'] != 'none' or (any(falls) if q['kind'] == 'yn' else bool(falls) and all(falls))
     if give != ('giveaway' in s.get('flags', [])):
@@ -229,14 +237,18 @@ def kappa(a, b):
     return None if pe == 1 else (po - pe) / (1 - pe)
 
 
-def kappa_interval(a, b, runs=BOOTSTRAP):
+def kappa_interval(a, b, runs=BOOTSTRAP, groups=None):
     """95% percentile bootstrap interval of kappa, resampling questions; the seed is fixed, so a
-    table can be reproduced. None when kappa is undefined."""
+    table can be reproduced. None when kappa is undefined. `groups` names the question each pair
+    belongs to when a question has several (its wrong options), so they are drawn together."""
     if kappa(a, b) is None:
         return None
-    rnd, pairs, ks = random.Random(0), list(zip(a, b)), []
+    by = collections.defaultdict(list)
+    for g, pair in zip(groups or range(len(a)), zip(a, b)):
+        by[g].append(pair)
+    rnd, clusters, ks = random.Random(0), list(by.values()), []
     for _ in range(runs):
-        k = kappa(*zip(*rnd.choices(pairs, k=len(pairs))))
+        k = kappa(*zip(*(p for c in rnd.choices(clusters, k=len(clusters)) for p in c)))
         if k is not None:
             ks.append(k)
     ks.sort()
@@ -269,6 +281,12 @@ def compare(a_path, b_path, exclude=()):
                             'within1': sum(1 for x in d if x <= 1) / len(d) if d else None,
                             'mean_a': sum(a[r][f] for r in common) / len(d) if d else None,
                             'mean_b': sum(b[r][f] for r in common) / len(d) if d else None}
+    pairs = [(r, x) for r in common for x in a[r].get('test') or {}
+             if x not in ('cue', 'trivial') and x in (b[r].get('test') or {})]
+    if pairs:
+        xa, xb = ([str(s[r]['test'][x]).startswith('falls') for r, x in pairs] for s in (a, b))
+        res['options'] = {'lines': len(pairs), 'agree': sum(x == y for x, y in zip(xa, xb)) / len(pairs), 'kappa': kappa(xa, xb),
+                          'interval': kappa_interval(xa, xb, groups=[r for r, _ in pairs]), 'a': sum(xa), 'b': sum(xb)}
     res['disagreements'] = []
     for r in common:
         fa, fb = set(a[r].get('flags', [])), set(b[r].get('flags', []))
@@ -295,6 +313,10 @@ def compare_table(res):
         ma = 'n/a' if v['mean_a'] is None else f'{v["mean_a"]:.2f}'
         mb = 'n/a' if v['mean_b'] is None else f'{v["mean_b"]:.2f}'
         out.append(f'| {f} | {pct(v["equal"])} | {pct(v["within1"])} | {ma} | {mb} |')
+    if 'options' in res:
+        v = res['options']
+        k = 'n/a' if v['kappa'] is None else '{:.2f} ({:.2f} to {:.2f})'.format(v['kappa'], *v['interval'])
+        out += ['', f'`falls` or `stays` on {v["lines"]} record lines: {pct(v["agree"])} agree, kappa {k}, `falls` in A {v["a"]}, in B {v["b"]}']
     out += ['', '| Flag | Whole file A | Whole file B |', '| --- | --- | --- |']
     out += [f'| {f} | {res["counts_a"][f]} | {res["counts_b"][f]} |' for f in list(GROUPS) + list(FLAGS)]
     out += ['', f'Disagreements (any flag differs, or difficulty by 2 or more): {len(res["disagreements"])}']

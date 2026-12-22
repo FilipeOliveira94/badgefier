@@ -154,6 +154,33 @@ with tempfile.TemporaryDirectory() as tmp:
     check(errors({2: {'cue': 'a = b'}}, G) == '' and 'says no giveaway' in errors({2: {'cue': 'none'}}, G), 'order: the cue alone')
     check('scored under rubric 3' in errors(rubric=2), 'a version 3 file is refused as version 2')
 
+    # rubric version 4: at difficulty 1 the record also has a `trivial` line, and the flag follows it
+    def errors4(t=None, flags=(), difficulty=1, rubric=4):
+        write(b, [dict(line(1, difficulty, 2, 2, flags), rubric=rubric, test=dict(good[0], **({'trivial': t} if t else {})))])
+        try:
+            audit.load_scores('x', {(1, 'e1q1'): bank3[(1, 'e1q1')]}, b, rubric)
+            return ''
+        except SystemExit as e:
+            return str(e)
+
+    check(errors4('no: window functions') == '' and errors4('yes: basic SQL', ['trivial']) == '', 'trivial line and flag agree')
+    check('no line for trivial' in errors4(), 'difficulty 1 needs the trivial line')
+    check('only for difficulty 1' in errors4('no: x', difficulty=2) and errors4(difficulty=2) == '', 'difficulty 2 has no trivial line')
+    check('must be "yes' in errors4('maybe') and 'must be "yes' in errors4('yes:', ['trivial']), 'a trivial line needs a verdict and a reason')
+    check('says yes' in errors4('yes: basic SQL') and 'says no' in errors4('no: x', ['trivial']), 'the trivial line decides the flag')
+    check(errors4(rubric=3) == '' and 'only for difficulty 1' in errors4('no: x', rubric=3), 'version 3 lines stay as they were')
+
+    # agreement on single options: the shared record lines, without cue and trivial, drawn by question
+    def rec(i, *verdicts):
+        return dict(line(i, 2, 2, 2), test=dict(zip('ACD', [F if v else S for v in verdicts]), cue='none', trivial='no: x'))
+    write(a, [rec(1, 1, 1, 0), rec(2, 1, 0, 0), line(3, 2, 2, 2)])
+    write(b, [rec(1, 1, 0, 0), rec(2, 1, 0, 0), rec(3, 1, 1, 1)])
+    r = audit.compare(a, b)['options']
+    # 5 of 6 agree; A 3 falls, B 2: pe = 1/2 * 1/3 + 1/2 * 2/3 = 1/2
+    check(r['lines'] == 6 and r['a'] == 3 and r['b'] == 2 and abs(r['kappa'] - (5 / 6 - 0.5) / 0.5) < 1e-9, f'options: {r}')
+    write(a, [line(1, 2, 2, 2)])
+    check('options' not in audit.compare(a, b), 'no records, no agreement on options')
+
     write(b, [line(i + 1, 2, 2, 2) for i in range(5)])  # an older file: fine for report, not for check
     check(len(audit.load_scores('x', bank3, b)) == 5 and len(audit.load_scores('x', bank3, b, 2)) == 5, 'older files still load')
     try:
