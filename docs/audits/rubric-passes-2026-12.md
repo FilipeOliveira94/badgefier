@@ -336,3 +336,23 @@ The other 22 items are scorer mistakes under a clear rule.
 - "Any flag" is true for 65 of the 90 settled questions, 54 of them `giveaway`. The current ACE report, made under version 1, flags 24 of the same 90, 7 of them `giveaway`. A re-score will change the reports a lot.
 - `duplicate` was judged inside the two exams only, and no run raised it. `off-outline` never came up either, so pass 2 says nothing about these two flags.
 - The limits of pass 1 on the shared model behind the reference, the rubric and the decisions apply here too.
+
+## Version 5: two levels of `giveaway`
+
+### Targets
+
+Fixed before the test exams were opened and before any scoring, as #111 states them.
+
+| Target | Pass when |
+| --- | --- |
+| V1: kappa of "any flag", each lower-cost run against the reference | At least 0.60 |
+| V2: kappa of `trivial`, the same | At least 0.60 |
+| V3: kappa of `giveaway` at level `rewrite`, the same | At least 0.60 |
+| V4: settled level equal to the owner's label on 15 questions | At least 12 of 15 |
+
+How they are read, also fixed before scoring:
+
+- The test exams are AIF-C01 exam 4 and DP-750 exam 5: 100 questions that no earlier pass used, and none is left out. No keys are planted.
+- V1 to V3 are met only when both lower-cost runs reach 0.60. For V3, a question counts as `rewrite` when it has the flag at that level; `minor` and no flag both count as not.
+- Each kappa comes with a 95% percentile bootstrap interval over questions (2,000 resamples, fixed seed). A target is met or missed on the kappa itself.
+- The level rule was written to fit the ten labels, so fitting them is no evidence for it. V4 is the test of the rule against the owner.
