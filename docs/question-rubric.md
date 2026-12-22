@@ -2,7 +2,7 @@
 
 How to score Badgefier's practice-exam questions so that two reviewers, or one reviewer a year apart, give the same question the same scores. A reviewer is a person or an agent. Scores go to `docs/audits/<track>.scores.jsonl`, and `tools/audit.py` turns them into `docs/audits/<track>.md`.
 
-Rubric version 6, 2026-12. Version 1 was written from a sample of about 150 questions of `dp700` and `dea-c01`; version 2 settles the places where independent scorers read it differently ([section 9](#9-changes), measured in [the proof of concept](audits/poc-2026-12.md)). Version 3 turns the `giveaway` test into a written record and asks for an answer before the key is read. Version 4 settles what pass 1 of [the rubric passes](audits/rubric-passes-2026-12.md) left open: which skills are `trivial`, what the reader of the `giveaway` test knows, and how far a cue or a duplicate reaches. Version 5 drops the `trivial` clause that pass 2 found unclear, and gives every `giveaway` a level, `rewrite` or `minor`. Version 6 removes the `trivial` flag. **The two levels failed their check against the bank's owner: record them, but never use them to decide what gets rewritten** (see "The level of a `giveaway`"). Anchor questions are cited as `<track> E<exam> #<display number> (<id>)`. The id is permanent; the display numbers and the quoted text are those of the 2026-12 build. Scores made under different rubric versions don't mix: when a scale or a flag changes, score the track again. The reports of every track but `dp700` and `dea-c01` were made under version 1. Those two are the one mixed case: the questions the scorers disagreed on were settled under version 2, and the others (217 of `dp700`, 136 of `dea-c01`) keep their version 1 scores until the next full pass.
+Rubric version 6, 2026-12. Version 1 was written from a sample of about 150 questions of `dp700` and `dea-c01`; version 2 settles the places where independent scorers read it differently ([section 9](#9-changes), measured in [the proof of concept](audits/poc-2026-12.md)). Version 3 turns the `giveaway` test into a written record and asks for an answer before the key is read. Version 4 settles what pass 1 of [the rubric passes](audits/rubric-passes-2026-12.md) left open: which skills are `trivial`, what the reader of the `giveaway` test knows, and how far a cue or a duplicate reaches. Version 5 dropped the `trivial` clause that pass 2 found unclear, and gave every `giveaway` a level. Version 6 removes both the `trivial` flag and the levels, which failed their checks; the report now sorts the `giveaway` questions by their written record instead. Anchor questions are cited as `<track> E<exam> #<display number> (<id>)`. The id is permanent; the display numbers and the quoted text are those of the 2026-12 build. Scores made under different rubric versions don't mix: when a scale or a flag changes, score the track again. The reports of every track but `dp700` and `dea-c01` were made under version 1. Those two are the one mixed case: the questions the scorers disagreed on were settled under version 2, and the others (217 of `dp700`, 136 of `dea-c01`) keep their version 1 scores until the next full pass.
 
 **Anchors show a threshold with the text they quote.** Score every question as it reads in the current dump. Never copy an anchor's scores or note onto its id: the question may have been rewritten since.
 
@@ -136,7 +136,7 @@ Use only these seven names. A flag needs its threshold met and a note that someo
 | `low-context` | The stem gives no scenario or constraint. | `context` is 1. Always then, and never otherwise. |
 | `off-outline` | The product, feature or task tested cannot be traced to the official outline, or the outline lists it as out of scope. | `significance` is 1, and you looked for a matching line in the skills, task statements and in-scope lists and found none. A side detail of an in-scope product is significance 1 without this flag. A service's own API or helper for an in-scope task (reading a Glue job's arguments) is not out-of-scope language syntax. When torn over whether a line covers it, score significance 2 with no flag. |
 | `stale` | A renamed product, a changed default or limit, a retired or superseded feature, a version or preview status that has moved on. | The vendor's current page or the current outline shows another name, value or status than the stem, the key or the key's explanation uses as current. This includes a key that is a service the vendor has closed to new customers. The note says where, gives the current one and names the page. An outdated name or a closed feature that appears only in a distractor is not flagged per question: tell the bank's owner once for the whole bank. A caveat the question merely leaves out (preview, limited to an older runtime) is not `stale`. |
-| `giveaway` | The wording, the length or the option pattern gives the answer away. | The record of "The `giveaway` test" below says so: every wrong option falls, or a cue points at the key alone. Never decide it any other way. Every `giveaway` also has a level, `rewrite` or `minor` (step 4 of the test). |
+| `giveaway` | The wording, the length or the option pattern gives the answer away. | The record of "The `giveaway` test" below says so: every wrong option falls, or a cue points at the key alone. Never decide it any other way. |
 | `duplicate` | Tests the same fact or decision as another question in the same track, paraphrases included. | A learner who got the other question right would get this one right for the same reason, with the same answer. The keyed feature or value is the same and the requirement that makes it win is the same, even when the scenario, source system or object differs. The flag goes on the later question (higher exam, then higher display number), and the note names the earlier one as `E<exam> #<n> (<id>)`. |
 
 | Flag | Example | Note it would carry |
@@ -179,8 +179,6 @@ The reason decides the verdict. If you can't name the product fact that a `stays
 
 **Step 3: the flag.** Raise `giveaway` when every wrong option falls, or when there is a cue. Otherwise don't, even if all but one fall: that leaves a guess, not a giveaway.
 
-**Step 4: the level.** Only when the flag is raised, add `level` to the record: `rewrite: <what gives it away>` or `minor: <the named thing the reader must know, and what about it>`. It says how badly the question needs work. The next part has the rule.
-
 | Kind | Lines in the record | `giveaway` when |
 | --- | --- | --- |
 | `s`, `m2`, `m3` | One per option that is not keyed, by letter | Every one falls, or a cue |
@@ -197,43 +195,25 @@ The reason decides the verdict. If you can't name the product fact that a `stays
 | The grain or the keys of a star schema | `falls:` | dp600 E2 #42 (`e2q33`): an order number as an attribute of the customer |
 | The product's preference between designs that both work | `stays:` | dp600 E7 #47 (`e7q28`): keep a snowflaked geography table |
 
-### The level of a `giveaway`
-
-**This rule failed its check.** The owner labelled 15 settled questions without seeing their level, and the rule matched 10; calling every one `rewrite` would match 10 too ([the results](audits/rubric-passes-2026-12.md#the-owners-labels)). Record the level, but don't let it decide which questions get rewritten, or in what order. What to do with the levels is the owner's decision.
-
-Now take away one more piece of what the reader knows: the last row of the table that opens "The `giveaway` test", networks, access control, backup and cloud services as kinds of thing. This reader still knows SQL, programming and star schemas, and reads everyday words. Can they still find the key?
-
-| Level | Write it when |
-| --- | --- |
-| `rewrite` | Yes, in one of two ways. **By the options:** every wrong option falls on everyday words, on plain logic between the stem and the option, or on standard SQL, programming or star-schema knowledge. **By the cue:** the key repeats an everyday word or a number from the need in the stem, and that is enough to pick it. |
-| `minor` | No. At least one step takes knowing what a named or technical thing is, if only in general: that a CDN caches responses, that flow logs record network traffic, that IAM controls access. |
-
-Look for a `rewrite` reason first, and write `minor` only when you can name the thing the reader must know. How the words count:
-
-- **A name made of everyday words counts for what it says** (Owner, Govern, Keep duplicates, Remove other columns). A name that needs a technical word to be understood (firewall, VPC, CDN, egress, IAM) does not.
-- **One wrong option that takes such knowledge is enough for `minor`**, unless the cue alone gives `rewrite`.
-- **The cue has to repeat the word or the number**, in any form of the word (governance = Govern). A synonym (read = access) or a repeated product or technical name (VPC = VPC) makes the flag but not `rewrite`.
-- For `yn`, judge the statement that falls; one that reaches `rewrite` is enough. For `dd`, every blank has to reach it, or the cue.
-
-The bank's owner labelled these ten questions, and the rule was written to fit the labels:
-
-| Level | Question | What decides it |
-| --- | --- | --- |
-| `rewrite` | dp600 E2 #14 (`e2q21`) | Cue in an everyday word: "governance insights" = "Govern" |
-| `rewrite` | dp600 E2 #11 (`e2q23`) | Cue in a number: "within about 10 minutes" = "Lower TargetLatencyInMinutes to 10", although two options need product facts |
-| `rewrite` | dp600 E2 #45 (`e2q25`) | Standard SQL: a saved `SELECT`, a view and a table-valued function change no table |
-| `rewrite` | dp600 E7 #40 (`e7q26`) | Everyday words: to inspect duplicates you keep them; top rows and errors are something else |
-| `rewrite` | dp600 E7 #32 (`e7q31`) | Logic: hiding or filtering rows removes no column, and removing 52 one by one is not easy to maintain |
-| `rewrite` | gcp-ace E3 #38 (`e3q26`) | Logic: one role for both groups can't separate them, and D has them the wrong way round |
-| `rewrite`, only just | gcp-ace E6 #40 (`e6q44`) | Logic: Owner is not "only", people are not added to a tag on a machine, and one role per VM is unworkable. It is close because the reader has to guess what a network tag is |
-| `minor` | gcp-ace E3 #10 (`e3q23`) | The cue is "controlled with IAM": the reader must know that IAM decides who may do what |
-| `minor` | gcp-ace E3 #26 (`e3q39`) | The reader must know that firewall and flow logs record network traffic. "Data Access" for "who read objects" is a synonym |
-| `minor` | gcp-ace E6 #6 (`e6q16`) | The reader must know what a CDN and a domain mapping do. "VPC" is repeated, but it is a technical name |
-
 Two records, the first at difficulty 1 and the second at 2:
 
-- dea-c01 E1 #40 (`e1q31`), key C, `giveaway`: `{"A": "falls: Macie is a security service, the stem asks for job order", "B": "falls: a function that sleeps is no way to wait for jobs", "D": "falls: five minutes apart does not wait for success", "cue": "none", "level": "rewrite: 'no extra services' rules out A and B, and a fixed five minutes does not wait for success"}`
+- dea-c01 E1 #40 (`e1q31`), key C, `giveaway`: `{"A": "falls: Macie is a security service, the stem asks for job order", "B": "falls: a function that sleeps is no way to wait for jobs", "D": "falls: five minutes apart does not wait for success", "cue": "none"}`
 - dea-c01 E6 #7 (`e6q20`), key A, no flag: `{"B": "falls: replicating DynamoDB tables is another job", "C": "falls: a nightly copy is not live and loads the data first", "D": "stays: Spectrum reads files in S3, not databases", "cue": "none"}`
+
+### From the record to the work list
+
+The scorer does nothing more here. `tools/audit.py report` splits the `giveaway` questions of a file with records into two groups:
+
+| Kind | First group, "Every wrong option falls" | What it says to replace | Second group, "Only a cue" |
+| --- | --- | --- | --- |
+| `s`, `m2`, `m3` | Every wrong option falls, with or without a cue | The letters of the wrong options | At least one wrong option stays |
+| `dd` | Every blank falls | The numbers of the blanks. The record has one verdict per blank, so it names no single choice | At least one blank stays |
+| `yn` | Any statement falls, since one is enough for the flag | The numbers of the statements that fall | Every statement stays |
+| `order` | Never: the record has only the cue | | Always |
+
+Work on the first group first: such a question often keeps its stem and gets new wrong options. The second group can wait.
+
+**This order is on trial.** The rule was picked after the owner's 25 labels were known, so its fit with them (20 and 21 for the two lower-cost runs) is a reason to try it on one exam and not a result ([the numbers](audits/rubric-passes-2026-12.md#every-wrong-option-falls-a-reason-for-a-trial)). It puts four questions in the first group that the owner would leave: dp750 `e5q15` and `e5q18`, gcp-ace `e3q39` and `e6q16`. Read the question before changing it.
 
 ### Telling flags apart
 
@@ -299,8 +279,7 @@ One JSON object per line in `docs/audits/<track>.scores.jsonl`:
 | `flags` | Array of strings | Zero or more of the seven flag names. Write `[]` when there is none. |
 | `note` | String | Required whenever `flags` is not empty. One or two sentences on what you found and where, not a rewrite. For `suspect-key` it names the public page that contradicts the key; for `duplicate`, the other question. Refer to options by their letter in the dump. |
 | `rubric` | Integer | The version of this rubric, `6`. The same on every line of a file. |
-| `level` | String | `rewrite` or `minor`, exactly when `flags` has `giveaway`. Leave the key out otherwise. |
-| `test` | Object | The `giveaway` record of section 4: one entry per wrong option (statement for `yn`, blank for `dd`), `falls: <why>` or `stays: <why>`, plus `cue`, and `level` when the flag is `giveaway`. No entry for the key. |
+| `test` | Object | The `giveaway` record of section 4: one entry per wrong option (statement for `yn`, blank for `dd`), `falls: <why>` or `stays: <why>`, plus `cue`. No entry for the key. |
 
 Rules for the file:
 
@@ -309,7 +288,7 @@ Rules for the file:
 - Notes name no AI tool or model, and never mention real exam content.
 - `python3 tools/audit.py report <track>` validates the file. It fails on a line that is not JSON, an unknown or repeated question, a missing question, a score out of range or not an integer, an unknown flag, and a flag without a note. It prints up to 40 problems per run.
 - It also enforces the flag rules of section 4: `low-context` exactly when `context` is 1; `off-outline` only at `significance` 1; never `suspect-key` together with `ambiguous`. Check them yourself before writing a line.
-- From version 3 on it also fails when `test` is missing or incomplete, and when the record and the `giveaway` flag disagree. From version 5 on the same holds for the `level` line and the `level` key. From version 6 on it refuses the `trivial` flag and its line, which files of versions 4 and 5 still need at difficulty 1. Files scored under older versions have no `rubric` or `test` and stay valid; one file never mixes versions.
+- From version 3 on it also fails when `test` is missing or incomplete, and when the record and the `giveaway` flag disagree. From version 6 on it refuses the `trivial` flag and its line, which files of versions 4 and 5 still need at difficulty 1, and the `level` key and its line, which version 5 files still need on every `giveaway`. Files scored under older versions have no `rubric` or `test` and stay valid; one file never mixes versions.
 
 ## 6. Process
 
@@ -424,12 +403,13 @@ level, the count per flag, and the list of suspect-key questions with their note
 
 ## 9. Changes
 
-Version 6 (2026-12) comes from the retest of version 5 on `aif-c01` exam 4 and `dp750` exam 5, and from the owner's decision on its results (#111). It was not tested by a scoring run of its own.
+Version 6 (2026-12) comes from the retest of version 5 on `aif-c01` exam 4 and `dp750` exam 5, and from the owner's decisions on its results (#111). It was not tested by a scoring run of its own.
 
 | Change | Why | Questions behind it |
 | --- | --- | --- |
 | `trivial` is removed: the flag, its line in the record, its anchors and the table of skills. `tools/audit.py` refuses it from this version on | Versions 4 and 5 each tried to fix its rule, and the lower-cost runs still agreed with the reference at only 0.23 and 0.20. In both retests no question carried `trivial` as its only flag, so no question leaves the lists of work | aif-c01 e4q2, e4q8, e4q18, e4q19, e4q30, e4q32, e4q34, e4q35, e4q39, e4q43, e4q46, e4q49; dp750 e5q10, e5q12, e5q13, e5q19, e5q20, e5q34, e5q35 |
-| The levels of a `giveaway` stay, with a warning not to act on them | The settled level matched the owner's label on 10 of 15 questions, against a target of 12 | Missed: aif-c01 e4q44; dp750 e5q15, e5q18, e5q20, e5q23 |
+| The levels of a `giveaway`, `rewrite` and `minor`, are removed: the section, the anchors, their line in the record and the `level` key. `tools/audit.py` refuses both from this version on | The settled level matched the owner's label on 10 of 15 questions, against a target of 12, and no better than always saying `rewrite` | Missed: aif-c01 e4q44; dp750 e5q15, e5q18, e5q20, e5q23 |
+| The report splits the `giveaway` questions by their record: every wrong option falls, with what to replace, then a cue only | The remarks of the owner that give a reason are all about the wrong options. The rule was picked after seeing the labels and is on trial | Known misses: dp750 e5q15, e5q18; gcp-ace e3q39, e6q16 |
 
 Version 5 (2026-12) comes from pass 2 of [the rubric passes](audits/rubric-passes-2026-12.md), on `gcp-ace` exams 3 and 6, and from ten questions the bank's owner labelled (#111).
 

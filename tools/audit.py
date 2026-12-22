@@ -8,6 +8,8 @@
   python3 tools/audit.py report <track>
       Reads docs/audits/<track>.scores.jsonl (one line per question, format in the rubric) and
       writes docs/audits/<track>.md. Fails when a question is missing, unknown or badly scored.
+      When the lines hold giveaway records, the giveaways are split by them: first those where every
+      wrong option falls, with what to replace, then those flagged only for a cue.
 
   python3 tools/audit.py check <track> <scores.jsonl> [--exams 2,7] [--rubric 2]
       Validates a scores file kept anywhere (a scorer's scratch copy) as report does, writes nothing.
@@ -19,8 +21,8 @@
       Agreement between two scores files of one track, on the questions both scored: per flag the
       share agreeing, Cohen's kappa with a 95% bootstrap interval and the count in each file; per
       scale the share equal and the share within one point. When both files hold giveaway records,
-      also the agreement on `falls` and `stays` per wrong option (interval over questions). When both files give their giveaways a level,
-      each level is compared like a flag. Also the flag counts of each whole file, for before/after tables. --exclude leaves those question ids out of every number.
+      also the agreement on `falls` and `stays` per wrong option (interval over questions). When both files give
+      their giveaways a level (rubric 5), each level is compared like a flag. Also the flag counts of each whole file, for before/after tables. --exclude leaves those question ids out of every number.
       --disagreements writes one line per question where the files differ on any flag, on
       the giveaway level or on difficulty by 2 or more. Needs no build: it reads only the two files.
 """
@@ -33,9 +35,9 @@ L = 'ABCDEFGH'
 FLAGS = ('suspect-key', 'ambiguous', 'low-context', 'trivial', 'off-outline', 'stale', 'giveaway', 'duplicate')
 SCALES = {'difficulty': (1, 4), 'context': (1, 3), 'significance': (1, 3)}
 DROPPED = {'trivial': 6}  # flag -> the rubric version that removed it; older files keep it
-LEVELS = ('rewrite', 'minor')  # of a giveaway, from rubric version 5 on
+LEVELS = ('rewrite', 'minor')  # of a giveaway, in rubric version 5 only
 THRESHOLD = 0.6
-RUBRIC = 6  # current version of docs/question-rubric.md; from 3 on, a line records its giveaway test, in 4 and 5 also `trivial`, from 5 on also `level`
+RUBRIC = 6  # current version of docs/question-rubric.md; from 3 on, a line records its giveaway test, in 4 and 5 also `trivial`, in 5 also `level`
 BOOTSTRAP = 2000
 # tracks whose scores were corrected after a second, independent pass -> the write-up, relative to docs/audits/
 ADJUDICATED = {'dp700': 'poc-2026-12.md', 'dea-c01': 'poc-2026-12.md'}
@@ -121,9 +123,9 @@ def test_errors(q, k, s):
     want, extra = test_lines(q, k), ['cue']
     if 4 <= s['rubric'] < DROPPED['trivial'] and s.get('difficulty') == 1:
         extra.append('trivial')
-    if s['rubric'] >= 5 and 'giveaway' in s.get('flags', []):
+    if s['rubric'] == 5 and 'giveaway' in s.get('flags', []):
         extra.append('level')
-    only = {'trivial': 'difficulty 1 in rubric 4 and 5', 'level': 'a giveaway from rubric 5 on'}
+    only = {'trivial': 'difficulty 1 in rubric 4 and 5', 'level': 'a giveaway in rubric 5'}
     out = [f'test has no line for {x}' for x in want + extra if x not in t]
     out += [f'test has a line for {x}, which is not a wrong option, statement or blank' if x not in only else
             f'test has a line for {x}, which is only for {only[x]}' for x in t if x not in want + extra]
@@ -146,6 +148,18 @@ def test_errors(q, k, s):
     if give != ('giveaway' in s.get('flags', [])):
         out.append(f'the giveaway record says {"giveaway" if give else "no giveaway"}, the flags say otherwise')
     return out
+
+
+def to_replace(q, k, s):
+    """What the record of a giveaway says to replace: the wrong options when every one falls, the blanks
+    when every one falls, or the yes/no statements that fall. '' when only the cue made the flag."""
+    lines = test_lines(q, k)
+    falls = [x for x in lines if str(s['test'][x]).startswith('falls')]
+    if q['kind'] == 'yn':
+        return 'statement ' + ', '.join(falls) if falls else ''
+    if not lines or len(falls) < len(lines):
+        return ''
+    return ('blank ' if q['kind'] == 'dd' else '') + ', '.join(falls)
 
 
 def load_scores(track, questions, path=None, rubric=None):
@@ -181,8 +195,8 @@ def load_scores(track, questions, path=None, rubric=None):
         errors += [f'line {i}: {ref} {f} is no longer a flag from rubric {since} on' for f, since in DROPPED.items() if f in fl and (v or 2) >= since]
         if fl and not s.get('note'):
             errors.append(f'line {i}: {ref} has flags but no note')
-        if 'level' in s and ('giveaway' not in fl or (v or 2) < 5):
-            errors.append(f'line {i}: {ref} level is only for a giveaway from rubric 5 on')
+        if 'level' in s and ('giveaway' not in fl or v != 5):
+            errors.append(f'line {i}: {ref} level is only for a giveaway in rubric 5')
         if not bad_scale:  # the flag rules of rubric section 4
             if ('low-context' in fl) != (s['context'] == 1):
                 errors.append(f'line {i}: {ref} low-context must be set exactly when context is 1')
@@ -283,7 +297,7 @@ def counts(scores):
 
 
 def has_levels(scores):
-    """Whether the file grades its giveaways (rubric 5 on): at least one, and every one of them."""
+    """Whether the file grades its giveaways (rubric 5): at least one, and every one of them."""
     give = [s for s in scores.values() if 'giveaway' in s.get('flags', [])]
     return bool(give) and all(s.get('level') in LEVELS for s in give)
 
@@ -423,17 +437,27 @@ def report(track):
     for flag, title, desc in sections:
         if flag not in flags_of(scores):
             continue
-        rows = [(r, s) for r, s in scores.items() if flag in s.get('flags', [])]
-        level = flag == 'giveaway' and any(s.get('level') for _, s in rows)
-        if level:  # rubric 5 on
-            c = collections.Counter(s['level'] for _, s in rows)
-            desc += (f' Level `rewrite`: {c["rewrite"]} ({c["rewrite"] / len(allr):.0%} of the bank). Level `minor`: {c["minor"]}. '
-                     'The levels failed their check against the owner: do not use them to decide what gets rewritten.')
+        rows = sorted(((r, s) for r, s in scores.items() if flag in s.get('flags', [])), key=lambda x: (x[0][0], questions[x[0]][0]['n']))
         out += ['', f'## {title} ({len(rows)})', '', desc, '']
-        if rows:
-            out += ['| Question | Level | Stem | Note |', '| --- | --- | --- | --- |'] if level else ['| Question | Stem | Note |', '| --- | --- | --- |']
-            for (e, i), s in sorted(rows, key=lambda x: (x[0][0], questions[x[0]][0]['n'])):
-                out.append(f'| {ref(e, i)} | {s["level"] + " | " if level else ""}{stem(e, i)} | {cell(s.get("note", ""))} |')
+        if rows and flag == 'giveaway' and all(s.get('rubric') for _, s in rows):  # rubric 3 on: the record gives the work list
+            todo = [(r, s, to_replace(*questions[r], s)) for r, s in rows]
+            first, wait = [x for x in todo if x[2]], [(r, s, s['test']['cue']) for r, s, what in todo if not what]
+            groups = [(f'Every wrong option falls ({len(first)}, {len(first) / len(allr):.0%} of the bank)', 'Replace', first,
+                       'Work on these first. "Replace" has the letters of the wrong options as displayed, the number of each '
+                       'blank whose wrong choices all fall, or the number of each Yes/No statement that falls.'),
+                      (f'Only a cue ({len(wait)})', 'Cue', wait,
+                       'These can wait: the key repeats words of the stem, but the record does not show every wrong option falling. An `order` '
+                       'question is always here, because its record has only the cue.')]
+            for head, column, lines, text in groups:
+                out += [f'### {head}', '', text, '']
+                if lines:
+                    out += [f'| Question | {column} | Stem | Note |', '| --- | --- | --- | --- |']
+                    out += [f'| {ref(*r)} | {cell(what)} | {stem(*r)} | {cell(s.get("note", ""))} |' for r, s, what in lines] + ['']
+            out.pop()
+        elif rows:
+            out += ['| Question | Stem | Note |', '| --- | --- | --- |']
+            for (e, i), s in rows:
+                out.append(f'| {ref(e, i)} | {stem(e, i)} | {cell(s.get("note", ""))} |')
 
     rows = [(r, s) for r, s in scores.items() if not s.get('flags') and s.get('note')]
     out += ['', f'## Other notes ({len(rows)})', '', 'Unflagged findings: a wrong `why` line or explanation under a correct key '

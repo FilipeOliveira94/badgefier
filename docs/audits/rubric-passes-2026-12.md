@@ -4,7 +4,7 @@ Two more passes on [the question rubric](../question-rubric.md), after [the proo
 
 ## Verdict
 
-**The lower-cost model can score the 24 tracks, but nothing tells yet which `giveaway` questions to rewrite.** The two levels of `giveaway` failed their check against the owner, and `trivial` missed its target again. Version 6 of the rubric removes `trivial`, on the owner's decision, and keeps the levels with a warning.
+**The lower-cost model can score the 24 tracks, but no tested rule tells yet which `giveaway` questions to rewrite.** The two levels of `giveaway` failed their check against the owner, and `trivial` missed its target again. Version 6 of the rubric removes both, on the owner's decision. The report now sorts the `giveaway` questions by their written record, and that order goes to a trial on one exam.
 
 | Target for version 5 | Lower-cost A | Lower-cost B | Result |
 | --- | --- | --- | --- |
@@ -15,8 +15,9 @@ Two more passes on [the question rubric](../question-rubric.md), after [the proo
 
 What it means for the 24 tracks:
 
-- **The levels must not decide what gets rewritten.** Calling every one of the 15 questions `rewrite` also matches 10, so the rule shows no value over that. V3 says that scorers apply the rule alike, not that the rule is right.
-- **The flag itself holds.** `giveaway` agrees with the reference at 0.81 and 0.87. It stands on 60 of the 100 questions, too many to rewrite without a way to choose. That choice is open and is the owner's.
+- **The levels are gone.** Calling every one of the 15 questions `rewrite` also matches 10, so the rule shows no value over that. V3 says that scorers apply the rule alike, not that the rule is right.
+- **The flag itself holds.** `giveaway` agrees with the reference at 0.81 and 0.87. It stands on 60 of the 100 questions.
+- **The record gives the order of work, on trial.** Questions where every wrong option falls come first, with the options to replace; those flagged only for a cue can wait. The evidence was found after the labels were known ([below](#every-wrong-option-falls-a-reason-for-a-trial)). The first group is still most of the list: 57, 57 and 51 questions in the three runs.
 - **Leaving out `trivial` changes nothing in "any flag"**: 0.83 and 0.80 without it. This is computed from the version 5 runs. Version 6 has had no scoring run of its own.
 - **Everything else in the table below holds**, except the `trivial` row, which version 6 makes obsolete.
 
@@ -391,7 +392,7 @@ V1 and V3 are met, V2 and V4 are missed. Kappa with its 95% interval, on 100 que
 
 ### The level rule
 
-A `giveaway` is `rewrite` when everyday words, plain logic, or standard SQL, programming or star-schema knowledge rule out every wrong option, or when the key repeats an everyday word or a number from the need. It is `minor` when at least one step takes knowing what a named or technical thing is, if only in general.
+Version 5 only; version 6 removes it. A `giveaway` was `rewrite` when everyday words, plain logic, or standard SQL, programming or star-schema knowledge ruled out every wrong option, or when the key repeated an everyday word or a number from the need. It was `minor` when at least one step took knowing what a named or technical thing is, if only in general.
 
 The rule explains all ten labels. It was written to fit them, so that is no evidence that it is right, and V4 gives it no support. Three labels fit only with an extra condition:
 
@@ -516,24 +517,40 @@ The five misses go in two directions:
 
 | Misses | Settled as | Why the rule said so | What the owner's labels suggest |
 | --- | --- | --- | --- |
-| 2, 13, 14 | `rewrite` | All three runs gave the same reason: the key repeats a word of the stem (client, container, create recipient) | A repeated word alone is no reason to rewrite. In 13 and 14 every wrong option was also judged to fall |
+| 2, 13, 14 | `rewrite` | All three runs gave the same reason: the key repeats a word of the stem (client, container, create recipient) | On 2, that a repeated word alone is no reason to rewrite. On 13 and 14 the labels don't say why: all three runs also judged every wrong option to fall |
 | 5, 12 | `minor` | Every wrong option falls, but one step takes knowing what Parquet is, or who runs the hardware in a cloud service | Options that nobody would pick are a reason to rewrite, whatever knowledge it takes to see it. On 12 the owner calls two of them "too absurd" |
 
 What else the labels show:
 
 - **All four remarks that give a reason are about the wrong options** (10, 11, 12 and 15), and all four call the question itself good or almost good. For such a question the fix is to replace the options that fall and keep the stem. The remarks cover none of the three questions missed for a repeated word, so the first row above is read from the labels alone.
 - **The repeated word doesn't settle it the other way either.** All three runs recorded a cue on six of the 15, and the owner labelled five of those `minor`. But DP-600 `e2q23`, from the first ten labels, rests on a cue alone and is labelled `rewrite`.
-- No new rule is proposed here. Any rule written now would again be fitted to labels already seen.
+
+### "Every wrong option falls": a reason for a trial
+
+The remarks point at the wrong options, and the record already says which of them fall. So a simpler rule was checked against the same labels: rewrite when every wrong option falls, leave the question when only a cue made the flag. **The rule was picked after seeing the labels. This table is a reason to try it, not a result.**
+
+| Run | All 25 labels | First ten | Later 15 | Questions it gets wrong |
+| --- | --- | --- | --- | --- |
+| Lower-cost A | 20 | 7 | 13 | DP-600 `e2q23`; ACE `e3q39`, `e6q16`; DP-750 `e5q15`, `e5q18` |
+| Lower-cost B | 21 | 8 | 13 | ACE `e3q39`, `e6q16`; DP-750 `e5q15`, `e5q18` |
+| Reference | 15 | 4 | 11 | DP-600 `e2q21`, `e2q23`, `e7q31`; ACE `e3q39`, `e6q16`, `e6q44`; DP-750 `e5q12`, `e5q15`, `e5q18`, `e5q20` |
+| Always `rewrite` | 17 | 7 | 10 | The eight labelled `minor` |
+
+- **It is not better in every run.** The reference, whose records are stricter, does worse than always saying `rewrite`. The first ten labels come from versions 3 and 4 of the record, the later 15 from version 5.
+- **Known misses.** ACE `e3q39` and `e6q16`, and DP-750 `e5q15` and `e5q18` (13 and 14 above), are in the first group in all three runs, against the owner's label. The work list will put questions like these first.
+- **It shortens the list only a little.** Of the version 5 `giveaway` questions, every wrong option falls on 57 of 65 in A, 57 of 64 in B and 51 of 58 in the reference. What it adds is the list of options to replace.
+
+The owner decided to drop the levels and try this order on one exam, which is separate work. `tools/audit.py report` prints it for any scores file with records.
 
 ### What is left
 
-Version 6 removes `trivial`, which settles the first two rows. The other changes are proposals: none is made in the rubric, and none has been tested.
+Version 6 removes `trivial` and the levels, which settles the first three rows. The other changes are proposals: none is made in the rubric, and none has been tested.
 
 | Problem | Items | Questions | Change it calls for |
 | --- | --- | --- | --- |
 | `trivial` at a foundational level: "without study" and "what any practitioner does" against an outline whose lines are "describe" and "identify" | 12 | aif-c01 e4q2, e4q8, e4q18, e4q19, e4q30, e4q32, e4q34, e4q35, e4q39, e4q43, e4q46, e4q49 | Done: the flag is dropped. The decisions here let the outline line win, so no AIF-C01 question is `trivial`, and there is no certification one level below to compare with |
 | `trivial` at an associate level: a general skill that the outline also names | 7 | dp750 e5q10, e5q12, e5q13, e5q19, e5q20, e5q34, e5q35 | Done, the same way. Two versions tried to draw this line and both failed |
-| Level: which words are technical (embedding, vector index, temperature, PII, IAM users) | 8 | aif-c01 e4q14, e4q15, e4q20, e4q22, e4q28, e4q40, e4q49, e4q50 | Only if the levels stay: say that the test is whether the reader can do without the word, not whether it looks technical. The decisions here give `rewrite` seven times |
+| Level: which words are technical (embedding, vector index, temperature, PII, IAM users) | 8 | aif-c01 e4q14, e4q15, e4q20, e4q22, e4q28, e4q40, e4q49, e4q50 | Done: the levels are dropped. The decisions here gave `rewrite` seven times |
 | `low-context`: a described case that has to be named ("Which AI field is this?") | 6 | aif-c01 e4q2, e4q29, e4q35, e4q45, e4q49, e4q50 | Say that naming a described case is context 1, as the decisions here do |
 | `giveaway`: the table of what the reader knows has no line for machine learning or file formats | 4 | aif-c01 e4q4, e4q11, e4q25; dp750 e5q20 | Add both. The decisions here: the reader doesn't know machine learning terms the question tests, and does know common file formats |
 | `giveaway`: a cue in the scene and not in the need | 1 | aif-c01 e4q31 | One example |
@@ -546,6 +563,7 @@ Problems found in the questions themselves are in a comment on the DP-750 audit-
 
 - The limits of the two passes hold here too: the reference, the rubric and the decisions come from the same top-tier model. A person has checked the level of 15 questions and no other score.
 - The settling had no names, but the reference writes longer notes than the lower-cost runs, so a packet could sometimes be told apart.
-- The level rests on ten labels by one person, seven of them `rewrite`. In the settled scores it is 56 of 60. The 15 later labels miss in both directions.
+- All 25 labels come from one person, and 17 of them are `rewrite`. Any rule that flags most questions matches many of them.
+- The five questions the owner didn't name are read as `minor`; the owner did not say so for each.
 - V3 compares `rewrite` with everything else, so most of its agreement is about which questions are `giveaway` at all. The low kappas of `minor` show that the runs share the line between the two levels much less.
 - No run raised `suspect-key`, `ambiguous`, `off-outline` or `duplicate`, so the retest says nothing about them.
