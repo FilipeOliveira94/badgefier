@@ -1,0 +1,16 @@
+---
+// The frame of /reviews/, /<track>/drill/ and /<track>/weak/: src/scripts/drill.ts shows the questions in [data-slot=quiz],
+// or says in the card why there are none. The static text says what the page is.
+import { t, tr as i18n } from '../lib/i18n';
+import '../styles/room.css';
+const { view, track } = Astro.props as { view: 'reviews' | 'drill' | 'weak'; track?: string };
+const [title, text] = view === 'weak' ? (['weakH', 'weakD'] as const) : (['reviews', 'revP'] as const);
+---
+<div style="max-width:860px" data-due={view} data-track={track}>
+  <div class="card" data-slot="card">
+    <h1 style="font-size:30px" tabindex="-1" data-slot="title" {...i18n(title)}>{t(title)}</h1>
+    <div data-slot="due"><p class="mute" {...i18n(text)}>{t(text)}</p></div>
+  </div>
+  <div data-slot="quiz" hidden></div>
+</div>
+<script>import '../scripts/drill.ts';</script>

@@ -30,6 +30,9 @@ function card(core: Core, tr: AppTrack, el: HTMLElement) {
 }
 const readyLabel = (p: number) => p >= .8 ? tl('likely') : p >= .7 ? tl('border') : tl('notyet');
 
+// Back can restore this page as it was left, with an exam taken since: go by what is saved.
+window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+
 void view(async () => {
   const { core } = await openApp();
   const ready = (core.tracks as AppTrack[]).filter(x => x.status === 'ready');

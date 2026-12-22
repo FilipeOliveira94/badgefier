@@ -15,6 +15,7 @@ export * from './stats.ts';
 export * from './overlap.ts';
 export * from './pack.ts';
 export * from './weak.ts';
+export * from './drill.ts';
 export * from './attempts.ts';
 export * from './review.ts';
 export * from './migrations.ts';

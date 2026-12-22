@@ -84,6 +84,8 @@ export function getSt(s: Store, tr: Track, n: ExamNo): ExamState {
 }
 export const hist = (s: Store, track: string): HistRecord[] => s.get<HistRecord[]>(KEYS.hist(track)) || [];
 export const sims = (s: Store, track: string): number[] => s.get<number[]>(KEYS.sims(track)) || [];
+/** The number a new simulation gets; opening it (openTake) adds it to the list. */
+export const nextSim = (s: Store, track: string): number => Math.max(0, ...sims(s, track).filter(k => Number.isInteger(k))) + 1;
 
 /** The question changed (new rev) since this answer was given. */
 export function chg(st: ExamState, q: Question): boolean {
