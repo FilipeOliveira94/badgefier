@@ -37,6 +37,12 @@ TEXT = '''() => { const t = s => { const e = document.querySelector(s); return e
 # once a <details> opened now has sent its own, every earlier one has been handled.
 SETTLE = "new Promise(r => { const d = document.createElement('details'); d.addEventListener('toggle', () => { d.remove(); r() }); document.body.append(d); d.open = true })"
 
+# Text that ends to the right of its card or option (code blocks scroll on their own, so they don't count).
+CUT = '''() => { const out = [], w = document.createTreeWalker(document.querySelector('#sheet'), NodeFilter.SHOW_TEXT), r = document.createRange();
+  while (w.nextNode()) { const n = w.currentNode, e = n.parentElement; if (!n.data.trim() || e.closest('pre, select')) continue;
+    r.selectNodeContents(n); if (r.getBoundingClientRect().right > (e.closest('.opt, .yn, .oitem, .case') || document.querySelector('#sheet')).getBoundingClientRect().right) out.push(n.data.slice(0, 60)) }
+  return out.join(' | ') }'''
+
 
 @functools.cache
 def ids(n):
@@ -328,9 +334,10 @@ def failures(browser):
         p.click('[data-act=resume]')
         check('Question 5 ' in p.inner_text('#sheet'), f'{w}px: an arrow key moved a paused exam')
         check(on('[data-act=pause]'), f'{w}px: focus is lost after Resume')
-        for i in sorted({*KINDS.values(), CASE}):
+        for i in range(len(EX['qs'])):
             p.click(f'[data-g="{i}"]')
-            check(p.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'{w}px: question {i + 1} overflows')
+            cut = p.evaluate(CUT)
+            check(not cut and p.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'{w}px: question {i + 1} runs out of its box: {cut}')
         ctx.close()
     return 1, errs
 
