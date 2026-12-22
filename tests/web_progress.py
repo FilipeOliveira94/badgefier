@@ -10,27 +10,15 @@ pick jobs by a part of their name (`python3 tests/web_progress.py backup learner
 
 Usage: python3 build.py && (cd web && npm run build) && python3 tests/web_progress.py [job...]   (needs requirements-dev.txt)
 """
-import http.server, json, os, re, socketserver, sys, threading
+import json, os, re, sys
 from concurrent.futures import ProcessPoolExecutor
-from functools import partial
 from playwright.sync_api import sync_playwright
+from pages_server import serve
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 load = lambda *p: json.load(open(os.path.join(ROOT, *p), encoding='utf-8'))
 cat = load('site', 'data', 'catalog.json')
 ready = [t['id'] for t in cat['tracks'] if t.get('status') == 'ready']
-
-
-class Quiet(http.server.SimpleHTTPRequestHandler):
-    def log_message(self, *a):
-        pass
-
-
-def serve(*path):
-    srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), partial(Quiet, directory=os.path.join(ROOT, *path)))
-    srv.daemon_threads = True
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    return f'http://127.0.0.1:{srv.server_address[1]}'
 
 
 OLD = NEW = ''  # set in each worker
@@ -246,7 +234,7 @@ def backup(browser):
         s.page.click('[data-act=backup]')
         s.page.fill('.dlg textarea', text)
         s.page.click('.dlg [data-act=import], .dlg [data-b=import]')
-        s.page.wait_for_function("document.querySelector('#impmsg')?.textContent || !document.querySelector('.dlg.on, dialog[open]')")
+        s.page.wait_for_function("document.querySelector('#impmsg')?.textContent || !document.querySelector('.dlg.on')")
         s.page.wait_for_timeout(1500)
         s.page.wait_for_load_state('networkidle')
         want, have = json.loads(text)['keys'], s.storage()
@@ -264,7 +252,7 @@ def backup(browser):
         if (s.storage()['bf-last-backup'] == str(NOW)) != allow:
             errors.append(f'copy {"allowed" if allow else "blocked"}: bf-last-backup is {s.storage()["bf-last-backup"]}')
         s.page.keyboard.press('Escape')
-        if s.page.query_selector('dialog[open]'):
+        if s.page.query_selector('.dlg.on'):
             errors.append('Esc does not close the backup dialog')
         s.ctx.close()
 
@@ -335,7 +323,8 @@ def phone(browser):
                 errors.append(f'{w}px /dp700/ {l}: the attempts table is {cut}px wider than its card')
         s.open('/')
         s.page.click('[data-act=backup]')
-        if s.page.evaluate("document.documentElement.scrollWidth > window.innerWidth || document.querySelector('.dlg').scrollWidth > document.querySelector('.dlg').clientWidth"):
+        s.page.wait_for_selector('.dlg.on')
+        if s.page.evaluate("document.documentElement.scrollWidth > window.innerWidth || [...document.querySelectorAll('.dlg, .dlg .in')].some(e => e.scrollWidth > e.clientWidth)"):
             errors.append(f'{w}px backup dialog: horizontal overflow')
         errors.extend(s.console)
         s.ctx.close()
@@ -349,7 +338,7 @@ def run(job):
     errors.clear()
     checks = 0
     if not OLD:
-        OLD, NEW = serve('site'), serve('web', 'dist')
+        OLD, NEW = (serve(os.path.join(ROOT, *d))[1] for d in (('site',), ('web', 'dist')))
     with sync_playwright() as p:
         browser = p.chromium.launch()
         try:

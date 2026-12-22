@@ -3,24 +3,26 @@
 import { ensureRecorded, lessonsFor, missedByTopic, packWeights, r1, type Doc, type DocSection, type Question } from '../lib/core/index.ts';
 import { html, raw, type Html } from '../lib/html';
 import { isStale } from '../lib/stale';
-import { app, exLabel, fill, loadFail, slot, tl, view } from './app';
+import { reviewPath } from '../lib/routes';
+import { openApp } from './app';
 import { drawDue } from './nav';
+import { exLabel, fill, loadFail, slot, tl, view } from './view';
 
 const TOP = 12;
 const main = document.querySelector<HTMLElement>('[data-track]')!, n = main.dataset.exam || null;
 const stemText = (q: Question) => q.stem.replace(/[`*_#>]/g, '').replace(/\s+/g, ' ').trim();
 
 void view(async () => {
-  const { core, cat, track } = await app(), tr = track(main.dataset.track!);
+  const { core, cat, track } = await openApp(), tr = track(main.dataset.track!)!;
   await ensureRecorded(core, tr);
   const P = packWeights(core, tr, await core.load.docs(), n), missed = await missedByTopic(core, tr, n);
-  const lessons = lessonsFor(cat.lessons, Object.keys(P.tagW));
+  const lessons = lessonsFor(cat.lessons.map(l => ({ ...l })), Object.keys(P.tagW));
 
   const refs = (k: string) => {
     const l = missed[k] || [];
     return l.length > 0 && html`<div class="small packq">${l.slice(0, 4).map(({ e, q }, i) => {
       const s = stemText(q);
-      return html`${i > 0 && ' · '}<a href="/${tr.id}/review/${e}/" target="_blank" rel="noopener" title="${s}">${n ? '' : `${exLabel(e)} · `}Q${q.n} “${s.slice(0, 60)}${s.length > 60 ? '…' : ''}”</a>`;
+      return html`${i > 0 && ' · '}<a href="${reviewPath(tr.id, e)}" target="_blank" rel="noopener" title="${s}">${n ? '' : `${exLabel(e)} · `}Q${q.n} “${s.slice(0, 60)}${s.length > 60 ? '…' : ''}”</a>`;
     })}${l.length > 4 && ` · +${l.length - 4}`}</div>`;
   };
   const section = ({ d, s, ts }: { d: Doc; s: DocSection; ts: string[] }): Html => {

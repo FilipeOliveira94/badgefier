@@ -2,8 +2,8 @@
 // Notices at the top of a track page (guideNote, expNote, policyNote in site/index.html).
 // Guide note: amber when the official guide changed less than 2 months before our last review, red when after it.
 import { t, tr as i18n } from '../lib/i18n';
-import { isExp } from '../lib/content';
 import type { Track } from '../lib/data';
+import ExpNote from './ExpNote.astro';
 import PolicyNote from './PolicyNote.astro';
 interface Props { tr: Track }
 const { tr } = Astro.props;
@@ -26,7 +26,5 @@ const gv = { g: { day: tr.guideUpdated || '' }, v: tr.verified ? { month: tr.ver
     </span>
   </div>
 )}
-{isExp(tr) && (
-  <div class="pnote exp" role="note"><b {...i18n('expH')}>{t('expH')}</b><span {...i18n('expP', { v: tr.verified || '—' })}>{t('expP', { v: tr.verified || '—' })}</span></div>
-)}
+<ExpNote tr={tr} />
 <PolicyNote />

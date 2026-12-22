@@ -6,7 +6,8 @@
 import Base from '../../layouts/Base.astro';
 import TrackNotes from '../../components/TrackNotes.astro';
 import LvlTag from '../../components/LvlTag.astro';
-import { catalog, ready, theme, site, type Track, type Exam } from '../../lib/data';
+import RevBadge from '../../components/RevBadge.astro';
+import { catalog, ready, theme, type Track, type Exam } from '../../lib/data';
 import { t, tr as i18n } from '../../lib/i18n';
 import { LEVELS, isExp, secsForTags, trackTags, lessonsFor, overlapRows, trackImage } from '../../lib/content';
 export function getStaticPaths() {
@@ -19,8 +20,6 @@ const nSec = secsForTags(trackTags(tr), tr).length;
 const tls = lessonsFor(trackTags(tr));
 const ovl = overlapRows(tr);
 const domains = Object.entries(tr.domains || {}).sort(([a], [b]) => +a - +b);
-const repo = site.repo?.replace(/\/$/, '');
-const reportUrl = (e: Exam) => repo ? `${repo}/issues/new?template=question-error.yml&title=${encodeURIComponent(`[${tr.code} exam ${e.n}] `)}&ref=${encodeURIComponent(`${tr.id} exam ${e.n}`)}` : '';
 const status = (e: Exam) => e.caseName ? (['statusNew', { c: e.count, k: e.caseName }] as const) : (['statusNew0', { c: e.count }] as const);
 const desc = isReady
   ? `${tr.exams!.length} free practice exams for ${tr.code} ${tr.name}, with explanations, study packs and the docs each topic needs.`
@@ -58,9 +57,7 @@ const desc = isReady
                         <div>
                           <b>{e.title}</b>
                           <div class="small" data-slot="status" {...i18n(k, v)}>{t(k, v)}</div>
-                          {e.reviewed
-                            ? <span class="verified revb ok" title={t('revTip')} data-i18n-attr="title:revTip">✓ <span {...i18n('revYes', { d: { month: e.reviewed } })}>{t('revYes', { d: { month: e.reviewed } })}</span></span>
-                            : <span class="verified revb" title={t('revNoTip')} data-i18n-attr="title:revNoTip"><span {...i18n('revNo')}>{t('revNo')}</span>{reportUrl(e) && <>: <a href={reportUrl(e)} target="_blank" rel="noopener" {...i18n('revReport')}>{t('revReport')}</a></>}</span>}
+                          <RevBadge tr={tr} e={e} />
                         </div>
                         <div class="acts" data-slot="acts"><a class="btn" href={`${p}/exam/${e.n}/`} {...i18n('start')}>{t('start')}</a></div>
                       </div>

@@ -2,13 +2,14 @@
 // the status line; the count of reviews due; the backup tile with its age colour.
 import { backupAge, ensureRecorded, getSt, latest, mastery, readiness, srsDue, type Core } from '../lib/core/index.ts';
 import { html } from '../lib/html';
-import { app, fill, lvlCol, pct, slot, tl, view, type Track } from './app';
+import { openApp, type AppTrack } from './app';
 import { drawDue } from './nav';
+import { fill, lvlCol, pct, slot, tl, view } from './view';
 import './backup';
 
 const C = 2 * Math.PI * 20;
 
-function card(core: Core, tr: Track, el: HTMLElement) {
+function card(core: Core, tr: AppTrack, el: HTMLElement) {
   const lat = latest(core, tr.id), r = readiness(tr, mastery(core, tr.id)), due = srsDue(core, tr.id).length;
   let done = 0;
   const segs = tr.exams.map(e => {
@@ -30,10 +31,10 @@ function card(core: Core, tr: Track, el: HTMLElement) {
 const readyLabel = (p: number) => p >= .8 ? tl('likely') : p >= .7 ? tl('border') : tl('notyet');
 
 void view(async () => {
-  const { core, cat } = await app();
-  const ready = cat.tracks.filter(x => x.status === 'ready');
+  const { core } = await openApp();
+  const ready = (core.tracks as AppTrack[]).filter(x => x.status === 'ready');
   // one damaged track (a hand-edited or half-imported key) must not blank the others
-  const each = async (f: (tr: Track) => void | Promise<void>) => { for (const tr of ready) try { await f(tr); } catch (e) { console.error(tr.id, e); } };
+  const each = async (f: (tr: AppTrack) => void | Promise<void>) => { for (const tr of ready) try { await f(tr); } catch (e) { console.error(tr.id, e); } };
   await each(tr => ensureRecorded(core, tr));
   return () => {
     void each(tr => { const el = document.querySelector<HTMLElement>(`.tcard[data-t="${tr.id}"]`); if (el) card(core, tr, el); });

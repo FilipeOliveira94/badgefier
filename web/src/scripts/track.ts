@@ -5,8 +5,10 @@ import {
   type BankEntry, type Core, type Doc, type ExamNo, type HistRecord,
 } from '../lib/core/index.ts';
 import { html, type Html } from '../lib/html';
-import { app, exLabel, fill, json, lvlCol, pct, slot, tl, view, type Track } from './app';
+import { examPath, reviewPath } from '../lib/routes';
+import { getJson, openApp, type AppTrack } from './app';
 import { drawDue } from './nav';
+import { exLabel, fill, lvlCol, pct, slot, tl, view } from './view';
 
 type Cur = Record<string, BankEntry>;
 type Row = [label: string, score: number, count: number];
@@ -19,8 +21,8 @@ export const bars = (rows: Row[]): Html => html`<div class="bars">${rows.map(([l
 
 const doneText = (r: HistRecord) => tl('statusDone', { p: pct(r.score, r.count), s: r.score, c: r.count });
 
-function exams(core: Core, tr: Track, cur: Cur) {
-  const lat = latest(core, tr.id), p = `/${tr.id}`;
+function exams(core: Core, tr: AppTrack, cur: Cur) {
+  const lat = latest(core, tr.id);
   for (const e of tr.exams) {
     const el = document.querySelector<HTMLElement>(`.ex[data-exam="${e.n}"]`), st = getSt(core.s, tr, e.n), r = lat[e.n], a = Object.keys(st.ans).length;
     if (!el) continue;
@@ -30,22 +32,22 @@ function exams(core: Core, tr: Track, cur: Cur) {
     el.classList.toggle('done', !!st.done);
     fill(slot('status', el), [status, d && d.n > 0 && html`<div style="color:var(--flag)">${tl('chgNote', { n: d.n })}</div>`]);
     fill(slot('acts', el), st.done
-      ? html`<a class="btn pri" href="${p}/review/${e.n}/">${tl('review')}</a><a class="btn" href="${p}/pack/${e.n}/">${tl('pack')}</a>`
-      : html`<a class="btn ${a ? 'pri' : ''}" href="${p}/exam/${e.n}/">${a ? tl('cont') : tl('start')}</a>`);
+      ? html`<a class="btn pri" href="${reviewPath(tr.id, e.n)}">${tl('review')}</a><a class="btn" href="/${tr.id}/pack/${e.n}/">${tl('pack')}</a>`
+      : html`<a class="btn ${a ? 'pri' : ''}" href="${examPath(tr.id, e.n)}">${a ? tl('cont') : tl('start')}</a>`);
   }
 }
 
-// "New simulation" comes with the simulations' own URLs (#66): until then only the static link to the first one is there.
-function simulations(core: Core, tr: Track) {
+// The simulations already opened. "New simulation" comes with the second part of #67; until then the static link opens the first one.
+function simulations(core: Core, tr: AppTrack) {
   const l = sims(core.s, tr.id), lat = latest(core, tr.id);
   if (!l.length) return;
   fill(slot('sims'), l.map(k => {
     const n: ExamNo = 's' + k, st = getSt(core.s, tr, n), r = lat[n], a = Object.keys(st.ans).length;
-    return html`<div class="card ex ${st.done ? 'done' : ''}"><span class="num">S${k}</span><div><b>${exLabel(n)}</b><div class="small">${st.done && r ? doneText(r) : tl('statusProg', { a, c: tr.simSize || 50 })}</div></div><div class="acts">${st.done ? html`<a class="btn pri" href="/${tr.id}/review/${n}/">${tl('review')}</a>` : html`<a class="btn pri" href="/${tr.id}/exam/${n}/">${tl('cont')}</a>`}</div></div>`;
+    return html`<div class="card ex ${st.done ? 'done' : ''}"><span class="num">S${k}</span><div><b>${exLabel(n)}</b><div class="small">${st.done && r ? doneText(r) : tl('statusProg', { a, c: tr.simSize || 50 })}</div></div><div class="acts">${st.done ? html`<a class="btn pri" href="${reviewPath(tr.id, n)}">${tl('review')}</a>` : html`<a class="btn pri" href="${examPath(tr.id, n)}">${tl('cont')}</a>`}</div></div>`;
   }));
 }
 
-function progress(core: Core, tr: Track, cur: Cur) {
+function progress(core: Core, tr: AppTrack, cur: Cur) {
   const m = mastery(core, tr.id), h = hist(core.s, tr.id), r = readiness(tr, m), dom: Record<string, [number, number]> = {};
   for (const [k, [s, c]] of Object.entries(m)) { const d = String(tr.topicDomain![k]); dom[d] ??= [0, 0]; dom[d][0] += s; dom[d][1] += c; }
   const topics = Object.entries(m).map(([k, [s, c]]): Row => [tr.topics?.[k] || k, s, c]).sort((a, b) => a[1] / a[2] - b[1] / b[2]);
@@ -62,7 +64,7 @@ function progress(core: Core, tr: Track, cur: Cur) {
   ]);
 }
 
-function carry(core: Core, tr: Track, docs: Doc[]) {
+function carry(core: Core, tr: AppTrack, docs: Doc[]) {
   const o = docs.length ? overlap(core, tr, docs) : null, el = slot('carry');
   if (!el || !o?.good) return;
   fill(el, tl('carry', { a: o.good, b: o.total }));
@@ -72,10 +74,10 @@ function carry(core: Core, tr: Track, docs: Doc[]) {
 
 const main = document.querySelector<HTMLElement>('[data-track]')!;
 void view(async () => {
-  const { core, cat, track } = await app(), tr = track(main.dataset.track!), isReady = tr.status === 'ready';
+  const { core, track } = await openApp(), tr = track(main.dataset.track!)!, isReady = tr.status === 'ready';
   if (isReady) await ensureRecorded(core, tr);
-  const scored = cat.tracks.some(x => Object.keys(mastery(core, x.id)).length);
-  const docs = scored ? await json<Doc[]>('/data/doc-tags.json') : [];
+  const scored = core.tracks.some(x => Object.keys(mastery(core, x.id)).length);
+  const docs = scored ? await getJson<Doc[]>('/data/doc-tags.json') : [];
   const cur = isReady && hist(core.s, tr.id).length ? curById(await allBank(core, tr)) : {};
   return () => {
     if (isReady) {

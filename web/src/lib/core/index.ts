@@ -10,6 +10,7 @@ export * from './sim.ts';
 export * from './history.ts';
 export * from './srs.ts';
 export * from './record.ts';
+export * from './take.ts';
 export * from './stats.ts';
 export * from './overlap.ts';
 export * from './pack.ts';

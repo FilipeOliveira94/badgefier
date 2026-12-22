@@ -50,7 +50,7 @@ panel?.addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
   if (!b) return;
   if (b.dataset.themeSet) { S.set('bf-theme', b.dataset.themeSet); applyTheme(b.dataset.themeSet); }
-  if (b.dataset.lang === 'en' || b.dataset.lang === 'pt') { S.set('bf-lang', b.dataset.lang); applyLang(b.dataset.lang); document.dispatchEvent(new Event('bf:redraw')); }
+  if (b.dataset.lang === 'en' || b.dataset.lang === 'pt') { S.set('bf-lang', b.dataset.lang); applyLang(b.dataset.lang); document.dispatchEvent(new Event('bf:lang')); }
 });
 document.addEventListener('click', (e) => {
   if (panel?.classList.contains('on') && !(e.target as HTMLElement).closest('.set')) open(false);

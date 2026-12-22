@@ -2,16 +2,17 @@
 // Any element with data-act="backup" opens it. The reminder's date moves only after a download or a copy that worked.
 import { exportBackup, importBackup, markBackedUp } from '../lib/core/index.ts';
 import { html } from '../lib/html';
-import { app, REDRAW, tl } from './app';
-import { dialog } from './dialog';
+import { openApp } from './app';
+import { openDialog } from './dialog';
+import { REDRAW, tl } from './view';
 
 async function open() {
-  const { core } = await app(), data = exportBackup(core);
-  const d = dialog(html`<h2 id="dlgT" style="font-size:26px">${tl('backupH')}</h2><p class="small">${tl('backupP')}</p>
+  const { core } = await openApp(), data = exportBackup(core);
+  const d = openDialog(html`<h2 id="dlgT" style="font-size:26px">${tl('backupH')}</h2><p class="small">${tl('backupP')}</p>
     <div class="row"><button class="btn pri" data-b="save">${tl('download')}</button><button class="btn" data-b="copy">${tl('copyBackup')}</button><span class="small" id="copied" role="status"></span></div>
     <h3 style="font-size:16px;margin-top:18px">${tl('importH')}</h3><p class="small">${tl('importP')}</p>
     <input type="file" id="impf" accept="application/json,.json" aria-label="${tl('importH')}" style="margin-top:6px;max-width:100%"><textarea id="code" aria-label="${tl('pasteHere')}" placeholder="${tl('pasteHere')}" style="margin-top:8px"></textarea>
-    <div class="row"><button class="btn" data-b="import">${tl('importB')}</button><button class="btn" data-act="close">${tl('close')}</button><span class="small" id="impmsg" role="status"></span></div>`);
+    <div class="row"><button class="btn" data-b="import">${tl('importB')}</button><button class="btn" data-act="close">${tl('close')}</button><span class="small" id="impmsg" role="status"></span></div>`.s);
   const $ = <T extends HTMLElement>(sel: string) => d.querySelector<T>(sel)!;
   const box = $<HTMLTextAreaElement>('#code'), say = (id: string, text: string) => { $(id).textContent = text; };
   const done = () => { markBackedUp(core); document.dispatchEvent(new Event(REDRAW)); };
