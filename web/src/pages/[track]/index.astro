@@ -2,7 +2,7 @@
 // Track page (viewTrack in site/index.html) for every catalog track: header and facts, guide, experimental and
 // policy notes, exam cues, practice exams grouped by level, study tools, simulation, lessons, domains, overlap.
 // Everything that depends on saved progress (exam status, progress, readiness, attempts, the "carry over" line,
-// due reviews) sits in a [data-slot] that step 6 (#67) fills in the browser; the static text is its empty state.
+// due reviews) sits in a [data-slot] that src/scripts/track.ts fills in the browser; the static text is its empty state.
 import Base from '../../layouts/Base.astro';
 import TrackNotes from '../../components/TrackNotes.astro';
 import LvlTag from '../../components/LvlTag.astro';
@@ -38,7 +38,7 @@ const desc = isReady
   </div>
   <TrackNotes tr={tr} />
   {tr.tips && <details class="tips card"><summary {...i18n('cues')}>{t('cues')}</summary><div class="doc" style="border:0;padding:0;background:none"><Fragment set:html={tr.tips} /></div></details>}
-  <div class="cols">
+  <div class="cols" data-track={tr.id}>
     <div class="sec">
       {isReady ? (
         <>
@@ -107,11 +107,11 @@ const desc = isReady
           <table class="t"><tbody>{domains.map(([d, name]) => <tr><td>{name}</td>{tr.domainWeights && <td class="r">{tr.domainWeights[d]}%</td>}</tr>)}</tbody></table>
         </div>
       </>}
-      {ovl.length > 0 && <>
-        <h2 {...i18n('overlap')}>{t('overlap')}</h2>
-        <div class="card">
+      {nSec > 0 && <>
+        <h2 data-overlap hidden={!ovl.length} {...i18n('overlap')}>{t('overlap')}</h2>
+        <div class="card" data-overlap hidden={!ovl.length}>
           <p class="small" style="margin:0 0 10px" data-slot="carry" hidden></p>
-          <p class="small" style="margin:0 0 8px" {...i18n('overlapNote')}>{t('overlapNote')}</p>
+          {ovl.length > 0 && <p class="small" style="margin:0 0 8px" {...i18n('overlapNote')}>{t('overlapNote')}</p>}
           <div class="ovl">{ovl.map(({ o, p: pc }) => (
             <a href={`/${o.id}/`}><span>{o.code} · {o.name}</span><b>{pc}%</b><span class="bar" style="grid-column:1/-1;display:block"><span class="tr" style="display:block"><i style={`width:${pc}%`}></i></span></span></a>
           ))}</div>
@@ -120,3 +120,4 @@ const desc = isReady
     </div>
   </div>
 </Base>
+<script>import '../../scripts/track.ts';</script>

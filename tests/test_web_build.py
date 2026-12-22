@@ -38,6 +38,7 @@ for t in cat['tracks']:
         for e in t['exams']:
             expected[f"/{t['id']}/exam/{e['n']}/"] = th
             expected[f"/{t['id']}/review/{e['n']}/"] = th
+            expected[f"/{t['id']}/pack/{e['n']}/"] = th
         expected[f"/{t['id']}/exam/s1/"] = th
 
 # every route type is covered by at least one ready track, one planned track, one doc and one lesson

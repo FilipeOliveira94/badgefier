@@ -1,19 +1,21 @@
 ---
-// /<track>/pack/, /drill/ and /weak/ for tracks with a question bank (placeholders until step 6, #67).
-// /<track>/docs/ is docs.astro.
+// /<track>/drill/ (reviews due) and /<track>/weak/ (weak-topic quiz) for tracks with a question bank. Both depend on
+// saved results: src/scripts/due.ts fills them; the static text says what the page is.
 import Base from '../../layouts/Base.astro';
-import Placeholder from '../../components/Placeholder.astro';
 import { catalog, ready, theme, type Track } from '../../lib/data';
-const NAMES = { pack: 'Study pack', drill: 'Drill', weak: 'Weak-topic quiz' } as const;
-type View = keyof typeof NAMES;
+import { t, tr as i18n } from '../../lib/i18n';
 export function getStaticPaths() {
-  return catalog.tracks.flatMap((tr) =>
-    (ready(tr) ? ['pack', 'drill', 'weak'] : []).map((view) => ({ params: { track: tr.id, view }, props: { tr } })));
+  return catalog.tracks.filter(ready).flatMap((tr) => ['drill', 'weak'].map((view) => ({ params: { track: tr.id, view }, props: { tr } })));
 }
 const { tr } = Astro.props as { tr: Track };
-const view = Astro.params.view as View;
+const view = Astro.params.view as 'drill' | 'weak';
+const [title, text] = view === 'weak' ? (['weakH', 'weakD'] as const) : (['reviews', 'drill0'] as const);
 ---
-<Base title={`${NAMES[view]} · ${tr.code}`} brand={theme(tr)}>
+<Base title={`${t(title)} · ${tr.code}`} brand={theme(tr)}>
   <a slot="crumb" href={`/${tr.id}/`}>{tr.code}</a>
-  <Placeholder heading={`${tr.code} · ${NAMES[view]}`} route={`/<track>/${view}/`} legacy={`#${tr.id}-${view}`} />
+  <div class="card" style="max-width:820px" data-due={view} data-track={tr.id}>
+    <h1 style="font-size:30px" data-slot="title" {...i18n(title)}>{t(title)}</h1>
+    <div data-slot="due"><p class="mute" {...i18n(text)}>{t(text)}</p></div>
+  </div>
 </Base>
+<script>import '../../scripts/due.ts';</script>
