@@ -194,6 +194,28 @@ with tempfile.TemporaryDirectory() as tmp:
     check(errors5(rubric=4) == '' and 'only for a giveaway from rubric 5' in errors5('minor: x', rubric=4)
           and 'only for a giveaway from rubric 5' in errors5(level='minor', rubric=4), 'version 4 lines stay as they were')
 
+    # rubric version 6: no `trivial`, neither as a flag nor as a line; the levels stay
+    def errors6(rec=None, flags=(), difficulty=1, rubric=6, **keys):
+        write(b, [dict(line(1, difficulty, 2, 2, flags), rubric=rubric, test=rec or good[0], **keys)])
+        try:
+            audit.load_scores('x', {(1, 'e1q1'): bank3[(1, 'e1q1')]}, b, rubric)
+            return ''
+        except SystemExit as e:
+            return str(e)
+
+    check(audit.RUBRIC == 6 and errors6() == '', f'difficulty 1 needs no trivial line: {errors6()}')
+    check('trivial is no longer a flag from rubric 6 on' in errors6(flags=['trivial']), 'the trivial flag is refused')
+    check('only for difficulty 1 in rubric 4 and 5' in errors6(dict(good[0], trivial='no: x')), 'the trivial line is refused')
+    check('no line for trivial' in errors6(rubric=5) and errors6(dict(good[0], trivial='yes: x'), ['trivial'], rubric=5) == '', 'version 5 lines stay as they were')
+    check(errors6(dict(allfall, level='minor: x'), G, level='minor') == '' and 'no line for level' in errors6(allfall, G, level='minor'), 'version 6 keeps the levels')
+
+    # compare: a dropped flag has a row while either file is older
+    write(a, [dict(line(1, 1, 2, 2), rubric=6)])
+    write(b, [dict(line(1, 1, 2, 2), rubric=6)])
+    check('trivial' not in audit.compare_table(audit.compare(a, b)), 'two version 6 files: no trivial row')
+    write(b, [dict(line(1, 1, 2, 2), rubric=5)])
+    check('| trivial | 100% |' in audit.compare_table(audit.compare(a, b)), 'an older file: the trivial row stays')
+
     # compare: the levels are extra rows, only when both files grade every giveaway
     def lv(i, level=None):
         return dict(line(i, 2, 2, 2, G if level else ()), **({'level': level} if level else {}))
@@ -218,12 +240,15 @@ with tempfile.TemporaryDirectory() as tmp:
     def giveaways(rows):
         write(os.path.join(tmp, 'x.scores.jsonl'), rows)
         audit.report('x')
-        return open(os.path.join(tmp, 'x.md')).read().split('## Giveaways')[1].split('\n## ')[0]
+        text = open(os.path.join(tmp, 'x.md')).read()
+        check(('## Trivial questions' in text) == (rows[0].get('rubric', 2) < 6), 'the trivial section is for files before version 6')
+        return text.split('## Giveaways')[1].split('\n## ')[0]
     graded = [dict(lv(i, level), rubric=5, test=dict(allfall if level else good[0], **({'level': f'{level}: x'} if level else {})))
               for i, level in ((1, 'minor'), (2, 'rewrite'), (3, None), (4, None))]
     out = giveaways(graded)
-    check('Level `rewrite`: 1 (25% of the bank). Level `minor`: 1.' in out and '| Question | Level | Stem | Note |' in out
-          and out.index('| E1 #2 (e1q2) | rewrite | stem 2 |') < out.index('| E1 #1 (e1q1) | minor | stem 1 |'), f'graded report: {out}')
+    check('Level `rewrite`: 1 (25% of the bank). Level `minor`: 1. The levels failed' in out and '| Question | Level | Stem | Note |' in out
+          and out.index('| E1 #1 (e1q1) | minor | stem 1 |') < out.index('| E1 #2 (e1q2) | rewrite | stem 2 |'), f'graded report: {out}')
+    check(giveaways([dict(s, rubric=6) for s in graded]) == out, 'version 6 reports the levels as version 5 does')
     out = giveaways([line(1, 2, 2, 2, G)] + [line(i, 2, 2, 2) for i in (2, 3, 4)])
     check('evel' not in out and '| Question | Stem | Note |' in out and '| E1 #1 (e1q1) | stem 1 | x |' in out, f'older report: {out}')
     audit.AUDITS, audit.track_meta, audit.bank, audit.similar = saved

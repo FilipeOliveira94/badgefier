@@ -4,20 +4,21 @@ Two more passes on [the question rubric](../question-rubric.md), after [the proo
 
 ## Verdict
 
-**Not yet: the lower-cost model scores version 5 well enough, but two things are open.** The owner's labels on 15 questions have to confirm the two levels of `giveaway`, and `trivial` missed its target again, so it should be dropped or left out of the lists of work.
+**The lower-cost model can score the 24 tracks, but nothing tells yet which `giveaway` questions to rewrite.** The two levels of `giveaway` failed their check against the owner, and `trivial` missed its target again. Version 6 of the rubric removes `trivial`, on the owner's decision, and keeps the levels with a warning.
 
 | Target for version 5 | Lower-cost A | Lower-cost B | Result |
 | --- | --- | --- | --- |
 | V1: kappa of "any flag" against the reference, at least 0.60 | 0.83 | 0.80 | Met |
 | V2: kappa of `trivial`, at least 0.60 | 0.23 | 0.20 | **Missed** |
 | V3: kappa of `giveaway` at level `rewrite`, at least 0.60 | 0.72 | 0.86 | Met |
-| V4: settled level equal to the owner's label, at least 12 of 15 | | | **Pending**: the labels are not in yet |
+| V4: settled level equal to the owner's label, at least 12 of 15 | | | **Missed**: 10 of 15 |
 
 What it means for the 24 tracks:
 
-- **The split hardly shortens the list.** 60 of the 100 questions are `giveaway`, 56 of them at level `rewrite`: 32 of 50 on AIF-C01 and 24 of 50 on DP-750. If other tracks look like these two, about half of their questions would need new options or a new stem. Two exams are too few to give a number per track.
-- **Dropping `trivial` would lose nothing here.** All nine questions that keep the flag have another one as well.
-- **Everything else in the table below holds**, with version 5 in place of version 4.
+- **The levels must not decide what gets rewritten.** Calling every one of the 15 questions `rewrite` also matches 10, so the rule shows no value over that. V3 says that scorers apply the rule alike, not that the rule is right.
+- **The flag itself holds.** `giveaway` agrees with the reference at 0.81 and 0.87. It stands on 60 of the 100 questions, too many to rewrite without a way to choose. That choice is open and is the owner's.
+- **Leaving out `trivial` changes nothing in "any flag"**: 0.83 and 0.80 without it. This is computed from the version 5 runs. Version 6 has had no scoring run of its own.
+- **Everything else in the table below holds**, except the `trivial` row, which version 6 makes obsolete.
 
 ### Verdict on version 4
 
@@ -41,7 +42,7 @@ Who should do what:
 | `duplicate` | Lower-cost model, checked in the second scoring | Not measured on a whole bank: the scorers saw two exams of eight, and most duplicates in the current ACE report cross exams |
 | Two exams per track, scored a second time | Top-tier model | Section 8 of the rubric already asks for it. Below 0.60 on "any flag", the track isn't ready to act on |
 
-The advice then was to fix the `trivial` rule ("What is left" below) or drop the flag before the 24 tracks are scored. Version 5 tried the fix. Leaving `trivial` out doesn't change "any flag" in pass 2: no run had a question flagged `trivial` alone.
+The advice then was to fix the `trivial` rule ("What is left" below) or drop the flag before the 24 tracks are scored. Version 5 tried the fix, and version 6 dropped the flag. Leaving `trivial` out doesn't change "any flag" in pass 2: no run had a question flagged `trivial` alone.
 
 What the verdict rests on, and what it doesn't cover:
 
@@ -376,14 +377,14 @@ How they are read, also fixed before scoring:
 
 ### Result
 
-V1 and V3 are met, V2 is missed, and V4 waits for the owner. Kappa with its 95% interval, on 100 questions:
+V1 and V3 are met, V2 and V4 are missed. Kappa with its 95% interval, on 100 questions:
 
 | Target | Lower-cost run A | Lower-cost run B | Result |
 | --- | --- | --- | --- |
 | V1: "any flag" against the reference | 0.83 (0.67 to 0.95) | 0.80 (0.64 to 0.93) | Met |
 | V2: `trivial` | 0.23 (0.06 to 0.43) | 0.20 (0.05 to 0.38) | Missed by both |
 | V3: `giveaway` at level `rewrite` | 0.72 (0.57 to 0.84) | 0.86 (0.75 to 0.94) | Met; the interval of A reaches below 0.60 |
-| V4: the owner's labels on 15 questions | | | Pending |
+| V4: the owner's labels on 15 questions | 10 of 15 for the settled level | | Missed |
 
 - **`trivial` failed on both sides of the change.** The lower-cost runs raised it 24 and 27 times, the reference 4 times. In pass 2 the kappas were 0.33 and 0.25. The dropped clause is gone from the disagreements, and others took its place (below).
 - **`minor` is not reliable by itself.** The runs raised it 14, 8 and 3 times, with kappas of 0.07 and 0.33 against the reference. Of A's 14, 3 were settled as `minor`, 7 as `rewrite` and 4 as no `giveaway`; of B's 8, 4, 2 and 2.
@@ -392,7 +393,7 @@ V1 and V3 are met, V2 is missed, and V4 waits for the owner. Kappa with its 95% 
 
 A `giveaway` is `rewrite` when everyday words, plain logic, or standard SQL, programming or star-schema knowledge rule out every wrong option, or when the key repeats an everyday word or a number from the need. It is `minor` when at least one step takes knowing what a named or technical thing is, if only in general.
 
-The rule explains all ten labels. It was written to fit them, so that is no evidence that it is right. Three labels fit only with an extra condition:
+The rule explains all ten labels. It was written to fit them, so that is no evidence that it is right, and V4 gives it no support. Three labels fit only with an extra condition:
 
 | Question | Label | What the rule needs to explain it |
 | --- | --- | --- |
@@ -410,7 +411,7 @@ The rule explains all ten labels. It was written to fit them, so that is no evid
 
 - Version 5 and the targets were committed before the two test exams were opened.
 - The three runs worked in parallel at the same medium effort, with the same brief. Each had its own directory with the two exams, their text-similarity lists and the rubric. Each took 5 to 7 minutes and 51,000 to 56,000 output tokens for the 100 questions.
-- Every file passed `audit.py check` at the first attempt. To repeat it, split a file by `exam` (4 is `aif-c01`, 5 is `dp750`) and run `check aif-c01 <file> --exams 4` and `check dp750 <file> --exams 5`. `final.scores.jsonl` holds the settled scores without records, so it is for `compare` only.
+- Every file passed `audit.py check` at the first attempt. To repeat it, split a file by `exam` (4 is `aif-c01`, 5 is `dp750`) and run `check aif-c01 <file> --exams 4 --rubric 5` and `check dp750 <file> --exams 5 --rubric 5`. `final.scores.jsonl` holds the settled scores without records, so it is for `compare` only.
 - A script listed each scorer's commands, paths and web addresses without its score lines. None opened the repository, an earlier score or another run, and none used a helper agent, so no run was discarded. Outside their directories, one read its own saved command output. On the web they read only pages of AWS and Microsoft. All three wrote scores in larger batches than asked.
 - Each scorer closed with the word "done" and nothing about its scores.
 
@@ -476,19 +477,63 @@ The runs differed on 50 of the 100 questions, in 64 items. The top-tier model th
 
 **Questions the runs agree on.** 15 of the 50, drawn at random, were mixed into the packets. The flags and levels stood on all 15.
 
+### Without `trivial`
+
+Recomputed from the same version 5 runs with every `trivial` flag taken out. This is not a test of version 6.
+
+| Flag | A and reference | B and reference | A and B |
+| --- | --- | --- | --- |
+| Any flag | 0.83 (0.67 to 0.95) | 0.80 (0.64 to 0.93) | 0.91 (0.80 to 1.00) |
+| Any flag but `low-context` | 0.79 (0.65 to 0.90) | 0.85 (0.73 to 0.94) | 0.89 (0.79 to 0.98) |
+
+"Any flag" is the same as before, because no run flagged a question as `trivial` alone.
+
 ### The owner's labels
 
-15 questions with a settled `giveaway`, over both exams, were drawn with a fixed seed and given to the owner without their level. **The comparison is pending.** How many of the 15 have each level is left out here until the labels are in. The owner should label them before opening the settled scores.
+15 questions with a settled `giveaway` went to the owner without their level: all four settled as `minor`, and 11 drawn with a fixed seed from those settled as `rewrite`, over both exams. The owner named the ten to rewrite. The other five are read as `minor`. `owner-labels.jsonl` has the labels.
+
+| Number | Question | Owner | Settled | The owner's remark |
+| --- | --- | --- | --- | --- |
+| 1 | AIF-C01 E4 #46 (`e4q20`) | `minor` | `minor` |  |
+| 2 | DP-750 E5 #17 (`e5q23`) | `minor` | `rewrite`, **missed** |  |
+| 3 | AIF-C01 E4 #41 (`e4q29`) | `rewrite` | `rewrite` |  |
+| 4 | AIF-C01 E4 #39 (`e4q12`) | `rewrite` | `rewrite` |  |
+| 5 | DP-750 E5 #46 (`e5q20`) | `rewrite` | `minor`, **missed** |  |
+| 6 | AIF-C01 E4 #48 (`e4q46`) | `rewrite` | `rewrite` |  |
+| 7 | DP-750 E5 #47 (`e5q19`) | `rewrite` | `rewrite` | "maybe" |
+| 8 | AIF-C01 E4 #23 (`e4q22`) | `rewrite` | `rewrite` |  |
+| 9 | AIF-C01 E4 #44 (`e4q27`) | `minor` | `minor` |  |
+| 10 | DP-750 E5 #13 (`e5q10`) | `rewrite` | `rewrite` | "good question but bad alternatives" |
+| 11 | DP-750 E5 #32 (`e5q12`) | `rewrite` | `rewrite` | "good question but bad alternatives" |
+| 12 | AIF-C01 E4 #11 (`e4q44`) | `rewrite` | `minor`, **missed** | "almost good but alts 1 and 4 are too absurd" |
+| 13 | DP-750 E5 #41 (`e5q15`) | `minor` | `rewrite`, **missed** |  |
+| 14 | DP-750 E5 #31 (`e5q18`) | `minor` | `rewrite`, **missed** |  |
+| 15 | AIF-C01 E4 #20 (`e4q19`) | `rewrite` | `rewrite` | "almost good but alts 3 and 4 don't make sense" |
+
+**10 of 15 match, against a target of 12: missed.** Calling every question `rewrite` matches 10 as well. Chance is taken out by kappa, which is 0.21 with an interval from -0.29 to 0.71, so 15 questions can't show whether the rule is a little better than nothing or worse. Of the 11 settled as `rewrite` the owner agrees with 8, and of the four settled as `minor` with 2.
+
+The five misses go in two directions:
+
+| Misses | Settled as | Why the rule said so | What the owner's labels suggest |
+| --- | --- | --- | --- |
+| 2, 13, 14 | `rewrite` | All three runs gave the same reason: the key repeats a word of the stem (client, container, create recipient) | A repeated word alone is no reason to rewrite. In 13 and 14 every wrong option was also judged to fall |
+| 5, 12 | `minor` | Every wrong option falls, but one step takes knowing what Parquet is, or who runs the hardware in a cloud service | Options that nobody would pick are a reason to rewrite, whatever knowledge it takes to see it. On 12 the owner calls two of them "too absurd" |
+
+What else the labels show:
+
+- **All four remarks that give a reason are about the wrong options** (10, 11, 12 and 15), and all four call the question itself good or almost good. For such a question the fix is to replace the options that fall and keep the stem. The remarks cover none of the three questions missed for a repeated word, so the first row above is read from the labels alone.
+- **The repeated word doesn't settle it the other way either.** All three runs recorded a cue on six of the 15, and the owner labelled five of those `minor`. But DP-600 `e2q23`, from the first ten labels, rests on a cue alone and is labelled `rewrite`.
+- No new rule is proposed here. Any rule written now would again be fitted to labels already seen.
 
 ### What is left
 
-The changes are proposals. None is made in the rubric, and none has been tested.
+Version 6 removes `trivial`, which settles the first two rows. The other changes are proposals: none is made in the rubric, and none has been tested.
 
 | Problem | Items | Questions | Change it calls for |
 | --- | --- | --- | --- |
-| `trivial` at a foundational level: "without study" and "what any practitioner does" against an outline whose lines are "describe" and "identify" | 12 | aif-c01 e4q2, e4q8, e4q18, e4q19, e4q30, e4q32, e4q34, e4q35, e4q39, e4q43, e4q46, e4q49 | Drop the flag. The decisions here let the outline line win, so no AIF-C01 question is `trivial`, and there is no certification one level below to compare with |
-| `trivial` at an associate level: a general skill that the outline also names | 7 | dp750 e5q10, e5q12, e5q13, e5q19, e5q20, e5q34, e5q35 | The same. Two versions tried to draw this line and both failed |
-| Level: which words are technical (embedding, vector index, temperature, PII, IAM users) | 8 | aif-c01 e4q14, e4q15, e4q20, e4q22, e4q28, e4q40, e4q49, e4q50 | Say that the test is whether the reader can do without the word, not whether it looks technical. The decisions here give `rewrite` seven times |
+| `trivial` at a foundational level: "without study" and "what any practitioner does" against an outline whose lines are "describe" and "identify" | 12 | aif-c01 e4q2, e4q8, e4q18, e4q19, e4q30, e4q32, e4q34, e4q35, e4q39, e4q43, e4q46, e4q49 | Done: the flag is dropped. The decisions here let the outline line win, so no AIF-C01 question is `trivial`, and there is no certification one level below to compare with |
+| `trivial` at an associate level: a general skill that the outline also names | 7 | dp750 e5q10, e5q12, e5q13, e5q19, e5q20, e5q34, e5q35 | Done, the same way. Two versions tried to draw this line and both failed |
+| Level: which words are technical (embedding, vector index, temperature, PII, IAM users) | 8 | aif-c01 e4q14, e4q15, e4q20, e4q22, e4q28, e4q40, e4q49, e4q50 | Only if the levels stay: say that the test is whether the reader can do without the word, not whether it looks technical. The decisions here give `rewrite` seven times |
 | `low-context`: a described case that has to be named ("Which AI field is this?") | 6 | aif-c01 e4q2, e4q29, e4q35, e4q45, e4q49, e4q50 | Say that naming a described case is context 1, as the decisions here do |
 | `giveaway`: the table of what the reader knows has no line for machine learning or file formats | 4 | aif-c01 e4q4, e4q11, e4q25; dp750 e5q20 | Add both. The decisions here: the reader doesn't know machine learning terms the question tests, and does know common file formats |
 | `giveaway`: a cue in the scene and not in the need | 1 | aif-c01 e4q31 | One example |
@@ -499,8 +544,8 @@ Problems found in the questions themselves are in a comment on the DP-750 audit-
 
 ### Limits of the retest
 
-- The limits of the two passes hold here too: the reference, the rubric and the decisions come from the same top-tier model, and no person has checked the scores yet.
+- The limits of the two passes hold here too: the reference, the rubric and the decisions come from the same top-tier model. A person has checked the level of 15 questions and no other score.
 - The settling had no names, but the reference writes longer notes than the lower-cost runs, so a packet could sometimes be told apart.
-- The level rests on ten labels by one person, seven of them `rewrite`. In the settled scores it is 56 of 60. Either these exams are worse or the rule calls too much `rewrite`; the 15 labels are the check.
+- The level rests on ten labels by one person, seven of them `rewrite`. In the settled scores it is 56 of 60. The 15 later labels miss in both directions.
 - V3 compares `rewrite` with everything else, so most of its agreement is about which questions are `giveaway` at all. The low kappas of `minor` show that the runs share the line between the two levels much less.
 - No run raised `suspect-key`, `ambiguous`, `off-outline` or `duplicate`, so the retest says nothing about them.

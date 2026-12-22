@@ -11,7 +11,7 @@
 
   python3 tools/audit.py check <track> <scores.jsonl> [--exams 2,7] [--rubric 2]
       Validates a scores file kept anywhere (a scorer's scratch copy) as report does, writes nothing.
-      Every line must carry the current rubric version and its giveaway record; --rubric 2, 3 or 4
+      Every line must carry the current rubric version and its giveaway record; --rubric 2 to 5
       checks a file scored under an older version. --exams limits the bank to those exams.
 
   python3 tools/audit.py compare <a.jsonl> <b.jsonl> [--disagreements <out.jsonl>] [--json <out.json>]
@@ -32,9 +32,10 @@ AUDITS = os.path.join(ROOT, 'docs', 'audits')
 L = 'ABCDEFGH'
 FLAGS = ('suspect-key', 'ambiguous', 'low-context', 'trivial', 'off-outline', 'stale', 'giveaway', 'duplicate')
 SCALES = {'difficulty': (1, 4), 'context': (1, 3), 'significance': (1, 3)}
+DROPPED = {'trivial': 6}  # flag -> the rubric version that removed it; older files keep it
 LEVELS = ('rewrite', 'minor')  # of a giveaway, from rubric version 5 on
 THRESHOLD = 0.6
-RUBRIC = 5  # current version of docs/question-rubric.md; from 3 on, a line records its giveaway test, from 4 on also `trivial`, from 5 on also `level`
+RUBRIC = 6  # current version of docs/question-rubric.md; from 3 on, a line records its giveaway test, in 4 and 5 also `trivial`, from 5 on also `level`
 BOOTSTRAP = 2000
 # tracks whose scores were corrected after a second, independent pass -> the write-up, relative to docs/audits/
 ADJUDICATED = {'dp700': 'poc-2026-12.md', 'dea-c01': 'poc-2026-12.md'}
@@ -118,11 +119,11 @@ def test_errors(q, k, s):
     if not isinstance(t, dict):
         return ['no giveaway record (`test`)']
     want, extra = test_lines(q, k), ['cue']
-    if s['rubric'] >= 4 and s.get('difficulty') == 1:
+    if 4 <= s['rubric'] < DROPPED['trivial'] and s.get('difficulty') == 1:
         extra.append('trivial')
     if s['rubric'] >= 5 and 'giveaway' in s.get('flags', []):
         extra.append('level')
-    only = {'trivial': 'difficulty 1 from rubric 4 on', 'level': 'a giveaway from rubric 5 on'}
+    only = {'trivial': 'difficulty 1 in rubric 4 and 5', 'level': 'a giveaway from rubric 5 on'}
     out = [f'test has no line for {x}' for x in want + extra if x not in t]
     out += [f'test has a line for {x}, which is not a wrong option, statement or blank' if x not in only else
             f'test has a line for {x}, which is only for {only[x]}' for x in t if x not in want + extra]
@@ -177,6 +178,7 @@ def load_scores(track, questions, path=None, rubric=None):
         if bad:
             errors.append(f'line {i}: {ref} unknown flags {bad}')
         fl = s.get('flags', [])
+        errors += [f'line {i}: {ref} {f} is no longer a flag from rubric {since} on' for f, since in DROPPED.items() if f in fl and (v or 2) >= since]
         if fl and not s.get('note'):
             errors.append(f'line {i}: {ref} has flags but no note')
         if 'level' in s and ('giveaway' not in fl or (v or 2) < 5):
@@ -268,6 +270,12 @@ def kappa_interval(a, b, runs=BOOTSTRAP, groups=None):
 GROUPS = {'any flag': lambda fl: bool(fl), 'any flag but low-context': lambda fl: bool(set(fl) - {'low-context'})}
 
 
+def flags_of(*files):
+    """The flags to show for these files: all, less those dropped before every line of them was scored."""
+    lines = [s for scores in files for s in scores.values()]
+    return [f for f in FLAGS if f not in DROPPED or not lines or any((s.get('rubric') or 2) < DROPPED[f] or f in s.get('flags', []) for s in lines)]
+
+
 def counts(scores):
     c = {f: sum(1 for s in scores.values() if f in s.get('flags', [])) for f in FLAGS}
     c.update({g: sum(1 for s in scores.values() if fn(s.get('flags', []))) for g, fn in GROUPS.items()})
@@ -289,7 +297,7 @@ def compare(a_path, b_path, exclude=()):
     common = sorted(set(a) & set(b), key=lambda r: (r[0], a[r].get('n', 0)))
     res = {'a': a_path, 'b': b_path, 'questions': len(common), 'only_a': len(set(a) - set(b)),
            'only_b': len(set(b) - set(a)), 'counts_a': counts(a), 'counts_b': counts(b), 'flags': {}, 'scales': {}}
-    for name in list(GROUPS) + list(FLAGS):
+    for name in list(GROUPS) + flags_of(a, b):
         test = GROUPS.get(name) or (lambda fl, f=name: f in fl)
         xa = [test(a[r].get('flags', [])) for r in common]
         xb = [test(b[r].get('flags', [])) for r in common]
@@ -413,15 +421,18 @@ def report(track):
                 ('stale', 'Possibly stale facts', 'Product names, defaults or limits that may have changed; recheck the source.'),
                 ('giveaway', 'Giveaways', 'The wording or the options give the answer away.')]
     for flag, title, desc in sections:
+        if flag not in flags_of(scores):
+            continue
         rows = [(r, s) for r, s in scores.items() if flag in s.get('flags', [])]
         level = flag == 'giveaway' and any(s.get('level') for _, s in rows)
-        if level:  # rubric 5 on: the ones to rewrite first
+        if level:  # rubric 5 on
             c = collections.Counter(s['level'] for _, s in rows)
-            desc += f' Level `rewrite`: {c["rewrite"]} ({c["rewrite"] / len(allr):.0%} of the bank). Level `minor`: {c["minor"]}.'
+            desc += (f' Level `rewrite`: {c["rewrite"]} ({c["rewrite"] / len(allr):.0%} of the bank). Level `minor`: {c["minor"]}. '
+                     'The levels failed their check against the owner: do not use them to decide what gets rewritten.')
         out += ['', f'## {title} ({len(rows)})', '', desc, '']
         if rows:
             out += ['| Question | Level | Stem | Note |', '| --- | --- | --- | --- |'] if level else ['| Question | Stem | Note |', '| --- | --- | --- |']
-            for (e, i), s in sorted(rows, key=lambda x: (level and x[1]['level'] != 'rewrite', x[0][0], questions[x[0]][0]['n'])):
+            for (e, i), s in sorted(rows, key=lambda x: (x[0][0], questions[x[0]][0]['n'])):
                 out.append(f'| {ref(e, i)} | {s["level"] + " | " if level else ""}{stem(e, i)} | {cell(s.get("note", ""))} |')
 
     rows = [(r, s) for r, s in scores.items() if not s.get('flags') and s.get('note')]
