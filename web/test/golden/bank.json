@@ -1,0 +1,10 @@
+{
+"name":"bank",
+"doc":"A `bank` bump in track.json archives the track's history and clears its progress, as today.",
+"t0":1759309200000,
+"steps":[
+{"op":{"op":"seed","keys":{"bf-schema":"3","dp700-bank":"2","dp700-hist":"[{\"n\":1,\"score\":1,\"count\":2}]","dp700-e1":"{\"ans\":{\"e1q1\":\"A\"}}","dp700-es1":"{}","dp700-sims":"[1]","dp700-fixed":"{}","dp700-e1x":"1","dp700-notes":"1","bf-srs":"{\"dp700|1|e1q1\":{\"box\":1,\"due\":1,\"sw\":false},\"_seeded_dp700\":true,\"dp600|1|e1q1\":{\"box\":1,\"due\":1,\"sw\":false},\"_seeded_dp600\":true}"}},"ret":null,"set":{"dp700-bank":"2","dp700-fixed":"{}","dp700-e1x":"1","bf-srs":"{\"dp700|1|e1q1\":{\"box\":1,\"due\":1,\"sw\":false},\"_seeded_dp700\":true,\"dp600|1|e1q1\":{\"box\":1,\"due\":1,\"sw\":false},\"_seeded_dp600\":true}","dp700-sims":"[1]","bf-schema":"3","dp700-notes":"1","dp700-e1":"{\"ans\":{\"e1q1\":\"A\"}}","dp700-es1":"{}","dp700-hist":"[{\"n\":1,\"score\":1,\"count\":2}]"},"del":[]},
+{"op":{"op":"reload"},"ret":null,"set":{"dp700-bank":"3","bf-srs":"{\"dp600|1|e1q1\":{\"box\":1,\"due\":1,\"sw\":false},\"_seeded_dp600\":true}","dp700-hist-v2":"[{\"n\":1,\"score\":1,\"count\":2}]"},"del":["dp700-e1","dp700-es1","dp700-fixed","dp700-hist","dp700-sims"],"logs":0},
+{"op":{"op":"progress"},"ret":{"any":true,"progress":true},"set":{},"del":[]}
+]
+}
