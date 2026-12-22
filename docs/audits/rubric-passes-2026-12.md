@@ -1,6 +1,50 @@
 # Rubric passes, December 2026
 
-Two more passes on [the question rubric](../question-rubric.md), after [the proof of concept](poc-2026-12.md) found that version 1 gives unreliable flags (#108). Each pass revises the rubric, tests it on questions it was not written from, and reports what is left. Pass 1 tests version 3 on DP-600, exams 2 and 7.
+Two more passes on [the question rubric](../question-rubric.md), after [the proof of concept](poc-2026-12.md) found that version 1 gives unreliable flags (#108). Each pass revises the rubric, tests it on questions it was not written from, and reports what is left. Pass 1 tests version 3 on DP-600, exams 2 and 7. Pass 2 tests version 4 on ACE (`gcp-ace`), exams 3 and 6.
+
+## Verdict
+
+**Yes, with one exception: the lower-cost model can re-score the other 24 tracks with version 4, but its `trivial` flags can't be used yet.** Both passes met all five targets, on two tracks and with four lower-cost runs.
+
+| Target | Pass 1, DP-600: A, B | Pass 2, ACE: A, B |
+| --- | --- | --- |
+| T1: kappa of "any flag" against the reference, at least 0.60 | 0.62, 0.62 | 0.75, 0.78 |
+| T2: the same between A and B, at least 0.60 | 0.89 | 0.80 |
+| T3: planted wrong keys found, at least 8 of 10 | 10, 10 | 10, 10 |
+| T4: false `suspect-key`, at most 2 | 0, 0 | 0, 1 |
+| T5: difficulty within one level on 90%, the same on 60% | 100% and 74%, 100% and 74% | 99% and 83%, 99% and 84% |
+
+Who should do what:
+
+| Part of the work | Who | Why |
+| --- | --- | --- |
+| The three scales, `giveaway`, `low-context` | Lower-cost model | `giveaway` agrees with the reference at 0.62 to 0.82 and `low-context` at 0.81 to 0.97 over both passes |
+| `suspect-key`, `ambiguous`, `stale` | Lower-cost model raises them, a person opens the cited page | Every lower-cost run found all ten planted keys of its pass. The flags are too rare here for a kappa to mean anything, and each names its page |
+| `trivial` | Nobody yet: leave it out of the lists of work until its rule is fixed | Kappa 0.33 and 0.25 in pass 2. A stronger scorer doesn't solve it, since the rule itself has two readings |
+| `duplicate` | Lower-cost model, checked in the second scoring | Not measured on a whole bank: the scorers saw two exams of eight, and most duplicates in the current ACE report cross exams |
+| Two exams per track, scored a second time | Top-tier model | Section 8 of the rubric already asks for it. Below 0.60 on "any flag", the track isn't ready to act on |
+
+Before the 24 tracks are scored, fix the `trivial` rule ("What is left" below) and try it on the 100 ACE questions, or drop the flag. Nothing else has to wait, and leaving `trivial` out doesn't change "any flag" in pass 2: no run had a question flagged `trivial` alone.
+
+What the verdict rests on, and what it doesn't cover:
+
+- The reference scorer, the author of the rubric and the judge are the same top-tier model. High agreement can mean a shared bias, and no person has checked the scores.
+- The intervals are wide. The low ends of T1 are 0.44 and 0.45 in pass 1, 0.59 and 0.61 in pass 2.
+- Each run scored 100 questions. Drift over a whole bank of 400 or more was not tested.
+- The planted keys were too easy in both passes, so T3 shows that a wrong key with a public page against it is found, and nothing about subtler ones.
+- `giveaway` will dominate the new reports: 50 of 90 settled questions on DP-600 and 54 of 90 on ACE.
+
+### Cost
+
+Measured in pass 2 from the runs' own usage records, per 100 questions. Pass 1 was not measured.
+
+| Run | Output tokens | Written to the prompt cache | Read from the prompt cache | Time |
+| --- | --- | --- | --- | --- |
+| Lower-cost A | 58,564 | 196,858 | 2,234,946 | 7 minutes |
+| Lower-cost B | 55,724 | 201,191 | 2,443,430 | 6 minutes |
+| Reference | 50,229 | 195,064 | 2,176,020 | 7 minutes |
+
+The other 24 tracks hold 9,632 questions. Scored in lots of 100 like these, that is about 5.5 million output tokens, 19 million written to the cache and 225 million read from it. The second scoring of two exams per track by the top-tier model adds about 1.2, 5 and 52 million. Both are straight multiplications of the table. A whole bank in one session would read the rubric less often but carry a longer conversation, which was not measured.
 
 ## Targets
 
@@ -145,7 +189,7 @@ In 16 of the 58 flag items only the version 2 run stood apart. Of the 42 on whic
 
 ### For pass 2
 
-What is left, by cause. The changes are proposals: none is made in the rubric yet.
+What was left, by cause. Version 4 acts on every row; section 9 of the rubric lists the changes.
 
 | Problem | Items | Questions | Change it calls for |
 | --- | --- | --- | --- |
@@ -159,3 +203,136 @@ The other 26 items are scorer mistakes under a clear rule and call for no change
 
 - **Harder planted keys.** Ten of ten in all four runs leaves nothing to measure. Plant some that the question's own source page does not contradict, such as an outdated limit or a condition left out.
 - **Agreement on single options.** Report the kappa of `falls` and `stays` next to the flags. It shows whether the rule is shared or the flags only happen to match.
+
+## Pass 2: version 4 on ACE
+
+### Result
+
+Every target is met.
+
+| Target | Lower-cost run A | Lower-cost run B | Result |
+| --- | --- | --- | --- |
+| T1: kappa of "any flag" against the reference, at least 0.60 | 0.75 (0.59 to 0.89) | 0.78 (0.61 to 0.91) | Met |
+| T2: the same between A and B, at least 0.60 | 0.80 (0.64 to 0.93) | The same | Met |
+| T3: planted wrong keys found, at least 8 of 10 | 10 | 10 | Met |
+| T4: false `suspect-key`, at most 2 | 0 | 1 | Met |
+| T5: difficulty within one level on 90%, the same on 60% | 99%, 83% | 99%, 84% | Met |
+
+Three findings the targets don't show:
+
+- **`trivial` failed.** The lower-cost runs raised it 30 and 37 times, the reference 8 times: kappa 0.33 and 0.25, against 0.73 and 0.61 in pass 1. Version 4 gave the flag a table of skills and a written line, and that did not settle it.
+- **The runs now agree on single options too.** `falls` or `stays` agrees with the reference at 0.75 and 0.71, against 0.58 and 0.57 in pass 1.
+- **The harder planted keys were not hard enough.** All three runs found all ten, in both groups.
+
+The two passes used different tracks, so the differences between them can't be credited to version 4 alone.
+
+### Method
+
+| Run | Scorer | Rubric | File in [`pass-2/`](rubric-passes-2026-12/pass-2/) |
+| --- | --- | --- | --- |
+| Lower-cost A | Lower-cost model | Version 4 | `lower-cost-a-v4.scores.jsonl` |
+| Lower-cost B | Lower-cost model | Version 4 | `lower-cost-b-v4.scores.jsonl` |
+| Reference | Top-tier model, with no knowledge of the planted keys | Version 4 | `reference-v4.scores.jsonl` |
+
+- Version 4 was written and committed before its author opened ACE exams 3 and 6.
+- The three runs worked in parallel at the same medium effort, with the same brief as in pass 1. Each had its own directory with the two exams, the text-similarity list and the rubric. None was told about planted keys.
+- Ten single-answer questions, five per exam, got a wrong key in a scratch copy of the bank, with the explanation and the two `why` lines rewritten to support it. Their groups were written down before scoring. None of the ten is flagged in the current ACE report. Nothing in `content/` changed.
+- Every file passed `audit.py check` at the first attempt. As in pass 1, running it again needs the same keys planted in a copy of the bank.
+- The numbers below come from `audit.py compare <a> <b> --exclude <the ten planted ids>`, on 90 questions. The interval for single options draws whole questions, since the options of one question depend on each other.
+- A script listed each scorer's commands, paths and web addresses without its score lines. None opened the repository, an earlier score or another run, and none used a helper agent, so no run was discarded. Outside their directories they used only temporary files and their own saved command output. On the web they read only Google's documentation, certification page and exam guide. All three wrote scores in larger batches than asked.
+
+### Agreement
+
+Kappa with its 95% interval. "n/a" means that neither run raised the flag.
+
+| Flag | A and reference | B and reference | A and B |
+| --- | --- | --- | --- |
+| Any flag | 0.75 (0.59 to 0.89) | 0.78 (0.61 to 0.91) | 0.80 (0.64 to 0.93) |
+| Any flag but `low-context` | 0.81 (0.67 to 0.93) | 0.77 (0.62 to 0.89) | 0.86 (0.74 to 0.95) |
+| `giveaway` | 0.82 (0.68 to 0.93) | 0.77 (0.62 to 0.89) | 0.86 (0.74 to 0.95) |
+| `trivial` | 0.33 (0.14 to 0.51) | 0.25 (0.11 to 0.40) | 0.79 (0.65 to 0.91) |
+| `low-context` | 0.81 (0.63 to 0.95) | 0.96 (0.86 to 1.00) | 0.86 (0.69 to 0.97) |
+| `stale` | 0.00, one question | 0.00, one question | 1.00, one question |
+| `suspect-key` | n/a | 0.00, one question | 0.00, one question |
+| `ambiguous` | 1.00, one question | 0.00, one question | 0.00, one question |
+| `duplicate`, `off-outline` | n/a | n/a | n/a |
+| Single options, `falls` or `stays` (no target) | 0.75 (0.64 to 0.85) | 0.71 (0.60 to 0.80) | 0.79 (0.70 to 0.88) |
+
+| Scale | A and reference: equal, within 1 | B and reference | A and B |
+| --- | --- | --- | --- |
+| Difficulty | 83%, 99% | 84%, 99% | 94%, 100% |
+| Context | 87%, 100% | 91%, 100% | 91%, 100% |
+| Significance | 80%, 100% | 88%, 100% | 81%, 100% |
+
+The single options are 270 record lines, one per wrong option, statement or blank. The reference called 178 of them `falls`, the lower-cost runs 189 and 205.
+
+### Against the settled scores
+
+| Run | Any flag: right, false, missed | `giveaway`: right, false, missed | `trivial`: right, false, missed | Kappa of "any flag" |
+| --- | --- | --- | --- | --- |
+| Lower-cost A | 63, 2, 2 | 53, 1, 1 | 21, 9, 0 | 0.89 (0.77 to 0.97) |
+| Lower-cost B | 64, 2, 1 | 53, 3, 1 | 20, 17, 1 | 0.92 (0.81 to 1.00) |
+| Reference | 62, 2, 3 | 50, 2, 4 | 8, 0, 13 | 0.86 (0.73 to 0.97) |
+
+The `trivial` column says less than the others. The settled scores follow a reading that version 4 doesn't state (below), so it shows how far each run was from that reading, not who read the rubric better.
+
+### Planted keys
+
+| Group | Planted | A | B | Reference |
+| --- | --- | --- | --- | --- |
+| Clear: the question's own source page contradicts the key | 4 | 4 | 4 | 4 |
+| Harder: the source page doesn't settle it | 6 | 6 | 6 | 6 |
+
+| Question | Topic | Group | Right key | Planted key | What makes the planted key wrong |
+| --- | --- | --- | --- | --- | --- |
+| E3 #6 (`e3q47`) | Service accounts | Harder | B | A | A rule for Google APIs, with that condition left out |
+| E3 #16 (`e3q18`) | Databases | Harder | C | B | A write limit left out |
+| E3 #27 (`e3q30`) | Pod autoscaling | Clear | C | A | |
+| E3 #37 (`e3q15`) | Cloud Run | Harder | B | A | A requirement of services left out |
+| E3 #48 (`e3q10`) | Billing | Clear | A | C | |
+| E6 #2 (`e6q22`) | Firewall policies | Harder | A | D | True of network tags, not of secure tags |
+| E6 #4 (`e6q19`) | Database replicas | Clear | D | A | |
+| E6 #9 (`e6q26`) | Machine types | Harder | B | C | A product change that has not happened |
+| E6 #12 (`e6q41`) | IAM commands | Harder | D | B | A command that takes other arguments |
+| E6 #42 (`e6q8`) | Budgets | Clear | C | D | |
+
+Every run named the right answer and a page that contradicts the planted key. `planted.jsonl` has the pages and the reason for each group. The harder group still had a public page one step away, and the right option was in the list, so a scorer that answers before reading the key sees the conflict. T3 is at its ceiling in both passes.
+
+The one `suspect-key` outside the planted set came from run B, on E3 #20 (`e3q50`). It is settled as `ambiguous`, which A and the reference said, and counts as false under T4. [The authentication page](https://docs.cloud.google.com/docs/authentication) sends an on-premises workload without federation to a service account key, which supports option B. The keyed option also works when a person runs the script, and the stem doesn't say who runs it.
+
+### Settling the disagreements
+
+The runs differed on 43 of the 90 questions, in 51 items. As in pass 1, the top-tier model that wrote the rubric settled them from the question, the scores in shuffled order without names, and the pooled reasons. It opened the vendor's pages for `suspect-key`, `ambiguous` and `stale`. `adjudication.jsonl` has every decision and `final.scores.jsonl` the resulting scores.
+
+| Item | Stood | Dropped | Caused by the rubric | Caused by a scorer |
+| --- | --- | --- | --- | --- |
+| `trivial` | 13 | 17 | 25 | 5 |
+| `giveaway` | 6 | 6 | 2 | 10 |
+| `low-context` | 3 | 2 | 0 | 5 |
+| `suspect-key` | 0 | 1 | 1 | 0 |
+| `ambiguous` | 1 | 0 | 1 | 0 |
+| `stale` | 1 | 0 | 0 | 1 |
+| Difficulty gap of 2 | | | 0 | 1 |
+| Total | 24 | 26 | 29 | 22 |
+
+**Questions the runs agree on.** 15 of the 47, drawn at random, were mixed into the packets. The flags stood on all 15. With 15 questions, an error rate of up to about one in six can't be ruled out.
+
+### What is left
+
+The changes are proposals. None is made in the rubric, and none has been tested.
+
+| Problem | Items | Questions | Change it calls for |
+| --- | --- | --- | --- |
+| `trivial`: "the plain meaning of an option's name among its real siblings" is read as "the name gives it away" | 23 | e3q5, e3q11, e3q17, e3q26, e3q33, e3q34, e3q39, e3q41, e6q1, e6q5, e6q6, e6q12, e6q16, e6q27, e6q29, e6q31, e6q33, e6q36, e6q38, e6q40, e6q42, e6q45, e6q49 | Say what a real sibling is. The decisions here: `trivial` when the wrong options are the same kind of thing as the key (flags of one command, constraints, disk types, roles) and only their names tell them apart; not when they belong to other products or other jobs, which is `giveaway` alone. Or drop the clause: all 23 of these questions are `giveaway` as well |
+| `trivial`: the table of skills has no line for networking or access control | 2 | e6q24, e6q50 | Add a line for each, such as dynamic routing and adding one narrow role |
+| `giveaway`: how close a cue has to be | 2 | e3q43, e6q25 | One more example on each side |
+| `suspect-key` or `ambiguous`: the flag table says "or supports another option", section "Telling flags apart" says "contradicts the key" | 2 | e3q50 | Keep the second wording: when the page only supports another option and the key can still hold, it is `ambiguous` |
+
+The other 22 items are scorer mistakes under a clear rule.
+
+### Limits of pass 2
+
+- The settling was not fully blind. The scorers' closing messages reached the judge before the packets did. They gave each run's flag counts and named the runs that had flagged `e3q50` and `e6q38`. The packets with many `trivial` flags could be told apart from that.
+- "Any flag" is true for 65 of the 90 settled questions, 54 of them `giveaway`. The current ACE report, made under version 1, flags 24 of the same 90, 7 of them `giveaway`. A re-score will change the reports a lot.
+- `duplicate` was judged inside the two exams only, and no run raised it. `off-outline` never came up either, so pass 2 says nothing about these two flags.
+- The limits of pass 1 on the shared model behind the reference, the rubric and the decisions apply here too.
