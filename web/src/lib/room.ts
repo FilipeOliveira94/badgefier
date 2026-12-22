@@ -10,7 +10,7 @@ import { esc } from './md.ts';
 /** What the room shows: the exam's questions, its state, the place, and the two display settings. */
 export interface RoomView { tr: Pick<Track, 'timeLimitMin'> & { code: string }; n: ExamNo; qs: Question[]; st: ExamState; cur: number; pacing: boolean; conf: boolean; lang: Lang }
 
-const TYPES: Record<Question['kind'], Key> = { s: 'tSingle', m2: 'tTwo', m3: 'tThree', yn: 'tYN', order: 'tOrder', dd: 'tDD' };
+export const TYPES: Record<Question['kind'], Key> = { s: 'tSingle', m2: 'tTwo', m3: 'tThree', yn: 'tYN', order: 'tOrder', dd: 'tDD' };
 const ans = (v: RoomView, q: Question) => v.st.ans[qk(q)] || '';
 const isAns = (v: RoomView, q: Question) => answered(q, ans(v, q));
 const nAns = (v: RoomView) => v.qs.filter(q => isAns(v, q)).length;

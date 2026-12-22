@@ -7,6 +7,9 @@ export const trackPath = (track: string) => `/${track}/`;
 export const examPath = (track: string, n: ExamNo) => `/${track}/exam/${n}/`;
 export const reviewPath = (track: string, n: ExamNo) => `/${track}/review/${n}/`;
 export const attemptPath = (track: string, i: number) => `/${track}/attempt/${i}/`;
+/** Study pack for exam n's latest attempt. A simulation has no page of its own yet (second part of #67): the track's pack, which counts it too. */
+export const packPath = (track: string, n: ExamNo) => typeof n === 'number' ? `/${track}/pack/${n}/` : `/${track}/pack/`;
+export const drillPath = (track: string) => `/${track}/drill/`;
 export const docPath = (doc: string, section: string) => `/docs/${doc}/#${section}`;
 export const lessonPath = (id: string) => `/lessons/${id}/`;
 
