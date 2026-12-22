@@ -35,6 +35,12 @@ check(abs(audit.kappa([1, 1, 1, 0, 0, 0, 1, 0, 1, 0], [1, 1, 0, 0, 0, 1, 1, 0, 0
 check(audit.kappa([0, 0, 0], [0, 0, 0]) is None, 'kappa is undefined when neither rater ever flags')
 check(audit.kappa([1, 0], [1, 0]) == 1.0, 'perfect agreement is kappa 1')
 check(audit.kappa([], []) is None, 'no questions, no kappa')
+xa, xb = [1, 1, 1, 1, 1, 0, 0, 0, 0, 0] * 9, [1, 1, 1, 1, 0, 1, 0, 0, 0, 0] * 9
+lo, hi = audit.kappa_interval(xa, xb)
+check(0.35 < lo < 0.5 and 0.7 < hi < 0.85, f'90 questions at kappa .6 give a wide interval: {lo} {hi}')
+check(audit.kappa_interval(xa, xb) == [lo, hi], 'the interval is reproducible')
+check(audit.kappa_interval([1, 0] * 9, [1, 0] * 9) == [1.0, 1.0], 'perfect agreement has no spread')
+check(audit.kappa_interval([0, 0], [0, 0]) is None, 'undefined kappa has no interval')
 
 with tempfile.TemporaryDirectory() as tmp:
     a, b = os.path.join(tmp, 'a.jsonl'), os.path.join(tmp, 'b.jsonl')
@@ -97,6 +103,70 @@ with tempfile.TemporaryDirectory() as tmp:
         check(False, 'an invalid file must stop')
     except SystemExit as e:
         check('missing score for exam 1 id e1q2' in str(e) and 'low-context must be set exactly' in str(e), f'errors: {e}')
+
+    # --exclude leaves a question out of every number
+    write(a, [line(1, 1, 1, 3, ['low-context']), line(2, 2, 2, 3)])
+    write(b, [line(1, 1, 1, 3, ['low-context']), line(2, 2, 2, 3, ['stale'])])
+    r = audit.compare(a, b, {'e1q2'})
+    check(r['questions'] == 1 and not r['disagreements'] and r['counts_b']['stale'] == 0, f'exclude: {r["questions"]}')
+
+    # rubric version 3: the giveaway record is required, complete, and agrees with the flag
+    opts = ['w', 'x', 'y', 'z']
+    bank3 = {(1, 'e1q1'): ({'kind': 's', 'opts': opts}, {'ans': 'B'}),
+             (1, 'e1q2'): ({'kind': 'yn', 'opts': opts[:3]}, {'ans': 'YNY'}),
+             (1, 'e1q3'): ({'kind': 'order', 'opts': opts}, {'ans': 'CADB'}),
+             (1, 'e1q4'): ({'kind': 'dd', 'opts': [['p', 'q'], ['r', 's']]}, {'ans': 'AB'}),
+             (1, 'e1q5'): ({'kind': 'm2', 'opts': opts + ['v']}, {'ans': 'AC'})}
+    F, S = 'falls: contradicts the stem', 'stays: needs a product fact'
+    good = [{'A': F, 'C': F, 'D': S, 'cue': 'none'}, {'1': S, '2': S, '3': S, 'cue': 'none'}, {'cue': 'none'},
+            {'1': F, '2': S, 'cue': 'none'}, {'B': F, 'D': S, 'E': F, 'cue': 'none'}]
+
+    def errors(changes=None, flags=(), rubric=3, path=b):
+        """Load five good lines with question 1's record replaced (or another's, by index)."""
+        rows = [dict(line(i + 1, 2, 2, 2), rubric=3, test=dict(t)) for i, t in enumerate(good)]
+        for i, t in (changes or {}).items():
+            rows[i]['test'] = t
+            rows[i]['flags'], rows[i]['note'] = list(flags), 'x'
+        write(path, rows)
+        try:
+            audit.load_scores('x', bank3, path, rubric)
+            return ''
+        except SystemExit as e:
+            return str(e)
+
+    G = ['giveaway']
+    check(errors() == '', f'good records pass: {errors()}')
+    check('no giveaway record' in errors({0: None}), 'a missing record is an error')
+    check('no line for D' in errors({0: {'A': F, 'C': F, 'cue': 'none'}}), 'a missing option line is an error')
+    check('no line for cue' in errors({0: {'A': F, 'C': F, 'D': S}}), 'a missing cue is an error')
+    check('a line for B' in errors({0: dict(good[0], B=S)}), 'a line for the key is an error')
+    check('must be "falls' in errors({0: dict(good[0], D='maybe')}), 'a verdict other than falls or stays is an error')
+    check('must be "falls' in errors({0: dict(good[0], D='stays:')}), 'a verdict with no reason is an error')
+    check('cue must be' in errors({0: dict(good[0], cue='yes')}, G), 'a cue without its words is an error')
+    allfall = {'A': F, 'C': F, 'D': F, 'cue': 'none'}
+    check('says giveaway' in errors({0: allfall}), 'every option falls but no flag')
+    check(errors({0: allfall}, G) == '', 'every option falls, flagged')
+    check('says no giveaway' in errors({0: good[0]}, G), 'flagged though an option stays')
+    cue = dict(good[0], cue='masked column = UNMASK')
+    check(errors({0: cue}, G) == '' and 'says giveaway' in errors({0: cue}), 'a cue alone makes the flag')
+    check('says giveaway' in errors({1: dict(good[1], **{'2': F})}), 'yes/no: one statement is enough')
+    check('says giveaway' in errors({3: {'1': F, '2': F, 'cue': 'none'}}), 'dd: every blank falls')
+    check(errors({2: {'cue': 'a = b'}}, G) == '' and 'says no giveaway' in errors({2: {'cue': 'none'}}, G), 'order: the cue alone')
+    check('scored under rubric 3' in errors(rubric=2), 'a version 3 file is refused as version 2')
+
+    write(b, [line(i + 1, 2, 2, 2) for i in range(5)])  # an older file: fine for report, not for check
+    check(len(audit.load_scores('x', bank3, b)) == 5 and len(audit.load_scores('x', bank3, b, 2)) == 5, 'older files still load')
+    try:
+        audit.load_scores('x', bank3, b, 3)
+        check(False, 'a file without its version must stop when version 3 is asked for')
+    except SystemExit as e:
+        check('rubric must be 3' in str(e), f'version missing: {e}')
+    write(b, [dict(line(1, 2, 2, 2), rubric=3, test=good[0])] + [line(i + 1, 2, 2, 2) for i in range(1, 5)])
+    try:
+        audit.load_scores('x', bank3, b)
+        check(False, 'mixed versions must stop')
+    except SystemExit as e:
+        check('mixes rubric versions: 2 or older, 3' in str(e), f'mixed: {e}')
 
 if fails:
     sys.exit('FAIL\n' + '\n'.join(fails))
