@@ -50,7 +50,7 @@ Each practice exam shows "Reviewed by a person" or "Not yet reviewed by a person
 
 ## What CI checks on your pull request
 
-Every pull request runs `.github/workflows/deploy.yml`: `python build.py --check`, `python tools/check_questions.py` and the Playwright smoke test. Pull requests from branches of this repo also get a preview deployment.
+Every pull request runs `.github/workflows/deploy.yml`: `python build.py --check`, `python tools/check_questions.py` and the browser tests in `tests/`. Pull requests from branches of this repo also get a preview deployment.
 
 | Your change | What you do | CI |
 |---|---|---|
@@ -65,7 +65,7 @@ Every pull request runs `.github/workflows/deploy.yml`: `python build.py --check
 | Re-add a retired question | Add it as a new question instead | Fails |
 | Forget to commit the lock | | Fails: "questions.lock.json is out of date" |
 | Unbalanced options or missing `why`/sources | Rebalance or complete them | `check_questions.py` fails |
-| Change how the app stores progress | Add a numbered step to `MIGRATIONS` in `site/index.html` | Smoke test must pass |
+| Change how the app stores progress | Ask in an issue first. A numbered step in `MIGRATIONS` (`web/src/lib/core/migrations.ts`), never a reshaped key | `tests/web_saved_data.py` and `tests/golden_capture.py --check` must pass |
 
 Reviewers: read the `questions.lock.json` diff first. Any change in an `ans` column is an answer-key change and needs a source that supports it. A changed `pos` or `perm` on an existing row moves saved answers to other options; it should only appear together with a `rev` bump. A changed `opts` hash with the same `rev` is an edit someone declared wording only: check that the new text means the same thing. An `archive.json` entry should only appear together with a `rev` bump and the matching `was` entry in the lock; never edit an archived copy.
 

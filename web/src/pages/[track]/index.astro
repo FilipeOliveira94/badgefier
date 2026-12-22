@@ -59,7 +59,7 @@ const desc = isReady
                           <div class="small" data-slot="status" {...i18n(k, v)}>{t(k, v)}</div>
                           <RevBadge tr={tr} e={e} />
                         </div>
-                        <div class="acts" data-slot="acts"><a class="btn" href={`${p}/exam/${e.n}/`} {...i18n('start')}>{t('start')}</a></div>
+                        <div class="acts" data-slot="acts"><a class="btn" href={`${p}/exam/${e.n}/`}><span {...i18n('start')}>{t('start')}</span><span class="vh"> {e.title}</span></a></div>
                       </div>
                     );
                   }) : <p class="small" {...i18n('lvNone')}>{t('lvNone')}</p>}

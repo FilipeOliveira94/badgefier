@@ -1,11 +1,13 @@
 name: Build and deploy to Cloudflare Pages
 
-# Production: every push to main deploys site/ to the Cloudflare Pages project (served at https://badgefier.com).
-# Previews:   pull requests from branches of this repository get a preview URL (<branch>.<project>.pages.dev).
+# Production: every push to main deploys the built site (web/dist) to the Cloudflare Pages project (served at
+#             https://badgefier.com), after every test passed on that same build.
+# Previews:   pull requests from branches of this repository deploy to pr-<N>.<project>.pages.dev.
 #             Pull requests from forks are built and tested only; secrets aren't available to them.
-# New site:   web/ (the static rebuild, #41) deploys to the same project under preview aliases only:
-#             next.<project>.pages.dev (pushes to main) and web-pr-<N>.<project>.pages.dev (pull requests).
-#             It never deploys to the main branch until the cutover (#68); tests/test_deploy_workflow.py enforces it.
+# Nothing else reaches production, manual runs on other branches included: tests/test_deploy_workflow.py enforces it.
+# site/ holds the content build.py compiles and the previous app, which is tested but no longer deployed (#68).
+# Rollback:   Cloudflare dashboard -> Pages -> Deployments -> an earlier production deployment -> Rollback, then
+#             revert the change on main: the next push to main deploys again.
 #
 # Repository settings needed (Settings → Secrets and variables → Actions):
 #   secrets.CLOUDFLARE_API_TOKEN   API token with the "Cloudflare Pages: Edit" permission
@@ -91,7 +93,7 @@ jobs:
       - run: python tests/smoke.py
       - run: python tests/golden_capture.py --check
       - run: python tests/render_capture.py --check
-      # the new site (web/) reads the JSON build.py just wrote into site/data/
+      # the site (web/) reads the JSON build.py just wrote into site/data/
       - run: npm ci
         working-directory: web
       - run: npm run check
@@ -108,65 +110,63 @@ jobs:
       - run: python tests/web_progress.py
       - uses: actions/upload-artifact@v4
         with:
-          name: site
-          path: site
-          retention-days: 7
-      - uses: actions/upload-artifact@v4
-        with:
           name: web
           path: web/dist
           include-hidden-files: true
           retention-days: 7
 
+  # More tests of the build that gets deployed: every page, old addresses, saved progress, Lighthouse.
+  audit:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: web
+          path: web/dist
+      # WebKit is Safari's engine: old redirects it kept must not loop there either
+      - run: pip install -r requirements-dev.txt && python -m playwright install --with-deps chromium webkit
+      - run: python tests/test_old_urls.py --engines chromium,webkit
+      - run: python tests/web_saved_data.py
+      - run: python tests/web_pages.py
+      - run: npm ci
+        working-directory: web
+      - run: |
+          CHROME_PATH=$(python -c "from playwright.sync_api import sync_playwright as s; p = s().start(); print(p.chromium.executable_path); p.stop()")
+          export CHROME_PATH
+          npm run lighthouse
+        working-directory: web
+
   deploy:
-    needs: [changes, build]
-    # main → production; same-repo pull requests → preview; forks and docs-only pull requests → skip
+    needs: [changes, build, audit]
+    # main → production; same-repo pull requests → preview; forks, docs-only pull requests and manual runs on
+    # other branches → skip
     if: >-
-      github.event_name != 'pull_request' ||
-      (github.event.pull_request.head.repo.full_name == github.repository && needs.changes.outputs.docs_only != 'true')
+      github.ref == 'refs/heads/main' ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository &&
+      needs.changes.outputs.docs_only != 'true')
     runs-on: ubuntu-latest
     environment:
       name: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
       url: ${{ steps.deploy.outputs.deployment-url }}
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: site
-          path: site
-      - id: deploy
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: >-
-            pages deploy site
-            --project-name=${{ env.PROJECT }}
-            --branch=${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
-            --commit-hash=${{ github.event.pull_request.head.sha || github.sha }}
-      - if: github.event_name == 'pull_request'
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const url = '${{ steps.deploy.outputs.deployment-url }}';
-            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number,
-              body: `Preview deployed: ${url}` });
-
-  # The new site (web/dist) under a preview alias. Separate from `deploy`, so a failure here never
-  # blocks or changes the production deploy. Every page is noindex (meta tag and _headers).
-  deploy-web:
-    needs: [changes, build]
-    if: >-
-      github.event_name != 'pull_request' ||
-      (github.event.pull_request.head.repo.full_name == github.repository && needs.changes.outputs.docs_only != 'true')
-    runs-on: ubuntu-latest
-    environment:
-      name: preview-web
+    outputs:
       url: ${{ steps.deploy.outputs.deployment-url }}
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: web
           path: web/dist
+      # the production branch is `main`; every other --branch is a preview
       - id: deploy
         uses: cloudflare/wrangler-action@v4
         with:
@@ -175,7 +175,7 @@ jobs:
           command: >-
             pages deploy web/dist
             --project-name=${{ env.PROJECT }}
-            --branch=${{ github.event_name == 'pull_request' && format('web-pr-{0}', github.event.pull_request.number) || 'next' }}
+            --branch=${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref == 'refs/heads/main' && 'main' || 'not-main' }}
             --commit-hash=${{ github.event.pull_request.head.sha || github.sha }}
       - if: github.event_name == 'pull_request'
         uses: actions/github-script@v7
@@ -183,12 +183,31 @@ jobs:
           script: |
             const url = '${{ steps.deploy.outputs.pages-deployment-alias-url || steps.deploy.outputs.deployment-url }}';
             await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number,
-              body: `New site (web/) preview deployed: ${url}` });
+              body: `Preview deployed: ${url}` });
+
+  # Every address of the old site, asked of the real deploy: Cloudflare applies _redirects and _headers, not our test server.
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/download-artifact@v4
+        with:
+          name: web
+          path: web/dist
+      - run: pip install -r requirements-dev.txt && python -m playwright install --with-deps chromium
+      - run: python tests/test_old_urls.py --wait --base "$BASE"
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && needs.deploy.outputs.url || 'https://badgefier.com' }}
 
   # The required check for main. `if: always()` runs it when a job it needs failed or was skipped;
   # it fails on a failed or cancelled job and passes when build and deploy were skipped (docs-only).
   ci:
-    needs: [changes, build, deploy, deploy-web]
+    needs: [changes, build, audit, deploy, verify]
     if: always()
     runs-on: ubuntu-latest
     steps:
