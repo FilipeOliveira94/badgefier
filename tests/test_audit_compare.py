@@ -175,9 +175,101 @@ with tempfile.TemporaryDirectory() as tmp:
     check('says yes' in errors4('yes: basic SQL') and 'says no' in errors4('no: x', ['trivial']), 'the trivial line decides the flag')
     check(errors4(rubric=3) == '' and 'only for difficulty 1' in errors4('no: x', rubric=3), 'version 3 lines stay as they were')
 
+    # rubric version 5: a giveaway has a level, as a record line and as a key that agree
+    def errors5(t=None, level=None, give=True, rubric=5):
+        rec = dict(allfall if give else good[0], **({'level': t} if t else {}))
+        write(b, [dict(line(1, 2, 2, 2, G if give else ()), rubric=rubric, test=rec, **({'level': level} if level else {}))])
+        try:
+            audit.load_scores('x', {(1, 'e1q1'): bank3[(1, 'e1q1')]}, b, rubric)
+            return ''
+        except SystemExit as e:
+            return str(e)
+
+    check(errors5('rewrite: plain words', 'rewrite') == '' and errors5('minor: what a CDN is', 'minor') == '', 'level line and key agree')
+    check('no line for level' in errors5(level='minor'), 'a giveaway needs the level line')
+    check('must be "rewrite' in errors5('rewrite:', 'rewrite') and 'must be "rewrite' in errors5('major: x', 'major'), 'a level needs a known name and a reason')
+    check('`level` says minor' in errors5('rewrite: x', 'minor') and '`level` says None' in errors5('rewrite: x'), 'the level line decides the key')
+    check(errors5(give=False) == '' and 'only for a giveaway' in errors5('minor: x', give=False)
+          and 'only for a giveaway' in errors5(level='minor', give=False), 'no giveaway, no level')
+    for v in (4, 6):
+        check(errors5(rubric=v) == '' and 'a line for level, which is only for a giveaway in rubric 5' in errors5('minor: x', rubric=v)
+              and 'level is only for a giveaway in rubric 5' in errors5(level='minor', rubric=v), f'version {v} has no levels, as a line or as a key')
+
+    # rubric version 6: no `trivial` either, neither as a flag nor as a line
+    def errors6(rec=None, flags=(), difficulty=1, rubric=6, **keys):
+        write(b, [dict(line(1, difficulty, 2, 2, flags), rubric=rubric, test=rec or good[0], **keys)])
+        try:
+            audit.load_scores('x', {(1, 'e1q1'): bank3[(1, 'e1q1')]}, b, rubric)
+            return ''
+        except SystemExit as e:
+            return str(e)
+
+    check(audit.RUBRIC == 6 and errors6() == '', f'difficulty 1 needs no trivial line: {errors6()}')
+    check('trivial is no longer a flag from rubric 6 on' in errors6(flags=['trivial']), 'the trivial flag is refused')
+    check('only for difficulty 1 in rubric 4 and 5' in errors6(dict(good[0], trivial='no: x')), 'the trivial line is refused')
+    check('no line for trivial' in errors6(rubric=5) and errors6(dict(good[0], trivial='yes: x'), ['trivial'], rubric=5) == '', 'version 5 lines stay as they were')
+
+    # compare: a dropped flag has a row while either file is older
+    write(a, [dict(line(1, 1, 2, 2), rubric=6)])
+    write(b, [dict(line(1, 1, 2, 2), rubric=6)])
+    check('trivial' not in audit.compare_table(audit.compare(a, b)), 'two version 6 files: no trivial row')
+    write(b, [dict(line(1, 1, 2, 2), rubric=5)])
+    check('| trivial | 100% |' in audit.compare_table(audit.compare(a, b)), 'an older file: the trivial row stays')
+
+    # compare: the levels are extra rows, only when both files grade every giveaway
+    def lv(i, level=None):
+        return dict(line(i, 2, 2, 2, G if level else ()), **({'level': level} if level else {}))
+    write(a, [lv(1, 'rewrite'), lv(2, 'rewrite'), lv(3, 'minor'), lv(4)])
+    write(b, [lv(1, 'rewrite'), lv(2, 'minor'), lv(3), lv(4)])
+    r = audit.compare(a, b)
+    v = r['flags']['giveaway: rewrite']
+    check((v['a'], v['b'], v['both'], v['agree']) == (2, 1, 1, 0.75) and abs(v['kappa'] - 0.5) < 1e-9, f'rewrite row: {v}')
+    check(r['counts_a']['giveaway: minor'] == 1 and '| giveaway: rewrite | 75% |' in audit.compare_table(r), 'level rows and counts')
+    check([(x['id'], x.get('level')) for x in r['disagreements']] == [('e1q2', ['rewrite', 'minor']), ('e1q3', None)],
+          f'level disagreements: {r["disagreements"]}')
+    write(b, [line(1, 2, 2, 2, G), lv(2, 'minor'), lv(3), lv(4)])
+    r = audit.compare(a, b)
+    check('giveaway: rewrite' not in r['flags'] and 'level' not in audit.compare_table(r), 'an ungraded giveaway: no level rows')
+
+    # report: the giveaways split by their record, the old table when there is none
+    saved = audit.AUDITS, audit.track_meta, audit.bank, audit.similar
+    q = {(e, i): (dict(q_, n=int(i[3:]), stem=f'stem {i[3:]}'), dict(k_, d=1)) for (e, i), (q_, k_) in bank3.items()}
+    q[(1, 'e1q6')] = (dict(q[(1, 'e1q1')][0], n=6, stem='stem 6'), q[(1, 'e1q1')][1])
+    audit.AUDITS, audit.similar, audit.bank = tmp, lambda t: [], lambda t: q
+    audit.track_meta = lambda t: ({'domains': {'1': 'D'}}, {}, {})
+
+    def giveaways(rows):
+        write(os.path.join(tmp, 'x.scores.jsonl'), rows)
+        audit.report('x')
+        text = open(os.path.join(tmp, 'x.md')).read()
+        check(('## Trivial questions' in text) == (rows[0].get('rubric', 2) < 6), 'the trivial section is for files before version 6')
+        return text.split('## Giveaways')[1].split('\n## ')[0]
+    def recorded(records, rubric=6):
+        return [dict(line(i, 2, 2, 2, G if give else ()), rubric=rubric, test=t,
+                     **({'level': t['level'].split(':')[0]} if 'level' in t else {})) for i, (give, t) in enumerate(records, 1)]
+    C = 'a | b = b'  # in order: a cue alone, one statement, a cue (order), both blanks, both picks' wrong options, options and cue
+    records = [(1, dict(good[0], cue=C)), (1, dict(good[1], **{'2': F})), (1, {'cue': C}), (1, {'1': F, '2': F, 'cue': 'none'}),
+               (1, {'B': F, 'D': F, 'E': F, 'cue': 'none'}), (1, dict(allfall, cue=C))]
+    out = giveaways(recorded(records))
+    first, wait = out.split('### Only a cue (2)')
+    check('### Every wrong option falls (4, 67% of the bank)' in first and '| Question | Replace | Stem | Note |' in first, f'first group: {first}')
+    check([x for x in first.splitlines() if x.startswith('| E')] == [
+        '| E1 #2 (e1q2) | statement 2 | stem 2 | x |', '| E1 #4 (e1q4) | blank 1, 2 | stem 4 | x |',
+        '| E1 #5 (e1q5) | B, D, E | stem 5 | x |', '| E1 #6 (e1q6) | A, C, D | stem 6 | x |'], f'what to replace, per kind: {first}')
+    check('| Question | Cue | Stem | Note |' in wait and [x for x in wait.splitlines() if x.startswith('| E')] == [
+        '| E1 #1 (e1q1) | a \\| b = b | stem 1 | x |', '| E1 #3 (e1q3) | a \\| b = b | stem 3 | x |'], f'cue only: {wait}')
+    out = giveaways(recorded([(1, dict(allfall, level='minor: x'))] + [(0, t) for t in good[1:] + good[:1]], 5))
+    check('| E1 #1 (e1q1) | A, C, D | stem 1 | x |' in out and 'evel' not in out and '### Only a cue (0)' in out
+          and out.count('| Question |') == 1, f'version 5 is split by the record too, and an empty group has no table: {out}')
+    out = giveaways(recorded([(0, t) for t in good + good[:1]]))
+    check('(0)' in out and '###' not in out, f'no giveaway, no groups: {out}')
+    out = giveaways([line(1, 2, 2, 2, G)] + [line(i, 2, 2, 2) for i in range(2, 7)])
+    check('###' not in out and '| Question | Stem | Note |' in out and '| E1 #1 (e1q1) | stem 1 | x |' in out, f'older report: {out}')
+    audit.AUDITS, audit.track_meta, audit.bank, audit.similar = saved
+
     # agreement on single options: the shared record lines, without cue and trivial, drawn by question
     def rec(i, *verdicts):
-        return dict(line(i, 2, 2, 2), test=dict(zip('ACD', [F if v else S for v in verdicts]), cue='none', trivial='no: x'))
+        return dict(line(i, 2, 2, 2), test=dict(zip('ACD', [F if v else S for v in verdicts]), cue='none', trivial='no: x', level='minor: x'))
     write(a, [rec(1, 1, 1, 0), rec(2, 1, 0, 0), line(3, 2, 2, 2)])
     write(b, [rec(1, 1, 0, 0), rec(2, 1, 0, 0), rec(3, 1, 1, 1)])
     r = audit.compare(a, b)['options']
