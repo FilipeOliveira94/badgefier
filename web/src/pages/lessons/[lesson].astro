@@ -33,7 +33,7 @@ const count = { a: 0, b: l.challenges.length };
   <div class="cols">
     <div class="card">
       <h2 style="font-size:20px;margin-bottom:4px"><span {...i18n('objectives')}>{t('objectives')}</span> <span class="small" id="chcount" {...i18n('objDone', count)}>{t('objDone', count)}</span></h2>
-      <p class="small" style="margin:0 0 10px" {...i18n('objNote')}>{t('objNote')}</p>
+      <p class="small objnote" style="margin:0 0 10px" {...i18n('objNote')}>{t('objNote')}</p>
       <div class="chlist">
         {l.challenges.map((c) => (
           <div class="ch" data-ch={c.id}><span class="st"></span><div>

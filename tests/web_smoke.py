@@ -60,7 +60,8 @@ def saved(page):
 
 
 def lesson_state(page):
-    """What the learner sees: control values, panel and explanation text, ticked objectives and their count."""
+    """What the learner sees: control values, panel and explanation text, ticked objectives and their count,
+    and the computed layout of every element in the panel and stage (a CSS rule that was not ported shows here)."""
     return page.evaluate('''() => ({
       controls: [...document.querySelectorAll('#lpanel select, #lpanel input')].map(e => e.type === 'checkbox' || e.type === 'radio' ? e.checked : e.value),
       pressed: [...document.querySelectorAll('#lpanel button')].map(b => b.textContent + b.getAttribute('aria-pressed') + b.disabled),
@@ -68,7 +69,9 @@ def lesson_state(page):
       stage: document.querySelector('#lstage').textContent,
       done: [...document.querySelectorAll('.ch.done')].map(e => e.dataset.ch), ticks: [...document.querySelectorAll('.ch .st')].map(e => e.textContent).join('|'),
       locked: [...document.querySelectorAll('[data-in]')].map(e => e.disabled), why: [...document.querySelectorAll('.fb')].map(e => e.textContent),
-      count: document.querySelector('#chcount').textContent})''')
+      count: document.querySelector('#chcount').textContent,
+      look: [...document.querySelectorAll('#lpanel, #lpanel *, #lstage, #lstage *:not(svg *), #lnote, #lnote *')].map(e => { const s = getComputedStyle(e);
+        return [e.tagName, e.className, s.display, s.flexWrap, s.columnGap, s.rowGap, s.marginTop, s.marginBottom, s.padding, s.fontSize, s.fontWeight, s.minHeight, s.borderWidth, s.color, s.backgroundColor].join(' ') })})''')
 
 
 def ready_lesson(page):
@@ -130,7 +133,13 @@ def check_lesson(browser, w, l):
         return
     for part in ('first', 'shown', 'after', 'saved'):
         if got['old'][part] != got['new'][part]:
-            errors.append(f"{w}px lesson {lid}: {part} differs: old {str(got['old'][part])[:300]} / new {str(got['new'][part])[:300]}")
+            a, b = got['old'][part], got['new'][part]
+            if part in ('first', 'after'):  # name the field, and for the layout the first element that differs
+                k = next(k for k in a if a[k] != b[k])
+                part, a, b = f'{part}.{k}', a[k], b[k]
+                if k == 'look':
+                    a, b = next(((x, y) for x, y in zip(a, b) if x != y), (len(a), len(b)))
+            errors.append(f'{w}px lesson {lid}: {part} differs: old {str(a)[:300]} / new {str(b)[:300]}')
     want = {c['id'] for c in l['challenges'] if not c.get('auto')}
     if not want <= set(json.loads(got['new']['saved'].get(f'bf-lesson-{lid}-done', '[]'))):
         errors.append(f'{w}px lesson {lid}: listed answers rejected')
@@ -302,8 +311,8 @@ with sync_playwright() as p:
         page.goto(base + route)
         if not page.get_by_text(needle, exact=False).first.is_visible():
             errors.append(f'no-JS {route}: {needle!r} not visible')
-        if any(x.is_visible() for x in page.locator('.lab, .ans').all()):
-            errors.append(f'no-JS {route}: empty simulation or answer boxes visible')
+        if any(x.is_visible() for x in page.locator('.lab, .ans, .objnote, .how').all()):
+            errors.append(f'no-JS {route}: simulation, answer boxes or their instructions visible')
         if page.locator('[data-filters]').count() and page.locator('[data-filters]').first.is_visible():
             errors.append(f'no-JS {route}: filter toolbar visible without JavaScript')
         if page.evaluate('document.documentElement.scrollWidth > window.innerWidth'):
