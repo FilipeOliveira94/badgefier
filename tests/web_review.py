@@ -388,6 +388,15 @@ def retakes(new, tab, check):
     p.goto(f'{NEW}/{TR}/attempt/1/')
     p.wait_for_selector('#side .cell')
     check(R1['date'] in p.inner_text('.crumb'), 'the finished attempt is not kept')
+    # storage is full: the page says so and stays
+    full = new(E1)
+    q = tab(full, 'review/1/')
+    q.evaluate("Storage.prototype.setItem = () => { throw new DOMException('no', 'QuotaExceededError') }; 0")
+    q.click('.racts [data-act=retake]')
+    q.click('.racts [data-act=retake]')
+    q.get_by_text("Couldn't start over").wait_for()
+    check(st(q)['done'] and q.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'a retake that was not saved is lost')
+    full.close()
     # a review the browser kept for Back, after the exam was started again
     p.evaluate("window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}))")
     p.wait_for_load_state()

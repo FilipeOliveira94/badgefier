@@ -37,32 +37,34 @@ export async function openReview(core: Core, tr: Track, n: ExamNo): Promise<Revi
   if (!st.done) return null;
   if (!st.recorded) await record(core, tr, n, st);
   const [rec, ai] = lastRec(core, tr.id, n), base = { tr, n, st, rec, ai, att: false };
-  const A = rec?.qr ? await attemptExam(core, tr, rec) : { ex: cur.ex as Attempt['ex'], key: cur.key, fix: null, diff: null };
-  return { ...base, ...A, atts: await attemptsAt(core, tr, n) };
+  const A = rec?.qr ? await attemptExam(core, tr, rec) : null;
+  return { ...base, ...(A?.ex.qs.length ? A : { ex: cur.ex as Attempt['ex'], key: cur.key, fix: null, diff: null }), atts: await attemptsAt(core, tr, n) };
 }
 
-/** Attempt i: its review, `latest` (the exam's own review shows it), `summary` (saved without questions), or null. */
+/** Attempt i: its review, `latest` (the exam's own review shows it), `summary` (no question left to show), or null. */
 export async function openAttempt(core: Core, tr: Track, i: number): Promise<{ review: Review } | { latest: ExamNo } | { summary: HistRecord } | null> {
   const rec = hist(core.s, tr.id)[i - 1];
   if (!rec) return null;
   const n = rec.n;
   if (lastRec(core, tr.id, n)[1] === i && getSt(core.s, tr, n).done) return { latest: n };
-  if (!rec.qr) return { summary: rec };
+  const A = rec.qr ? await attemptExam(core, tr, rec) : null;
+  if (!A?.ex.qs.length) return { summary: rec };
   const st: ExamState = { ans: rec.a || {}, conf: rec.cf || {}, flag: rec.fl || {}, qt: rec.qt || {}, left: tlimit(tr) - (rec.secs || 0), done: true, recorded: true };
-  return { review: { tr, n, st, rec, ai: i, att: true, ...await attemptExam(core, tr, rec), atts: await attemptsAt(core, tr, n) } };
+  return { review: { tr, n, st, rec, ai: i, att: true, ...A, atts: await attemptsAt(core, tr, n) } };
 }
 
-/** Saves how the review was left (popup seen, case study closed), unless the exam was started again meanwhile. */
+/** Saves how the review was left (popup seen, case study closed), unless the exam was taken again meanwhile. */
 export function saveReview(core: Core, r: Review, v: Pick<ExamState, 'seenSummary' | 'caseOpen'>): void {
   if (r.att) return;
   const st = getSt(core.s, r.tr, r.n);
-  if (st.done) core.s.set(KEYS.examState(r.tr.id, r.n), { ...st, ...v });
+  if (st.done && lastRec(core, r.tr.id, r.n)[1] === r.ai) core.s.set(KEYS.examState(r.tr.id, r.n), { ...st, ...v });
 }
 
-/** Starts the exam over; the finished attempt stays in history. An attempt already in progress is left alone. */
-export async function startAgain(core: Core, tr: Track, n: ExamNo): Promise<void> {
+/** Starts the exam over; the finished attempt stays in history. An attempt already in progress is left alone. False when it can't be saved. */
+export async function startAgain(core: Core, tr: Track, n: ExamNo): Promise<boolean> {
   await loadExam(core, tr, n);
   if (getSt(core.s, tr, n).done) await retake(core, tr, n);
+  return !getSt(core.s, tr, n).done;
 }
 
 export const scoreAt = (r: Review, i: number): number => r.fix ? r.fix[i]! : qScore(r.ex.qs[i]!, r.key[i]!.ans, r.st.ans[qk(r.ex.qs[i]!)]);

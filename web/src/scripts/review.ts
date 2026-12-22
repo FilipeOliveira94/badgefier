@@ -71,11 +71,10 @@ function start({ core, cat }: App, tr: AppTrack, r: Review, study: StudyLinks) {
   async function again(b: HTMLButtonElement) {
     if (b.dataset.arm == null) { b.dataset.arm = ''; b.textContent = t('retakeSure', {}, lang()); return; }
     b.disabled = true;
-    try { await startAgain(core, tr, r.n); location.href = examPath(tr.id, r.n); } catch (e) {
-      console.error(e);
-      b.disabled = false; delete b.dataset.arm;
-      b.textContent = t('loadFail', { e: (e as Error).message }, lang());
-    }
+    const ok = await startAgain(core, tr, r.n).catch(e => { console.error(e); return false; });
+    if (ok) { location.href = examPath(tr.id, r.n); return; }
+    b.disabled = false; delete b.dataset.arm;
+    b.textContent = t('retakeFail', {}, lang());
   }
 
   $('main').addEventListener('click', e => {

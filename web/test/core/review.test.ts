@@ -96,6 +96,28 @@ test('an old review page never writes over an exam in progress', async () => {
   assert.deepStrictEqual(core.s.get(KEYS.examState('dp700', 1)), now);
 });
 
+test('an old review page never marks a later attempt as seen', async () => {
+  const { core } = setup(done({ recorded: true }), [rec()]), r = (await openReview(core, TR, 1))!;
+  core.s.set(KEYS.hist('dp700'), [rec(), rec()]);
+  saveReview(core, r, { seenSummary: true });
+  assert.equal(core.s.get<ExamState>(KEYS.examState('dp700', 1))!.seenSummary, undefined);
+});
+
+test('a retake that storage does not keep is reported', async () => {
+  const { core } = setup(done({ recorded: true }), [rec()]);
+  assert.equal(await startAgain(core, TR, 1), true);
+  core.s.set(KEYS.examState('dp700', 1), done({ recorded: true }));
+  core.s.raw!.setItem = () => { throw new Error('full'); };
+  assert.equal(await startAgain(core, TR, 1), false);
+});
+
+test('a record none of whose questions is left shows the current exam in the review, a summary as an attempt', async () => {
+  for (const qr of [[], [['e1q99', 1, 'a', 1]]] as HistRecord['qr'][]) {
+    const { core } = setup(done({ recorded: true }), [rec({ qr }), rec({ qr })]);
+    assert.deepStrictEqual([(await openReview(core, TR, 1))!.ex.qs.length, 'summary' in (await openAttempt(core, TR, 1))!], [4, true]);
+  }
+});
+
 test('starting again records a finished exam that had no record', async () => {
   const { core } = setup(done());
   await startAgain(core, TR, 1);
