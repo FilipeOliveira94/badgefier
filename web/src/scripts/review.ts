@@ -1,6 +1,6 @@
 // A finished exam's review: /<track>/review/<n>/ (its latest attempt; /<track>/review/s<k>/ for a simulation) and
 // /<track>/attempt/<i>/ (an earlier attempt, read-only). What each attempt shows comes from lib/core/review.ts.
-import { backupAge, listed, openAttempt, openReview, saveReview, scoreAt, startAgain, tally, qk, type Filter, type Review } from '../lib/core/index.ts';
+import { backupAge, listed, openAttempt, openReview, saveReview, scoreAt, tally, qk, type Filter, type Review } from '../lib/core/index.ts';
 import { t } from '../lib/i18n.ts';
 import { esc } from '../lib/md.ts';
 import type { FullKey, StudyLinks } from '../lib/question.ts';
@@ -11,6 +11,7 @@ import { lang, onLang, openApp, studyLinks, type App, type AppTrack } from './ap
 import { bindCopy } from './copy-code.ts';
 import { dialogOpen, openDialog } from './dialog.ts';
 import { mountQuestion } from './question.ts';
+import { retakeClick } from './retake.ts';
 import { openShare } from './share.ts';
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string, el: ParentNode = document) => el.querySelector<T>(s)!;
@@ -67,15 +68,6 @@ function start({ core, cat }: App, tr: AppTrack, r: Review, study: StudyLinks) {
   function share() {
     openShare(tr, { label: `${t('practiceRes', {}, lang())} · ${r.ex.title}`, pct: tally(r).pct, topics: r.rec?.topics || {} }, cat.site, lang());
   }
-  /** The first click asks for a second one. */
-  async function again(b: HTMLButtonElement) {
-    if (b.dataset.arm == null) { b.dataset.arm = ''; b.textContent = t('retakeSure', {}, lang()); return; }
-    b.disabled = true;
-    const ok = await startAgain(core, tr, r.n).catch(e => { console.error(e); return false; });
-    if (ok) { location.href = examPath(tr.id, r.n); return; }
-    b.disabled = false; delete b.dataset.arm;
-    b.textContent = t('retakeFail', {}, lang());
-  }
 
   $('main').addEventListener('click', e => {
     const b = (e.target as Element).closest('button');
@@ -89,7 +81,7 @@ function start({ core, cat }: App, tr: AppTrack, r: Review, study: StudyLinks) {
       case 'results': results(); break;
       case 'share': share(); break;
       case 'code': code(); break;
-      case 'retake': again(b); break;
+      case 'retake': void retakeClick(core, tr, r.n, b); break;
     }
   });
   side.addEventListener('input', e => {
