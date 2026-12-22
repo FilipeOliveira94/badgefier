@@ -22,7 +22,7 @@ ready = next(t for t in cat['tracks'] if t.get('status') == 'ready')
 planned = next(t for t in cat['tracks'] if t.get('status') != 'ready')
 r, n = ready['id'], ready['exams'][0]['n']
 routes = ['/', '/about/', '/reviews/', '/docs/', f"/docs/{docs[0]['id']}/", '/lessons/', f"/lessons/{cat['lessons'][0]['id']}/",
-          f'/{r}/', f'/{r}/docs/', f'/{r}/pack/', f'/{r}/drill/', f'/{r}/weak/', f'/{r}/exam/{n}/', f'/{r}/review/{n}/',
+          f'/{r}/', f'/{r}/docs/', f'/{r}/pack/', f'/{r}/pack/{n}/', f'/{r}/drill/', f'/{r}/weak/', f'/{r}/exam/{n}/', f'/{r}/review/{n}/',
           f'/{r}/exam/s1/', f'/{r}/review/s2/', f'/{r}/attempt/3/', f"/{planned['id']}/", f"/{planned['id']}/docs/", '/404.html']
 
 srv, base = serve(DIST)  # applies _redirects, as Cloudflare Pages does

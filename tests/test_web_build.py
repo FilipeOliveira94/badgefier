@@ -39,6 +39,7 @@ for t in cat['tracks']:
         for e in t['exams']:
             expected[f"/{t['id']}/exam/{e['n']}/"] = th
             expected[f"/{t['id']}/review/{e['n']}/"] = th
+            expected[f"/{t['id']}/pack/{e['n']}/"] = th
         for v in ('exam/sim', 'review/sim', 'attempt'):  # served for every s<k> and <i> by _redirects
             expected[f"/{t['id']}/{v}/"] = th
 

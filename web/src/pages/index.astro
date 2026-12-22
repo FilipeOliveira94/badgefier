@@ -1,7 +1,7 @@
 ---
 // Home (viewHome in site/index.html): intro, tool tiles, every catalog track as a card grouped by vendor.
 // Filters and search are a script (src/scripts/filters.ts); with JavaScript off every card is listed.
-// Readiness rings, per-exam scores and review counts depend on saved progress: step 6 (#67) fills the slots.
+// Readiness rings, per-exam scores and review counts depend on saved progress: src/scripts/home.ts fills the slots.
 import Base from '../layouts/Base.astro';
 import PolicyNote from '../components/PolicyNote.astro';
 import LvlTag from '../components/LvlTag.astro';
@@ -27,7 +27,7 @@ const desc = `Free practice exams, a docs library and interactive lessons for ${
       <a class="tt" href="/lessons/"><span class="ic" aria-hidden="true">▶</span><b {...i18n('ilessons')}>{t('ilessons')}</b><span class="d"><span {...i18n('ttLessons')}>{t('ttLessons')}</span> · {catalog.lessons.length}</span></a>
       <a class="tt" href="/docs/"><span class="ic" aria-hidden="true">¶</span><b {...i18n('lib')}>{t('lib')}</b><span class="d" {...i18n('ttDocs')}>{t('ttDocs')}</span></a>
       <a class="tt" href="/reviews/"><span class="ic" aria-hidden="true">↻</span><b {...i18n('reviews')}>{t('reviews')}</b><span class="d" data-slot="due" {...i18n('ttReviews0')}>{t('ttReviews0')}</span></a>
-      <div data-slot="backup" hidden></div>
+      <button type="button" class="tt" data-act="backup" data-slot="backup" hidden><span class="ic" aria-hidden="true">⇅</span><b {...i18n('ttBackup')}>{t('ttBackup')}</b><span class="d" data-slot="backupAge"></span></button>
     </div>
     <div class="exhead">
       <h2 {...i18n('exams')}>{t('exams')}</h2>
@@ -64,7 +64,7 @@ const desc = `Free practice exams, a docs library and interactive lessons for ${
                   <span class="code">{tr.code}</span>
                   {isExp(tr) && <span class="xtag" {...i18n('expTag')}>{t('expTag')}</span>}
                   <span class="nm">{tr.name}</span>
-                  <span class="segs" aria-label={t('mockExams')} data-i18n-attr="aria-label:mockExams">{tr.exams!.map((e) => <span class="seg" title={e.title}><b>{e.n}</b></span>)}</span>
+                  <span class="segs" data-slot="segs" aria-label={t('mockExams')} data-i18n-attr="aria-label:mockExams">{tr.exams!.map((e) => <span class="seg" title={e.title}><b>{e.n}</b></span>)}</span>
                   <span class="st" data-slot="sub" {...i18n('nExams', { n: tr.exams!.length })}>{t('nExams', { n: tr.exams!.length })}</span>
                 </a>
               ) : (
@@ -87,4 +87,4 @@ const desc = `Free practice exams, a docs library and interactive lessons for ${
     )}
   </div>
 </Base>
-<script>import '../scripts/filters.ts';</script>
+<script>import '../scripts/filters.ts'; import '../scripts/home.ts';</script>

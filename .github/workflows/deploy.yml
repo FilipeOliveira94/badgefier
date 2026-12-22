@@ -105,6 +105,7 @@ jobs:
       - run: python tests/web_question.py
       - run: python tests/web_room.py
       - run: python tests/web_review.py
+      - run: python tests/web_progress.py
       - uses: actions/upload-artifact@v4
         with:
           name: site

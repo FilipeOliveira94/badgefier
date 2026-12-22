@@ -5,8 +5,8 @@ nothing, a retake keeps the finished attempt and never wipes one in progress, no
 that lead somewhere, the share card, keyboard focus and phone widths.
 
 Intended differences: an attempt's answer code has its time (the current app writes "NaNm"), the attempts list doesn't
-link a review to itself when its record has no questions, a search that finds nothing says "No question matches" in place of the question, and the study
-pack link leads to the track's pack until its pages per exam exist (#67).
+link a review to itself when its record has no questions, a search that finds nothing says "No question matches" in place of the question, and a
+simulation's study pack link leads to the track's pack until simulations have their own (second part of #67).
 
 Usage: python3 build.py && (cd web && npm run build) && python3 tests/web_review.py   (needs requirements-dev.txt)
 """
@@ -166,7 +166,7 @@ def path(href):
         return 'report'
     if '/issues/new?' in href:
         return 'report'
-    href = re.sub(rf'^#{TR}-pack-\w+$', f'#{TR}-pack', href)
+    href = re.sub(rf'^#{TR}-pack-s\d+$', f'#{TR}-pack', href)
     for a, b in ((r'#doc-(.+?)--(.+)', r'/docs/\1/#\2'), (r'#doc-(.+)', r'/docs/\1/'), (r'#lesson-(.+)', r'/lessons/\1/'), (rf'#{TR}-(\w+)-(\w+)', rf'/{TR}/\1/\2/'),
                  (rf'#{TR}-(\w+)', rf'/{TR}/\1/'), (rf'#{TR}', f'/{TR}/')):
         if re.fullmatch(a, href):

@@ -1,5 +1,12 @@
 ---
+// /reviews/: the review cards due on every track (src/scripts/due.ts).
 import Base from '../layouts/Base.astro';
-import Placeholder from '../components/Placeholder.astro';
+import { t, tr as i18n } from '../lib/i18n';
 ---
-<Base title="Reviews"><Placeholder heading="Reviews due" route="/reviews/" legacy="#reviews" /></Base>
+<Base title="Reviews">
+  <div class="card" style="max-width:820px" data-due="reviews">
+    <h1 style="font-size:30px" data-slot="title" {...i18n('reviews')}>{t('reviews')}</h1>
+    <div data-slot="due"><p class="mute" {...i18n('revP')}>{t('revP')}</p></div>
+  </div>
+</Base>
+<script>import '../scripts/due.ts';</script>
