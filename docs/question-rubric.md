@@ -2,7 +2,9 @@
 
 How to score Badgefier's practice-exam questions so that two reviewers, or one reviewer a year apart, give the same question the same scores. A reviewer is a person or an agent. Scores go to `docs/audits/<track>.scores.jsonl`, and `tools/audit.py` turns them into `docs/audits/<track>.md`.
 
-Rubric version 1, written 2026-12 from a sample of about 150 questions of `dp700` and `dea-c01`. Anchor questions are cited as `<track> E<exam> #<display number> (<id>)`. The id is permanent; the display numbers are those of the 2026-12 build. Scores made under different rubric versions don't mix: when a scale or a flag changes, score the track again.
+Rubric version 2, 2026-12. Version 1 was written from a sample of about 150 questions of `dp700` and `dea-c01`; version 2 settles the places where independent scorers read it differently ([section 9](#9-changes), measured in [the proof of concept](audits/poc-2026-12.md)). Anchor questions are cited as `<track> E<exam> #<display number> (<id>)`. The id is permanent; the display numbers and the quoted text are those of the 2026-12 build. Scores made under different rubric versions don't mix: when a scale or a flag changes, score the track again. The reports of every track but `dp700` and `dea-c01` were made under version 1. Those two are the one mixed case: the questions the scorers disagreed on were settled under version 2, and the others (217 of `dp700`, 136 of `dea-c01`) keep their version 1 scores until the next full pass.
+
+**Anchors show a threshold with the text they quote.** Score every question as it reads in the current dump. Never copy an anchor's scores or note onto its id: the question may have been rewritten since.
 
 ## 1. Purpose and ground rules
 
@@ -31,8 +33,8 @@ The three are independent. A question with three constraints can still be easy (
 | --- | --- | --- |
 | `s` | One letter | As the scales describe. |
 | `m2`, `m3` | Two or three letters | Difficulty follows the hardest correct pick. `ambiguous` if one more option is defensible. |
-| `yn` | `1=Yes 2=No …` | Score the set as one question, at the level most statements sit at. A flag applies when any statement earns it, and the note names the statement number. Context is 1 unless the stem or the case sets a situation the statements depend on. |
-| `order` | `order C > A > …` | 2 when the order follows the plain logic of the task, 3 when a product rule fixes a step. `ambiguous` if two steps can swap and the result still works. |
+| `yn` | `1=Yes 2=No …` | Score the set as one question, at the level most statements sit at. A flag applies when any statement earns it, and the note names the statement number. Context is 1 when every statement is a general fact about the product whose truth would not change with the scenario, even if a scenario makes the statements relevant. It is 2 or 3 only when a statement's truth depends on a fact the scenario gives. |
+| `order` | `order C > A > …` | 2 when the order follows the plain logic of the task, 3 when a product rule fixes a step. Context is 2, because the task whose steps are ordered selects the answer; 3 only when stated facts change the order. `ambiguous` if two steps can swap and the result still works. |
 | `dd` | One letter per blank | Score by the hardest blank. A stem that states the result the code must produce is context 2. |
 
 ## 3. Scales
@@ -48,7 +50,7 @@ Re-read the anchor tables in this section before each exam.
 | 3 | analyse | The candidate holds two or more facts at once, rules out an option that would be right if one fact changed, infers a cause from symptoms, or takes two steps. |
 | 4 | evaluate | At least two options meet every hard requirement. They differ on criteria that pull apart (cost against latency, effort against control), and the stem's priorities decide. The candidate has to judge; eliminating is not enough. |
 
-Go up the ladder and stop at the first level that describes the question. Then apply the adjustments.
+Go up the ladder and stop at the first level that describes the stem and the reasoning the key needs, as written. The table lists what usually makes a level higher or lower; its rows are not deductions to add up.
 
 | Moves a question up | Moves a question down |
 | --- | --- |
@@ -57,13 +59,13 @@ Go up the ladder and stop at the first level that describes the question. Then a
 | Reasoning in more than one step: symptom, then cause, then fix | Only one option in the category the stem asks for |
 | A trade-off the stem does not resolve in one phrase | A criterion such as "least effort" that one option wins outright |
 
-When distractors are throwaways, score one level lower than the ladder gave, never below 1. When the stem names the cause, a troubleshooting question is a 2: dp700 E8 #14 (`e8q43`) says "One key holds most rows", so the candidate only maps skew to its fix. When torn between two levels, take the lower one.
+A troubleshooting stem that names the cause is a 2; one that gives only the symptom is a 3. Then, if and only if the question earns `giveaway`, score one level lower, never below 1. Never lower without the flag, and never by two levels. When torn between two levels, take the lower one.
 
 | Score | Question | Stem (shortened) | Why this score |
 | --- | --- | --- | --- |
-| 1 | dp700 E8 #13 (`e8q17`) | "Which workspace role is required to delete the workspace?" | One fact from the role matrix. |
-| 1 | dea-c01 E5 #47 (`e5q19`) | "After a PUT of a new object, an application immediately lists and reads it. What consistency does S3 provide?" | A property of the product; nothing to decide. |
-| 2 | dp700 E6 #21 (`e6q40`) | "When a nightly pipeline fails, the data team must get an email with the error message." | One need, one feature. The other options notify nobody. |
+| 1 | dp700 E3 #44 (`e3q11`) | "Which function definition is valid for a warehouse row-level security predicate?" | One fact about the required form. |
+| 1 | dea-c01 E8 #7 (`e8q1`) | "You are sizing a Kinesis data stream in provisioned mode. For each statement about one shard, select Yes if it is true." | Three limits to recall. |
+| 2 | dp700 E1 #42 (`e1q24`) | "Sales facts sometimes arrive with a CustomerID that doesn't exist yet in DimCustomer. … You must not lose fact rows." | One need, one technique (an inferred member). |
 | 2 | dea-c01 E1 #9 (`e1q28`) | "Two large Redshift tables are frequently joined on customer_id. How should you distribute them?" | One rule applied to one situation. |
 | 3 | dp700 E2 #18 (`f2`) | "…change data capture enabled; rows are inserted, updated and deleted. A lakehouse copy must stay correct, including deleted rows, with the least development effort." | The watermark-based copy is the right answer when nothing is deleted. The candidate has to see why it fails here. |
 | 3 | dea-c01 E6 #24 (`e6q1`) | "One malformed record makes the whole batch fail, so the shard stops progressing. Which two event source mapping settings help?" | Two picks, and every wrong option is a real setting that fixes a different problem. |
@@ -83,12 +85,14 @@ No sampled question reached 4. Score 4 only when the definition holds in full. T
 
 Details that decorate a stem without deciding the answer (a company name, a row count nobody needs) do not raise the score. A code question ("which query returns…") is context 2 when the stem gives a concrete result to produce.
 
+**Thin scenarios.** A stem is still context 1 when it names a feature or term and asks what it is, does, needs, supports or defaults to, where it is found or what happens, even when it is phrased "You need to…" or wrapped in a scene that decides nothing (a console prompt, a review comment). It is also context 1 when it lists properties and asks which product, feature or approach has them. Context 2 needs an actor or a system with a need, a symptom or a task, and an answer that chooses a feature or an action for it.
+
 **Case-study questions.** The case text counts as part of the stem. Count the case facts the answer depends on, together with the stem's own: one requirement gives 2; a requirement plus an environment fact, or two requirements, gives 3. A case question whose answer would be the same without the case is scored as if it stood alone, and the note says "case not used". Tracks without case studies (dea-c01 has none) are scored on the stem alone.
 
 | Score | Question | Stem (shortened) | Why this score |
 | --- | --- | --- | --- |
 | 1 | dea-c01 E3 #7 (`e3q29`) | "Which describes schema-on-read in an S3 data lake?" | Asks what a term means. |
-| 1 | dp700 E2 #27 (`e2q7`) | "For each statement about Fabric workspace roles, select Yes if true." | Statements about the product; no situation. |
+| 1 | dp700 E2 #27 (`e2q7`) | "In the Ops workspace, a Member wants to add a new engineer as a Contributor… For each statement, select Yes if true." | The statements are general facts about roles. They stay true or false without the scene. |
 | 2 | dea-c01 E1 #3 (`e1q5`) | "Salesforce opportunity data must be loaded into S3 every hour with no code." | One situation; a SaaS source with no code is the single deciding element. |
 | 2 | dp700 E2 #5 (`e2q5`, case) | "Which workspace role should you assign to the operations team?" | The case supplies the one requirement: create and edit items, but no permission changes. |
 | 3 | dea-c01 E6 #44 (`e6q36`) | "A finance reporting workgroup in Athena must not be slowed by other teams' ad hoc queries, and its cost should be predictable." | Two constraints. A per-query data limit would be right if only cost mattered. |
@@ -108,16 +112,16 @@ A domain is heavy when its weight is at least an equal share (100% divided by th
 
 | Track | Outline read | Domain weights | Heavy domains |
 | --- | --- | --- | --- |
-| `dp700` | Skills measured as of 2026-10-19 | 1, 2 and 3: 30–35% each | All three, so the score turns on skill against side detail |
+| `dp700` | Skills measured as of 2026-10-19 | 1, 2 and 3: 30–35% each | All three (the outline gives ranges, and each range includes an equal share), so the score turns on skill against side detail |
 | `dea-c01` | Exam guide as published in 2026-12 | 1: 34%, 2: 26%, 3: 22%, 4: 18% | 1 and 2 |
 
 | Score | Question | Stem (shortened) | Why this score |
 | --- | --- | --- | --- |
 | 3 | dp700 E1 #1 (`e1q1`, case) | "You need to bring the Azure SQL Database sales data into Fabric." | Mirroring is a named skill, asked as a decision. |
 | 3 | dea-c01 E1 #31 (`e1q2`) | "A Kinesis data stream returns ProvisionedThroughputExceededException for one partition key…" | Throttling and rate limits are a named skill in domain 1 (34%). |
-| 2 | dea-c01 E1 #1 (`e1q43`) | "A Lambda function must write to a DynamoDB table. How should it get credentials?" | IAM roles for services are a named skill, in domain 4 (18%). |
+| 2 | dea-c01 E1 #1 (`e1q43`) | "A Lambda function must write to a DynamoDB table in the same account. … How should the function get its AWS credentials?" | IAM roles for services are a named skill, in domain 4 (18%). |
 | 2 | dp700 E5 #18 (`e5q14`) | "A pipeline must log the unique run identifier to an audit table. Which expression should you use?" | Dynamic expressions are on the outline; the name of one system variable is a side detail. |
-| 1 | dea-c01 E5 #47 (`e5q19`) | "…What consistency does S3 provide?" | No skill line asks for it. |
+| 1 | dp700 E5 #19 (`e5q8`) | "A workspace must run Spark, pipelines and warehouses. What must the workspace be assigned to?" | No outline line covers capacity or licences. |
 | 1 | dea-c01 E3 #39 (`e3q34`) | "SPICE datasets in QuickSight take hours to refresh fully, though only recent rows change." | A side detail of visualising data, in domain 3 (22%). |
 
 ## 4. Flags
@@ -129,38 +133,48 @@ Use only these eight names. A flag needs its threshold met and a note that someo
 | `suspect-key` | The keyed answer looks wrong, or another option is the documented answer. | You opened the source page or the product's public documentation and found a statement that contradicts the key or supports another option. The note names the page and says what it states. If you cannot open pages, use `ambiguous` and say the key is unchecked. |
 | `ambiguous` | More than one option is defensible as written, or the stem leaves out the fact that would decide. | You can write one sentence for a second option that a knowledgeable candidate would accept, using only the stem and the case, with no exotic edge case. A distractor whose own `why` line admits it works, with no stated criterion that rules it out, is strong evidence. |
 | `low-context` | The stem gives no scenario or constraint. | `context` is 1. Always then, and never otherwise. |
-| `trivial` | Recall with nothing to know at this certification's level. | `difficulty` is 1 and one of these holds: the fact is a name, version, screen location or limit that drives no decision; a candidate one level below this certification would answer without study; or common sense answers it without knowing the platform. |
-| `off-outline` | The product, feature or task tested cannot be traced to the official outline, or the outline lists it as out of scope. | `significance` is 1, and you looked for a matching line in the skills, task statements and in-scope lists and found none. A side detail of an in-scope product is significance 1 without this flag. |
-| `stale` | A renamed product, a changed default or limit, a retired or superseded feature, a version or preview status that has moved on. | The vendor's current page or the current outline shows another name, value or status than the question uses as current, anywhere in it. The note says where and gives the current one. |
-| `giveaway` | The wording, the length or the option pattern gives the answer away. | A reader who knows the subject area but not the product could pick the key: at least two of three distractors fall without product knowledge, or a cue points at the key (it repeats a distinctive word of the stem, is far longer or more specific than the rest, is the only option in the category asked for, or a Yes/No statement contradicts itself). |
-| `duplicate` | Tests the same fact or decision as another question in the same track, paraphrases included. | A learner who got the other question right would get this one right for the same reason, with the same answer. The flag goes on the later question (higher exam, then higher display number), and the note names the earlier one as `E<exam> #<n> (<id>)`. |
+| `trivial` | Recall with nothing to know at this certification's level. | `difficulty` is 1 and one of these holds: the fact is a name, version, screen location or limit that drives no decision; a candidate one level below this certification would answer without study; or the fact needs no knowledge of the platform even against the strongest real alternatives, because the answer is the plain meaning of an option's name among its real siblings (Append or Replace) or what any practitioner does on any platform (bind parameters against SQL injection). A question that is easy only because its distractors are weak or its stem restates the key is `giveaway`, not `trivial`. Both apply when both hold. |
+| `off-outline` | The product, feature or task tested cannot be traced to the official outline, or the outline lists it as out of scope. | `significance` is 1, and you looked for a matching line in the skills, task statements and in-scope lists and found none. A side detail of an in-scope product is significance 1 without this flag. A service's own API or helper for an in-scope task (reading a Glue job's arguments) is not out-of-scope language syntax. When torn over whether a line covers it, score significance 2 with no flag. |
+| `stale` | A renamed product, a changed default or limit, a retired or superseded feature, a version or preview status that has moved on. | The vendor's current page or the current outline shows another name, value or status than the stem, the key or the key's explanation uses as current. This includes a key that is a service the vendor has closed to new customers. The note says where, gives the current one and names the page. An outdated name or a closed feature that appears only in a distractor is not flagged per question: tell the bank's owner once for the whole bank. A caveat the question merely leaves out (preview, limited to an older runtime) is not `stale`. |
+| `giveaway` | The wording, the length or the option pattern gives the answer away. | A reader who knows the subject area but not the product can pick the key with confidence. Either (a) every distractor falls without product knowledge, or (b) a cue points at the key alone. See "The `giveaway` test" below. |
+| `duplicate` | Tests the same fact or decision as another question in the same track, paraphrases included. | A learner who got the other question right would get this one right for the same reason, with the same answer. The keyed feature or value is the same and the requirement that makes it win is the same, even when the scenario, source system or object differs. The flag goes on the later question (higher exam, then higher display number), and the note names the earlier one as `E<exam> #<n> (<id>)`. |
 
 | Flag | Example | Note it would carry |
 | --- | --- | --- |
-| `suspect-key` | dp700 E7 #2 (`e7q2`, case): "How should Spark notebooks reach the firewall-enabled storage account?" | "Key is trusted workspace access. learn.microsoft.com/fabric/security/security-trusted-workspace-access limits it to shortcuts, pipelines, semantic models, COPY and AzCopy, and sends Spark to managed private endpoints, which is not an option." |
-| `ambiguous` | dea-c01 E6 #50 (`e6q40`): "A quick quality check on a 10 TB Athena table should read a random ~1% of rows. Which clause should you use?" | "D (WHERE rand() > 0.99) also returns a random 1% and its why line says it works. The stem gives no criterion that separates it from the key." |
-| `low-context` | dp700 E8 #13 (`e8q17`): "Which workspace role is required to delete the workspace?" | "No scenario: asks which role can delete a workspace." |
-| `trivial` | dea-c01 E1 #1 (`e1q43`): "A Lambda function must write to a DynamoDB table. How should it get credentials?" | "Foundational fact (a function uses its execution role). The distractors are practices nobody would pick." It also earns `giveaway`. |
-| `off-outline` | No sampled question met the threshold. Illustration: a dea-c01 question that turns on Python-only syntax, which the exam guide lists as out of scope. | "Tests language-specific syntax; the exam guide lists it as out of scope for the candidate." |
-| `stale` | dea-c01 E3 #42 (`e3q22`): the key is "Amazon DataZone" for a business data catalog. | "The exam guide names Amazon SageMaker Catalog for business catalogs, and E8 #23 (e8q22) already uses it. Recheck the product name." |
-| `giveaway` | dea-c01 E4 #24 (`e4q15`): the options include "Run Airflow on a laptop" and "Use only S3 events". | "Three distractors are not serious options, and the key echoes the stem's 'existing' DAGs and 'new' team." |
-| `duplicate` | dp700 E6 #17 (`e6q22`): "A sales row arrives for customer C-981 before the customer exists in DimCustomer." | "Same decision as E1 #42 (e1q24): an inferred member for a fact that arrives before its customer." |
+| `suspect-key` | A dp700 question, since rewritten: "How should Spark notebooks reach the firewall-enabled storage account?" | "Key is trusted workspace access. learn.microsoft.com/fabric/security/security-trusted-workspace-access limits it to shortcuts, pipelines, semantic models, COPY and AzCopy, and sends Spark to managed private endpoints, which is not an option." |
+| `ambiguous` | A dea-c01 question, since rewritten: "A quick quality check on a 10 TB Athena table should read a random ~1% of rows. Which clause should you use?" | "D (WHERE rand() > 0.99) also returns a random 1% and its why line says it works. The stem gives no criterion that separates it from the key." |
+| `low-context` | dp700 E3 #44 (`e3q11`): "Which function definition is valid for a warehouse row-level security predicate?" | "No scenario: asks for the required form of a predicate function. Acceptable recall." |
+| `trivial` | dp700 E6 #7 (`e6q31`): complete a T-SQL query with `WHERE` and `HAVING`. | "Foundational T-SQL; a candidate one level below answers it without Fabric knowledge." |
+| `off-outline` | dp700 E5 #19 (`e5q8`): "A workspace must run Spark, pipelines and warehouses. What must the workspace be assigned to?" | "No line of the skills measured covers capacity or licence requirements." |
+| `stale` | dea-c01 E2 #39 (`e2q5`): the key is "AWS Snowball Edge devices" for a 500 TB offline move. | "docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html says Snowball Edge is no longer available to new customers." |
+| `giveaway` | dea-c01 E1 #40 (`e1q31`): a Glue job must run after two others succeed, "with no extra services". Options: Amazon Macie; a Lambda function that sleeps; a Glue workflow; two schedules five minutes apart. | "A is an unrelated security service, B and D fail on plain logic, and C is the only Glue option." |
+| `duplicate` | dea-c01 E7 #7 (`e7q29`): "A DynamoDB table holds millions of orders; queries need only the few thousand with status OPEN." | "Same decision and answer as E5 #35 (e5q30): a sparse GSI on an attribute only open orders carry." |
+
+### The `giveaway` test
+
+Do this for every question, before reading the `why` lines. Strike out each distractor that falls for a reader who knows the subject but not the product, and write the reason in a few words. This is the flag scorers most often missed.
+
+- **(a) Every distractor falls.** A distractor falls when it contradicts the stem by its own words, when its generic wording shows that it belongs to another function (a BI tool, an audit log, a storage class), or when no practitioner would do it.
+- **(b) A cue points at the key alone.** Only the key restates the stem's need in plain words, or names the mechanism the stem already used, and no other option addresses that need. A shared generic noun (capacity, pipeline, run) is not a cue. Nor is an acronym or product name the reader must already know (MSK for Kafka).
+- **No flag** when two distractors fall and a real alternative survives with no cue: that leaves a guess, not a giveaway. dea-c01 E6 #7 (`e6q20`) and E7 #29 (`e7q4`) are like this, because excluding the last option takes product knowledge.
+- **Code.** The language is the tested knowledge, so an option falls only when any reader of that language family sees it.
+- **Yes/No.** Flag when the stem answers a statement, or a statement contradicts itself or another one, and name the statement.
 
 ### Telling flags apart
 
 - **`suspect-key` or `ambiguous`.** `suspect-key` when a public page contradicts the key. `ambiguous` when the key holds but another option holds too. Never both.
 - **Not ambiguous.** A second option works, but the stem states the criterion that rules it out ("least effort", "lowest cost", "without a pipeline").
 - **Check the outline before `off-outline`.** A topic can look foreign and still be listed. dea-c01 E8 #31 (`e8q29`) asks about lineage for a machine learning model, and E7 #3 (`e7q42`) compares managed and unmanaged services under an authentication topic. The exam guide names both skills.
-- **`giveaway` and difficulty.** Score difficulty as the question stands, so a giveaway usually scores 1 or 2. dp700 E4 #48 (`e4q46`) asks for a way to return repeated query results faster, and only one option is a performance feature.
-- **`duplicate` is narrower than "same topic".** A bank of eight exams should come back to core skills. dp700 E1 #19 (`e1q32`) and E2 #12 (`e2q29`) share one list of window types, but one asks for a hopping window and the other for a session window: not duplicates. In a Yes/No question, flag only when most statements repeat facts tested elsewhere. Duplicates are judged inside one track only.
+- **`giveaway` and difficulty.** Score difficulty as the question stands, after the one-level drop of section 3, so a giveaway usually scores 1 or 2. dp700 E4 #48 (`e4q46`) asks for a way to return repeated query results faster, and only one option is a performance feature.
+- **`duplicate` is narrower than "same topic".** A bank of eight exams should come back to core skills. dp700 E1 #19 (`e1q32`) and E2 #12 (`e2q29`) share one list of window types, but one asks for a hopping window and the other for a session window: not duplicates. Not duplicates either: the same feature chosen for another reason (persistence against sharing, cost against latency). For kinds with several parts, all keyed picks of an `m2` or `m3`, all blanks of a `dd` or most statements of a `yn` must repeat. An `order` question with the same sequence plus one obvious step is a duplicate. Open the earlier question before flagging; a remembered description of it is not enough. Duplicates are judged inside one track only.
 
 ### Recall: fine, low-context or trivial
 
 | Case | Scores and flags | Example |
 | --- | --- | --- |
 | The outline line is itself recall ("describe", "define"), or the fact drives a design or troubleshooting decision | Difficulty 1. If context is 1, `low-context` with a note that ends "acceptable recall" and gives the reason. Not `trivial`. | dea-c01 E8 #7 (`e8q1`): the write and read limits of one Kinesis shard. They decide the shard count. |
-| A decision skill asked with no situation | Difficulty 1, context 1, `low-context`. Not `trivial`. | dp700 E8 #13 (`e8q17`): which role can delete a workspace. |
-| Nothing to know at this level | Difficulty 1 and `trivial`, plus `low-context` only if context is 1. | dea-c01 E1 #1 (`e1q43`): context 2, `trivial`. |
+| A decision skill asked with no situation | Difficulty 1, context 1, `low-context`. Not `trivial`. | dp700 E3 #44 (`e3q11`): which function definition a row-level security predicate needs. |
+| Nothing to know at this level | Difficulty 1 and `trivial`, plus `low-context` only if context is 1. | dp700 E6 #7 (`e6q31`): context 2, `trivial`. |
 
 `low-context` describes the stem; it is not a defect by itself. `trivial` says the question tests too little. Never raise `trivial` at difficulty 2 or above.
 
@@ -182,12 +196,15 @@ The list is a prompt to look, not proof. Confirm on the vendor's page before fla
 | AWS | Kinesis Data Firehose | Amazon Data Firehose |
 | AWS | Kinesis Data Analytics | Amazon Managed Service for Apache Flink |
 | AWS | Amazon DataZone, as the business catalog | Amazon SageMaker Catalog, in the exam guide's wording |
+| AWS | Amazon QuickSight | AWS Quick Sight, a feature of AWS Quick (the exam guide's skill lines still say Amazon QuickSight) |
+| AWS | CloudTrail Lake, Snowball Edge, S3 Select, S3 Object Lambda, Glue for Ray | Closed to new customers |
+| Microsoft | Fabric "Data workflow" | Apache Airflow job |
 
-Also check runtime and version numbers named in a stem (dp700 E3 #22, `e3q9`, names Spark runtimes 1.2 and 1.3), features described as preview, defaults and limits quoted as numbers, and services the vendor has stopped offering to new customers.
+Also check runtime and version numbers named in a stem (dp700 E3 #22, `e3q9`, names Spark runtimes), features described as preview, defaults and limits quoted as numbers, and services the vendor has stopped offering to new customers.
 
 ### Findings that have no flag
 
-A wrong or misleading `why` line or explanation under a correct key, and a wrong topic or domain tag, have no flag. Write them in `note` with `flags` empty, starting with `rationale:` or `tagging:`. In dp700 E5 #49 (`e5q7`) the key is right, but its `why` line reads as if turning the setting on gives minimum-core admission, and the documentation says turning it on reserves maximum cores. The report lists these under "Other notes".
+A wrong or misleading `why` line or explanation under a correct key, and a wrong topic or domain tag, have no flag. Write them in `note` with `flags` empty, starting with `rationale:` or `tagging:`. For example, a key can be right while its `why` line says that turning a setting on does what the documentation says turning it off does. The report lists these under "Other notes".
 
 ## 5. Score format
 
@@ -224,7 +241,7 @@ Rules for the file:
 4. Read `similar.txt`, using the table below.
 5. Score exam by exam, in order. Before each exam, re-read the anchors in section 3 and the flag table in section 4. After each exam, append its lines to `docs/audits/<track>.scores.jsonl` (create `docs/audits/` if needed), so a stopped run can resume where it left off.
 6. While scoring, keep a working list with one line per question: the decision or fact it tests and its reference, for example `inferred member for an early fact row: E1 #42 (e1q24)`. Check each new question against the list.
-7. Run `python3 tools/audit.py report <track>`. Fix what it reports until it passes. It writes `docs/audits/<track>.md`; never edit that file by hand.
+7. Run `python3 tools/audit.py report <track>`. (`python3 tools/audit.py check <track> <file>` validates a scores file kept elsewhere and writes nothing.) Fix what it reports until it passes. It writes `docs/audits/<track>.md`; never edit that file by hand.
 8. Hand over the scores file and the report. Changing questions is separate work for the bank's owner.
 
 `similar.txt` comes from `python3 tools/check_questions.py --similar`. It compares stems by shared three-word sequences and option lists by shared options, and lists a pair when either score reaches 0.6. It catches literal repeats and reused option lists only.
@@ -235,7 +252,7 @@ Rules for the file:
 | Option score of 0.6 or more with a low stem score | One option list used for different questions: the four workspace roles, the window types, the workflow states | Read both. Often fine. `duplicate` only when they ask for the same decision with the same answer. |
 | A pair that is not listed | Nothing | Paraphrases are never listed. Finding them is the reviewer's job, with the working list of step 6. |
 
-Three dp700 pairs show the range. `E1 #19 (e1q32) ~ E2 #12 (e2q29)` has an option score of 1.00 and is fine: two window types, two answers. `E2 #5 (e2q5) ~ E6 #44 (e6q14)` has the same option score and is a duplicate: both want the role that edits content without managing access. E1 #42 (`e1q24`) and E6 #17 (`e6q22`) are paraphrases of one question and `similar.txt` does not list them. For a wider net, run `python3 tools/check_questions.py --similar --threshold 0.4 <track>`.
+Three dp700 pairs show the range. `E1 #19 (e1q32) ~ E2 #12 (e2q29)` has an option score of 1.00 and is fine: two window types, two answers. `E2 #5 (e2q5) ~ E8 #13 (e8q17)` has the same option score and is fine too: one keys Contributor, the other Admin. E2 #50 (`e2q14`) and E6 #30 (`e6q15`) test one decision, a table-level `DENY` over a schema-wide `GRANT`, and `similar.txt` does not list them. For a wider net, run `python3 tools/check_questions.py --similar --threshold 0.4 <track>`.
 
 To audit again after questions change, score the new and changed questions (a changed `rev`, a new id), replace their lines and run the report. It names ids that no longer exist and questions with no score.
 
@@ -268,7 +285,7 @@ Don't flag on taste:
 
 - Not flags: wording you would have chosen differently, a topic you find dull, spelling variants, fictional company names, a short explanation, a question you find easy because you know the product well.
 - Every flag needs its threshold met and a note that another reviewer can check in a minute.
-- Apart from `low-context`, most questions carry no flag. If more than a third of an exam has other flags, re-read the thresholds. There is no quota in either direction.
+- In a sound bank, most questions carry no flag apart from `low-context`. If more than a third of an exam has other flags, re-read the thresholds once, then keep what they give. There is no quota in either direction: a bank with weak distractors can earn `giveaway` on more than half its questions, as `dea-c01` does.
 
 ## 8. Running it with any tool
 
@@ -276,7 +293,8 @@ Don't flag on taste:
 | --- | --- | --- | --- |
 | Rubric author | A top-tier model | One | Samples the banks and writes or revises this file. Runs again only when a scale, a flag or an anchor changes. |
 | Scorer | A lower-cost model | One per track | Scores every question of its track and writes that track's scores file. Tracks are independent, so scorers run in parallel. |
-| Checker | A person | One | Opens the cited page for every `suspect-key`, and re-scores about 20 random questions per track to see whether they land within one level. |
+| Second scorer | A top-tier model | One per track | Scores two exams of the track without seeing the first scores. `python3 tools/audit.py compare <a> <b>` measures the agreement. Below a kappa of 0.6 on "any flag", the track's scores are not ready to act on. |
+| Checker | A person | One | Opens the cited page for every `suspect-key` and `stale`, and settles what the two scorers disagree on. |
 
 The first audit, of `dp700` and `dea-c01`, takes one top-tier model and two lower-cost models.
 
@@ -325,3 +343,21 @@ Rules:
 When you finish, reply with the number of questions scored per exam, the count per difficulty
 level, the count per flag, and the list of suspect-key questions with their notes.
 ```
+
+## 9. Changes
+
+Version 2 (2026-12) comes from the disagreements between independent runs over `dp700` and `dea-c01`: 447 of 800 questions had a disputed flag or difficulty. Each change names disagreements that motivated it. The runs and every decision are in `docs/audits/poc-2026-12/`.
+
+| Change | Two readings in version 1 | Disagreements that motivated it |
+| --- | --- | --- |
+| `giveaway`: all distractors fall, or a cue points at the key alone; a test to run on every question | "Two of three distractors fall" against "the key can really be picked" | dp700 e1q43, e2q44, e4q5; dea-c01 e6q20, e7q18, e7q4 |
+| Difficulty drops one level exactly when `giveaway` stands | Stacked deductions against none | dp700 e3q1, e8q46, e8q49; dea-c01 e2q41, e5q23, e6q4 |
+| `trivial` is about the fact, `giveaway` about the wording and options | Every easy question is trivial against only an easy fact | dp700 e4q22, e5q6, e4q49; dea-c01 e3q27, e4q47, e7q32 |
+| Context 1 for a thin scenario | Any actor makes it 2 against what decides the answer | dp700 e2q15, e1q23, e3q15; dea-c01 e3q6, e5q2, e6q30 |
+| Context of Yes/No questions follows the statements | A scene makes it 2 against general facts are 1 | dp700 e1q36, e2q7, e4q41 |
+| Context of `order` questions is 2 | A one-line task is 1 against the task is the deciding element | dp700 f4, f5, f7, e6q24, e8q13 |
+| `stale` covers the stem, the key and the explanation, not distractors | "Anywhere in it" read literally against only what misleads a learner | dp700 e4q43; dea-c01 e1q5, e1q21, e2q19, e4q8 |
+| `duplicate`: same answer for the same reason, with rules for multi-part kinds; open the earlier question | Same feature against same decision | dp700 e2q49, e7q19, e7q12, e4q2, e8q41; dea-c01 e7q24, e5q29, e8q28 |
+| Anchors are illustrations, and those whose question was rewritten are replaced | The anchor's old scores against the question as it now reads | dea-c01 e1q43, where one run repeated the anchor's note about distractors that are no longer there; dp700 e8q17 |
+| `off-outline` needs a failed search of the outline; a service's own helper is in scope | Any minor fact against no outline line | dp700 e5q8, e7q49; dea-c01 e8q33 |
+| No implied cap on flags; a second scorer on two exams | The "more than a third" line can read as a limit | The lower-cost runs raised 26 and 16 `giveaway` flags where 129 and 238 stood |
