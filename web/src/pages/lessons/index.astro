@@ -1,10 +1,35 @@
 ---
+// Lessons index (viewLessons in site/index.html): one card per lesson in its platform's colours. The platform filter
+// and search are a script (src/scripts/filters.ts); objectives done per lesson come with the lesson runtime (#65).
 import Base from '../../layouts/Base.astro';
-import Placeholder from '../../components/Placeholder.astro';
-import { catalog } from '../../lib/data';
+import { catalog, platformTheme, platformName } from '../../lib/data';
+import { t, tr as i18n } from '../../lib/i18n';
+import { cardVars, DOCS_IMAGE } from '../../lib/content';
+const LS = catalog.lessons;
+const count = (id: string) => LS.filter((x) => id === 'all' || x.platform === id).length;
 ---
-<Base title="Interactive lessons">
-  <Placeholder heading="Interactive lessons" route="/lessons/" legacy="#lessons">
-    <ul>{catalog.lessons.map((l) => <li><a href={`/lessons/${l.id}/`}>{l.title}</a></li>)}</ul>
-  </Placeholder>
+<Base title="Interactive lessons" description={`${LS.length} interactive lessons: small simulations of one data or cloud concept each. Change a setting and watch the consequence.`}
+  image={DOCS_IMAGE()} ogType="website">
+  <span slot="crumb" {...i18n('ilessons')}>{t('ilessons')}</span>
+  <h1 class="h1" {...i18n('ilessons')}>{t('ilessons')}</h1>
+  <p class="mute" style="max-width:70ch" {...i18n('lessonsP')}>{t('lessonsP')}</p>
+  <div class="toolbar" data-filters="lessons" hidden>
+    <span class="lbl" {...i18n('platformL')}>{t('platformL')}</span>
+    <div class="chips" role="group" aria-label={t('platformL')} data-i18n-attr="aria-label:platformL">
+      <button class="chip" data-lf="all" aria-pressed="true"><span {...i18n('all')}>{t('all')}</span> {count('all')}</button>
+      {catalog.platforms.filter((p) => count(p.id)).map((p) => <button class="chip" data-lf={p.id} aria-pressed="false">{p.name} {count(p.id)}</button>)}
+    </div>
+    <span class="lbl" aria-hidden="true">⌕</span>
+    <input class="search" id="ls" type="search" placeholder={t('searchLessons')} aria-label={t('searchLessons')} data-i18n-attr="placeholder:searchLessons aria-label:searchLessons">
+  </div>
+  <div class="lgrid" id="lres">
+    {LS.map((x) => (
+      <a class="lcard" href={`/lessons/${x.id}/`} style={cardVars(platformTheme(x.platform))} data-p={x.platform}
+        data-q={`${x.title} ${x.summary || ''} ${x.tags.join(' ')}`.toLowerCase()}>
+        <span class="small" style="color:var(--tmute)">{platformName(x.platform)}</span><b>{x.title}</b><span>{x.summary}</span>
+      </a>
+    ))}
+  </div>
+  <p class="mute" id="lnone" hidden {...i18n('noMatch')}>{t('noMatch')}</p>
 </Base>
+<script>import '../../scripts/filters.ts';</script>

@@ -10,8 +10,9 @@ if (!existsSync(`${site}data/catalog.json`)) {
   console.error('site/data/catalog.json is missing: run `python3 build.py` in the repository root first.');
   process.exit(1);
 }
-for (const dir of ['data', 'fonts']) {
+// og.png and og/ are the committed link-preview images (tools/og_images.py)
+for (const dir of ['data', 'fonts', 'og', 'og.png']) {
   rmSync(`${pub}${dir}`, { recursive: true, force: true });
   cpSync(`${site}${dir}`, `${pub}${dir}`, { recursive: true });
 }
-console.log('synced site/data and site/fonts into web/public/');
+console.log('synced site/data, site/fonts and the preview images into web/public/');

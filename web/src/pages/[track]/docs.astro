@@ -1,0 +1,26 @@
+---
+// /<track>/docs/ (viewTrackDocs in site/index.html): every library section tagged for the track's topics, full text.
+// The search box is a script (src/scripts/filters.ts); with JavaScript off every section is shown.
+import Base from '../../layouts/Base.astro';
+import DocSection from '../../components/DocSection.astro';
+import { catalog, theme, type Track } from '../../lib/data';
+import { t, tr as i18n } from '../../lib/i18n';
+import { secsForTags, trackTags, trackImage } from '../../lib/content';
+export function getStaticPaths() {
+  return catalog.tracks.map((tr) => ({ params: { track: tr.id }, props: { tr } }));
+}
+const { tr } = Astro.props as { tr: Track };
+const all = secsForTags(trackTags(tr), tr);
+---
+<Base title={`${tr.code} exam docs`} description={`The ${all.length} docs library sections that cover the ${tr.code} ${tr.name} exam topics.`}
+  brand={theme(tr)} image={trackImage(tr)}>
+  <Fragment slot="crumb"><a href={`/${tr.id}/`}>{tr.code}</a><span>/</span><span {...i18n('examDocs')}>{t('examDocs')}</span></Fragment>
+  <div class="docw">
+    <h1 class="h1" {...i18n('examDocsH', { c: tr.code })}>{t('examDocsH', { c: tr.code })}</h1>
+    <p class="mute" {...i18n('examDocsP', { n: all.length })}>{t('examDocsP', { n: all.length })}</p>
+    <input class="search" id="ts" type="search" hidden data-filters="trackdocs" placeholder={t('searchThese')} aria-label={t('searchThese')} data-i18n-attr="placeholder:searchThese aria-label:searchThese">
+    <div id="tres">{all.map(({ d, s }) => <DocSection d={d} s={s} from />)}</div>
+    <p class="mute" id="tnone" hidden style="margin-top:16px" {...i18n('noMatch')}>{t('noMatch')}</p>
+  </div>
+</Base>
+<script>import '../../scripts/filters.ts';</script>

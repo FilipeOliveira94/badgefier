@@ -1,0 +1,16 @@
+---
+// One doc section (secHtml in site/index.html): title, tags, key points, then the full body.
+// `from` adds the doc it belongs to (track docs page). Section HTML comes from build.py (our own Markdown).
+import { t, tr as i18n } from '../lib/i18n';
+import { platformName, type DocFull, type Section } from '../lib/data';
+import VerBadge from './VerBadge.astro';
+interface Props { d: DocFull; s: Section; from?: boolean; anchor?: boolean }
+const { d, s, from = false, anchor = false } = Astro.props;
+---
+<section class="doc" id={anchor ? s.id : `s-${d.id}--${s.id}`}>
+  <h2>{s.title}</h2>
+  {from && <div class="from"><span {...i18n('from')}>{t('from')}</span> <a href={`/docs/${d.id}/#${s.id}`}>{d.title}</a> · {platformName(d.platform)} <VerBadge ym={d.verified} /></div>}
+  <div class="tagrow">{s.tags.map((x) => <span>{x}</span>)}</div>
+  {s.key && <div class="key"><div class="lbl" {...i18n('keyPts')}>{t('keyPts')}</div><Fragment set:html={s.key} /></div>}
+  <Fragment set:html={s.body} />
+</section>
