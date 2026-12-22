@@ -1,4 +1,4 @@
-/* View styles ported from site/index.html (home, track, docs, lessons, notices); exam-room styles come with step 5 (#66).
+/* View styles ported from site/index.html (home, track, docs, lessons, notices); the exam room and the question component are in room.css.
    Both copies exist until the cutover (#68) deletes the old file. Base, brands and nav live in theme.css. */
 .scroll{overflow-x:auto;display:flex;gap:8px;padding-bottom:4px}.scroll a,.scroll button{flex:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -160,3 +160,9 @@ details.full{margin-top:6px}details.full summary{cursor:pointer;font-weight:600;
 .chip,.toc a{min-height:44px;display:inline-flex;align-items:center}
 .hero p:empty{display:none}
 .sec.side>.card+h2{margin-top:26px}
+/* dialog (src/scripts/dialog.ts), button rows and big scores: shared by the room, review and progress views */
+.big{font-family:"Space Grotesk";font-size:44px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.dlg{position:fixed;inset:0;background:rgb(0 0 0/.6);display:none;place-items:center;padding:16px;z-index:9}.dlg.on{display:grid}
+.dlg .in{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;max-width:640px;width:100%;max-height:90vh;overflow:auto}
+.dlg textarea{width:100%;min-height:130px;font:14px/1.5 "JetBrains Mono",monospace;border:1.5px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
