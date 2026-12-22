@@ -68,12 +68,17 @@ export async function finishTake(core: Core, t: Take, cur: number): Promise<Save
   await loadExam(core, t.tr, t.n);
   const s = saveTake(core, t, cur), k = KEYS.examState(t.tr.id, t.n), before = hist(core.s, t.tr.id).length;
   if (s !== 'ok') return s;
-  t.st.done = true;
-  core.s.set(k, t.st);
-  await record(core, t.tr, t.n, t.st);
-  if (hist(core.s, t.tr.id).length > before) return 'ok';
-  t.st.done = false;
-  delete t.st.recorded;
-  core.s.set(k, t.st);
-  return 'lost';
+  // `recorded` is saved before the record itself: were there room for the record but not for the mark, the exam would
+  // be recorded again on the next visit
+  t.st.done = t.st.recorded = true;
+  try {
+    if (put(core, k, t.st)) await record(core, t.tr, t.n, t.st);
+  } finally {
+    if (hist(core.s, t.tr.id).length <= before) {
+      t.st.done = false;
+      delete t.st.recorded;
+      core.s.set(k, t.st);
+    }
+  }
+  return t.st.done ? 'ok' : 'lost';
 }

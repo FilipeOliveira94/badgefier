@@ -94,6 +94,7 @@ function start(core: App['core'], tr: AppTrack, x: Take) {
 
   function finish() {
     const el = openDialog(finishHtml(view())), err = $('[data-err]', el);
+    el.inert = false;
     el.querySelectorAll<HTMLElement>('[data-jump]').forEach(b => b.addEventListener('click', () => { closeDialog(); go(+b.dataset.jump!, { scroll: false }); }));
     $('[data-act=copy]', el).addEventListener('click', () => {
       const code = $<HTMLTextAreaElement>('#code', el), say = (k: Key) => { $('[data-copied]', el).textContent = t(k, {}, lang()); };
@@ -102,12 +103,13 @@ function start(core: App['core'], tr: AppTrack, x: Take) {
     });
     $('[data-act=complete]', el).addEventListener('click', async () => {
       if (busy) return;
-      busy = true; err.textContent = '';
+      busy = el.inert = true; err.textContent = '';
       let r: Saved | 'key';
       try { r = await finishTake(core, x, cur); } catch (e) { console.error(e); r = 'key'; }
       // replaces the exam in the browser's history, so Back goes to the page before it
       if (r === 'ok' || r === 'done') { review(); return; }
-      busy = false;
+      busy = el.inert = false;
+      $('[data-act=complete]', el).focus();
       err.textContent = t(r === 'lost' ? 'notSaved' : 'keyFail', {}, lang());
     });
   }

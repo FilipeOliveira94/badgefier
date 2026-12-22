@@ -209,8 +209,12 @@ def failures(browser):
     url = f'{NEW}/{TR}/exam/1/'
     hist = lambda p: len(p.evaluate(f"JSON.parse(localStorage.getItem('{TR}-hist')) || []"))
 
-    def tab(ctx, to=url):
+    def tab(ctx, to=url, deaf=False):
         p = ctx.new_page()
+        if deaf:  # never hears of other tabs' saves; its clock is stopped, so only the test's click saves
+            p.add_init_script("window.addEventListener('storage', e => e.stopImmediatePropagation())")
+            p.clock.install(time=T0)
+            p.clock.pause_at(T0 + datetime.timedelta(minutes=1))
         p.on('pageerror', lambda e: errs.append(f'JS error: {e}'))
         p.goto(to)
         return p
@@ -226,9 +230,8 @@ def failures(browser):
     one = tab(ctx, f'{NEW}/{TR}/')
     one.click(f'.ex[data-exam="1"] a[href="/{TR}/exam/1/"]')
     one.click('#sheet [data-o=A]')
-    two, three = tab(ctx), tab(ctx)
+    two, three = tab(ctx), tab(ctx, deaf=True)
     check(two.get_attribute('#sheet [data-o=A]', 'aria-checked') == 'true', 'a second tab does not show the saved answer')
-    three.evaluate("window.addEventListener('storage', e => e.stopImmediatePropagation(), true)")
     one.click('[data-act=next]')
     one.click('.room [data-act=finish]')
     check(not keys, f'the answer key was downloaded during the exam: {keys}')
@@ -237,6 +240,9 @@ def failures(browser):
     two.wait_for_url('**/review/1/', timeout=5000)
     done = one.evaluate(DUMP)
     check(len(done[TR + '-hist']) == 1 and done[TR + '-e1']['done'], f"finishing recorded {len(done[TR + '-hist'])} attempts")
+    three.click('#sheet [data-o=B]')  # this tab missed the event: its next save finds the exam finished
+    three.wait_for_url('**/review/1/', timeout=5000)
+    check(one.evaluate(DUMP) == done, 'a tab left open wrote over a finished exam')
     one.go_back()
     check(one.url == f'{NEW}/{TR}/', f'Back after finishing goes to {one.url}')
     one.goto(url)
@@ -245,7 +251,6 @@ def failures(browser):
     ctx2 = browser.new_context()
     kept = tab(ctx2)
     kept.click('#sheet [data-o=B]')
-    kept.evaluate("window.addEventListener('storage', e => e.stopImmediatePropagation(), true)")
     kept.evaluate("s => { localStorage.setItem('dp700-e1', s) }", json.dumps({**done[TR + '-e1'], 'done': False, 'recorded': False, 'cur': 1, 'ans': {'e1q1': 'A', 'e1q2': 'D'}}))
     kept.evaluate("window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}))")
     check(kept.get_attribute('#sheet [data-o=D]', 'aria-checked') == 'true' and 'Question 2 ' in kept.inner_text('#sheet'), 'a restored page shows an old state')
@@ -260,8 +265,11 @@ def failures(browser):
     ctx = browser.new_context()
     p = tab(ctx)
     p.click('#sheet [data-o=C]')
-    ctx.route('**/key1.json', lambda r: r.abort())
+    held = []
+    ctx.route('**/key1.json', held.append)
     complete(p)
+    p.wait_for_function("document.querySelector('#dlgIn').inert")
+    held[0].abort()
     p.wait_for_function("document.querySelector('[data-err]').textContent")
     check("Couldn't load the answer key" in p.inner_text('[data-err]'), 'no message when the answer key fails to load')
     check(hist(p) == 0 and not p.evaluate("JSON.parse(localStorage.getItem('dp700-e1')).done"), 'a failed key download finished the exam')

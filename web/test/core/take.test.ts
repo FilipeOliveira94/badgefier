@@ -70,6 +70,15 @@ test('a key that does not load leaves the exam open and unrecorded; trying again
   assert.equal(hist(core.s, 'dp700').length, 1);
 });
 
+test('a record that fails half way leaves the exam open, not marked recorded', async () => {
+  const { core } = setup(), t = (await openTake(core, TR, 1))!;
+  core.s.set(KEYS.srs, 'corrupt');
+  core.s.set(KEYS.hist('dp700'), { length: 0 }); // not a list: adding to it throws
+  t.st.ans = { e1q1: 'A', e1q2: 'A', e1q3: 'A' };
+  await assert.rejects(finishTake(core, t, 0));
+  assert.deepStrictEqual([state(core)!.done, state(core)!.recorded], [false, undefined]);
+});
+
 test('blocked or full storage is reported, and the exam stays open', async () => {
   const boom = () => { throw new Error('SecurityError'); };
   const blocked: StorageLike = { get length(): number { return boom(); }, key: boom, getItem: boom, setItem: boom, removeItem: boom };
@@ -84,6 +93,11 @@ test('blocked or full storage is reported, and the exam stays open', async () =>
   }
   // room for the exam's state but not for its history record
   class Full extends MemoryStorage { override setItem(k: string, v: string) { if (k === 'dp700-hist') throw new Error('QuotaExceededError'); super.setItem(k, v); } }
+  // or for the record but not for the mark that it is recorded
+  class Tight extends MemoryStorage { override setItem(k: string, v: string) { if (k === 'dp700-e1' && v.includes('recorded')) throw new Error('QuotaExceededError'); super.setItem(k, v); } }
+  const { core: c2 } = setup(new Tight()), t2 = (await openTake(c2, TR, 1))!;
+  assert.equal(await finishTake(c2, t2, 0), 'lost');
+  assert.deepStrictEqual([state(c2)!.done, hist(c2.s, 'dp700').length], [false, 0], 'recorded without its mark: the next visit would record it again');
   const { core } = setup(new Full()), t = (await openTake(core, TR, 1))!;
   assert.equal(await finishTake(core, t, 0), 'lost');
   assert.deepStrictEqual([state(core)!.done, state(core)!.recorded], [false, undefined], 'not marked recorded without a record');
