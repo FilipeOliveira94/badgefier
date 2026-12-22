@@ -502,4 +502,5 @@ Problems found in the questions themselves are in a comment on the DP-750 audit-
 - The limits of the two passes hold here too: the reference, the rubric and the decisions come from the same top-tier model, and no person has checked the scores yet.
 - The settling had no names, but the reference writes longer notes than the lower-cost runs, so a packet could sometimes be told apart.
 - The level rests on ten labels by one person, seven of them `rewrite`. In the settled scores it is 56 of 60. Either these exams are worse or the rule calls too much `rewrite`; the 15 labels are the check.
+- V3 compares `rewrite` with everything else, so most of its agreement is about which questions are `giveaway` at all. The low kappas of `minor` show that the runs share the line between the two levels much less.
 - No run raised `suspect-key`, `ambiguous`, `off-outline` or `duplicate`, so the retest says nothing about them.

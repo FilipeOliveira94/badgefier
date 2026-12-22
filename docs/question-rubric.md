@@ -203,7 +203,7 @@ The reason decides the verdict. If you can't name the product fact that a `stays
 
 ### The level of a `giveaway`
 
-Now take away one more piece of what the reader knows: the last row of the table of step 1, networks, access control, backup and cloud services as kinds of thing. This reader still knows SQL, programming and star schemas, and reads everyday words. Can they still find the key?
+Now take away one more piece of what the reader knows: the last row of the table that opens "The `giveaway` test", networks, access control, backup and cloud services as kinds of thing. This reader still knows SQL, programming and star schemas, and reads everyday words. Can they still find the key?
 
 | Level | Write it when |
 | --- | --- |
