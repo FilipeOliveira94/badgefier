@@ -82,6 +82,7 @@ test('before the answer is shown, the key never reaches the HTML', () => {
 test('room addresses', () => {
   assert.deepStrictEqual(roomRoute('/dp700/exam/3/'), { track: 'dp700', view: 'exam', n: 3 });
   assert.deepStrictEqual(roomRoute('/dbx-dea/review/s12/'), { track: 'dbx-dea', view: 'review', n: 's12' });
+  assert.equal(roomRoute('/dp700/exam/s99999999999999999999/'), null, 'a number too long to be kept exactly');
   assert.deepStrictEqual(roomRoute('/dp700/attempt/7'), { track: 'dp700', view: 'attempt', i: 7 });
   for (const p of ['/dp700/exam/sim/', '/dp700/exam/s0/', '/dp700/exam/0/', '/dp700/exam/s/', '/dp700/attempt/', '/dp700/attempt/s1/', '/dp700/exam/special/', '/dp700/exam/1/x/', '/dp700/'])
     assert.equal(roomRoute(p), null, p);

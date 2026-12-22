@@ -1,0 +1,11 @@
+---
+// Anthropic tracks are experimental (expNote in site/index.html).
+import { t, tr as i18n } from '../lib/i18n';
+import { isExp } from '../lib/content';
+import type { Track } from '../lib/data';
+interface Props { tr: Track }
+const { tr } = Astro.props;
+---
+{isExp(tr) && (
+  <div class="pnote exp" role="note"><b {...i18n('expH')}>{t('expH')}</b><span {...i18n('expP', { v: tr.verified || '—' })}>{t('expP', { v: tr.verified || '—' })}</span></div>
+)}

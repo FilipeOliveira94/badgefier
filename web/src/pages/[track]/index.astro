@@ -2,11 +2,12 @@
 // Track page (viewTrack in site/index.html) for every catalog track: header and facts, guide, experimental and
 // policy notes, exam cues, practice exams grouped by level, study tools, simulation, lessons, domains, overlap.
 // Everything that depends on saved progress (exam status, progress, readiness, attempts, the "carry over" line,
-// due reviews) sits in a [data-slot] that step 6 (#67) fills in the browser; the static text is its empty state.
+// due reviews) sits in a [data-slot] that src/scripts/track.ts fills in the browser; the static text is its empty state.
 import Base from '../../layouts/Base.astro';
 import TrackNotes from '../../components/TrackNotes.astro';
 import LvlTag from '../../components/LvlTag.astro';
-import { catalog, ready, theme, site, type Track, type Exam } from '../../lib/data';
+import RevBadge from '../../components/RevBadge.astro';
+import { catalog, ready, theme, type Track, type Exam } from '../../lib/data';
 import { t, tr as i18n } from '../../lib/i18n';
 import { LEVELS, isExp, secsForTags, trackTags, lessonsFor, overlapRows, trackImage } from '../../lib/content';
 export function getStaticPaths() {
@@ -19,8 +20,6 @@ const nSec = secsForTags(trackTags(tr), tr).length;
 const tls = lessonsFor(trackTags(tr));
 const ovl = overlapRows(tr);
 const domains = Object.entries(tr.domains || {}).sort(([a], [b]) => +a - +b);
-const repo = site.repo?.replace(/\/$/, '');
-const reportUrl = (e: Exam) => repo ? `${repo}/issues/new?template=question-error.yml&title=${encodeURIComponent(`[${tr.code} exam ${e.n}] `)}&ref=${encodeURIComponent(`${tr.id} exam ${e.n}`)}` : '';
 const status = (e: Exam) => e.caseName ? (['statusNew', { c: e.count, k: e.caseName }] as const) : (['statusNew0', { c: e.count }] as const);
 const desc = isReady
   ? `${tr.exams!.length} free practice exams for ${tr.code} ${tr.name}, with explanations, study packs and the docs each topic needs.`
@@ -38,7 +37,7 @@ const desc = isReady
   </div>
   <TrackNotes tr={tr} />
   {tr.tips && <details class="tips card"><summary {...i18n('cues')}>{t('cues')}</summary><div class="doc" style="border:0;padding:0;background:none"><Fragment set:html={tr.tips} /></div></details>}
-  <div class="cols">
+  <div class="cols" data-track={tr.id}>
     <div class="sec">
       {isReady ? (
         <>
@@ -58,9 +57,7 @@ const desc = isReady
                         <div>
                           <b>{e.title}</b>
                           <div class="small" data-slot="status" {...i18n(k, v)}>{t(k, v)}</div>
-                          {e.reviewed
-                            ? <span class="verified revb ok" title={t('revTip')} data-i18n-attr="title:revTip">✓ <span {...i18n('revYes', { d: { month: e.reviewed } })}>{t('revYes', { d: { month: e.reviewed } })}</span></span>
-                            : <span class="verified revb" title={t('revNoTip')} data-i18n-attr="title:revNoTip"><span {...i18n('revNo')}>{t('revNo')}</span>{reportUrl(e) && <>: <a href={reportUrl(e)} target="_blank" rel="noopener" {...i18n('revReport')}>{t('revReport')}</a></>}</span>}
+                          <RevBadge tr={tr} e={e} />
                         </div>
                         <div class="acts" data-slot="acts"><a class="btn" href={`${p}/exam/${e.n}/`} {...i18n('start')}>{t('start')}</a></div>
                       </div>
@@ -107,11 +104,11 @@ const desc = isReady
           <table class="t"><tbody>{domains.map(([d, name]) => <tr><td>{name}</td>{tr.domainWeights && <td class="r">{tr.domainWeights[d]}%</td>}</tr>)}</tbody></table>
         </div>
       </>}
-      {ovl.length > 0 && <>
-        <h2 {...i18n('overlap')}>{t('overlap')}</h2>
-        <div class="card">
+      {nSec > 0 && <>
+        <h2 data-overlap hidden={!ovl.length} {...i18n('overlap')}>{t('overlap')}</h2>
+        <div class="card" data-overlap hidden={!ovl.length}>
           <p class="small" style="margin:0 0 10px" data-slot="carry" hidden></p>
-          <p class="small" style="margin:0 0 8px" {...i18n('overlapNote')}>{t('overlapNote')}</p>
+          {ovl.length > 0 && <p class="small" style="margin:0 0 8px" {...i18n('overlapNote')}>{t('overlapNote')}</p>}
           <div class="ovl">{ovl.map(({ o, p: pc }) => (
             <a href={`/${o.id}/`}><span>{o.code} · {o.name}</span><b>{pc}%</b><span class="bar" style="grid-column:1/-1;display:block"><span class="tr" style="display:block"><i style={`width:${pc}%`}></i></span></span></a>
           ))}</div>
@@ -120,3 +117,4 @@ const desc = isReady
     </div>
   </div>
 </Base>
+<script>import '../../scripts/track.ts';</script>

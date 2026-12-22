@@ -154,12 +154,17 @@ details.full{margin-top:6px}details.full summary{cursor:pointer;font-weight:600;
 .checks{display:grid;gap:6px}.checks label{display:flex;gap:10px;align-items:center;font-weight:500;min-height:36px}
 .checks input{width:20px;height:20px;accent-color:var(--acc)}
 .res td.y{color:var(--ok);font-weight:600}.res td.n{color:var(--bad);font-weight:600}
+/* lesson pages without JavaScript: a note stands in for the simulation and answer boxes */
+@media(scripting:none){.lab,.ans,.objnote,.ch .how{display:none}}
 /* new site: [hidden] wins over the display of .toolbar, .lcard and the like (filters hide toolbars until their script runs);
    filter chips and doc contents links reach the 44px touch target; an empty translated line takes no space */
 [hidden]{display:none!important}
 .chip,.toc a{min-height:44px;display:inline-flex;align-items:center}
 .hero p:empty{display:none}
 .sec.side>.card+h2{margin-top:26px}
+/* saved-progress views (#67): the ring's slot leaves the ring itself as the flex item; all five attempts columns fit at 360px */
+.tcard [data-slot=ring]{display:contents}
+@media(max-width:420px){table.t[data-attempts]{font-size:13px}table.t[data-attempts] th,table.t[data-attempts] td{padding:7px 3px}}
 /* dialog (src/scripts/dialog.ts), button rows and big scores: shared by the room, review and progress views */
 .big{font-family:"Space Grotesk";font-size:44px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
 .dlg{position:fixed;inset:0;background:rgb(0 0 0/.6);display:none;place-items:center;padding:16px;z-index:9}.dlg.on{display:grid}

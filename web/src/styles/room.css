@@ -46,7 +46,13 @@ details.case ul{padding-left:20px;margin:4px 0 10px}
 .cell.flag::after{content:"";position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:var(--flag);box-shadow:0 0 0 2px var(--card)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.legend span{display:flex;gap:5px;align-items:center}
 .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
-.racts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.racts .btn{justify-content:center;font-size:14px;padding:8px 10px}
+.racts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.racts .btn{justify-content:center;text-align:center;font-size:14px;padding:8px 10px}
 @media(max-width:900px){.room{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}}
 /* 44px touch targets for the controls that answer a question */
 .oitem .mv button{width:44px;height:44px}.conf button,.ctabs button{min-height:44px}select.dd{min-width:44px;min-height:44px;max-width:100%}
+/* page title for screen readers; the breadcrumb shows it */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dlg .pnote>b{white-space:normal}
+.dlg .rstat div{padding:10px 4px}.dlg .rstat b{font-size:min(22px,5.4vw)}
+/* long code-like words in questions and answers wrap instead of running out of their box on a phone */
+.sheet{overflow-wrap:anywhere}
