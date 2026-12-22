@@ -1,0 +1,90 @@
+{"exam": 3, "id": "e3q24", "n": 1, "difficulty": 1, "context": 3, "significance": 3, "flags": ["giveaway"], "note": "A, B and D each contradict the stem in their own words (external, or HTTP for TCP databases)."}
+{"exam": 3, "id": "e3q40", "n": 2, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B removes logs, C exports them and D only counts, so only A can run SQL over the bucket."}
+{"exam": 3, "id": "e3q13", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q37", "n": 4, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A is still changing addresses, C is about Google access and D changes the path, so only B fixes the outbound IPs."}
+{"exam": 3, "id": "e3q36", "n": 5, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks a firewall evaluation rule with nothing that decides beyond it; acceptable recall because the rule drives how rules are designed."}
+{"exam": 3, "id": "e3q29", "n": 7, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "Only C keeps users off (--no-traffic) and gives its own URL; A, B and D fail on their own words."}
+{"exam": 3, "id": "e3q12", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q49", "n": 9, "difficulty": 1, "context": 1, "significance": 2, "flags": ["giveaway", "low-context"], "note": "The outline names Google-managed service accounts, and knowing them decides how their grants are read."}
+{"exam": 3, "id": "e3q23", "n": 10, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "Only A mentions control over who can mark a VM, which restates the stem's restriction."}
+{"exam": 3, "id": "e3q28", "n": 11, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "Long retention with rare restores is the plain meaning of D's name; C is not a snapshot type."}
+{"exam": 3, "id": "e3q33", "n": 12, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway", "trivial"], "note": "The four options are real lifecycle conditions, and only one name counts versions."}
+{"exam": 3, "id": "e3q32", "n": 13, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "Only D limits anything; A is billing, B raises the floor and C is routing."}
+{"exam": 3, "id": "e3q44", "n": 14, "difficulty": 1, "context": 3, "significance": 3, "flags": ["giveaway"], "note": "That a role can be granted on one bucket, and to a group, is what the candidate has to know."}
+{"exam": 3, "id": "e3q20", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": "C and D name Kafka and are run by Google too, so the cue does not point at the key alone."}
+{"exam": 3, "id": "e3q45", "n": 17, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "General facts about role types; acceptable recall because who maintains a role drives the choice of role."}
+{"exam": 3, "id": "e3q2", "n": 18, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": "A team with a need and an answer that chooses an action: context 2."}
+{"exam": 3, "id": "e3q48", "n": 19, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q50", "n": 20, "difficulty": 3, "context": 3, "significance": 2, "flags": ["ambiguous"], "note": "The authentication page sends an on-premises workload without federation to a service account key, which supports B. C holds when a person runs the script, and the stem doesn't say."}
+{"exam": 3, "id": "e3q3", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q14", "n": 22, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q41", "n": 23, "difficulty": 1, "context": 1, "significance": 1, "flags": ["giveaway", "low-context", "trivial"], "note": "'Testing' means the same on any platform."}
+{"exam": 3, "id": "e3q6", "n": 24, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q8", "n": 25, "difficulty": 1, "context": 3, "significance": 2, "flags": ["giveaway"], "note": "A measures CPU, B is a quota and D splits the total by project; only C matches cost across projects by label."}
+{"exam": 3, "id": "e3q39", "n": 26, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "Data Access against Admin Activity: two real audit logs whose names answer who read an object."}
+{"exam": 3, "id": "e3q19", "n": 28, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q43", "n": 29, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": "C also restates the need, a role for the named buckets, and only a product fact excludes it."}
+{"exam": 3, "id": "e3q9", "n": 30, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "Asks the backfill window of a billing export; acceptable recall because it decides when and where to enable the export."}
+{"exam": 3, "id": "e3q25", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q17", "n": 32, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "Easy because the stem's 'agent' is in the key. Choosing where an agent runs is a decision."}
+{"exam": 3, "id": "e3q11", "n": 33, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "Regional against zonal and local: real disk types whose names answer the question."}
+{"exam": 3, "id": "e3q38", "n": 34, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A is cost, B logs and D reachability; only C is about metrics across projects."}
+{"exam": 3, "id": "e3q46", "n": 35, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway", "trivial"], "note": "Three services with different access gives three identities on any platform."}
+{"exam": 3, "id": "e3q35", "n": 36, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": "What bq mk and bq ls -d do is the syntax of a vendor's command line."}
+{"exam": 3, "id": "e3q26", "n": 38, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "osAdminLogin against osLogin: two real roles whose names say who gets sudo."}
+{"exam": 3, "id": "e3q34", "n": 39, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "Easy because the key repeats the stem. The other options belong to other products."}
+{"exam": 3, "id": "e3q1", "n": 40, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks what happens to inherited policy on a move; acceptable recall because inheritance drives hierarchy design."}
+{"exam": 3, "id": "e3q7", "n": 41, "difficulty": 2, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q22", "n": 42, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q5", "n": 43, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Easy because only the key says 'quota'. That such an automatic service exists is a product fact."}
+{"exam": 3, "id": "e3q27", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q16", "n": 45, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "Only D names audit logs, the event source the stem already gives."}
+{"exam": 3, "id": "e3q42", "n": 46, "difficulty": 1, "context": 3, "significance": 2, "flags": ["giveaway"], "note": "A and D drop one of the two grants the stem states, and B stretches the other beyond p1."}
+{"exam": 3, "id": "e3q31", "n": 47, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q21", "n": 49, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": "What a bq transfer configuration can load is a product fact."}
+{"exam": 3, "id": "e3q4", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q29", "n": 1, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "Real flags, and --total-max-nodes reads as the stem."}
+{"exam": 6, "id": "e6q47", "n": 3, "difficulty": 1, "context": 1, "significance": 1, "flags": ["giveaway", "low-context"], "note": "A key exchanges no token, and B and D name other tools. That federation needs a generated configuration file is product knowledge."}
+{"exam": 6, "id": "e6q34", "n": 5, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks what disabling a CMEK key version does; acceptable recall because it governs how keys are managed."}
+{"exam": 6, "id": "e6q16", "n": 6, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "Easy because A, B and C reach nothing. How a serverless service enters a VPC is platform knowledge."}
+{"exam": 6, "id": "e6q20", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q23", "n": 8, "difficulty": 1, "context": 3, "significance": 3, "flags": ["giveaway"], "note": "Application balancers are HTTP and a proxy hides the client address, leaving B."}
+{"exam": 6, "id": "e6q5", "n": 10, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Easy because the key repeats SAML and Cloud Identity. The other options do other jobs."}
+{"exam": 6, "id": "e6q49", "n": 11, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway", "trivial"], "note": "The four options are real constraints, and the plain meaning of their names answers it."}
+{"exam": 6, "id": "e6q28", "n": 13, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "Filtering the VM list is what anyone does; the others use cost data, logs or manual browsing."}
+{"exam": 6, "id": "e6q32", "n": 14, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Which statement about image pulls is true; acceptable recall because it decides which account needs the reader role. B names Container Registry, a retired service, as a distractor."}
+{"exam": 6, "id": "e6q11", "n": 15, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "A database with a need, which chooses the machine family."}
+{"exam": 6, "id": "e6q6", "n": 16, "difficulty": 1, "context": 1, "significance": 2, "flags": ["giveaway", "low-context"], "note": "Easy because A, C and D are absurd. What the assistant may do with IAM is a product fact."}
+{"exam": 6, "id": "e6q46", "n": 17, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, B and D are not scoped to deploy-sa@; only C is."}
+{"exam": 6, "id": "e6q25", "n": 18, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "'Application' is the stem's word for what is deployed and tracked, and only the key has it."}
+{"exam": 6, "id": "e6q50", "n": 19, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway", "trivial"], "note": "Adding the one narrow role to the identity in use is what any practitioner does on any platform."}
+{"exam": 6, "id": "e6q7", "n": 20, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks a linking limit; acceptable recall because it forces labels and exports for cost splits."}
+{"exam": 6, "id": "e6q35", "n": 21, "difficulty": 1, "context": 1, "significance": 3, "flags": ["giveaway", "low-context", "trivial"], "note": "Asks where a status is found, wrapped in a scene."}
+{"exam": 6, "id": "e6q12", "n": 22, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "Easy because the other options run nothing. That VM metadata carries a boot script is a product fact."}
+{"exam": 6, "id": "e6q14", "n": 23, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "The stem names the cause and D restates its fix."}
+{"exam": 6, "id": "e6q1", "n": 24, "difficulty": 1, "context": 3, "significance": 2, "flags": ["giveaway", "trivial"], "note": "Viewer against Admin, folder against organization: the names of the roles and levels answer it."}
+{"exam": 6, "id": "e6q13", "n": 25, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "A repeats the stem: zones offer the GPU."}
+{"exam": 6, "id": "e6q9", "n": 26, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q4", "n": 27, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q2", "n": 28, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A, C and D name member domains, CMEK and public access, none of which is ACLs."}
+{"exam": 6, "id": "e6q38", "n": 29, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "stale"], "note": "The investigations page limits them to Premium Support or requested access since 2026-04-10. Easy only because no other option analyses anything."}
+{"exam": 6, "id": "e6q30", "n": 30, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": "That logs show container output and not scheduler events is tool knowledge, and so is the command."}
+{"exam": 6, "id": "e6q42", "n": 31, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "The four commands say what they delete, disable or remove."}
+{"exam": 6, "id": "e6q10", "n": 32, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context"], "note": "Asks which location gets the backfill; nobody has a need in the stem."}
+{"exam": 6, "id": "e6q15", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q21", "n": 34, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Whether Spanner runs an app that needs MySQL 8 is a product fact."}
+{"exam": 6, "id": "e6q24", "n": 35, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "Peering joins VPCs, DNS carries no routes, static is not automatic. BGP for dynamic routes is general networking."}
+{"exam": 6, "id": "e6q18", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": "rationale: the why line of D says Bigtable is not in-memory, but docs.cloud.google.com/bigtable/docs/overview describes an in-memory tier with sub-millisecond reads. The key holds, because the stem asks for a cache in front of a primary database."}
+{"exam": 6, "id": "e6q3", "n": 37, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Only D carries the word service from gcloud services enable."}
+{"exam": 6, "id": "e6q27", "n": 38, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "Easy because labels and metadata hold no data. A machine image against a disk snapshot is the real choice."}
+{"exam": 6, "id": "e6q39", "n": 39, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A, B and C are about availability, firewalls and latency; only D can suggest actions on idle VMs."}
+{"exam": 6, "id": "e6q44", "n": 40, "difficulty": 2, "context": 3, "significance": 2, "flags": ["giveaway"], "note": "Owner is too broad, a tag holds no people, a role per VM is unmanageable. A 3 by its two picks, lowered once."}
+{"exam": 6, "id": "e6q45", "n": 41, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway", "trivial"], "note": "Four real IAM tools, and only one name recommends."}
+{"exam": 6, "id": "e6q31", "n": 43, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "The flags are real siblings, and --to-tags blue=25 reads as the stem."}
+{"exam": 6, "id": "e6q36", "n": 44, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "Easy because only the key says 'firewall'. The other options are other products."}
+{"exam": 6, "id": "e6q37", "n": 45, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "General facts about Cloud NAT; acceptable recall because region and direction shape the network design."}
+{"exam": 6, "id": "e6q33", "n": 46, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "Easy because the key repeats 'Cloud SQL'. The other options are different products, not siblings."}
+{"exam": 6, "id": "e6q48", "n": 47, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B and C take the node's identity and D a key, so none of them still uses the federation."}
+{"exam": 6, "id": "e6q43", "n": 48, "difficulty": 1, "context": 1, "significance": 1, "flags": ["giveaway", "low-context", "trivial"], "note": "The equivalent of Owner is Admin by its plain name; asks only for a role name."}
+{"exam": 6, "id": "e6q17", "n": 49, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q40", "n": 50, "difficulty": 1, "context": 1, "significance": 3, "flags": ["giveaway", "low-context"], "note": "Lists properties and asks which product has them. That Cloud Hub joins them is a product fact."}
