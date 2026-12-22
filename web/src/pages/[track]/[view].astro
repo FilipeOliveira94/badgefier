@@ -1,21 +1,17 @@
 ---
 // /<track>/drill/ (reviews due) and /<track>/weak/ (weak-topic quiz) for tracks with a question bank. Both depend on
-// saved results: src/scripts/due.ts fills them; the static text says what the page is.
+// saved results: src/scripts/drill.ts runs them.
 import Base from '../../layouts/Base.astro';
+import Drill from '../../components/Drill.astro';
 import { catalog, ready, theme, type Track } from '../../lib/data';
-import { t, tr as i18n } from '../../lib/i18n';
+import { t } from '../../lib/i18n';
 export function getStaticPaths() {
   return catalog.tracks.filter(ready).flatMap((tr) => ['drill', 'weak'].map((view) => ({ params: { track: tr.id, view }, props: { tr } })));
 }
 const { tr } = Astro.props as { tr: Track };
 const view = Astro.params.view as 'drill' | 'weak';
-const [title, text] = view === 'weak' ? (['weakH', 'weakD'] as const) : (['reviews', 'drill0'] as const);
 ---
-<Base title={`${t(title)} · ${tr.code}`} brand={theme(tr)}>
+<Base title={`${t(view === 'weak' ? 'weakH' : 'reviews')} · ${tr.code}`} brand={theme(tr)}>
   <a slot="crumb" href={`/${tr.id}/`}>{tr.code}</a>
-  <div class="card" style="max-width:820px" data-due={view} data-track={tr.id}>
-    <h1 style="font-size:30px" data-slot="title" {...i18n(title)}>{t(title)}</h1>
-    <div data-slot="due"><p class="mute" {...i18n(text)}>{t(text)}</p></div>
-  </div>
+  <Drill view={view} track={tr.id} />
 </Base>
-<script>import '../../scripts/due.ts';</script>

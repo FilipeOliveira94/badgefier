@@ -1,16 +1,17 @@
 ---
-// /<track>/pack/ (every exam's latest attempt) and /<track>/pack/<n>/ (one exam's). The pack depends on saved
+// /<track>/pack/ (every exam's latest attempt) and /<track>/pack/<n>/ (one exam's); /<track>/pack/sim/ is served for
+// every simulation's, /<track>/pack/s<k>/ (web/public/_redirects). The pack depends on saved
 // results, so src/scripts/pack.ts builds it in the browser; the static text says what the page is.
 import Base from '../../../layouts/Base.astro';
 import { catalog, ready, theme, type Track } from '../../../lib/data';
 import { t, tr as i18n } from '../../../lib/i18n';
 export function getStaticPaths() {
   return catalog.tracks.filter(ready).flatMap((tr) =>
-    [undefined, ...tr.exams!.map((e) => String(e.n))].map((n) => ({ params: { track: tr.id, n }, props: { tr } })));
+    [undefined, ...tr.exams!.map((e) => String(e.n)), 'sim'].map((n) => ({ params: { track: tr.id, n }, props: { tr } })));
 }
 const { tr } = Astro.props as { tr: Track };
 const n = Astro.params.n;
-const name = n ? t('packHn', { n: `${t('exam')} ${n}` }) : t('packH');
+const name = n ? t('packHn', { n: n === 'sim' ? 'Exam simulation' : `${t('exam')} ${n}` }) : t('packH');
 ---
 <Base title={`${name} · ${tr.code}`} brand={theme(tr)}>
   <a slot="crumb" href={`/${tr.id}/`}>{tr.code}</a>

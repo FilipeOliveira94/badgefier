@@ -1,13 +1,15 @@
 // The track page's saved-progress parts (viewTrack in site/index.html): each exam's status and buttons, progress and
-// readiness, attempts, simulations, the study tools' lines and what carries over from other exams.
+// readiness with its share card, attempts, simulations, the study tools' lines and what carries over from other exams.
 import {
-  curById, allBank, ensureRecorded, getSt, hist, lastRec, latest, mastery, overlap, readiness, sims, srsDue, swTotal, verDiff,
+  curById, allBank, ensureRecorded, getSt, hist, lastRec, latest, mastery, nextSim, overlap, readiness, sims, srsDue, swTotal, verDiff,
   type BankEntry, type Core, type Doc, type ExamNo, type HistRecord,
 } from '../lib/core/index.ts';
 import { html, type Html } from '../lib/html';
-import { examPath, reviewPath } from '../lib/routes';
-import { getJson, openApp, type AppTrack } from './app';
+import { attemptPath, examPath, packPath, reviewPath } from '../lib/routes';
+import { getJson, lang, openApp, type AppTrack } from './app';
 import { drawDue } from './nav';
+import { retakeClick } from './retake';
+import { openShare } from './share';
 import { exLabel, fill, lvlCol, pct, slot, tl, view } from './view';
 
 type Cur = Record<string, BankEntry>;
@@ -32,19 +34,18 @@ function exams(core: Core, tr: AppTrack, cur: Cur) {
     el.classList.toggle('done', !!st.done);
     fill(slot('status', el), [status, d && d.n > 0 && html`<div style="color:var(--flag)">${tl('chgNote', { n: d.n })}</div>`]);
     fill(slot('acts', el), st.done
-      ? html`<a class="btn pri" href="${reviewPath(tr.id, e.n)}">${tl('review')}</a><a class="btn" href="/${tr.id}/pack/${e.n}/">${tl('pack')}</a>`
+      ? html`<a class="btn pri" href="${reviewPath(tr.id, e.n)}">${tl('review')}</a><a class="btn" href="${packPath(tr.id, e.n)}">${tl('pack')}</a>${d && d.n > 0 && html`<button class="btn" data-act="retake" data-n="${e.n}">${tl('takeCur')}</button>`}`
       : html`<a class="btn ${a ? 'pri' : ''}" href="${examPath(tr.id, e.n)}">${a ? tl('cont') : tl('start')}</a>`);
   }
 }
 
-// The simulations already opened. "New simulation" comes with the second part of #67; until then the static link opens the first one.
+/** The simulations already opened, and the link to the next one: opening it lists it. */
 function simulations(core: Core, tr: AppTrack) {
-  const l = sims(core.s, tr.id), lat = latest(core, tr.id);
-  if (!l.length) return;
-  fill(slot('sims'), l.map(k => {
+  const lat = latest(core, tr.id);
+  fill(slot('sims'), [sims(core.s, tr.id).map(k => {
     const n: ExamNo = 's' + k, st = getSt(core.s, tr, n), r = lat[n], a = Object.keys(st.ans).length;
     return html`<div class="card ex ${st.done ? 'done' : ''}"><span class="num">S${k}</span><div><b>${exLabel(n)}</b><div class="small">${st.done && r ? doneText(r) : tl('statusProg', { a, c: tr.simSize || 50 })}</div></div><div class="acts">${st.done ? html`<a class="btn pri" href="${reviewPath(tr.id, n)}">${tl('review')}</a>` : html`<a class="btn pri" href="${examPath(tr.id, n)}">${tl('cont')}</a>`}</div></div>`;
-  }));
+  }), html`<a class="btn pri" href="${examPath(tr.id, `s${nextSim(core.s, tr.id)}`)}" style="justify-self:start">${tl('newSim')}</a>`]);
 }
 
 function progress(core: Core, tr: AppTrack, cur: Cur) {
@@ -56,11 +57,12 @@ function progress(core: Core, tr: AppTrack, cur: Cur) {
   fill(slot('progress'), [
     r ? html`<div class="readybox"><div class="big" style="color:var(--${lvlCol(r.p)})">${Math.round(r.p * 100)}%</div><div><b>${tl('readiness')}: ${r.p >= .8 ? tl('likely') : r.p >= .7 ? tl('border') : tl('notyet')}</b><div class="small">${tl('readyNote', { m: r.m95, sw: swTotal(latest(core, tr.id)) })}</div></div></div>
       <p class="small" style="margin-top:-6px">${tl('latestNote')}</p>
+      <div class="row"><button class="btn" data-act="shareprog">${tl('shareProg')}</button></div>
       ${h3(tl('byDomain'), 12)}${bars(Object.entries(dom).sort().map(([d, [s, c]]): Row => [tr.domains[d] || d, s, c]))}
       ${h3(tl('byTopic'))}${bars(topics)}`
       : html`<p class="mute" style="margin:0">${tl('noProgress')}</p>`,
     h.length > 0 && html`${h3(tl('attempts'))}<div style="overflow-x:auto"><table class="t" data-attempts><thead><tr><th>${tl('exam')}</th><th>${tl('date')}</th><th class="r">${tl('score')}</th><th class="r">${tl('time')}</th><th>${tl('version')}</th></tr></thead>
-      <tbody>${[...h].reverse().map(x => html`<tr><td>${exLabel(x.n)}</td><td>${x.date}</td><td class="r">${pct(x.score, x.count)}%</td><td class="r">${Math.round(x.secs / 60)}m</td><td>${ver(x)}</td></tr>`)}</tbody></table></div>`,
+      <tbody>${h.map((x, i) => [x, i + 1] as const).reverse().map(([x, i]) => html`<tr><td><a href="${attemptPath(tr.id, i)}">${exLabel(x.n)}</a></td><td>${x.date}</td><td class="r">${pct(x.score, x.count)}%</td><td class="r">${Math.round(x.secs / 60)}m</td><td>${ver(x)}</td></tr>`)}</tbody></table></div>`,
   ]);
 }
 
@@ -72,13 +74,24 @@ function carry(core: Core, tr: AppTrack, docs: Doc[]) {
   for (const x of document.querySelectorAll<HTMLElement>('[data-overlap]')) x.hidden = false;
 }
 
+// Back can restore this page as it was left, with an exam taken or a simulation opened since: go by what is saved.
+window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+
 const main = document.querySelector<HTMLElement>('[data-track]')!;
 void view(async () => {
-  const { core, track } = await openApp(), tr = track(main.dataset.track!)!, isReady = tr.status === 'ready';
+  const { core, cat, track } = await openApp(), tr = track(main.dataset.track!)!, isReady = tr.status === 'ready';
   if (isReady) await ensureRecorded(core, tr);
   const scored = core.tracks.some(x => Object.keys(mastery(core, x.id)).length);
   const docs = scored ? await getJson<Doc[]>('/data/doc-tags.json') : [];
   const cur = isReady && hist(core.s, tr.id).length ? curById(await allBank(core, tr)) : {};
+  main.addEventListener('click', e => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('button[data-act]');
+    if (b?.dataset.act === 'retake') void retakeClick(core, tr, +b.dataset.n!, b);
+    if (b?.dataset.act === 'shareprog') {
+      const m = mastery(core, tr.id), r = readiness(tr, m);
+      if (r) openShare(tr, { label: tl('readyLbl'), pct: Math.round(r.p * 100), topics: m }, cat.site, lang());
+    }
+  });
   return () => {
     if (isReady) {
       const any = Object.keys(latest(core, tr.id)).length > 0, due = srsDue(core, tr.id).length;
