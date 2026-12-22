@@ -40,9 +40,9 @@ Q('usecase', 's', "A bank wants each transaction labelled as \"fraud\" or \"not 
   why=["Two categories.", "Predicts a number.", "Unlabeled grouping.", "Generates shorter text."]),
 
 Q('mlops', 's', "Which MLOps practice makes it possible to reproduce how a model was trained months later?",
-  ["Versioning code, data and models", "Keeping each deployed model artifact", "Logging the metrics of each training run", "Retraining the model on a fixed schedule"],
-  "A", "Versioning everything that produced a model makes the result reproducible. A saved model or its metrics alone don't say how it was trained.", source=MLLENS,
-  why=["Full lineage enables reproduction.", "Keeps the result, not the code and data that produced it.", "Shows how well a run did, not which code and data it used.", "Keeps the model fresh, but each run may use new data; nothing records the old one."]),
+  ["Versioning code, data and models", "Keeping each deployed model artifact", "Storing the training code in Git", "Pinning the libraries in a container"],
+  "A", "Versioning everything that produced a model makes the result reproducible. How a model was trained includes its data, so the code or the libraries alone are not enough.", source=MLLENS,
+  why=["Full lineage enables reproduction.", "Keeps the result, not the code and data that produced it.", "Versions the code only; the same code on other data trains a different model.", "Fixes the software environment, not the code or the data the training used."]),
 Q('mlops', 's', "A spam filter wrongly blocks many legitimate emails. Which metric is low?",
   ["Precision", "Recall", "Throughput", "Latency"],
   "A", "Many false positives mean low precision.", source=METRICS,
