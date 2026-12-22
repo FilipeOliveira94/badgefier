@@ -23,7 +23,11 @@ export interface MountedQuestion {
   destroy(): void;
 }
 
+const mounted = new WeakMap<HTMLElement, MountedQuestion>();
+
+/** Mounting again on the same element replaces the earlier mount, so an input is never handled twice. */
 export function mountQuestion(el: HTMLElement, view: QuestionView, ctx: QuestionCtx, on: QuestionHandlers = {}): MountedQuestion {
+  mounted.get(el)?.destroy();
   let v = { ...view }, c = { ...ctx }, locked = false, from: number | null = null;
   const off = new AbortController(), o = { signal: off.signal };
   const editable = () => !locked && !v.reveal;
@@ -73,7 +77,7 @@ export function mountQuestion(el: HTMLElement, view: QuestionView, ctx: Question
   // `toggle` doesn't bubble: listen on the way down, for the case study only (not "Current version").
   el.addEventListener('toggle', e => {
     const d = e.target as HTMLDetailsElement;
-    if (v.q.case && d === el.querySelector('details.case')) { v.caseOpen = d.open; on.onCaseToggle?.(d.open); }
+    if (v.q.case && v.ex && d === el.querySelector('details.case')) { v.caseOpen = d.open; on.onCaseToggle?.(d.open); }
   }, { ...o, capture: true });
 
   // Drag to order (mouse); touch and keyboard use the arrows.
@@ -94,10 +98,12 @@ export function mountQuestion(el: HTMLElement, view: QuestionView, ctx: Question
   }, o);
 
   render();
-  return {
+  const self: MountedQuestion = {
     get view() { return v; },
     set(nv = {}, nc = {}) { v = { ...v, ...nv }; c = { ...c, ...nc }; from = null; render(); },
     lock(x) { locked = x; el.inert = x; },
-    destroy() { off.abort(); el.innerHTML = ''; },
+    destroy() { off.abort(); el.innerHTML = ''; mounted.delete(el); },
   };
+  mounted.set(el, self);
+  return self;
 }

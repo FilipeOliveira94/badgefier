@@ -17,7 +17,7 @@ const H = {
   answers: [] as string[], toggles: [] as boolean[],
   mount(kind: string, o: Partial<QuestionView> = {}) {
     const { q, k } = fixture.questions.find(x => x.q.kind === kind)!;
-    qv?.destroy(); H.answers = []; H.toggles = [];
+    H.answers = []; H.toggles = [];
     qv = mountQuestion(el, { q, k: o.reveal ? k : null, a: '', ex, caseOpen: true, ...o } as unknown as QuestionView, ctx, { onAnswer: a => H.answers.push(a), onCaseToggle: x => H.toggles.push(x) });
   },
   get qv() { return qv!; },
