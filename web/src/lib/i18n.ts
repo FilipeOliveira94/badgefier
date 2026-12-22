@@ -2,8 +2,11 @@
 // later steps move the rest of STR here as they port each view. Content (questions, docs, lessons) stays English.
 // Pages render English HTML (the default, and what crawlers read); src/scripts/settings.ts swaps every
 // [data-i18n] element to Portuguese in the browser when bf-lang is "pt".
+import { ROOM } from './i18n-room.ts';
+
 export const STR = {
   en: {
+    ...ROOM.en,
     lessons: 'Lessons', docs: 'Docs', reviews: 'Reviews', lib: 'Docs library', ilessons: 'Interactive lessons',
     settings: 'Settings', theme: 'Theme', th_dark: 'Dark', th_light: 'Light', th_system: 'System', language: 'Language',
     aboutL: 'About', contribL: 'Contribute', starL: 'Star on GitHub', concernL: 'Report a concern',
@@ -111,12 +114,12 @@ export const STR = {
     readMore: "Read more",
     examsL: "Exams",
     objReached: "Objective complete: {t}",
-    loadFail: "Couldn't load this page ({e}). Reload to try again.",
     needsJs: "The simulation and the answer boxes need JavaScript. The objectives and takeaways are below.",
     preview: 'Preview of the new site: this page is a placeholder. The live site is at badgefier.com.',
     notFound: 'Page not found',
   },
   pt: {
+    ...ROOM.pt,
     lessons: 'Lições', docs: 'Docs', reviews: 'Revisões', lib: 'Biblioteca de docs', ilessons: 'Lições interativas',
     settings: 'Configurações', theme: 'Tema', th_dark: 'Escuro', th_light: 'Claro', th_system: 'Sistema', language: 'Idioma',
     aboutL: 'Sobre', contribL: 'Contribuir', starL: 'Dar estrela no GitHub', concernL: 'Relatar uma preocupação',
@@ -224,7 +227,6 @@ export const STR = {
     readMore: "Leia mais",
     examsL: "Provas",
     objReached: "Objetivo concluído: {t}",
-    loadFail: "Não foi possível carregar esta página ({e}). Recarregue para tentar de novo.",
     needsJs: "A simulação e as caixas de resposta precisam de JavaScript. Os objetivos e o resumo estão abaixo.",
     preview: 'Prévia do novo site: esta página é provisória. O site no ar está em badgefier.com.',
     notFound: 'Página não encontrada',

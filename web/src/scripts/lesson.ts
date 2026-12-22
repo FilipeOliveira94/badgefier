@@ -4,6 +4,7 @@
 // in bf-lesson-<id>-done and checks typed answers. The element ids (#lpanel, #lstage, #lnote) match the old app.
 import { KEYS } from '../lib/core/storage.ts';
 import { t, tr, type Key, type Lang, type Vars } from '../lib/i18n';
+import { esc } from '../lib/md';
 import { answerOk, doneSet, type LessonData } from './lesson-data';
 import { store } from './store';
 
@@ -13,7 +14,6 @@ declare global { interface Window { Badgefier: { lesson(id: string, fn: LessonFn
 
 const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel);
 const lang = (): Lang => (store.get('bf-lang') === 'pt' ? 'pt' : 'en');
-const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 /** A string in the current language that settings.ts can still translate when the language changes. */
 const label = (key: Key, vars: Vars = {}, el = 'span', attrs = '') =>
   `<${el} ${attrs} ${Object.entries(tr(key, vars)).map(([k, v]) => `${k}="${esc(v)}"`).join(' ')}>${esc(t(key, vars, lang()))}</${el}>`;

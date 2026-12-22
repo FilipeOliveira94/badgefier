@@ -6,7 +6,8 @@ import Base from '../../layouts/Base.astro';
 import VerBadge from '../../components/VerBadge.astro';
 import { catalog, platformTheme, platformName, type Lesson } from '../../lib/data';
 import { t, tr as i18n } from '../../lib/i18n';
-import { DOCS_IMAGE, inline, secsForTags, trackTags } from '../../lib/content';
+import { DOCS_IMAGE, secsForTags, trackTags } from '../../lib/content';
+import { inline } from '../../lib/md';
 import type { LessonData } from '../../scripts/lesson-data';
 export function getStaticPaths() {
   return catalog.lessons.map((l) => ({ params: { lesson: l.id }, props: { l } }));

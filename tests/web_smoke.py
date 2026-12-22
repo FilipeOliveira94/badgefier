@@ -8,10 +8,10 @@ doesn't apply or doesn't persist.
 
 Usage: python3 build.py && (cd web && npm run build) && python3 tests/web_smoke.py   (needs requirements-dev.txt)
 """
-import http.server, json, os, socketserver, sys, threading
+import json, os, sys
 from concurrent.futures import ThreadPoolExecutor
-from functools import partial
 from playwright.sync_api import sync_playwright
+from pages_server import serve
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, 'web', 'dist')
@@ -23,20 +23,11 @@ planned = next(t for t in cat['tracks'] if t.get('status') != 'ready')
 r, n = ready['id'], ready['exams'][0]['n']
 routes = ['/', '/about/', '/reviews/', '/docs/', f"/docs/{docs[0]['id']}/", '/lessons/', f"/lessons/{cat['lessons'][0]['id']}/",
           f'/{r}/', f'/{r}/docs/', f'/{r}/pack/', f'/{r}/drill/', f'/{r}/weak/', f'/{r}/exam/{n}/', f'/{r}/review/{n}/',
-          f'/{r}/exam/s1/', f"/{planned['id']}/", f"/{planned['id']}/docs/", '/404.html']
+          f'/{r}/exam/s1/', f'/{r}/review/s2/', f'/{r}/attempt/3/', f"/{planned['id']}/", f"/{planned['id']}/docs/", '/404.html']
 
-
-class Quiet(http.server.SimpleHTTPRequestHandler):
-    def log_message(self, *a):
-        pass
-
-
-srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), partial(Quiet, directory=DIST))
-threading.Thread(target=srv.serve_forever, daemon=True).start()
-base = f'http://127.0.0.1:{srv.server_address[1]}'
-old_srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), partial(Quiet, directory=SITE))  # the current app, until the cutover (#68)
-threading.Thread(target=old_srv.serve_forever, daemon=True).start()
-old_base = f'http://127.0.0.1:{old_srv.server_address[1]}/index.html'
+srv, base = serve(DIST)  # applies _redirects, as Cloudflare Pages does
+old_srv, old_base = serve(SITE)  # the current app, until the cutover (#68)
+old_base += '/index.html'
 errors = []
 
 
