@@ -93,7 +93,7 @@ MERGEPERF = "https://docs.delta.io/latest/delta-update.html"
 QS = [
 # ---------------- case study
 Q('batch', 's', "A storage event trigger now starts the Bronze load pipeline each time a lab file is created. Because files arrive several times an hour, each run must copy only the file that started it. How should you set the Copy activity's source file name?",
-  ["@pipeline()?.TriggerEvent?.FileName", "@pipeline()?.TriggerEvent?.FolderPath", "@item().name", "@activity('GetFolder').output.itemName"],
+  ["@pipeline()?.TriggerEvent?.FileName", "@pipeline()?.TriggerEvent?.FolderPath", "@item().name", "@activity('GetDir').output.itemName"],
   "A", "Storage event triggers fill built-in trigger parameters with the file name and folder path parsed from the event, so the Copy source can name exactly that file. The folder path alone would match every file in the folder, and item() has a value only inside a loop.", case=True, source=TRIG, rev=2,
   why=["The trigger parameter holds the name of the file that fired the event.", "The folder part of the event says where the file landed, not which file it is.", "item() is the current element of a ForEach loop, and this pipeline doesn't loop over a list.", "Get Metadata on the folder returns the folder's own name as itemName."]),
 Q('ws', 's', "Spark notebook code must read the firewall-enabled storage account directly by its abfss path. What should you set up?",
