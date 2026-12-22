@@ -148,7 +148,7 @@ def check(track, path):
 
 def read_lines(path):
     """A scores file as {(exam, id): line}, without checking it against the bank (old files may
-    hold retired ids). Fails on a line that is not JSON or a question scored twice."""
+    hold retired ids). Fails on a line that is not JSON, a question scored twice or a missing scale."""
     out = {}
     for i, line in enumerate(open(path), 1):
         if not line.strip():
@@ -160,6 +160,9 @@ def read_lines(path):
         ref = (s.get('exam'), s.get('id'))
         if ref in out:
             sys.exit(f'{path} line {i}: {ref} scored twice')
+        missing = [f for f in SCALES if type(s.get(f)) is not int]
+        if missing:
+            sys.exit(f'{path} line {i}: {ref} has no whole number for {", ".join(missing)}')
         out[ref] = s
     return out
 

@@ -2,7 +2,7 @@
 
 How to score Badgefier's practice-exam questions so that two reviewers, or one reviewer a year apart, give the same question the same scores. A reviewer is a person or an agent. Scores go to `docs/audits/<track>.scores.jsonl`, and `tools/audit.py` turns them into `docs/audits/<track>.md`.
 
-Rubric version 2, 2026-12. Version 1 was written from a sample of about 150 questions of `dp700` and `dea-c01`; version 2 settles the places where independent scorers read it differently ([section 9](#9-changes), measured in [the proof of concept](audits/poc-2026-12.md)). Anchor questions are cited as `<track> E<exam> #<display number> (<id>)`. The id is permanent; the display numbers and the quoted text are those of the 2026-12 build. Scores made under different rubric versions don't mix: when a scale or a flag changes, score the track again. The reports of every track but `dp700` and `dea-c01` were made under version 1.
+Rubric version 2, 2026-12. Version 1 was written from a sample of about 150 questions of `dp700` and `dea-c01`; version 2 settles the places where independent scorers read it differently ([section 9](#9-changes), measured in [the proof of concept](audits/poc-2026-12.md)). Anchor questions are cited as `<track> E<exam> #<display number> (<id>)`. The id is permanent; the display numbers and the quoted text are those of the 2026-12 build. Scores made under different rubric versions don't mix: when a scale or a flag changes, score the track again. The reports of every track but `dp700` and `dea-c01` were made under version 1. Those two are the one mixed case: the questions the scorers disagreed on were settled under version 2, and the others (217 of `dp700`, 136 of `dea-c01`) keep their version 1 scores until the next full pass.
 
 **Anchors show a threshold with the text they quote.** Score every question as it reads in the current dump. Never copy an anchor's scores or note onto its id: the question may have been rewritten since.
 
@@ -112,7 +112,7 @@ A domain is heavy when its weight is at least an equal share (100% divided by th
 
 | Track | Outline read | Domain weights | Heavy domains |
 | --- | --- | --- | --- |
-| `dp700` | Skills measured as of 2026-10-19 | 1, 2 and 3: 30–35% each | All three, so the score turns on skill against side detail |
+| `dp700` | Skills measured as of 2026-10-19 | 1, 2 and 3: 30–35% each | All three (the outline gives ranges, and each range includes an equal share), so the score turns on skill against side detail |
 | `dea-c01` | Exam guide as published in 2026-12 | 1: 34%, 2: 26%, 3: 22%, 4: 18% | 1 and 2 |
 
 | Score | Question | Stem (shortened) | Why this score |
@@ -156,7 +156,7 @@ Do this for every question, before reading the `why` lines. Strike out each dist
 
 - **(a) Every distractor falls.** A distractor falls when it contradicts the stem by its own words, when its generic wording shows that it belongs to another function (a BI tool, an audit log, a storage class), or when no practitioner would do it.
 - **(b) A cue points at the key alone.** Only the key restates the stem's need in plain words, or names the mechanism the stem already used, and no other option addresses that need. A shared generic noun (capacity, pipeline, run) is not a cue. Nor is an acronym or product name the reader must already know (MSK for Kafka).
-- **No flag** when two distractors fall and a real alternative survives with no cue: that leaves a guess, not a giveaway. dea-c01 E6 #20 and E7 #4 are like this, because excluding the last option takes product knowledge.
+- **No flag** when two distractors fall and a real alternative survives with no cue: that leaves a guess, not a giveaway. dea-c01 E6 #7 (`e6q20`) and E7 #29 (`e7q4`) are like this, because excluding the last option takes product knowledge.
 - **Code.** The language is the tested knowledge, so an option falls only when any reader of that language family sees it.
 - **Yes/No.** Flag when the stem answers a statement, or a statement contradicts itself or another one, and name the statement.
 
@@ -285,7 +285,7 @@ Don't flag on taste:
 
 - Not flags: wording you would have chosen differently, a topic you find dull, spelling variants, fictional company names, a short explanation, a question you find easy because you know the product well.
 - Every flag needs its threshold met and a note that another reviewer can check in a minute.
-- Apart from `low-context`, most questions carry no flag. If more than a third of an exam has other flags, re-read the thresholds once, then keep what they give. There is no quota in either direction: a bank with weak distractors can earn `giveaway` on more than half its questions, as `dea-c01` does.
+- In a sound bank, most questions carry no flag apart from `low-context`. If more than a third of an exam has other flags, re-read the thresholds once, then keep what they give. There is no quota in either direction: a bank with weak distractors can earn `giveaway` on more than half its questions, as `dea-c01` does.
 
 ## 8. Running it with any tool
 

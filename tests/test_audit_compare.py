@@ -1,4 +1,5 @@
-"""tools/audit.py compare: agreement shares, Cohen's kappa, counts and disagreements on two small files.
+"""tools/audit.py compare: agreement shares, Cohen's kappa, counts and disagreements on two small files;
+and the validation that `check` and `report` share, on a file outside docs/audits/.
 
 Usage: python3 tests/test_audit_compare.py   (no build or browser needed)
 """
@@ -53,6 +54,7 @@ with tempfile.TemporaryDirectory() as tmp:
     check(r['flags']['off-outline']['kappa'] is None, 'off-outline never raised: kappa n/a')
     d = r['scales']['difficulty']
     check(d['equal'] == 0.5 and d['within1'] == 0.75, f'difficulty: {d}')
+    check(d['mean_a'] == 1.75 and d['mean_b'] == 1.5, f'difficulty means: {d}')
     check(r['scales']['context']['equal'] == 0.75 and r['scales']['context']['within1'] == 1.0, 'context shares')
     check(r['counts_a']['any flag'] == 3 and r['counts_b']['any flag'] == 3, 'whole-file counts')
     check(r['counts_a']['trivial'] == 1 and r['counts_b']['duplicate'] == 1, 'whole-file per-flag counts')
@@ -81,6 +83,20 @@ with tempfile.TemporaryDirectory() as tmp:
         f.write('{not json\n')
     p = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'audit.py'), 'compare', a, b], capture_output=True, text=True)
     check(p.returncode != 0 and 'not JSON' in p.stderr, 'bad JSON refused')
+    write(b, [{k: v for k, v in line(1, 1, 1, 3, ['low-context']).items() if k != 'context'}])
+    p = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'audit.py'), 'compare', a, b], capture_output=True, text=True)
+    check(p.returncode != 0 and 'no whole number for context' in p.stderr, 'missing scale refused')
+
+    # load_scores with a path, as `check` calls it: a valid file, then a missing question and a broken flag rule
+    bank = {(1, 'e1q1'): None, (1, 'e1q2'): None}
+    write(b, [line(1, 1, 1, 3, ['low-context']), line(2, 2, 2, 3)])
+    check(set(audit.load_scores('x', bank, b)) == set(bank), 'a valid file at any path loads')
+    write(b, [line(1, 1, 2, 3, ['low-context'])])
+    try:
+        audit.load_scores('x', bank, b)
+        check(False, 'an invalid file must stop')
+    except SystemExit as e:
+        check('missing score for exam 1 id e1q2' in str(e) and 'low-context must be set exactly' in str(e), f'errors: {e}')
 
 if fails:
     sys.exit('FAIL\n' + '\n'.join(fails))
