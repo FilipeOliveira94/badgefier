@@ -24,12 +24,7 @@ export const cardVars = (th?: string) => {
   return `--tbg:${b[0]};--tline:${b[1]};--tacc:${b[2]};--tink:${b[3]};--tmute:${b[4]}`;
 };
 
-/** Older than ~6 months (183 days) at build time. */
-export const isStale = (ym?: string) => {
-  if (!ym) return false;
-  const [y, m] = ym.split('-');
-  return (Date.now() - new Date(+y!, (+m! || 1) - 1, 1).getTime()) / 864e5 > 183;
-};
+export { isStale } from './stale';
 
 export const trackTags = (tr: Track) => [...new Set([...Object.values(tr.topicTags || {}).flat(), ...(tr.docTags || [])])];
 
