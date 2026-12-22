@@ -40,7 +40,7 @@ for t in cat['tracks']:
             expected[f"/{t['id']}/exam/{e['n']}/"] = th
             expected[f"/{t['id']}/review/{e['n']}/"] = th
             expected[f"/{t['id']}/pack/{e['n']}/"] = th
-        for v in ('exam/sim', 'review/sim', 'attempt'):  # served for every s<k> and <i> by _redirects
+        for v in ('exam/sim', 'review/sim', 'pack/sim', 'attempt'):  # served for every s<k> and <i> by _redirects
             expected[f"/{t['id']}/{v}/"] = th
 
 # every route type is covered by at least one ready track, one planned track, one doc and one lesson
@@ -228,7 +228,7 @@ if not 0 < len(rs) <= 100:
     fail(f'_redirects has {len(rs)} rules')
 for t in ready:
     b = f"/{t['id']}"
-    for ask, want in ((f'{b}/exam/s1/', f'{b}/exam/sim/'), (f'{b}/exam/s250/', f'{b}/exam/sim/'), (f'{b}/review/s3/', f'{b}/review/sim/'),
+    for ask, want in ((f'{b}/exam/s1/', f'{b}/exam/sim/'), (f'{b}/exam/s250/', f'{b}/exam/sim/'), (f'{b}/review/s3/', f'{b}/review/sim/'), (f'{b}/pack/s2/', f'{b}/pack/sim/'),
                       (f'{b}/attempt/1/', f'{b}/attempt/'), (f'{b}/attempt/99/', f'{b}/attempt/')):
         if resolve(rs, ask) != (want, 200) or want not in built:
             fail(f'{ask} is served {resolve(rs, ask)}, want {want} with status 200')
