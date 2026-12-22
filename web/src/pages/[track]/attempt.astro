@@ -1,0 +1,14 @@
+---
+// One page per track, served for every past attempt, /<track>/attempt/<i>/ (web/public/_redirects).
+import Base from '../../layouts/Base.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { catalog, ready, theme, type Track } from '../../lib/data';
+export function getStaticPaths() {
+  return catalog.tracks.filter(ready).map((tr) => ({ params: { track: tr.id }, props: { tr } }));
+}
+const { tr } = Astro.props as { tr: Track };
+---
+<Base title={`Past attempt · ${tr.code}`} brand={theme(tr)}>
+  <a slot="crumb" href={`/${tr.id}/`}>{tr.code}</a>
+  <Placeholder heading={`${tr.code} · Past attempt`} route="/<track>/attempt/<i>/" legacy={`#${tr.id}`} />
+</Base>

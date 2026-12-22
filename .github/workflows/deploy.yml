@@ -90,6 +90,7 @@ jobs:
       - run: python tests/test_deploy_workflow.py
       - run: python tests/smoke.py
       - run: python tests/golden_capture.py --check
+      - run: python tests/render_capture.py --check
       # the new site (web/) reads the JSON build.py just wrote into site/data/
       - run: npm ci
         working-directory: web
@@ -101,6 +102,7 @@ jobs:
         working-directory: web
       - run: python tests/test_web_build.py
       - run: python tests/web_smoke.py
+      - run: python tests/web_question.py
       - uses: actions/upload-artifact@v4
         with:
           name: site

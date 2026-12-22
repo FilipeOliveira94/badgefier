@@ -1,0 +1,11 @@
+# Cloudflare Pages rules for the new site (web/); copied to dist/ by the build. At the cutover (#68) keep these
+# rules after the static 301s for the old URLs.
+# Simulations (s<k>) and attempts (<i>) have no fixed count, so one page per track serves all of them: status 200
+# keeps the address, and the page's script reads the number from it (src/lib/routes.ts). Rules win over files, so
+# no rule may match a page that exists for a numbered exam (tests/test_web_build.py checks this).
+/:track/exam/s:k     /:track/exam/s:k/     301
+/:track/review/s:k   /:track/review/s:k/   301
+/:track/attempt/:i   /:track/attempt/:i/   301
+/:track/exam/s:k/    /:track/exam/sim/     200
+/:track/review/s:k/  /:track/review/sim/   200
+/:track/attempt/:i/  /:track/attempt/      200

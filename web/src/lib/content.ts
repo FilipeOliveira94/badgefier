@@ -3,6 +3,7 @@
 // reads saved progress; the parts of a page that depend on it are filled in the browser (step 6, #67).
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { BR } from './brands';
 import { catalog, docsFull, type DocFull, type Section, type Track } from './data';
 
 export const TIERS = ['foundational', 'associate', 'professional', 'expert'] as const;
@@ -17,13 +18,7 @@ export const tierKey = (lv?: string) => `lv_${TIERS[tier(lv) - 1]}` as const;
 
 export const isExp = (tr: Track) => tr.vendor === 'anthropic';
 
-/** Track cards carry their own colours (BR in site/index.html): ground, line, accent, ink, muted. */
-const BR: Record<string, string[]> = {
-  hub: ['#171a20', '#2a2f38', '#f2c14e', '#e8eaed', '#9aa4ae'], fabric: ['#0a1817', '#1f3d3a', '#34c6a8', '#e2f3f0', '#8fb5ae'],
-  azure: ['#0d1520', '#253750', '#4fa3ff', '#e6eef7', '#93a7bf'], powerbi: ['#16140b', '#3a3420', '#f2c811', '#f5f1e3', '#b0a882'],
-  claude: ['#1c1a17', '#3b3631', '#d97757', '#f0ede6', '#b3aa9c'], aws: ['#131a26', '#2d3a50', '#ff9900', '#e9edf3', '#9aa7ba'],
-  gcp: ['#121316', '#2d3137', '#8ab4f8', '#e8eaed', '#9aa0a6'], databricks: ['#0e1d22', '#264047', '#ff5a3c', '#eef3f4', '#93a9ae'],
-};
+/** Track cards carry their own colours (brands.ts). */
 export const cardVars = (th?: string) => {
   const b = BR[th || 'hub'] || BR.hub!;
   return `--tbg:${b[0]};--tline:${b[1]};--tacc:${b[2]};--tink:${b[3]};--tmute:${b[4]}`;

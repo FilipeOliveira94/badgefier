@@ -7,6 +7,7 @@ Usage: python3 build.py && (cd web && npm run build) && python3 tests/test_web_b
 """
 import json, os, re, sys
 from html.parser import HTMLParser
+from pages_server import resolve, rules
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'site', 'data')
@@ -38,7 +39,8 @@ for t in cat['tracks']:
         for e in t['exams']:
             expected[f"/{t['id']}/exam/{e['n']}/"] = th
             expected[f"/{t['id']}/review/{e['n']}/"] = th
-        expected[f"/{t['id']}/exam/s1/"] = th
+        for v in ('exam/sim', 'review/sim', 'attempt'):  # served for every s<k> and <i> by _redirects
+            expected[f"/{t['id']}/{v}/"] = th
 
 # every route type is covered by at least one ready track, one planned track, one doc and one lesson
 ready = [t for t in cat['tracks'] if t.get('status') == 'ready']
@@ -208,8 +210,34 @@ else:
     h = open(hdr, encoding='utf-8').read()
     if not re.search(r'^/\*\s*\n(?:[ \t]+.*\n)*?[ \t]+X-Robots-Tag:\s*noindex', h, re.M):
         fail('_headers has no X-Robots-Tag: noindex under /*')
-if os.path.exists(os.path.join(DIST, '_redirects')):
-    fail('web/dist/_redirects exists: the new site has no redirects until the cutover (#68)')
+# _redirects: simulations and attempts, any number, reach their track's page; rules win over files, so none may
+# match a page that exists under its own address; Cloudflare Pages takes at most 100 rules with placeholders
+rd = os.path.join(DIST, '_redirects')
+rs = rules(open(rd, encoding='utf-8').read()) if os.path.isfile(rd) else []
+if not 0 < len(rs) <= 100:
+    fail(f'_redirects has {len(rs)} rules')
+for t in ready:
+    b = f"/{t['id']}"
+    for ask, want in ((f'{b}/exam/s1/', f'{b}/exam/sim/'), (f'{b}/exam/s250/', f'{b}/exam/sim/'), (f'{b}/review/s3/', f'{b}/review/sim/'),
+                      (f'{b}/attempt/1/', f'{b}/attempt/'), (f'{b}/attempt/99/', f'{b}/attempt/')):
+        if resolve(rs, ask) != (want, 200) or want not in built:
+            fail(f'{ask} is served {resolve(rs, ask)}, want {want} with status 200')
+        if resolve(rs, ask.rstrip('/')) != (ask, 301):
+            fail(f"{ask.rstrip('/')} does not redirect to {ask}")
+for p in sorted(built):
+    hit = resolve(rs, p)
+    if hit and hit != (p, 200):
+        fail(f'_redirects hides the page {p}: {hit}')
+
+# study.json: Study and Try links for every question topic, each to a page that exists
+for t in ready:
+    f = os.path.join(DIST, t['id'], 'study.json')
+    links = json.load(open(f, encoding='utf-8')) if os.path.isfile(f) else {}
+    if set(links) != set(t.get('topics') or {}):
+        fail(f"/{t['id']}/study.json is missing or its topics differ from the catalog's")
+    for u, _ in [x for v in links.values() for x in v['s'] + v['l']]:
+        if u.split('#')[0] not in built:
+            fail(f"/{t['id']}/study.json links to {u}, which is not a page")
 
 # runtime data is shipped beside the pages (later steps fetch exams and keys from /data/)
 for rel in ('data/catalog.json', 'data/docs.json', f"data/{ready[0]['id']}/exam1.json"):

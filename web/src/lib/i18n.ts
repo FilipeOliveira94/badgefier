@@ -2,8 +2,11 @@
 // later steps move the rest of STR here as they port each view. Content (questions, docs, lessons) stays English.
 // Pages render English HTML (the default, and what crawlers read); src/scripts/settings.ts swaps every
 // [data-i18n] element to Portuguese in the browser when bf-lang is "pt".
+import { ROOM } from './i18n-room.ts';
+
 export const STR = {
   en: {
+    ...ROOM.en,
     lessons: 'Lessons', docs: 'Docs', reviews: 'Reviews', lib: 'Docs library', ilessons: 'Interactive lessons',
     settings: 'Settings', theme: 'Theme', th_dark: 'Dark', th_light: 'Light', th_system: 'System', language: 'Language',
     aboutL: 'About', contribL: 'Contribute', starL: 'Star on GitHub', concernL: 'Report a concern',
@@ -100,6 +103,7 @@ export const STR = {
     notFound: 'Page not found',
   },
   pt: {
+    ...ROOM.pt,
     lessons: 'Lições', docs: 'Docs', reviews: 'Revisões', lib: 'Biblioteca de docs', ilessons: 'Lições interativas',
     settings: 'Configurações', theme: 'Tema', th_dark: 'Escuro', th_light: 'Claro', th_system: 'Sistema', language: 'Idioma',
     aboutL: 'Sobre', contribL: 'Contribuir', starL: 'Dar estrela no GitHub', concernL: 'Relatar uma preocupação',
