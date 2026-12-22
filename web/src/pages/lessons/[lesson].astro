@@ -1,14 +1,63 @@
 ---
+// Lesson page (viewLesson in site/index.html): everything readable is static HTML; src/scripts/lesson.ts runs the
+// lesson's own /lessons/<id>.js in the panel and stage, and fills in saved progress. With JavaScript off, a note
+// replaces the simulation and the answer boxes.
 import Base from '../../layouts/Base.astro';
-import Placeholder from '../../components/Placeholder.astro';
-import { catalog, platformTheme, type Lesson } from '../../lib/data';
-import { DOCS_IMAGE } from '../../lib/content';
+import VerBadge from '../../components/VerBadge.astro';
+import { catalog, platformTheme, platformName, type Lesson } from '../../lib/data';
+import { t, tr as i18n } from '../../lib/i18n';
+import { DOCS_IMAGE, inline, secsForTags, trackTags } from '../../lib/content';
+import type { LessonData } from '../../scripts/lesson-data';
 export function getStaticPaths() {
   return catalog.lessons.map((l) => ({ params: { lesson: l.id }, props: { l } }));
 }
 const { l } = Astro.props as { l: Lesson };
+// "Read more": sections sharing the most tags, the lesson's first tag weighing most (top 6)
+const rank = (tags: string[]) => (tags.includes(l.tags[0]!) ? 10 : 0) + tags.filter((x) => l.tags.includes(x)).length;
+const secs = secsForTags(l.tags).sort((a, b) => rank(b.s.tags) - rank(a.s.tags)).slice(0, 6);
+const tracks = catalog.tracks.filter((x) => trackTags(x).some((g) => l.tags.includes(g)));
+const data: LessonData = { id: l.id, challenges: l.challenges.map((c) => ({ ...c, why: c.why && inline(c.why) })) };
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+const count = { a: 0, b: l.challenges.length };
 ---
 <Base title={l.title} description={l.summary} brand={platformTheme(l.platform)} image={DOCS_IMAGE()}>
-  <a slot="crumb" href="/lessons/">Lessons</a>
-  <Placeholder heading={l.title} route="/lessons/<id>/" legacy={`#lesson-${l.id}`}>{l.summary && <p>{l.summary}</p>}</Placeholder>
+  <Fragment slot="crumb"><a href="/lessons/" {...i18n('ilessons')}>{t('ilessons')}</a><span>/</span><span>{l.title}</span></Fragment>
+  <div class="small">{platformName(l.platform)} · <span {...i18n('interactive')}>{t('interactive')}</span> <VerBadge ym={l.verified} /></div>
+  <h1 class="h1" style="margin-top:4px">{l.title}</h1>
+  <p class="mute" style="max-width:72ch">{l.summary}</p>
+  <noscript><div class="pnote" role="note"><span>{t('needsJs')}</span></div></noscript>
+  <div class="lab" style="margin-top:16px">
+    <div class="card ctl" id="lpanel"></div>
+    <div><div class="card" id="lstage"></div><div class="lnote" id="lnote" aria-live="polite"></div></div>
+  </div>
+  <div class="cols">
+    <div class="card">
+      <h2 style="font-size:20px;margin-bottom:4px"><span {...i18n('objectives')}>{t('objectives')}</span> <span class="small" id="chcount" {...i18n('objDone', count)}>{t('objDone', count)}</span></h2>
+      <p class="small" style="margin:0 0 10px" {...i18n('objNote')}>{t('objNote')}</p>
+      <div class="chlist">
+        {l.challenges.map((c) => (
+          <div class="ch" data-ch={c.id}><span class="st"></span><div>
+            <div set:html={inline(c.text)} />
+            {c.auto ? <div class="how">◎ <span {...i18n('doSim')}>{t('doSim')}</span></div> : <>
+              <div class="ans">
+                <input type="text" data-in={c.id} placeholder={t('yourAnswer')} aria-label={t('yourAnswer')} data-i18n-attr="placeholder:yourAnswer aria-label:yourAnswer">
+                <button class="btn" data-chk={c.id} {...i18n('checkA')}>{t('checkA')}</button>
+              </div>
+              <div class="fb" data-fb={c.id}></div>
+            </>}
+          </div></div>
+        ))}
+      </div>
+    </div>
+    <div class="card">
+      <h2 style="font-size:20px;margin-bottom:8px" {...i18n('takeaways')}>{t('takeaways')}</h2>
+      <div class="key" style="margin-top:0"><ul>{l.takeaways.map((x) => <li set:html={inline(x)} />)}</ul></div>
+      {secs.length > 0 && <><h3 style="font-size:16px;margin:14px 0 6px" {...i18n('readMore')}>{t('readMore')}</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px">{secs.map(({ d, s }) => <a href={`/docs/${d.id}/#${s.id}`}>{s.title}</a>)}</div></>}
+      {tracks.length > 0 && <><h3 style="font-size:16px;margin:14px 0 6px" {...i18n('examsL')}>{t('examsL')}</h3>
+        <div class="chips">{tracks.map((x) => <a class="chip lchip" href={`/${x.id}/`}>{x.code}</a>)}</div></>}
+    </div>
+  </div>
+  <script type="application/json" id="ldata" is:inline set:html={json} />
 </Base>
+<script>import '../../scripts/lesson.ts';</script>

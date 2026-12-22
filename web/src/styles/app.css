@@ -154,6 +154,8 @@ details.full{margin-top:6px}details.full summary{cursor:pointer;font-weight:600;
 .checks{display:grid;gap:6px}.checks label{display:flex;gap:10px;align-items:center;font-weight:500;min-height:36px}
 .checks input{width:20px;height:20px;accent-color:var(--acc)}
 .res td.y{color:var(--ok);font-weight:600}.res td.n{color:var(--bad);font-weight:600}
+/* lesson pages without JavaScript: a note stands in for the simulation and answer boxes */
+@media(scripting:none){.lab,.ans{display:none}}
 /* new site: [hidden] wins over the display of .toolbar, .lcard and the like (filters hide toolbars until their script runs);
    filter chips and doc contents links reach the 44px touch target; an empty translated line takes no space */
 [hidden]{display:none!important}

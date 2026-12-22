@@ -48,6 +48,9 @@ export function secsForTags(tags: string[], tr?: Track): Hit[] {
   }
   return out;
 }
+/** `**bold**` and `code` in a lesson's objectives and takeaways, as HTML. */
+export const inline = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
 export const lessonsFor = (tags: string[]) => { const set = new Set(tags); return catalog.lessons.filter((l) => l.tags.some((x) => set.has(x))); };
 
 /** Share of each other track's doc sections that this track's material also covers (top 6). */

@@ -16,7 +16,7 @@ This guide covers what makes a lesson good, how lessons are built, the visual pa
 | **Simplify honestly** | Models are simplified; say so in the explanation when a simplification could mislead. Never invent behaviour: check vendor docs for anything the lesson asserts. |
 | **Done in 3–5 minutes** | The objectives should take a few minutes in total. |
 
-### Anatomy of the page (rendered by the app)
+### Anatomy of the page
 
 1. Title, platform, one-sentence summary.
 2. **Panel** (left): controls and a stat row.
@@ -35,7 +35,25 @@ content/lessons/<lesson-id>/
   lesson.js      the interactive part
 ```
 
-Scaffold with `python3 tools/new_lesson.py <lesson-id> <platform> "Title"`, then run `python3 build.py`. The build copies `lesson.js` to `site/lessons/<id>.js` and adds the metadata to `catalog.json`. The URL is `#lesson-<id>`.
+Scaffold with `python3 tools/new_lesson.py <lesson-id> <platform> "Title"`, then run `python3 build.py`. The build copies `lesson.js` to `site/lessons/<id>.js` and adds the metadata to `catalog.json`. On the current site the URL is `#lesson-<id>`; on the new site (`web/`) it is `/lessons/<id>/`.
+
+### How the new site runs a lesson
+
+The same `lesson.js` runs unchanged on both sites.
+
+- **Page** (`web/src/pages/lessons/[lesson].astro`): title, summary, objectives, takeaways and links are static HTML built from `lesson.json`, so they read with JavaScript off. A note then replaces the simulation and the answer boxes.
+- **Script**: `npm run build` and `npm run dev` copy `site/lessons/<id>.js` to `web/public/lessons/`, which serves it as `/lessons/<id>.js`.
+- **Runtime** (`web/src/scripts/lesson.ts`): defines `window.Badgefier.lesson`, loads the script, calls your function with `ctx`, and handles objectives and answers. If the script is missing or throws while starting, the page says so and the browser console has the error.
+- **Saved progress**: `bf-lesson-<id>-done` holds the completed objective ids and `bf-lesson-<id>-<key>` holds each `ctx.store` value, both as JSON. Learners keep these across updates, so don't rename a lesson, an objective id or a store key once it is published. Don't use `done` as a store key.
+
+### Test a lesson
+
+```
+python3 build.py                               # validates lesson.json and lesson.js; run it again after every edit
+python3 tests/smoke.py                         # the current site
+cd web && npm ci && npm run dev                # http://localhost:4321/lessons/<id>/ (restart it after build.py)
+cd web && npm run build && cd .. && python3 tests/test_web_build.py && python3 tests/web_smoke.py
+```
 
 ### lesson.json
 
@@ -88,9 +106,9 @@ Badgefier.lesson('<lesson-id>', ctx => {
 | `ctx.esc(text)` | Escape text before putting it in HTML. |
 | `ctx.reached(id)` | Marks an auto objective complete. Call it from `update()` whenever the state satisfies the objective; repeated calls are ignored. Ids not declared as `auto` in lesson.json are ignored. |
 
-### Rules the smoke test enforces
+### Rules the smoke tests enforce
 
-`tests/smoke.py` opens every lesson at 1280 px and 390 px, sets every select to its last option, pushes every range to max, toggles every checkbox and presses every button. It fails on JavaScript errors, on horizontal overflow, or when `ctx.say()` leaves the explanation empty. Design for those extremes.
+`tests/smoke.py` (current site) and `tests/web_smoke.py` (new site) open every lesson at 1280 px and 390 px, set every select to its last option, push every range to max, toggle every checkbox, press every button and type each listed answer. They fail on JavaScript errors, on horizontal overflow, or when `ctx.say()` leaves the explanation empty. `tests/web_smoke.py` also fails when the two sites show or save something different after the same actions, so a lesson must not depend on random numbers or the current time. Design for those extremes.
 
 ## 3. Visual patterns to reuse
 
@@ -118,7 +136,7 @@ Drawing rules: SVG sized from `w`/`h`; labels never overlap marks (put values be
 - [ ] 3–5 `challenges` (mix auto and answer), every auto id wired to `ctx.reached`; 3–5 testable `takeaways`; `verified` set.
 - [ ] Tags match existing doc tags; the first tag is the primary concept.
 - [ ] Colours only from `c` / `ctx.colors()`; works at 390 px.
-- [ ] `python3 build.py && python3 tests/smoke.py` pass.
+- [ ] `python3 build.py`, both smoke tests and `tests/test_web_build.py` pass (see "Test a lesson"). A new lesson also needs its preview checked on the pull request's `web-pr-<N>` deploy.
 
 ## 5. Backlog
 
