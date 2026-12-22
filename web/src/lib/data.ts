@@ -15,7 +15,10 @@ export interface Track {
   topicTags?: Record<string, string[]>; docTags?: string[]; docPlatforms?: string[]; topics?: Record<string, string>;
   guideUpdated?: string; guideUrl?: string; guideNote?: string; verified?: string; tips?: string; simSize?: number;
 }
-export interface Lesson { id: string; title: string; platform: string; summary?: string; tags: string[]; verified?: string }
+export interface Lesson {
+  id: string; title: string; platform: string; summary?: string; tags: string[]; verified?: string; takeaways: string[];
+  challenges: { id: string; text: string; auto?: boolean; answer?: string[]; contains?: boolean; why?: string }[];
+}
 export interface Platform { id: string; name: string; theme: string }
 export interface Site { url?: string; repo?: string; contact?: string; maintainer?: string }
 export interface Catalog { tracks: Track[]; lessons: Lesson[]; platforms: Platform[]; site: Site; vendors: { id: string; name: string; theme?: string }[] }

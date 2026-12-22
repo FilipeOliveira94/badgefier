@@ -179,6 +179,15 @@ for d in docs:
         has(f"/docs/{d['id']}/", s['title'], 'section title')
 for l in cat.get('lessons', []):
     has('/lessons/', f'href="/lessons/{l["id"]}/"', 'link to lesson')
+    page = f"/lessons/{l['id']}/"
+    if not os.path.isfile(os.path.join(DIST, 'lessons', f"{l['id']}.js")):
+        fail(f"{page}: lessons/{l['id']}.js is not in web/dist")
+    elif open(os.path.join(DIST, 'lessons', f"{l['id']}.js"), 'rb').read() != open(os.path.join(ROOT, 'content', 'lessons', l['id'], 'lesson.js'), 'rb').read():
+        fail(f"{page}: lessons/{l['id']}.js differs from content/lessons/{l['id']}/lesson.js")
+    has(page, l['summary'], 'summary')
+    for x in [c['text'] for c in l['challenges']] + l['takeaways']:
+        x = re.sub(r'`([^`]+)`', r'<code>\1</code>', re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', x.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;').replace("'", '&#39;')))
+        has(page, x, 'objective or takeaway')
 has('/about/', 'About Badgefier', 'about text')
 has('/about/', 'Sobre o Badgefier', 'about text in Portuguese')
 for path, text in pages.items():
