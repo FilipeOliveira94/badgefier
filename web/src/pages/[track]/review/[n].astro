@@ -16,8 +16,8 @@ const e = tr.exams!.find((x) => String(x.n) === n);
 const title = e ? e.title : 'Exam simulation'; // the script puts a simulation's number in
 ---
 <Base title={`Review: ${title} · ${tr.code}`} brand={theme(tr)}>
-  <Fragment slot="crumb"><a href={`/${tr.id}/`}>{tr.code}</a><span>/</span>{e ? <span data-slot="label"><span {...i18n('exam')}>{t('exam')}</span> {n} · <span {...i18n('review')}>{t('review')}</span></span> : <span data-slot="label" data-sim>{title}</span>}</Fragment>
-  <h1 class="vh">{tr.code} · {e ? `Review: ${title}` : <span data-slot="label" data-sim>{title}</span>}</h1>
+  <Fragment slot="crumb"><a href={`/${tr.id}/`}>{tr.code}</a><span>/</span>{e ? <span data-slot="label"><span {...i18n('exam')}>{t('exam')}</span> {n} · <span {...i18n('review')}>{t('review')}</span></span> : <span data-slot="label">{title}</span>}</Fragment>
+  <h1 class="vh">{tr.code} · <span data-slot="label">Review: {title}</span></h1>
   <ExamNotes tr={tr} e={e} />
   <div data-slot="notes"></div>
   <div class="room" data-room data-track={tr.id}>

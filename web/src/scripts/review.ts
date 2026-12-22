@@ -114,12 +114,12 @@ function start({ core, cat }: App, tr: AppTrack, r: Review, study: StudyLinks) {
   if (!r.att && !r.st.seenSummary) { saveReview(core, r, { seenSummary: true }); results(); }
 }
 
-/** "Exam 1 · Review" in the address row, the heading and the tab's title, for pages that serve several numbers. */
+/** "Exam 1 · Review" in the address row, the heading and the tab's title: the page's number, in the reader's language. */
 function names(tr: AppTrack, what: () => string) {
   const put = () => {
     const s = what();
     document.querySelectorAll('[data-slot=label]').forEach(el => { el.textContent = s; });
-    document.title = `${s} · ${tr.code}`;
+    document.title = `${s} · ${tr.code} · Badgefier`;
   };
   put(); onLang(put);
 }
@@ -134,7 +134,7 @@ try {
   else {
     const app = await openApp(), { core } = app, tr = app.track(id)!;
     if ('n' in at) {
-      if ($('[data-slot=label]').dataset.sim != null) names(tr, () => `${core.label.exam(at.n)} · ${t('review', {}, lang())}`);
+      names(tr, () => `${core.label.exam(at.n)} · ${t('review', {}, lang())}`);
       const r = await openReview(core, tr, at.n);
       if (r) start(app, tr, r, await studyLinks(id)); else location.replace(examPath(id, at.n));
     } else {

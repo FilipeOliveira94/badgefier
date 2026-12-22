@@ -486,7 +486,11 @@ def widths(w):
         p.keyboard.press('Escape')
         check(p.input_value('#q') == 'spark' and p.inner_text('#prog') == f'{n} questões encontradas' and 'Pontuação' not in side_text(p) and 'Nota' in side_text(p) and 'Revisar' in p.inner_text('.crumb'),
               f'{w}px: switching language lost the search or left English')
+        check(p.title() == 'Simulado 6 · Revisar · DP-700 · Badgefier' and 'Simulado 6 · Revisar' in p.text_content('h1'), f'{w}px: the title is not in Portuguese: {p.title()}')
         p.fill('#q', '')
+        fits = '''() => { const q = document.querySelector('#q'), s = getComputedStyle(q), c = document.createElement('canvas').getContext('2d'); c.font = s.font;
+          return c.measureText(q.placeholder).width <= q.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) - 20 }'''
+        check(p.evaluate(fits), f'{w}px: the search box cuts its hint off')
         for page in ('review/6/', 'review/1/', 'attempt/2/'):
             p.goto(f'{NEW}/{TR}/{page}')
             p.wait_for_selector('.big')
@@ -499,7 +503,7 @@ def widths(w):
                 check(not cut and p.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'{w}px: {page} question {i + 1} runs out of its box: {cut}')
             if p.locator('[data-act=results]').count():
                 p.click('[data-act=results]')
-                check(p.evaluate("[...document.querySelectorAll('#dlgIn, #dlgIn .bar, #dlgIn .rstat')].every(e => e.scrollWidth <= e.clientWidth)"), f'{w}px: the results cut text off')
+                check(p.evaluate("[...document.querySelectorAll('#dlgIn, #dlgIn .bar, #dlgIn .rstat, #dlgIn .rstat div')].every(e => e.scrollWidth <= e.clientWidth)"), f'{w}px: the results cut text off')
         ctx.close()
     return run
 
