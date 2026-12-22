@@ -114,9 +114,9 @@ Q('model', 's', "Queries filter on a column that is the 40th column of a wide ex
 
 # ---------------- D3 ingest (5)
 Q('ingest', 's', "Which Event Hubs shared access policy should a read-only streaming pipeline use?",
-  ["A new policy with Listen permission only", "The default policy, which Kafka needs", "A new policy with Listen and Send", "A new policy with Read permission"],
+  ["A new policy with Listen permission only", "The default policy, which Kafka needs", "A Listen policy on its consumer group", "A new policy with Read permission"],
   "A", "For a reader, create a policy with listen permission instead of the root key.", source=EH,
-  why=["Least privilege.", "RootManageSharedAccessKey can also send and manage, and Kafka clients don't need it.", "Send is for writing events; a reader doesn't need it.", "There is no Read right: the rights are Listen, Send and Manage."]),
+  why=["Least privilege.", "RootManageSharedAccessKey can also send and manage, and Kafka clients don't need it.", "Policies go on a namespace or an event hub; a consumer group can't have one.", "There is no Read right: the rights are Listen, Send and Manage."]),
 Q('ingest', 's', "Change data feed is enabled on a table. Which _change_type value holds a row's values after an UPDATE?",
   ["update_postimage", "update_preimage", "insert", "merge"],
   "A", "Updates produce a preimage (before) and a postimage (after) row.", source=CDF,
