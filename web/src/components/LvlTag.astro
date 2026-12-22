@@ -1,0 +1,11 @@
+---
+// Difficulty badge (lvlTag in site/index.html): four dots and the tier name.
+import { t, tr as i18n } from '../lib/i18n';
+import { tier, tierKey } from '../lib/content';
+interface Props { level?: string }
+const n = tier(Astro.props.level);
+const key = tierKey(Astro.props.level);
+---
+<span class="lvl" class:list={[`t${n}`]} title={`${Astro.props.level || ''} · ${t('diff', { n })}`}>
+  <span class="d" aria-hidden="true">{[1, 2, 3, 4].map((i) => <i class={i <= n ? 'on' : ''}></i>)}</span><span {...i18n(key)}>{t(key)}</span>
+</span>

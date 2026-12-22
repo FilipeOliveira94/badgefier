@@ -1,13 +1,14 @@
 ---
-// /<track>/docs/ for every track; /<track>/pack/, /drill/ and /weak/ for tracks with a question bank.
+// /<track>/pack/, /drill/ and /weak/ for tracks with a question bank (placeholders until step 6, #67).
+// /<track>/docs/ is docs.astro.
 import Base from '../../layouts/Base.astro';
 import Placeholder from '../../components/Placeholder.astro';
 import { catalog, ready, theme, type Track } from '../../lib/data';
-const NAMES = { docs: 'Exam docs', pack: 'Study pack', drill: 'Drill', weak: 'Weak-topic quiz' } as const;
+const NAMES = { pack: 'Study pack', drill: 'Drill', weak: 'Weak-topic quiz' } as const;
 type View = keyof typeof NAMES;
 export function getStaticPaths() {
   return catalog.tracks.flatMap((tr) =>
-    (ready(tr) ? ['docs', 'pack', 'drill', 'weak'] : ['docs']).map((view) => ({ params: { track: tr.id, view }, props: { tr } })));
+    (ready(tr) ? ['pack', 'drill', 'weak'] : []).map((view) => ({ params: { track: tr.id, view }, props: { tr } })));
 }
 const { tr } = Astro.props as { tr: Track };
 const view = Astro.params.view as View;

@@ -1,12 +1,90 @@
 ---
+// Home (viewHome in site/index.html): intro, tool tiles, every catalog track as a card grouped by vendor.
+// Filters and search are a script (src/scripts/filters.ts); with JavaScript off every card is listed.
+// Readiness rings, per-exam scores and review counts depend on saved progress: step 6 (#67) fills the slots.
 import Base from '../layouts/Base.astro';
-import Placeholder from '../components/Placeholder.astro';
 import PolicyNote from '../components/PolicyNote.astro';
-import { catalog } from '../lib/data';
+import LvlTag from '../components/LvlTag.astro';
+import { catalog, ready, theme, site, type Track } from '../lib/data';
+import { t, tr as i18n } from '../lib/i18n';
+import { TIERS, tier, tierKey, cardVars, isExp } from '../lib/content';
+
+const T = catalog.tracks;
+const q = (tr: Track) => `${tr.code} ${tr.name} ${tr.level} ${t(tierKey(tr.level))}`.toLowerCase();
+const desc = `Free practice exams, a docs library and interactive lessons for ${T.length} cloud and data certifications.`;
 ---
-<Base title="Badgefier">
-  <Placeholder heading="Badgefier" route="/" legacy="#home">
-    <PolicyNote />
-    <ul>{catalog.tracks.map((tr) => <li><a href={`/${tr.id}/`}>{tr.code} · {tr.name}</a></li>)}</ul>
-  </Placeholder>
+<Base title="Badgefier" description={desc} ogType="website">
+  <div class="hero">
+    <h1>Badgefier</h1>
+    <details class="intro" id="intro">
+      <summary {...i18n('introSum')}>{t('introSum')}</summary>
+      <p {...i18n('heroP')}>{t('heroP')}</p>
+      <p class="small" {...i18n('contentEn')}>{t('contentEn')}</p>
+      <PolicyNote />
+      <div class="pnote save" role="note"><b {...i18n('saveH')}>{t('saveH')}</b><span {...i18n('saveP')}>{t('saveP')}</span></div>
+    </details>
+    <div class="tooltiles">
+      <a class="tt" href="/lessons/"><span class="ic" aria-hidden="true">▶</span><b {...i18n('ilessons')}>{t('ilessons')}</b><span class="d"><span {...i18n('ttLessons')}>{t('ttLessons')}</span> · {catalog.lessons.length}</span></a>
+      <a class="tt" href="/docs/"><span class="ic" aria-hidden="true">¶</span><b {...i18n('lib')}>{t('lib')}</b><span class="d" {...i18n('ttDocs')}>{t('ttDocs')}</span></a>
+      <a class="tt" href="/reviews/"><span class="ic" aria-hidden="true">↻</span><b {...i18n('reviews')}>{t('reviews')}</b><span class="d" data-slot="due" {...i18n('ttReviews0')}>{t('ttReviews0')}</span></a>
+      <div data-slot="backup" hidden></div>
+    </div>
+    <div class="exhead">
+      <h2 {...i18n('exams')}>{t('exams')}</h2>
+      <p class="mute" style="margin:4px 0 0" {...i18n('examsSub', { n: T.length })}>{t('examsSub', { n: T.length })}</p>
+      <div class="toolbar" data-filters="home" hidden>
+        <span class="lbl" {...i18n('vendor')}>{t('vendor')}</span>
+        <div class="chips" role="group" aria-label={t('vendor')} data-i18n-attr="aria-label:vendor">
+          <button class="chip" data-vf="all" aria-pressed="true" {...i18n('all')}>{t('all')}</button>
+          {catalog.vendors.map((v) => <button class="chip" data-vf={v.id} aria-pressed="false">{v.name}</button>)}
+        </div>
+        <span class="lbl" {...i18n('levelL')}>{t('levelL')}</span>
+        <div class="chips" role="group" aria-label={t('levelL')} data-i18n-attr="aria-label:levelL">
+          <button class="chip" data-lvf="all" aria-pressed="true" {...i18n('all')}>{t('all')}</button>
+          {TIERS.map((k, i) => (
+            <button class="chip" data-lvf={String(i + 1)} aria-pressed="false">
+              <span class={`lvl t${i + 1}`} style="border:0;padding:0;margin-right:4px"><span class="d" aria-hidden="true">{[1, 2, 3, 4].map((j) => <i class={j <= i + 1 ? 'on' : ''}></i>)}</span></span><span {...i18n(`lv_${k}`)}>{t(`lv_${k}`)}</span>
+            </button>
+          ))}
+        </div>
+        <span class="lbl" aria-hidden="true">⌕</span>
+        <input class="search" id="hs" type="search" placeholder={t('findExam')} aria-label={t('findExam')} data-i18n-attr="placeholder:findExam aria-label:findExam">
+      </div>
+    </div>
+    <div id="vends">
+      {catalog.vendors.map((v) => {
+        const ts = T.filter((x) => x.vendor === v.id);
+        return (
+          <div class="vend" data-v={v.id}>
+            <h2>{v.name} <span class="small" {...i18n('nExams', { n: ts.length })}>{t('nExams', { n: ts.length })}</span></h2>
+            <div class="tracks">
+              {ts.map((tr) => ready(tr) ? (
+                <a class="tcard ready" href={`/${tr.id}/`} data-t={tr.id} data-l={tier(tr.level)} data-q={q(tr)} style={cardVars(tr.theme)} data-brand={theme(tr)}>
+                  <span class="ctop"><LvlTag level={tr.level} /><span data-slot="ring"></span></span>
+                  <span class="code">{tr.code}</span>
+                  {isExp(tr) && <span class="xtag" {...i18n('expTag')}>{t('expTag')}</span>}
+                  <span class="nm">{tr.name}</span>
+                  <span class="segs" aria-label={t('mockExams')} data-i18n-attr="aria-label:mockExams">{tr.exams!.map((e) => <span class="seg" title={e.title}><b>{e.n}</b></span>)}</span>
+                  <span class="st" data-slot="sub" {...i18n('nExams', { n: tr.exams!.length })}>{t('nExams', { n: tr.exams!.length })}</span>
+                </a>
+              ) : (
+                <a class="tcard" href={`/${tr.id}/`} data-t={tr.id} data-l={tier(tr.level)} data-q={q(tr)} style={cardVars(tr.theme)} data-brand={theme(tr)}>
+                  <LvlTag level={tr.level} />
+                  <span class="code">{tr.code}</span>
+                  <span class="nm">{tr.name}</span>
+                  <span class="st" {...i18n('soon')}>{t('soon')}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+    {site.repo && (
+      <div class="card starbox"><span {...i18n('starP')}>{t('starP')}</span>
+        <a class="star" href={site.repo} target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><span {...i18n('starL')}>{t('starL')}</span></a>
+      </div>
+    )}
+  </div>
 </Base>
+<script>import '../scripts/filters.ts';</script>

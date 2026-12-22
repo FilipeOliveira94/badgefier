@@ -68,8 +68,8 @@ class Page(HTMLParser):
         a = dict(attrs)
         if tag == 'title':
             self.in_title = True
-        elif tag == 'meta' and a.get('name'):
-            self.meta[a['name']] = a.get('content', '')
+        elif tag == 'meta' and (a.get('name') or a.get('property')):
+            self.meta[a.get('name') or a['property']] = a.get('content', '')
         elif tag == 'link':
             self.links.append(a)
         elif tag == 'body':
@@ -89,6 +89,10 @@ class Page(HTMLParser):
 
 
 EXTERNAL = re.compile(r'^(https?:)?//')
+# the public, indexable pages (step 3, #64): each has its own title, description and preview, and is in sitemap.xml
+indexable = {'/', '/about/', '/docs/', '/lessons/'} | {f"/docs/{d['id']}/" for d in docs} \
+    | {f"/lessons/{l['id']}/" for l in cat.get('lessons', [])} | {p for t in cat['tracks'] for p in (f"/{t['id']}/", f"/{t['id']}/docs/")}
+seen_title, seen_desc, pages = {}, {}, {}
 for path in sorted(expected.keys() & built) + ['404']:
     f = os.path.join(DIST, '404.html') if path == '404' else os.path.join(DIST, path.strip('/'), 'index.html')
     if not os.path.isfile(f):
@@ -120,6 +124,64 @@ for path in sorted(expected.keys() & built) + ['404']:
         fail(f'{where}: footer disclaimer missing')
     if 'bf-theme' not in text:
         fail(f'{where}: no inline theme script (bf-theme) before first paint')
+    if path in indexable:
+        pages[path] = text
+        desc = p.meta.get('description', '').strip()
+        if not desc:
+            fail(f'{where}: empty description')
+        for seen, val, what in ((seen_title, p.title.strip(), 'title'), (seen_desc, desc, 'description')):
+            if val in seen:
+                fail(f'{where}: same {what} as {seen[val]}: {val!r}')
+            seen.setdefault(val, path)
+        if p.meta.get('og:url') != base + path:
+            fail(f'{where}: og:url {p.meta.get("og:url")!r}')
+        if p.meta.get('og:title') != p.title or p.meta.get('og:description') != desc:
+            fail(f'{where}: og:title/og:description differ from <title>/description')
+        img = p.meta.get('og:image', '')
+        if not img.startswith(base + '/') or not os.path.isfile(os.path.join(DIST, img[len(base) + 1:])):
+            fail(f'{where}: og:image {img!r} is not a file in web/dist')
+        if p.meta.get('twitter:card') != 'summary_large_image' or p.meta.get('twitter:image') != img:
+            fail(f'{where}: twitter card tags missing or different from og:image')
+
+# sitemap.xml lists exactly the indexable pages; robots.txt points at it
+sm = os.path.join(DIST, 'sitemap.xml')
+locs = re.findall(r'<loc>([^<]+)</loc>', open(sm, encoding='utf-8').read()) if os.path.isfile(sm) else []
+if not locs:
+    fail('web/dist/sitemap.xml is missing or empty')
+elif sorted(locs) != sorted(base + x for x in indexable):
+    fail(f'sitemap.xml: missing {sorted({base + x for x in indexable} - set(locs))[:5]}, extra {sorted(set(locs) - {base + x for x in indexable})[:5]}')
+rb = os.path.join(DIST, 'robots.txt')
+if not os.path.isfile(rb) or f'Sitemap: {base}/sitemap.xml' not in open(rb, encoding='utf-8').read():
+    fail('robots.txt is missing or does not name the sitemap')
+
+
+# content reads with JavaScript off: what each page is about is in its HTML, not added by a script
+def has(path, needle, what):
+    import html as H
+    if path in pages and needle not in pages[path] and H.escape(needle, quote=False) not in pages[path]:
+        fail(f'{path}: {what} {needle[:60]!r} not in the HTML')
+
+
+for t in cat['tracks']:
+    has('/', f'href="/{t["id"]}/"', 'link to track')
+    has(f"/{t['id']}/", t['name'], 'track name')
+    for x in t.get('facts') or []:
+        has(f"/{t['id']}/", x, 'fact')
+    for e in t.get('exams') or []:
+        has(f"/{t['id']}/", f'href="/{t["id"]}/exam/{e["n"]}/"', 'exam link')
+        has(f"/{t['id']}/", e['title'], 'exam title')
+for d in docs:
+    has('/docs/', f'href="/docs/{d["id"]}/"', 'link to doc')
+    for s in d['sections']:
+        has(f"/docs/{d['id']}/", f'id="{s["id"]}"', 'section anchor')
+        has(f"/docs/{d['id']}/", s['title'], 'section title')
+for l in cat.get('lessons', []):
+    has('/lessons/', f'href="/lessons/{l["id"]}/"', 'link to lesson')
+has('/about/', 'About Badgefier', 'about text')
+has('/about/', 'Sobre o Badgefier', 'about text in Portuguese')
+for path, text in pages.items():
+    if re.search(r'<div class="toolbar" data-filters=[^>]*>', text) and not re.search(r'<div class="toolbar" data-filters="\w+" hidden', text):
+        fail(f'{path}: filter toolbar not hidden for readers without JavaScript')
 
 # fonts: every @font-face url resolves inside dist, and no CSS loads from another host
 css = ''

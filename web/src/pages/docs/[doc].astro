@@ -1,15 +1,26 @@
 ---
+// Doc page (viewDoc in site/index.html): lead, a table of contents, lessons that share a tag, then every section in
+// full. Each section's id is its own slug, so /docs/<id>/#<section> links straight to it.
 import Base from '../../layouts/Base.astro';
-import Placeholder from '../../components/Placeholder.astro';
-import { docs, platformTheme, platformName, type Doc } from '../../lib/data';
+import DocSection from '../../components/DocSection.astro';
+import VerBadge from '../../components/VerBadge.astro';
+import { docsFull, platformTheme, platformName, type DocFull } from '../../lib/data';
+import { t, tr as i18n } from '../../lib/i18n';
+import { lessonsFor, DOCS_IMAGE } from '../../lib/content';
 export function getStaticPaths() {
-  return docs.map((d) => ({ params: { doc: d.id }, props: { d } }));
+  return docsFull.map((d) => ({ params: { doc: d.id }, props: { d } }));
 }
-const { d } = Astro.props as { d: Doc };
+const { d } = Astro.props as { d: DocFull };
+const ls = lessonsFor(d.sections.flatMap((s) => s.tags));
 ---
-<Base title={d.title} description={d.summary} brand={platformTheme(d.platform)}>
-  <a slot="crumb" href="/docs/">Docs</a>
-  <Placeholder heading={d.title} route="/docs/<doc-id>/" legacy={`#doc-${d.id}`}>
-    <p>{d.summary}</p><p class="small">{platformName(d.platform)}</p>
-  </Placeholder>
+<Base title={d.title} description={d.summary} brand={platformTheme(d.platform)} image={DOCS_IMAGE()}>
+  <Fragment slot="crumb"><a href="/docs/" {...i18n('lib')}>{t('lib')}</a><span>/</span><span>{d.title}</span></Fragment>
+  <div class="docw">
+    <div class="small">{platformName(d.platform)} <VerBadge ym={d.verified} /></div>
+    <h1 class="h1" style="margin-top:4px">{d.title}</h1>
+    <div class="doc" style="margin-top:14px"><Fragment set:html={d.lead} /></div>
+    <nav class="scroll toc" style="margin-top:14px" aria-label={t('onThisPage')} data-i18n-attr="aria-label:onThisPage">{d.sections.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}</nav>
+    {ls.length > 0 && <div class="card" style="margin-top:14px"><b {...i18n('ilessons')}>{t('ilessons')}</b><div class="chips">{ls.map((l) => <a class="chip lchip" href={`/lessons/${l.id}/`}>{l.title}</a>)}</div></div>}
+    {d.sections.map((s) => <DocSection d={d} s={s} anchor />)}
+  </div>
 </Base>
