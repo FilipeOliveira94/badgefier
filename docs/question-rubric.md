@@ -2,7 +2,7 @@
 
 How to score Badgefier's practice-exam questions so that two reviewers, or one reviewer a year apart, give the same question the same scores. A reviewer is a person or an agent. Scores go to `docs/audits/<track>.scores.jsonl`, and `tools/audit.py` turns them into `docs/audits/<track>.md`.
 
-Rubric version 2, 2026-12. Version 1 was written from a sample of about 150 questions of `dp700` and `dea-c01`; version 2 settles the places where independent scorers read it differently ([section 9](#9-changes), measured in [the proof of concept](audits/poc-2026-12.md)). Anchor questions are cited as `<track> E<exam> #<display number> (<id>)`. The id is permanent; the display numbers and the quoted text are those of the 2026-12 build. Scores made under different rubric versions don't mix: when a scale or a flag changes, score the track again. The reports of every track but `dp700` and `dea-c01` were made under version 1. Those two are the one mixed case: the questions the scorers disagreed on were settled under version 2, and the others (217 of `dp700`, 136 of `dea-c01`) keep their version 1 scores until the next full pass.
+Rubric version 4, 2026-12. Version 1 was written from a sample of about 150 questions of `dp700` and `dea-c01`; version 2 settles the places where independent scorers read it differently ([section 9](#9-changes), measured in [the proof of concept](audits/poc-2026-12.md)). Version 3 turns the `giveaway` test into a written record and asks for an answer before the key is read. Version 4 settles what pass 1 of [the rubric passes](audits/rubric-passes-2026-12.md) left open: which skills are `trivial`, what the reader of the `giveaway` test knows, and how far a cue or a duplicate reaches. Anchor questions are cited as `<track> E<exam> #<display number> (<id>)`. The id is permanent; the display numbers and the quoted text are those of the 2026-12 build. Scores made under different rubric versions don't mix: when a scale or a flag changes, score the track again. The reports of every track but `dp700` and `dea-c01` were made under version 1. Those two are the one mixed case: the questions the scorers disagreed on were settled under version 2, and the others (217 of `dp700`, 136 of `dea-c01`) keep their version 1 scores until the next full pass.
 
 **Anchors show a threshold with the text they quote.** Score every question as it reads in the current dump. Never copy an anchor's scores or note onto its id: the question may have been rewritten since.
 
@@ -12,10 +12,11 @@ The audit answers four things about a track's bank: whether each key is right, h
 
 1. **Public sources only.** Judge a question against public vendor documentation and the official exam outline, and nothing else.
 2. **No real exam content.** Never use, recall or compare with questions from a real exam, "dumps" or paid practice tests. Never write in a note that a question resembles one or differs from one. Memory of a real exam is not evidence here, for or against.
-3. **Check before doubting a key.** When a key looks wrong, open the question's own `source` page. When the source is only the outline (older exams cite the study guide as a fallback), open the product's documentation page for that feature. Cite the page and what it says. Without a public page that contradicts the key there is no `suspect-key`.
-4. **Score the question as written** in the dump: stem, options, key, `why` lines and explanation. Don't score the question it could have been.
-5. **Judge at the certification's level.** The outline's audience profile says who the candidate is.
-6. **Write only the scores file.** Don't edit content, the dump or the report.
+3. **Answer first, then read the key.** Settle each answer from the stem, the case and the options before you look at `ANSWER`. The explanation and the `why` lines are written to fit the key, so they are not evidence for it. When your answer differs from the key, when you are not sure, or when an explanation claims something about the product that you don't recognise, check the page as rule 4 says.
+4. **Check before doubting a key.** When a key looks wrong, open the question's own `source` page. When the source is only the outline (older exams cite the study guide as a fallback), open the product's documentation page for that feature. Cite the page and what it says. Without a public page that contradicts the key there is no `suspect-key`.
+5. **Score the question as written** in the dump: stem, options, key, `why` lines and explanation. Don't score the question it could have been.
+6. **Judge at the certification's level.** The outline's audience profile says who the candidate is.
+7. **Write only the scores file.** Don't edit content, the dump or the report.
 
 ## 2. What gets scored
 
@@ -133,10 +134,10 @@ Use only these eight names. A flag needs its threshold met and a note that someo
 | `suspect-key` | The keyed answer looks wrong, or another option is the documented answer. | You opened the source page or the product's public documentation and found a statement that contradicts the key or supports another option. The note names the page and says what it states. If you cannot open pages, use `ambiguous` and say the key is unchecked. |
 | `ambiguous` | More than one option is defensible as written, or the stem leaves out the fact that would decide. | You can write one sentence for a second option that a knowledgeable candidate would accept, using only the stem and the case, with no exotic edge case. A distractor whose own `why` line admits it works, with no stated criterion that rules it out, is strong evidence. |
 | `low-context` | The stem gives no scenario or constraint. | `context` is 1. Always then, and never otherwise. |
-| `trivial` | Recall with nothing to know at this certification's level. | `difficulty` is 1 and one of these holds: the fact is a name, version, screen location or limit that drives no decision; a candidate one level below this certification would answer without study; or the fact needs no knowledge of the platform even against the strongest real alternatives, because the answer is the plain meaning of an option's name among its real siblings (Append or Replace) or what any practitioner does on any platform (bind parameters against SQL injection). A question that is easy only because its distractors are weak or its stem restates the key is `giveaway`, not `trivial`. Both apply when both hold. |
+| `trivial` | Recall with nothing to know at this certification's level. | `difficulty` is 1 and one of these holds: the fact is a name, version, screen location or limit that drives no decision; a candidate one level below this certification would answer without study; or the fact needs no knowledge of the platform even against the strongest real alternatives, because the answer is the plain meaning of an option's name among its real siblings (Append or Replace) or what any practitioner does on any platform (bind parameters against SQL injection). "Skills: trivial or not" below draws the line for SQL, code and modelling, and the record says which side the question is on. A question that is easy only because its distractors are weak or its stem restates the key is `giveaway`, not `trivial`. Both apply when both hold. |
 | `off-outline` | The product, feature or task tested cannot be traced to the official outline, or the outline lists it as out of scope. | `significance` is 1, and you looked for a matching line in the skills, task statements and in-scope lists and found none. A side detail of an in-scope product is significance 1 without this flag. A service's own API or helper for an in-scope task (reading a Glue job's arguments) is not out-of-scope language syntax. When torn over whether a line covers it, score significance 2 with no flag. |
 | `stale` | A renamed product, a changed default or limit, a retired or superseded feature, a version or preview status that has moved on. | The vendor's current page or the current outline shows another name, value or status than the stem, the key or the key's explanation uses as current. This includes a key that is a service the vendor has closed to new customers. The note says where, gives the current one and names the page. An outdated name or a closed feature that appears only in a distractor is not flagged per question: tell the bank's owner once for the whole bank. A caveat the question merely leaves out (preview, limited to an older runtime) is not `stale`. |
-| `giveaway` | The wording, the length or the option pattern gives the answer away. | A reader who knows the subject area but not the product can pick the key with confidence. Either (a) every distractor falls without product knowledge, or (b) a cue points at the key alone. See "The `giveaway` test" below. |
+| `giveaway` | The wording, the length or the option pattern gives the answer away. | The record of "The `giveaway` test" below says so: every wrong option falls, or a cue points at the key alone. Never decide it any other way. |
 | `duplicate` | Tests the same fact or decision as another question in the same track, paraphrases included. | A learner who got the other question right would get this one right for the same reason, with the same answer. The keyed feature or value is the same and the requirement that makes it win is the same, even when the scenario, source system or object differs. The flag goes on the later question (higher exam, then higher display number), and the note names the earlier one as `E<exam> #<n> (<id>)`. |
 
 | Flag | Example | Note it would carry |
@@ -152,13 +153,56 @@ Use only these eight names. A flag needs its threshold met and a note that someo
 
 ### The `giveaway` test
 
-Do this for every question, before reading the `why` lines. Strike out each distractor that falls for a reader who knows the subject but not the product, and write the reason in a few words. This is the flag scorers most often missed.
+Do this for every question, before reading the `why` lines, and write it down in the `test` field of the score line (section 5). The flag follows from the record; it is not a separate judgement. The reader to keep in mind knows the subject area but has never used this product:
 
-- **(a) Every distractor falls.** A distractor falls when it contradicts the stem by its own words, when its generic wording shows that it belongs to another function (a BI tool, an audit log, a storage class), or when no practitioner would do it.
-- **(b) A cue points at the key alone.** Only the key restates the stem's need in plain words, or names the mechanism the stem already used, and no other option addresses that need. A shared generic noun (capacity, pipeline, run) is not a cue. Nor is an acronym or product name the reader must already know (MSK for Kafka).
-- **No flag** when two distractors fall and a real alternative survives with no cue: that leaves a guess, not a giveaway. dea-c01 E6 #7 (`e6q20`) and E7 #29 (`e7q4`) are like this, because excluding the last option takes product knowledge.
-- **Code.** The language is the tested knowledge, so an option falls only when any reader of that language family sees it.
-- **Yes/No.** Flag when the stem answers a statement, or a statement contradicts itself or another one, and name the statement.
+| The reader knows | The reader does not know |
+| --- | --- |
+| Standard SQL: joins, grouping, window functions, `NULL` handling, `GRANT` | Which functions a product's dialect has, how many arguments they take, and which syntax it accepts |
+| Programming in general: conditions, loops, types, that a time can't be compared with a duration | The functions and operators of DAX, KQL, Spark or a vendor's command line and SDK |
+| Star schemas: grain, facts and dimensions, keys, bridge tables, history kept in new rows | Which of two working designs the product's guidance prefers |
+| Networks, access control, backup, and cloud services as kinds of thing (a virtual machine, object storage, a queue) | What a named service, role, tier or setting does, supports, costs or is limited to |
+
+**Step 1: one line per wrong option.** Each line starts with a verdict and gives its reason in a few words.
+
+| Verdict | Write it when | The reason names |
+| --- | --- | --- |
+| `falls:` | The reader rules the option out from its own words. It contradicts something the stem says; its generic wording shows that it does another job (a log, a backup, a storage class, a chart setting); or no practitioner would do it on any platform. | The words of the option, and what they clash with |
+| `stays:` | Ruling the option out takes a fact about the product: what a named feature does, supports, costs or is limited to. | That fact |
+
+**Look in the option's own words first.** Often an option can be ruled out both by its words and by a product fact. Write `falls:` as soon as its words are enough, and `stays:` only when you looked and found nothing in them. dp600 E2 #31 (`e2q20`) asks for a role for a colleague who "must not give it to anyone else": Owner, Admin and "User with resharing" fall by their names, whatever the product's roles really are. An option doesn't fall because it sounds unlikely or because the key sounds better: the reason has to hold for a reader who can't see the key.
+
+The reason decides the verdict. If you can't name the product fact that a `stays:` needs, the option falls. If the reason you wrote for a `falls:` is a product fact ("this feature reads only files"), the option stays. A `why` line is often a product fact even when the option looks weak to someone who knows the product.
+
+**Step 2: the cue.** Write `none`, or the words of the stem and the words of the key that match, as `<stem words> = <key words>`. A cue counts only when the key alone restates the stem's need in plain words or names the mechanism the stem already used, and no wrong option addresses that need. The reach of a cue:
+
+- **Names count when they contain the stem's own word** for the need. dp600 E2 #46 (`e2q19`): "50,000 events per second" = "eventhouse", among a lakehouse, a warehouse and a SQL database. dp600 E7 #14 (`e7q44`): "only to the measures" = "ISSELECTEDMEASURE".
+- **A name the reader must already know does not count** (MSK for Kafka), nor does a shared generic noun (capacity, pipeline, run) or the word for the kind of thing the stem asks for ("which store", "which policy").
+- **One wrong option is enough to break it.** There is no cue when a wrong option repeats the same words or also meets the need as the stem states it, even if a product fact excludes that option. dp600 E2 #47 (`e2q24`) wants data "kept current … without building pipelines": Mirroring says so, but a shortcut would give that too. dp600 E7 #25 (`e7q35`) wants values "from 10 to 20", and a wrong option reads `from 10 to 20`.
+
+**Step 3: the flag.** Raise `giveaway` when every wrong option falls, or when there is a cue. Otherwise don't, even if all but one fall: that leaves a guess, not a giveaway.
+
+**Step 4: the `trivial` line.** Once the difficulty is scored, and only when it is 1, add `trivial` to the record: `yes: <the clause of the flag table that holds>` or `no: <what the candidate has to know>`. The flag follows from it.
+
+| Kind | Lines in the record | `giveaway` when |
+| --- | --- | --- |
+| `s`, `m2`, `m3` | One per option that is not keyed, by letter | Every one falls, or a cue |
+| `yn` | One per statement, by number. `falls:` when the stem or another statement answers it, or it contradicts itself; otherwise `stays:` | Any statement falls. The note names it |
+| `dd` | One per blank, by number. `falls:` when every wrong choice of the blank falls | Every blank falls, or a cue |
+| `order` | None, only the cue | The stem states the sequence |
+
+**Code and modelling.** The skill tested is often one this reader has, so ask where the option fails:
+
+| The option fails on | Verdict | Example |
+| --- | --- | --- |
+| Logic that is the same in every language, or standard SQL: it filters nothing, compares a time with a duration, partitions by the wrong column, uses the wrong aggregate | `falls:` | dp600 E7 #38 (`e7q38`): `where Ts > 7d`; dp600 E7 #6 (`e7q6`): a share of the year divided by `COUNT(*)` |
+| The dialect: a function or syntax that doesn't exist there, an argument count, how a function treats several values | `stays:` | dp600 E7 #13 (`e7q30`): `ISNULL` with three arguments, a limit of T-SQL; dp600 E7 #48 (`e7q47`): `VALUES` fails when there are several |
+| The grain or the keys of a star schema | `falls:` | dp600 E2 #42 (`e2q33`): an order number as an attribute of the customer |
+| The product's preference between designs that both work | `stays:` | dp600 E7 #47 (`e7q28`): keep a snowflaked geography table |
+
+Two records, the first at difficulty 1 and the second at 2:
+
+- dea-c01 E1 #40 (`e1q31`), key C, `giveaway`: `{"A": "falls: Macie is a security service, the stem asks for job order", "B": "falls: a function that sleeps is no way to wait for jobs", "D": "falls: five minutes apart does not wait for success", "cue": "none", "trivial": "no: which Glue feature chains jobs is a design decision"}`
+- dea-c01 E6 #7 (`e6q20`), key A, no flag: `{"B": "falls: replicating DynamoDB tables is another job", "C": "falls: a nightly copy is not live and loads the data first", "D": "stays: Spectrum reads files in S3, not databases", "cue": "none"}`
 
 ### Telling flags apart
 
@@ -166,7 +210,7 @@ Do this for every question, before reading the `why` lines. Strike out each dist
 - **Not ambiguous.** A second option works, but the stem states the criterion that rules it out ("least effort", "lowest cost", "without a pipeline").
 - **Check the outline before `off-outline`.** A topic can look foreign and still be listed. dea-c01 E8 #31 (`e8q29`) asks about lineage for a machine learning model, and E7 #3 (`e7q42`) compares managed and unmanaged services under an authentication topic. The exam guide names both skills.
 - **`giveaway` and difficulty.** Score difficulty as the question stands, after the one-level drop of section 3, so a giveaway usually scores 1 or 2. dp700 E4 #48 (`e4q46`) asks for a way to return repeated query results faster, and only one option is a performance feature.
-- **`duplicate` is narrower than "same topic".** A bank of eight exams should come back to core skills. dp700 E1 #19 (`e1q32`) and E2 #12 (`e2q29`) share one list of window types, but one asks for a hopping window and the other for a session window: not duplicates. Not duplicates either: the same feature chosen for another reason (persistence against sharing, cost against latency). For kinds with several parts, all keyed picks of an `m2` or `m3`, all blanks of a `dd` or most statements of a `yn` must repeat. An `order` question with the same sequence plus one obvious step is a duplicate. Open the earlier question before flagging; a remembered description of it is not enough. Duplicates are judged inside one track only.
+- **`duplicate` is narrower than "same topic".** A bank of eight exams should come back to core skills. dp700 E1 #19 (`e1q32`) and E2 #12 (`e2q29`) share one list of window types, but one asks for a hopping window and the other for a session window: not duplicates. Not duplicates either: the same feature chosen for another reason (persistence against sharing, cost against latency). For kinds with several parts, all keyed picks of an `m2` or `m3`, all blanks of a `dd` or most statements of a `yn` must repeat. One matching statement in a `yn` set does not make a duplicate, in either direction: dp600 E7 #19 (`e7q12`) keys certification per domain, which is only statement 3 of E7 #17 (`e7q11`). The keyed answer must be the same too, so one fact asked from its two sides (which file type fits, what that file does when opened) is not a duplicate. An `order` question with the same sequence plus one obvious step is a duplicate. Open the earlier question before flagging; a remembered description of it is not enough. Duplicates are judged inside one track only.
 
 ### Recall: fine, low-context or trivial
 
@@ -175,6 +219,17 @@ Do this for every question, before reading the `why` lines. Strike out each dist
 | The outline line is itself recall ("describe", "define"), or the fact drives a design or troubleshooting decision | Difficulty 1. If context is 1, `low-context` with a note that ends "acceptable recall" and gives the reason. Not `trivial`. | dea-c01 E8 #7 (`e8q1`): the write and read limits of one Kinesis shard. They decide the shard count. |
 | A decision skill asked with no situation | Difficulty 1, context 1, `low-context`. Not `trivial`. | dp700 E3 #44 (`e3q11`): which function definition a row-level security predicate needs. |
 | Nothing to know at this level | Difficulty 1 and `trivial`, plus `low-context` only if context is 1. | dp700 E6 #7 (`e6q31`): context 2, `trivial`. |
+
+**Skills: trivial or not.** A question on SQL, DAX, KQL, Python or modelling is not trivial because "any practitioner knows SQL". It is trivial when the skill sits below this certification's level, which the outline's audience profile and skill lines decide.
+
+| Trivial at an associate level | Not trivial at an associate level |
+| --- | --- |
+| Filter, group, sort, `WHERE` against `HAVING`: dea-c01 E2 #8 (`e2q17`) | Window functions, running totals, ranking inside a group: dp700 E4 #21 (`e4q25`) |
+| Replace a null with `COALESCE`: dea-c01 E8 #8 (`e8q35`), dp600 E7 #13 (`e7q30`) | A function particular to the platform's language: `TOPN` in dp600 E2 #8 (`e2q38`), `ago` in dp600 E7 #38 (`e7q38`) |
+| Drop a column nobody uses, or keep only the ones needed: dp600 E7 #3 (`e7q3`), E7 #32 (`e7q31`) | A modelling pattern with a name of its own: a degenerate dimension in dp700 E6 #17 (`e6q22`) |
+| Read an error text that states its own fix: dp700 E7 #22 (`e7q42`) | A fact about how the product stores, deploys or limits something, even a small one that drives a decision: dp600 E7 #20 (`e7q13`) |
+
+The right-hand column says only that `trivial` is off. Such a question may still be difficulty 1 and `giveaway`.
 
 `low-context` describes the stem; it is not a defect by itself. `trivial` says the question tests too little. Never raise `trivial` at difficulty 2 or above.
 
@@ -211,7 +266,7 @@ A wrong or misleading `why` line or explanation under a correct key, and a wrong
 One JSON object per line in `docs/audits/<track>.scores.jsonl`:
 
 ```json
-{"exam": 1, "id": "e1q5", "n": 4, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "…"}
+{"exam": 1, "id": "e1q5", "n": 4, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "…", "rubric": 4, "test": {"A": "falls: …", "B": "stays: …", "D": "falls: …", "cue": "none"}}
 ```
 
 | Key | Type | Value |
@@ -224,6 +279,8 @@ One JSON object per line in `docs/audits/<track>.scores.jsonl`:
 | `significance` | Integer 1–3 | Section 3. |
 | `flags` | Array of strings | Zero or more of the eight flag names. Write `[]` when there is none. |
 | `note` | String | Required whenever `flags` is not empty. One or two sentences on what you found and where, not a rewrite. For `suspect-key` it names the public page that contradicts the key; for `duplicate`, the other question. Refer to options by their letter in the dump. |
+| `rubric` | Integer | The version of this rubric, `4`. The same on every line of a file. |
+| `test` | Object | The `giveaway` record of section 4: one entry per wrong option (statement for `yn`, blank for `dd`), `falls: <why>` or `stays: <why>`, plus `cue`, and `trivial` when `difficulty` is 1. No entry for the key. |
 
 Rules for the file:
 
@@ -232,6 +289,7 @@ Rules for the file:
 - Notes name no AI tool or model, and never mention real exam content.
 - `python3 tools/audit.py report <track>` validates the file. It fails on a line that is not JSON, an unknown or repeated question, a missing question, a score out of range or not an integer, an unknown flag, and a flag without a note. It prints up to 40 problems per run.
 - It also enforces the flag rules of section 4: `low-context` exactly when `context` is 1; `trivial` only at `difficulty` 1; `off-outline` only at `significance` 1; never `suspect-key` together with `ambiguous`. Check them yourself before writing a line.
+- From version 3 on it also fails when `test` is missing or incomplete, and when the record and the `giveaway` flag disagree. From version 4 on the same holds for the `trivial` line. Files scored under older versions have no `rubric` or `test` and stay valid; one file never mixes versions.
 
 ## 6. Process
 
@@ -241,7 +299,7 @@ Rules for the file:
 4. Read `similar.txt`, using the table below.
 5. Score exam by exam, in order. Before each exam, re-read the anchors in section 3 and the flag table in section 4. After each exam, append its lines to `docs/audits/<track>.scores.jsonl` (create `docs/audits/` if needed), so a stopped run can resume where it left off.
 6. While scoring, keep a working list with one line per question: the decision or fact it tests and its reference, for example `inferred member for an early fact row: E1 #42 (e1q24)`. Check each new question against the list.
-7. Run `python3 tools/audit.py report <track>`. (`python3 tools/audit.py check <track> <file>` validates a scores file kept elsewhere and writes nothing.) Fix what it reports until it passes. It writes `docs/audits/<track>.md`; never edit that file by hand.
+7. Run `python3 tools/audit.py report <track>`. (`python3 tools/audit.py check <track> <file>` validates a scores file kept elsewhere and writes nothing; add `--exams 2,7` when it covers only those exams.) Fix what it reports until it passes. It writes `docs/audits/<track>.md`; never edit that file by hand.
 8. Hand over the scores file and the report. Changing questions is separate work for the bank's owner.
 
 `similar.txt` comes from `python3 tools/check_questions.py --similar`. It compares stems by shared three-word sequences and option lists by shared options, and lists a pair when either score reaches 0.6. It catches literal repeats and reused option lists only.
@@ -293,7 +351,7 @@ Don't flag on taste:
 | --- | --- | --- | --- |
 | Rubric author | A top-tier model | One | Samples the banks and writes or revises this file. Runs again only when a scale, a flag or an anchor changes. |
 | Scorer | A lower-cost model | One per track | Scores every question of its track and writes that track's scores file. Tracks are independent, so scorers run in parallel. |
-| Second scorer | A top-tier model | One per track | Scores two exams of the track without seeing the first scores. `python3 tools/audit.py compare <a> <b>` measures the agreement. Below a kappa of 0.6 on "any flag", the track's scores are not ready to act on. |
+| Second scorer | A top-tier model | One per track | Scores two exams of the track without seeing the first scores. `python3 tools/audit.py compare <a> <b>` measures the agreement, with a 95% interval for each kappa. Below a kappa of 0.6 on "any flag", the track's scores are not ready to act on. |
 | Checker | A person | One | Opens the cited page for every `suspect-key` and `stale`, and settles what the two scorers disagree on. |
 
 The first audit, of `dp700` and `dea-c01`, takes one top-tier model and two lower-cost models.
@@ -325,8 +383,8 @@ Inputs:
 Do this:
 1. Read the outline. Note the domain weights, the skill lines and anything listed as out of scope.
 2. Read similar.txt.
-3. For each exam, in order: re-read the anchor tables in sections 3 and 4 of the rubric, score
-   every question, and append one JSON line per question to docs/audits/<track>.scores.jsonl
+3. For each exam, in order: re-read the anchor tables in sections 3 and 4 of the rubric, then for
+   every question settle your own answer, write the giveaway record, score it, and append one JSON line per question to docs/audits/<track>.scores.jsonl
    in the exact format of section 5. Keep a working list of the decision each question tests,
    so that you catch paraphrased duplicates.
 4. Run `python3 tools/audit.py report <track>` and fix what it reports until it passes.
@@ -345,6 +403,28 @@ level, the count per flag, and the list of suspect-key questions with their note
 ```
 
 ## 9. Changes
+
+Version 4 (2026-12) comes from the 35 disagreements that pass 1 traced to the rubric, on `dp600` exams 2 and 7. The decisions are in `docs/audits/rubric-passes-2026-12/pass-1/adjudication.jsonl`. No flag or scale changes its meaning.
+
+| Change | Two readings in version 3 | Disagreements behind it (dp600) |
+| --- | --- | --- |
+| `trivial`: a table of skills on both sides of the line | "What any practitioner does on any platform" covers all SQL, DAX and modelling, against only what sits below the certification | e2q33, e2q34, e2q38, e7q3, e7q6, e7q13, e7q28, e7q30, e7q31, e7q35, e7q38, e7q49 |
+| `trivial` has its own line in the record at difficulty 1, checked by `tools/audit.py` | As above. The written `giveaway` record cut that flag's errors in pass 1, so the same is tried here | As above |
+| `giveaway`: look in the option's own words first, `stays` only when they are not enough | An option excluded both by its words and by a product fact got whichever reason the scorer thought of | e2q20, e2q41, e2q46, e7q3, e7q16, e7q24, e7q31 |
+| `giveaway`: a table of what the reader knows | "SQL, modelling" with no limit, so every wrong option of a SQL or modelling question falls, against none | e2q33, e2q34, e7q6, e7q28, e7q30, e7q38, e7q47 |
+| `giveaway`: code and modelling options are judged by where they fail | "Any reader of that language family" with no example, and no rule for modelling | As above |
+| Cue: a name that contains the stem's word counts; one wrong option that repeats or meets the need breaks it | "Product name the reader must know" against the word in plain sight; "no wrong option addresses that need" read loosely | e2q19, e2q24, e7q12, e7q35, e7q39, e7q44 |
+| `duplicate`: one statement of a `yn` is not enough, and the keyed answer must be the same | The same fact against the same question | e7q12, e7q16, e7q47 |
+
+Version 3 (2026-12) comes from the same runs as version 2. It changes how two flags are found, not what any flag or scale means.
+
+| Change | Evidence in the proof of concept | Disagreements behind it |
+| --- | --- | --- |
+| `giveaway` is a written record, one line per wrong option plus the cue, and the flag follows from it | `giveaway` was disputed in 380 of 447 questions. The lower-cost runs were nearly always right when they raised it, but found only 26 and 16 where 129 and 238 stood: the test was probably skipped rather than misread | dp700 e5q12, e3q33, e4q46; dea-c01 e1q31, e3q15, e6q26 |
+| `falls` and `stays` each need a named reason, which decides the verdict | 42 disputed `giveaway` flags were dropped, 41 of them under the threshold ruling: a real alternative survived | dea-c01 e6q20, e7q4, e7q18; dp700 e1q43 |
+| What the record holds for `yn`, `dd` and `order`; a `dd` counts when every blank falls | Version 2 gave a rule for `yn` only | dp700 e7q10, e8q50 |
+| Answer before reading the key; explanations are not evidence | No run raised `suspect-key` on 800 questions, and the lower-cost scorers opened few source pages | None: nothing was raised to disagree on |
+| `rubric` and `test` in the score line, checked by `tools/audit.py` | A skipped step has to be visible | As the first row |
 
 Version 2 (2026-12) comes from the disagreements between independent runs over `dp700` and `dea-c01`: 447 of 800 questions had a disputed flag or difficulty. Each change names disagreements that motivated it. The runs and every decision are in `docs/audits/poc-2026-12/`.
 
