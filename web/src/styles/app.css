@@ -161,8 +161,9 @@ details.full{margin-top:6px}details.full summary{cursor:pointer;font-weight:600;
 .hero p:empty{display:none}
 .sec.side>.card+h2{margin-top:26px}
 
-/* saved-progress views (#67): the ring's slot leaves the ring itself as the flex item; button rows; dialog (a native <dialog>) */
+/* saved-progress views (#67): the ring's slot leaves the ring itself as the flex item; button rows; all five attempts columns fit at 360px; dialog (a native <dialog>) */
 .tcard [data-slot=ring]{display:contents}
+@media(max-width:420px){table.t[data-attempts]{font-size:13px}table.t[data-attempts] th,table.t[data-attempts] td{padding:7px 3px}}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
 .dlg{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:24px;max-width:min(640px,calc(100vw - 32px));width:100%;max-height:90vh;overflow:auto;margin:auto}.dlg::backdrop{background:rgb(0 0 0/.6)}
 .dlg textarea{width:100%;min-height:130px;font:14px/1.5 "JetBrains Mono",monospace;border:1.5px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);color:var(--ink)}

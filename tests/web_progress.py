@@ -327,6 +327,12 @@ def phone(browser):
             s.open(path)
             if s.page.evaluate('document.documentElement.scrollWidth > window.innerWidth'):
                 errors.append(f'{w}px {path}: horizontal overflow')
+        for l in ('en', 'pt'):
+            s.page.evaluate("l => localStorage.setItem('bf-lang', JSON.stringify(l))", l)
+            s.open('/dp700/')
+            cut = s.page.evaluate("(() => { const b = document.querySelector('[data-attempts]').parentElement; return b.scrollWidth - b.clientWidth })()")
+            if cut > 0:
+                errors.append(f'{w}px /dp700/ {l}: the attempts table is {cut}px wider than its card')
         s.open('/')
         s.page.click('[data-act=backup]')
         if s.page.evaluate("document.documentElement.scrollWidth > window.innerWidth || document.querySelector('.dlg').scrollWidth > document.querySelector('.dlg').clientWidth"):
