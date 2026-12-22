@@ -1,0 +1,13 @@
+---
+// Whether a person worked through an exam (revBadge in site/index.html). The wording never compares with a real
+// exam: see "Reviewed by a person" in CLAUDE.md.
+import { site, type Exam, type Track } from '../lib/data';
+import { t, tr as i18n } from '../lib/i18n';
+interface Props { tr: Track; e: Exam }
+const { tr, e } = Astro.props;
+const repo = site.repo?.replace(/\/$/, '');
+const report = repo && `${repo}/issues/new?template=question-error.yml&title=${encodeURIComponent(`[${tr.code} exam ${e.n}] `)}&ref=${encodeURIComponent(`${tr.id} exam ${e.n}`)}`;
+---
+{e.reviewed
+  ? <span class="verified revb ok" title={t('revTip')} data-i18n-attr="title:revTip">✓ <span {...i18n('revYes', { d: { month: e.reviewed } })}>{t('revYes', { d: { month: e.reviewed } })}</span></span>
+  : <span class="verified revb" title={t('revNoTip')} data-i18n-attr="title:revNoTip"><span {...i18n('revNo')}>{t('revNo')}</span>{report && <>: <a href={report} target="_blank" rel="noopener" {...i18n('revReport')}>{t('revReport')}</a></>}</span>}

@@ -1,19 +1,30 @@
 ---
 // /<track>/exam/<n>/ per exam. /<track>/exam/sim/ is served for every simulation, /<track>/exam/s<k>/
-// (web/public/_redirects).
+// (web/public/_redirects). The room itself is src/scripts/exam.ts.
 import Base from '../../../layouts/Base.astro';
-import Placeholder from '../../../components/Placeholder.astro';
+import ExamNotes from '../../../components/ExamNotes.astro';
 import { catalog, ready, theme, type Track } from '../../../lib/data';
+import { t, tr as i18n } from '../../../lib/i18n';
+import '../../../styles/room.css';
 export function getStaticPaths() {
   return catalog.tracks.filter(ready).flatMap((tr) =>
     [...tr.exams!.map((e) => String(e.n)), 'sim'].map((n) => ({ params: { track: tr.id, n }, props: { tr } })));
 }
 const { tr } = Astro.props as { tr: Track };
 const { n } = Astro.params;
-const sim = n === 'sim';
-const title = sim ? 'Exam simulation' : tr.exams!.find((e) => String(e.n) === n)!.title;
+const e = tr.exams!.find((x) => String(x.n) === n);
+const title = e ? e.title : 'Exam simulation'; // the script puts a simulation's number in
 ---
 <Base title={`${title} · ${tr.code}`} brand={theme(tr)}>
-  <a slot="crumb" href={`/${tr.id}/`}>{tr.code}</a>
-  <Placeholder heading={`${tr.code} · ${title}`} route={sim ? '/<track>/exam/s<k>/' : '/<track>/exam/<n>/'} legacy={sim ? `#${tr.id}` : `#${tr.id}-exam-${n}`} />
+  <Fragment slot="crumb"><a href={`/${tr.id}/`}>{tr.code}</a><span>/</span>{e ? <span data-slot="label"><span {...i18n('exam')}>{t('exam')}</span> {n}</span> : <span data-slot="label" data-sim>{title}</span>}</Fragment>
+  <h1 class="vh">{tr.code} · {e ? title : <span data-slot="label" data-sim>{title}</span>}</h1>
+  <ExamNotes tr={tr} e={e} />
+  <div class="pnote stack exp" role="alert" data-slot="unsaved" hidden><span></span></div>
+  <div class="room" data-room data-track={tr.id}>
+    <section class="sheet" id="sheet" aria-live="polite">
+      <noscript><p>Practice exams need JavaScript: it keeps your answers and the timer in this browser. The <a href={`/${tr.id}/docs/`}>exam docs</a> read without it.</p></noscript>
+    </section>
+    <aside class="side" id="side"></aside>
+  </div>
 </Base>
+<script>import '../../../scripts/exam.ts';</script>
