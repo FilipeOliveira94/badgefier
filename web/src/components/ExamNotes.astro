@@ -1,0 +1,14 @@
+---
+// Above the exam room and review: the experimental note, "questions are in English" for a Portuguese interface, the
+// exam's level and whether a person reviewed it (not on simulations, which mix exams).
+import type { Exam, Track } from '../lib/data';
+import { STR, t, tr as i18n } from '../lib/i18n';
+import ExpNote from './ExpNote.astro';
+import RevBadge from './RevBadge.astro';
+interface Props { tr: Track; e?: Exam }
+const { tr, e } = Astro.props;
+const lv = e?.level === 'hard' ? 'hard' : 'easy';
+---
+<ExpNote tr={tr} />
+<p class="small" style="margin:0 0 8px" data-lang-block="pt" lang="pt-BR" hidden>{STR.pt.contentEn}</p>
+{e && <div style="margin:0 0 8px"><span class="verified" title={t(`lvTip_${lv}`)} data-i18n-attr={`title:lvTip_${lv}`} {...i18n(`lv_${lv}`)}>{t(`lv_${lv}`)}</span> <RevBadge tr={tr} e={e} /></div>}
