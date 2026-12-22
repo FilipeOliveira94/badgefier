@@ -1,72 +1,10 @@
 {
- "name": "fresh",
- "doc": "No bf-schema and no progress: set straight to the current schema, no migration runs.",
- "t0": 1759309200000,
- "steps": [
-  {
-   "op": {
-    "op": "seed",
-    "keys": {
-     "bf-lang": "\"en\"",
-     "bf-theme": "\"light\""
-    }
-   },
-   "ret": null,
-   "set": {
-    "bf-lang": "\"en\"",
-    "bf-theme": "\"light\""
-   },
-   "del": []
-  },
-  {
-   "op": {
-    "op": "reload"
-   },
-   "ret": null,
-   "set": {
-    "dea-c01-hist": "[]",
-    "ccdv-p-hist": "[]",
-    "dp300-hist": "[]",
-    "bf-srs": "{}",
-    "dbx-da-hist": "[]",
-    "dbx-mlp-hist": "[]",
-    "clf-c02-hist": "[]",
-    "dbx-dep-hist": "[]",
-    "dp900-hist": "[]",
-    "dp800-hist": "[]",
-    "az900-hist": "[]",
-    "az104-hist": "[]",
-    "dp700-hist": "[]",
-    "dp700-bank": "3",
-    "gcp-cdl-hist": "[]",
-    "dbx-mla-hist": "[]",
-    "scs-c03-hist": "[]",
-    "aif-c01-hist": "[]",
-    "ai103-hist": "[]",
-    "bf-schema": "3",
-    "mla-c02-hist": "[]",
-    "gcp-ace-hist": "[]",
-    "gcp-pcdbe-hist": "[]",
-    "gcp-pcd-hist": "[]",
-    "dp750-hist": "[]",
-    "dp600-hist": "[]",
-    "ai300-hist": "[]",
-    "gcp-pde-hist": "[]",
-    "dbx-dea-hist": "[]"
-   },
-   "del": [],
-   "logs": 0
-  },
-  {
-   "op": {
-    "op": "progress"
-   },
-   "ret": {
-    "any": true,
-    "progress": true
-   },
-   "set": {},
-   "del": []
-  }
- ]
+"name":"fresh",
+"doc":"No bf-schema and no progress: set straight to the current schema, no migration runs.",
+"t0":1759309200000,
+"steps":[
+{"op":{"op":"seed","keys":{"bf-lang":"\"en\"","bf-theme":"\"light\""}},"ret":null,"set":{"bf-lang":"\"en\"","bf-theme":"\"light\""},"del":[]},
+{"op":{"op":"reload"},"ret":null,"set":{"dea-c01-hist":"[]","ccdv-p-hist":"[]","dp300-hist":"[]","bf-srs":"{}","dbx-da-hist":"[]","dbx-mlp-hist":"[]","clf-c02-hist":"[]","dbx-dep-hist":"[]","dp900-hist":"[]","dp800-hist":"[]","az900-hist":"[]","az104-hist":"[]","dp700-hist":"[]","dp700-bank":"3","gcp-cdl-hist":"[]","dbx-mla-hist":"[]","scs-c03-hist":"[]","aif-c01-hist":"[]","ai103-hist":"[]","bf-schema":"3","mla-c02-hist":"[]","gcp-ace-hist":"[]","gcp-pcdbe-hist":"[]","gcp-pcd-hist":"[]","dp750-hist":"[]","dp600-hist":"[]","ai300-hist":"[]","gcp-pde-hist":"[]","dbx-dea-hist":"[]"},"del":[],"logs":0},
+{"op":{"op":"progress"},"ret":{"any":true,"progress":true},"set":{},"del":[]}
+]
 }

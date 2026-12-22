@@ -572,8 +572,11 @@ def capture(browser, data):
     return out
 
 
-def dump(o):
-    return json.dumps(o, indent=1, ensure_ascii=False) + '\n'
+def dump(sc):
+    """One line per top-level key and per step, so a fixture's line count follows its steps, not its values."""
+    j = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':'))
+    row = lambda k, v: f'{j(k)}:[\n' + ',\n'.join(map(j, v)) + '\n]' if k == 'steps' else f'{j(k)}:{j(v)}'
+    return '{\n' + ',\n'.join(row(k, v) for k, v in sc.items()) + '\n}\n'
 
 
 def main():
