@@ -2,11 +2,12 @@
 // lib/core/take.ts. The answer key is only downloaded when the exam is marked complete (a simulation needs every
 // bank and key to be built).
 import { finishTake, KEYS, openTake, qk, rereadTake, saveTake, tickTake, type ExamState, type Saved, type Take } from '../lib/core/index.ts';
-import { t, type Key } from '../lib/i18n.ts';
+import { t } from '../lib/i18n.ts';
 import { esc } from '../lib/md.ts';
 import { cellClass, clockText, finishHtml, footHtml, metaHtml, paceHtml, pauseHtml, progText, sideHtml, type RoomView } from '../lib/room.ts';
 import { reviewPath, roomRoute, trackPath } from '../lib/routes.ts';
 import { lang, onLang, openApp, type App, type AppTrack } from './app.ts';
+import { bindCopy } from './copy-code.ts';
 import { closeDialog, dialogOpen, openDialog } from './dialog.ts';
 import { mountQuestion } from './question.ts';
 
@@ -96,11 +97,7 @@ function start(core: App['core'], tr: AppTrack, x: Take) {
     const el = openDialog(finishHtml(view())), err = $('[data-err]', el);
     el.inert = false;
     el.querySelectorAll<HTMLElement>('[data-jump]').forEach(b => b.addEventListener('click', () => { closeDialog(); go(+b.dataset.jump!, { scroll: false }); }));
-    $('[data-act=copy]', el).addEventListener('click', () => {
-      const code = $<HTMLTextAreaElement>('#code', el), say = (k: Key) => { $('[data-copied]', el).textContent = t(k, {}, lang()); };
-      const no = () => { code.select(); say('copyBlocked'); };
-      try { navigator.clipboard.writeText(code.value).then(() => say('copied'), no); } catch { no(); }
-    });
+    bindCopy(el);
     $('[data-act=complete]', el).addEventListener('click', async () => {
       if (busy) return;
       busy = el.inert = true; err.textContent = '';

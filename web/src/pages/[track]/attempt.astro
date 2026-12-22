@@ -1,14 +1,25 @@
 ---
-// One page per track, served for every past attempt, /<track>/attempt/<i>/ (web/public/_redirects).
+// One page per track, served for every past attempt, /<track>/attempt/<i>/ (web/public/_redirects). The script finds
+// the attempt's exam, so every exam's level and person-reviewed badges are here, hidden.
 import Base from '../../layouts/Base.astro';
-import Placeholder from '../../components/Placeholder.astro';
+import ExamNotes from '../../components/ExamNotes.astro';
 import { catalog, ready, theme, type Track } from '../../lib/data';
+import '../../styles/room.css';
 export function getStaticPaths() {
   return catalog.tracks.filter(ready).map((tr) => ({ params: { track: tr.id }, props: { tr } }));
 }
 const { tr } = Astro.props as { tr: Track };
 ---
 <Base title={`Past attempt · ${tr.code}`} brand={theme(tr)}>
-  <a slot="crumb" href={`/${tr.id}/`}>{tr.code}</a>
-  <Placeholder heading={`${tr.code} · Past attempt`} route="/<track>/attempt/<i>/" legacy={`#${tr.id}`} />
+  <Fragment slot="crumb"><a href={`/${tr.id}/`}>{tr.code}</a><span>/</span><span data-slot="label">Past attempt</span></Fragment>
+  <h1 class="vh">{tr.code} · <span data-slot="label">Past attempt</span></h1>
+  <ExamNotes tr={tr} any />
+  <div data-slot="notes"></div>
+  <div class="room" data-room data-track={tr.id}>
+    <section class="sheet" id="sheet" aria-live="polite">
+      <noscript><p>Past attempts need JavaScript: your answers are saved in this browser only. The <a href={`/${tr.id}/docs/`}>exam docs</a> read without it.</p></noscript>
+    </section>
+    <aside class="side" id="side"></aside>
+  </div>
 </Base>
+<script>import '../../scripts/review.ts';</script>

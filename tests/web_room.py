@@ -244,6 +244,7 @@ def failures(browser):
     one.dblclick('[data-act=complete]')
     one.wait_for_url('**/review/1/')
     two.wait_for_url('**/review/1/', timeout=5000)
+    one.wait_for_selector('#dlg.on')  # the review has opened its results, and saved that it did
     done = one.evaluate(DUMP)
     check(len(done[TR + '-hist']) == 1 and done[TR + '-e1']['done'], f"finishing recorded {len(done[TR + '-hist'])} attempts")
     three.click('#sheet [data-o=B]')  # this tab missed the event: its next save finds the exam finished
