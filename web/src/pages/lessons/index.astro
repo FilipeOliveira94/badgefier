@@ -1,6 +1,6 @@
 ---
 // Lessons index (viewLessons in site/index.html): one card per lesson in its platform's colours. The platform filter
-// and search are a script (src/scripts/filters.ts); objectives done per lesson come with the lesson runtime (#65).
+// and search are a script (src/scripts/filters.ts); src/scripts/lesson-counts.ts fills in the objectives done.
 import Base from '../../layouts/Base.astro';
 import { catalog, platformTheme, platformName } from '../../lib/data';
 import { t, tr as i18n } from '../../lib/i18n';
@@ -27,9 +27,10 @@ const count = (id: string) => LS.filter((x) => id === 'all' || x.platform === id
       <a class="lcard" href={`/lessons/${x.id}/`} style={cardVars(platformTheme(x.platform))} data-p={x.platform}
         data-q={`${x.title} ${x.summary || ''} ${x.tags.join(' ')}`.toLowerCase()}>
         <span class="small" style="color:var(--tmute)">{platformName(x.platform)}</span><b>{x.title}</b><span>{x.summary}</span>
+        <span class="small" style="color:var(--tmute)" data-slot="objdone" data-lesson={x.id} data-total={x.challenges.length} {...i18n('objDone', { a: 0, b: x.challenges.length })}>{t('objDone', { a: 0, b: x.challenges.length })}</span>
       </a>
     ))}
   </div>
   <p class="mute" id="lnone" hidden {...i18n('noMatch')}>{t('noMatch')}</p>
 </Base>
-<script>import '../../scripts/filters.ts';</script>
+<script>import '../../scripts/filters.ts'; import '../../scripts/lesson-counts.ts';</script>
