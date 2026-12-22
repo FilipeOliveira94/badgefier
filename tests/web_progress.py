@@ -329,7 +329,7 @@ def session(browser):
     en, box = state(), s.storage()['bf-srs']
     p.click('[data-act=settings]'), p.click('[data-lang=pt]')
     pt = state()
-    if pt['stem'] != en['stem'] or not pt['at'].startswith('Revisão') or [x[0] for x in pt['body']] != [x[0] for x in en['body']] or pt['foot'][1][0] != 'Próxima':
+    if p.title() != 'Revisões · Badgefier' or pt['stem'] != en['stem'] or not pt['at'].startswith('Revisão') or [x[0] for x in pt['body']] != [x[0] for x in en['body']] or pt['foot'][1][0] != 'Próxima':
         errors.append(f'session: the switch lost the question: {en} / {pt}')
     p.click('[data-lang=en]')
     same('session switch back ', en, state())
@@ -438,6 +438,8 @@ def switch(browser):
             s.page.click(f'[data-lang={l}]')
             if l == 'pt':
                 pt = s.read(view)
+                if view == 'pack' and s.page.title() != f"{pt['h1']} · DP-700 · Badgefier":
+                    errors.append(f'switch {path}: the tab says {s.page.title()!r}')
                 s.open(path)
                 same(f'switch {path} pt', s.read(view), pt)
         same(f'switch {path} back to en', en, s.read(view))

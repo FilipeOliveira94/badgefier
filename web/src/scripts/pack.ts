@@ -39,8 +39,9 @@ else void view(async () => {
 
   return () => {
     const all = P.secs, extra = all.length - TOP;
-    fill(slot('title'), n ? tl('packHn', { n: exLabel(n) }) : tl('packH'));
-    if (isSimPage) document.title = `${tl('packHn', { n: exLabel(n!) })} · ${tr.code} · Badgefier`;
+    const title = n ? tl('packHn', { n: exLabel(n) }) : tl('packH');
+    fill(slot('title'), title);
+    document.title = `${title} · ${tr.code} · Badgefier`;
     fill(slot('pack'), html`<p class="mute">${P.recs.length ? tl('packP', { x: n ? '' : tl('packAcross', { n: P.recs.length }) }) : tl('packNone')}</p>
       ${lessons.length > 0 && html`<div class="card" style="margin:10px 0 6px"><b>${tl('lessonsFor')}</b><div class="chips">${lessons.map(l => html`<a class="chip lchip" href="/lessons/${l.id}/">${l.title}</a>`)}</div></div>`}
       ${all.length > 0 ? html`<p class="small">${tl('packTop', { a: Math.min(TOP, all.length), b: extra > 0 ? tl('packOf', { n: all.length }) : '', c: Object.keys(P.miss).length })}</p>

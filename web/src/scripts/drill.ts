@@ -87,6 +87,7 @@ void view(async () => {
   await load();
   show();
   return () => {
+    document.title = `${tl(weak ? 'weakH' : 'reviews')}${tr ? ` · ${tr.code}` : ''} · Badgefier`;
     if (x) { qv!.set({}, { lang: lang() }); place(); foot(); } else message();
     drawDue();
   };
