@@ -96,7 +96,7 @@ Three points limit what this shows:
 
 - All four ran in parallel at the same medium effort, with the same brief. Each had its own directory with the two exams, the text-similarity list and its rubric. None was told about planted keys.
 - Ten single-answer questions, five per exam and over nine topics, got a wrong key in a scratch copy of the bank, with the explanation and the two `why` lines rewritten to support it. `planted.jsonl` lists them with the page that contradicts each one. Nothing in `content/` changed.
-- Every file passed `audit.py check` at the first attempt. To run it again on these files, plant the same keys in a copy of the bank first: against the real bank the record of a planted question names the wrong options.
+- Every file passed `audit.py check` at the first attempt. To run it again on these files, plant the same keys in a copy of the bank first: against the real bank the record of a planted question names the wrong options. Then use `check dp600 <file> --exams 2,7 --rubric 3`, or `--rubric 2` for the version 2 run. `final.scores.jsonl` holds the settled scores without records, so it is for `compare` only.
 - The numbers below come from `audit.py compare <a> <b> --exclude <the ten planted ids>`, on 90 questions.
 - The recorded commands of each scorer were checked afterwards. None opened the repository, an earlier score or another run. Apart from their own directory they read only learn.microsoft.com and their own saved command output, so no run was discarded. Run B used a helper agent to fetch the outline, though its brief said not to; the helper opened that page and nothing else. All four wrote some or all of their scores in larger batches than asked.
 
@@ -237,7 +237,7 @@ The two passes used different tracks, so the differences between them can't be c
 - Version 4 was written and committed before its author opened ACE exams 3 and 6.
 - The three runs worked in parallel at the same medium effort, with the same brief as in pass 1. Each had its own directory with the two exams, the text-similarity list and the rubric. None was told about planted keys.
 - Ten single-answer questions, five per exam, got a wrong key in a scratch copy of the bank, with the explanation and the two `why` lines rewritten to support it. Their groups were written down before scoring. None of the ten is flagged in the current ACE report. Nothing in `content/` changed.
-- Every file passed `audit.py check` at the first attempt. As in pass 1, running it again needs the same keys planted in a copy of the bank.
+- Every file passed `audit.py check` at the first attempt. As in pass 1, running it again (`check gcp-ace <file> --exams 3,6`, with `--rubric 4` once the rubric moves on) needs the same keys planted in a copy of the bank, and `final.scores.jsonl` is for `compare` only.
 - The numbers below come from `audit.py compare <a> <b> --exclude <the ten planted ids>`, on 90 questions. The interval for single options draws whole questions, since the options of one question depend on each other.
 - A script listed each scorer's commands, paths and web addresses without its score lines. None opened the repository, an earlier score or another run, and none used a helper agent, so no run was discarded. Outside their directories they used only temporary files and their own saved command output. On the web they read only Google's documentation, certification page and exam guide. All three wrote scores in larger batches than asked.
 

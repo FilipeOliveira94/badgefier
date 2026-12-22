@@ -109,6 +109,11 @@ with tempfile.TemporaryDirectory() as tmp:
     write(b, [line(1, 1, 1, 3, ['low-context']), line(2, 2, 2, 3, ['stale'])])
     r = audit.compare(a, b, {'e1q2'})
     check(r['questions'] == 1 and not r['disagreements'] and r['counts_b']['stale'] == 0, f'exclude: {r["questions"]}')
+    try:
+        audit.compare(a, b, {'e1q2', 'e1q99'})
+        check(False, 'an excluded id that is in neither file must stop')
+    except SystemExit as e:
+        check('neither file: e1q99' in str(e), f'exclude unknown: {e}')
 
     # rubric version 3: the giveaway record is required, complete, and agrees with the flag
     opts = ['w', 'x', 'y', 'z']

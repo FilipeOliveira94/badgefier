@@ -265,7 +265,11 @@ def counts(scores):
 
 
 def compare(a_path, b_path, exclude=()):
-    a, b = ({r: s for r, s in read_lines(p).items() if r[1] not in exclude} for p in (a_path, b_path))
+    a, b = read_lines(a_path), read_lines(b_path)
+    unknown = set(exclude) - {r[1] for r in set(a) | set(b)}
+    if unknown:
+        sys.exit(f'--exclude names ids in neither file: {", ".join(sorted(unknown))}')
+    a, b = ({r: s for r, s in x.items() if r[1] not in exclude} for x in (a, b))
     common = sorted(set(a) & set(b), key=lambda r: (r[0], a[r].get('n', 0)))
     res = {'a': a_path, 'b': b_path, 'questions': len(common), 'only_a': len(set(a) - set(b)),
            'only_b': len(set(b) - set(a)), 'counts_a': counts(a), 'counts_b': counts(b), 'flags': {}, 'scales': {}}
@@ -424,7 +428,7 @@ if __name__ == '__main__':
         opts = dict(zip(sys.argv[4::2], sys.argv[5::2]))
         if set(opts) - {'--disagreements', '--json', '--exclude'}:
             sys.exit(__doc__)
-        result = compare(sys.argv[2], sys.argv[3], set(opts.get('--exclude', '').split(',')))
+        result = compare(sys.argv[2], sys.argv[3], {i for i in opts.get('--exclude', '').split(',') if i})
         print(compare_table(result))
         if '--disagreements' in opts:
             with open(opts['--disagreements'], 'w') as f:
