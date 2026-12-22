@@ -1,0 +1,400 @@
+{"exam": 1, "id": "e1q1", "n": 1, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q2", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": "case not used: the stem restates the firewall, so it is scored on the stem alone."}
+{"exam": 1, "id": "e1q3", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q5", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q6", "n": 5, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q7", "n": 6, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q48", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q43", "n": 8, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The key repeats the stem's 'capacity' (capacity units, Capacity Metrics app), and C (tenant settings) and D (table maintenance) are not monitoring tools."}
+{"exam": 1, "id": "e1q8", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q42", "n": 10, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q31", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q37", "n": 12, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem says the table was written without V-Order and C is the only option that names VORDER; A, B and D are not read optimizations for Direct Lake."}
+{"exam": 1, "id": "e1q30", "n": 13, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q36", "n": 14, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "The three statements are general facts about VACUUM (default retention, what it removes, effect on time travel) and none depends on the scenario; the facts decide a retention setting, so acceptable recall."}
+{"exam": 1, "id": "e1q50", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "f1", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q35", "n": 17, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q34", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q32", "n": 19, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q49", "n": 20, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q26", "n": 21, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem asks for no code and A is the only option that is not code (B, C and D are Spark, notebook and T-SQL code)."}
+{"exam": 1, "id": "e1q13", "n": 22, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q46", "n": 23, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q39", "n": 24, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q17", "n": 25, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q16", "n": 26, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q33", "n": 27, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem asks for a Python model with full control over the code; C calls itself no-code, D is a scheduled refresh, and B is the only option where the candidate writes Python."}
+{"exam": 1, "id": "f4", "n": 28, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q23", "n": 29, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks which columns a Type 2 slowly changing dimension needs."}
+{"exam": 1, "id": "e1q18", "n": 30, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q9", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q20", "n": 32, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "D repeats the stem's 'its own admins'; A (capacities) and C (sensitivity labels) are not ways to group items by business area."}
+{"exam": 1, "id": "f9", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q12", "n": 34, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A and E restate the stem's two needs (data source per stage, differences between stages); B, C and D are unrelated to both needs."}
+{"exam": 1, "id": "e1q11", "n": 35, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "The three statements are general facts about Git integration (what is committed, one branch per workspace); the scenario decides none of them."}
+{"exam": 1, "id": "e1q38", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q29", "n": 37, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q19", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": "rationale: D's why line says utcNow doesn't take a format, but learn.microsoft.com/fabric/data-factory/expression-language documents utcNow('<format>') with an optional format; D is still wrong because of the + operator."}
+{"exam": 1, "id": "e1q28", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q10", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q40", "n": 41, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B (lower throughput), C (a Wait activity) and D (CSV sink) cannot raise read throughput; A is the only option about parallel reads."}
+{"exam": 1, "id": "e1q24", "n": 42, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q44", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q25", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q47", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q45", "n": 46, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem says ingestion batches failed and B is '.show ingestion failures'; A, C and D list retention, tables and materialized views."}
+{"exam": 1, "id": "e1q15", "n": 47, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "The three statements are general facts about endorsement (who can promote, who can certify, what the badge does); the scenario decides none of them."}
+{"exam": 1, "id": "e1q14", "n": 48, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 1, "id": "e1q41", "n": 49, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem says items run one after another and A clears 'Sequential'; B (Until), C (Wait) and D (retry 0) cannot add parallelism."}
+{"exam": 1, "id": "e1q27", "n": 50, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "The three statements are general facts about shortcuts (Files versus Tables, deleting a shortcut, identity for internal shortcuts); the scenario decides none of them. They drive design choices, so acceptable recall."}
+{"exam": 2, "id": "e2q1", "n": 1, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q2", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q3", "n": 3, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q4", "n": 4, "difficulty": 2, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #1 (e1q1): a database that must reach OneLake in near real time with minimal development is mirrored. Only the source changes (Snowflake instead of Azure SQL Database)."}
+{"exam": 2, "id": "e2q5", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q6", "n": 6, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem asks for a Git feature that gives isolation: A commits straight to main, D emails files and B is a deployment pipeline feature, so C is the only option left."}
+{"exam": 2, "id": "e2q40", "n": 7, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q41", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q47", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q18", "n": 10, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B repeats the stem's two needs ('Wait on completion', 'parameters'); A (a schedule) and D (a global variable) do not link a parent to a child."}
+{"exam": 2, "id": "e2q25", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q29", "n": 12, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q38", "n": 13, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem names collect() on 300 million rows as what runs before the failure, and D is the only option that mentions collect()."}
+{"exam": 2, "id": "e2q23", "n": 14, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway", "trivial"], "note": "'Leave only the latest snapshot' against Replace, Append, Merge and Incremental refresh is answered by the plain meaning of the words, without knowing Dataflow Gen2."}
+{"exam": 2, "id": "f5", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q10", "n": 16, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q32", "n": 17, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks which engine fits low-latency time-series analysis of logs, and the stem describes KQL's defining property."}
+{"exam": 2, "id": "f2", "n": 18, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q43", "n": 19, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (decimal(38,18) keys), C (varchar(8000) everywhere) and D (NULL in every column) fall on general database design knowledge; none needs Fabric knowledge to reject."}
+{"exam": 2, "id": "e2q17", "n": 20, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q13", "n": 21, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q28", "n": 22, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "f10", "n": 23, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q15", "n": 24, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks what applying sensitivity labels to Fabric items requires (an admin prerequisite)."}
+{"exam": 2, "id": "e2q48", "n": 25, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q35", "n": 26, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q7", "n": 27, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "The three statements are general facts from the workspace role matrix (who adds users, who shares, who deletes the workspace); the scenario decides none of them."}
+{"exam": 2, "id": "e2q34", "n": 28, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q49", "n": 29, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks which two actions reduce small files in a Delta table. The facts drive table maintenance decisions, so acceptable recall."}
+{"exam": 2, "id": "e2q37", "n": 30, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "D repeats the stem's need (skip bad rows and log them); B (retry) and C (Wait) cannot load valid rows past a conversion error."}
+{"exam": 2, "id": "e2q22", "n": 31, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q9", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q31", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q33", "n": 34, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q44", "n": 35, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (shortcut caching), B (dynamic data masking) and D (session sharing for pipelines) are not query acceleration features; C is the only option in the category the stem asks for and repeats its 'execution'."}
+{"exam": 2, "id": "e2q42", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q45", "n": 37, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q19", "n": 38, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem says notebooks are used only where the work needs code; B and C are the only options that name code (Python logic, an ML model), and A, D and E are copies or a stored procedure call."}
+{"exam": 2, "id": "e2q24", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q50", "n": 40, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q12", "n": 41, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "C (a notebook that reads DDL from a CSV file) and D (a dataflow that runs DDL) are not serious deployment options, and A is about deployment rules, not source-controlled DDL."}
+{"exam": 2, "id": "e2q36", "n": 42, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (shortcut caching), B (endorsement) and D (Git integration) are not logging features; C is the only monitoring option."}
+{"exam": 2, "id": "e2q46", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q39", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q27", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q21", "n": 46, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "stale"], "note": "The three statements are general facts about mirroring; the scenario decides none. Statement 3: learn.microsoft.com/fabric/mirroring/azure-sql-database-tutorial now says either a system-assigned or a user-assigned managed identity (preview) must be enabled as the primary identity, so a system-assigned one is no longer the only way."}
+{"exam": 2, "id": "e2q26", "n": 47, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q8", "n": 48, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q16", "n": 49, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 2, "id": "e2q14", "n": 50, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q1", "n": 1, "difficulty": 1, "context": 3, "significance": 3, "flags": ["giveaway"], "note": "A is the only option that sends anything or fails the run; B (a sequential ForEach), C (an If at the start) and D (retry and timeout) notify nobody."}
+{"exam": 3, "id": "e3q2", "n": 2, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "D repeats the requirement ('from failed activity'); A (Git revert), B (re-create the trigger) and C (backward deployment) do not restart a run."}
+{"exam": 3, "id": "e3q3", "n": 3, "difficulty": 1, "context": 3, "significance": 3, "flags": ["giveaway"], "note": "B repeats the case's LAST_UPDATE_DATE column; A and D keep full loads by their own wording and C only lengthens the timeout."}
+{"exam": 3, "id": "e3q4", "n": 4, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q5", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E1 #48 (e1q14): hide columns from analysts in a warehouse with a GRANT SELECT on a column list."}
+{"exam": 3, "id": "e3q6", "n": 6, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "The stem asks which activity refreshes the semantic model and C is 'Semantic model refresh activity'; the name answers it. Case not used."}
+{"exam": 3, "id": "e3q49", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q39", "n": 8, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The error says the result set exceeded limits and B is the only option that makes the result smaller; A, C and D do not change what a query returns."}
+{"exam": 3, "id": "e3q46", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "f11", "n": 10, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "f6", "n": 11, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q24", "n": 12, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q41", "n": 13, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q38", "n": 14, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "C is the only option about library versions; A (clear outputs), B (high concurrency) and D (pool type) do not touch dependencies."}
+{"exam": 3, "id": "e3q27", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q44", "n": 16, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem names 'thousands of tiny shuffle partitions' and C answers 'fewer shuffle partitions'; B (broadcast both sides) and D (one executor core) are not serious options."}
+{"exam": 3, "id": "e3q37", "n": 17, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem names the cause (a column changed type) and D repeats it; A (gateway timeout), B (staging) and C (a Wait activity) do not change a type."}
+{"exam": 3, "id": "e3q32", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "f3", "n": 19, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q19", "n": 20, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q8", "n": 21, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem says 'scale between 1 and 10 nodes' and 'release executors'; B (Autoscale, dynamic executor allocation) repeats both, and A, C and D name no scaling setting."}
+{"exam": 3, "id": "e3q9", "n": 22, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q21", "n": 23, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway", "trivial"], "note": "'Replace the table's contents' against Overwrite, Append, 'Upsert by key with no key' and 'None' is answered by the plain meaning of the words."}
+{"exam": 3, "id": "e3q45", "n": 24, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem says the copies are independent and chained; B (sequential ForEach), C (retry interval) and D (Wait activities) cannot shorten the run."}
+{"exam": 3, "id": "e3q48", "n": 25, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "Asks which two sources a OneLake shortcut can point to; the scenario only lists the candidates. The fact decides between a shortcut and mirroring, so acceptable recall."}
+{"exam": 3, "id": "e3q15", "n": 26, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks what happens to a paired report's connection after deployment (autobinding)."}
+{"exam": 3, "id": "e3q50", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q26", "n": 28, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q47", "n": 29, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem asks which setting to raise to increase throughput and A is the 'event throughput level'."}
+{"exam": 3, "id": "e3q42", "n": 30, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "The three statements are general facts about what the table maintenance dialog offers; the scenario decides none of them."}
+{"exam": 3, "id": "e3q34", "n": 31, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem asks about a Copy activity run and C is 'the Copy activity's run details'; A, B and D are a SQL query history, a settings tab and a lineage view."}
+{"exam": 3, "id": "e3q16", "n": 32, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B (Until) and C (ForEach) are loops, not branches, and the stem's 'cleanest' rules out A (nested If Conditions)."}
+{"exam": 3, "id": "e3q12", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q20", "n": 34, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q18", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q25", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q33", "n": 37, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem says a dataflow refresh failed and D is 'the refresh history of the dataflow'; B (Capacity Metrics) and C (Git history) show no refresh errors."}
+{"exam": 3, "id": "e3q22", "n": 38, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q35", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q43", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q7", "n": 41, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "The three statements are general facts about domains (subdomains, one domain per workspace, domain admins); the scenario decides none of them."}
+{"exam": 3, "id": "e3q13", "n": 42, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "The three statements are general facts about sensitivity labels (inheritance, no access control, persistence on export); the scenario decides none of them."}
+{"exam": 3, "id": "e3q30", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q11", "n": 44, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks which object type is valid as a row-level security predicate (an inline table-valued function)."}
+{"exam": 3, "id": "e3q36", "n": 45, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate", "trivial"], "note": "The error text says the gateway is offline and A says to check the gateway; B, C and D are unrelated settings. Same fact and answer as E1 #7 (e1q48): an on-premises source fails, check the gateway status and its connection binding."}
+{"exam": 3, "id": "e3q23", "n": 46, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 3, "id": "e3q40", "n": 47, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem names consumer conflicts and D is the only option about consumer groups; A (change the destination) and C (disable the Activator) are unrelated."}
+{"exam": 3, "id": "e3q17", "n": 48, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "The three statements are general facts about pipeline parameters and variables; the scenario decides none of them."}
+{"exam": 3, "id": "e3q29", "n": 49, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "D repeats the stem's 'Azure SQL Database'; B (blob events) and C (sample data) are not database sources and A needs an app, against 'no code'."}
+{"exam": 3, "id": "e3q10", "n": 50, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q1", "n": 1, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q2", "n": 2, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The requirement says T-SQL only and no copying; A, B and C each copy the data by their own wording, so D is the only option left."}
+{"exam": 4, "id": "e4q3", "n": 3, "difficulty": 1, "context": 3, "significance": 3, "flags": ["giveaway"], "note": "C is the only option that repeats the requirement's lookup and per-minute aggregation; A is polling code against 'least code' and D (a ForEach over events) is not a serious option."}
+{"exam": 4, "id": "e4q4", "n": 4, "difficulty": 1, "context": 3, "significance": 3, "flags": ["giveaway"], "note": "B repeats the requirement (Apache Airflow, DAGs, in Fabric); A keeps Airflow outside Fabric and C and D rewrite the DAGs, against 'minimal rework'."}
+{"exam": 4, "id": "e4q5", "n": 5, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "C (Lookup then Wait) and D (Get Metadata then Set variable) move nothing; A is the only option that writes to archive and removes the original."}
+{"exam": 4, "id": "e4q6", "n": 6, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "C repeats the requirement ('no events in 10 minutes'); A (a retention policy) and B (a deployment rule) are not alerting features."}
+{"exam": 4, "id": "f15", "n": 7, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "Asks which two general statements about Copy job incremental copy are true; the scenario decides neither. The facts decide the mode per table, so acceptable recall."}
+{"exam": 4, "id": "e4q48", "n": 8, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q11", "n": 9, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q26", "n": 10, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q8", "n": 11, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem asks what goes in the first cell: C puts the setting in the last cell and B uses pip, a package installer, so two distractors fall without Fabric knowledge."}
+{"exam": 4, "id": "e4q50", "n": 12, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q39", "n": 13, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q12", "n": 14, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q45", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q17", "n": 16, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B (notebook.exit) returns a value and D (listTables) lists tables, by their own names; A is the only file-listing call with a lakehouse path."}
+{"exam": 4, "id": "e4q40", "n": 17, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "'Login failed' against 'credentials and the identity's access' is common sense; A (Delta format), C (eventstream throughput) and D (ForEach batch count) are unrelated to a login."}
+{"exam": 4, "id": "e4q16", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q28", "n": 19, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem asks when a row was ingested and C is ingestion_time(); A and B use EventTime, which the stem calls device time."}
+{"exam": 4, "id": "e4q27", "n": 20, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B is the only option that contains 'percentile'; A (top 95 rows) and D (a filter on values above 95) are not aggregations per endpoint."}
+{"exam": 4, "id": "e4q25", "n": 21, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q24", "n": 22, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (DISTINCT) is not an aggregation and B says 'without total' against a stem that asks for a grand total; D is far more specific than the rest."}
+{"exam": 4, "id": "e4q35", "n": 23, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B repeats the stem ('eventhouse', 'ingestion'); C (Git commit history) and D (deployment history) are not monitoring data."}
+{"exam": 4, "id": "e4q23", "n": 24, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "No scenario: asks how facts link to a Type 2 dimension (the surrogate key of the version valid on the transaction date)."}
+{"exam": 4, "id": "e4q42", "n": 25, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (NVARCHAR columns), B (data masking) and C (more singleton inserts) are not serious fixes for slow single-row inserts."}
+{"exam": 4, "id": "e4q37", "n": 26, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "C (a clustered index) is unrelated and D declares Parquet for a file the stem calls CSV; A is the only option about rows."}
+{"exam": 4, "id": "e4q15", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "C is the only sequence with a Filter, which the stem's 'skipping other files' calls for; A (first row only, then Wait) and D (Until, then Delete) do not list files."}
+{"exam": 4, "id": "e4q43", "n": 28, "difficulty": 2, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem describes hand-tuning that Spark should do by itself, and A is 'Autotune'; the name answers it."}
+{"exam": 4, "id": "e4q22", "n": 29, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "The stem says only the last 3 days can change and B says to reload only the last 3 days; common sense answers it."}
+{"exam": 4, "id": "f7", "n": 30, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q32", "n": 31, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem asks for better query performance and D is 'Query acceleration'; A (a 0-day cache) and B (retention) cannot speed a query."}
+{"exam": 4, "id": "e4q31", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q10", "n": 33, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "The three statements are general facts about Git integration (providers, folder per item, what is not stored); the scenario decides none of them."}
+{"exam": 4, "id": "e4q13", "n": 34, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway"], "note": "Asks what the Viewer role can do with a warehouse. A, C and D are all changes, which the stem says the auditors must not make, so B is the only option left."}
+{"exam": 4, "id": "e4q41", "n": 35, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "Asks which general statement about staging is true; the failure in the stem decides nothing. B, C and D use 'always', 'never' and 'only', and A is the only unqualified statement."}
+{"exam": 4, "id": "e4q9", "n": 36, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "No scenario: asks which role is needed to assign a workspace to a deployment pipeline stage (an admin prerequisite)."}
+{"exam": 4, "id": "e4q7", "n": 37, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "trivial", "stale"], "note": "Asks for a screen location, and D is the only option that names Airflow. Stale: learn.microsoft.com/fabric/data-factory/apache-airflow-jobs-workspace-settings now gives the path as workspace settings, Data Factory section, 'Apache Airflow Runtime Settings', and the product is 'Apache Airflow job', not 'Data workflow'."}
+{"exam": 4, "id": "e4q44", "n": 38, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B repeats the stem's 'aggregation'; A (a larger retention period) and C (a policy that drops rows) are not serious ways to speed a query."}
+{"exam": 4, "id": "e4q47", "n": 39, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B (retry count), C (a Wait after each file) and D (sequential ForEach) cannot make the copy faster; A is the only redesign."}
+{"exam": 4, "id": "e4q19", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 4, "id": "f12", "n": 41, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q38", "n": 42, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 4, "id": "e4q30", "n": 43, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway"], "note": "Asks which eventstream feature exposes a Kafka-compatible endpoint, and D is the only option that says 'Kafka protocol'."}
+{"exam": 4, "id": "e4q18", "n": 44, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "B (default sensitivity label), C (autotune) and D (high concurrency) have nothing to do with file access; A is the only option about access to OneLake."}
+{"exam": 4, "id": "e4q36", "n": 45, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context"], "note": "The three statements are general facts about capacity smoothing and throttling; the scenario decides none of them."}
+{"exam": 4, "id": "e4q34", "n": 46, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem asks about refreshes and C is 'the refresh history'; A, B and D cover eventstreams, Spark and SQL queries."}
+{"exam": 4, "id": "e4q29", "n": 47, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "C (add more UDFs) and D (collect() and Python loops) are not serious options for a slow UDF on a billion rows."}
+{"exam": 4, "id": "e4q46", "n": 48, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem asks for a feature that returns repeated results faster; C repeats 'result' and is the only performance feature among the options."}
+{"exam": 4, "id": "e4q33", "n": 49, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "The three statements are general facts about streaming output modes; the scenario decides none of them. They decide the output mode of a windowed aggregation, so acceptable recall."}
+{"exam": 4, "id": "e4q49", "n": 50, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "The stem asks for 02:00 São Paulo time regardless of UTC: A uses UTC, C sleeps in a Wait activity, and D is the only option with a time zone."}
+{"exam": 5, "id": "e5q1", "n": 1, "difficulty": 1, "context": 3, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "A (sample data) is not a serious option and C is nightly, against 'continuously'; D repeats the case's gateway. Same decision as E1 #1 (e1q1): continuous replication of a database with minimal development is mirroring; only the source changes."}
+{"exam": 5, "id": "e5q2", "n": 2, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The requirement says without copying; B and D copy by their own wording, and A repeats 'Databricks' and 'catalog'."}
+{"exam": 5, "id": "e5q3", "n": 3, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "C repeats the requirement's 'Confidential'; A (a domain description) and B (masking every column) are not serious ways to classify items."}
+{"exam": 5, "id": "e5q4", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q5", "n": 5, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "C (pin it) and D (add a description) are not serious ways to mark trusted content, and A is about sensitivity."}
+{"exam": 5, "id": "e5q6", "n": 6, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "The case says Test is updated only through a deployment pipeline, and B is the only option that uses one; A (manual copy) and C (a cloning notebook) are not serious options."}
+{"exam": 5, "id": "e5q39", "n": 7, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A repeats the stem's 'visual'; B (a Fail activity) and C (Git integration) are not alerting features."}
+{"exam": 5, "id": "e5q45", "n": 8, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (take), B (project-away) and C (render) limit rows, drop columns and draw charts; none could evaluate a subquery once."}
+{"exam": 5, "id": "f8", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q48", "n": 10, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway", "duplicate"], "note": "Asks what an environment can hold. A and E repeat the stem's packages and Spark executor memory; B, C and D are workspace governance settings. Same fact as E1 #40 (e1q10): an environment set as the workspace default carries libraries and Spark properties."}
+{"exam": 5, "id": "e5q30", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q49", "n": 12, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "A (NVARCHAR), C (MAXERRORS) and D (FIRSTROW) cannot cause or fix a 403. Same decision and answer as E1 #2 (e1q2): Fabric reaches a firewall-protected ADLS Gen2 account through trusted workspace access."}
+{"exam": 5, "id": "e5q21", "n": 13, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "C repeats the stem's 'OneLake'; B (a deployment pipeline) and D (a materialized view over files) do not load data."}
+{"exam": 5, "id": "e5q9", "n": 14, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "The stem says to deploy only one notebook and A says 'Deploy only that notebook'; the wording answers it."}
+{"exam": 5, "id": "e5q47", "n": 15, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "The three statements are general facts about warehouse statistics, indexes and loads; the scenario decides none of them."}
+{"exam": 5, "id": "e5q38", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q10", "n": 17, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "The three statements are general facts about Git integration (selective commit, cross-geo setting, conflicts); the scenario decides none of them."}
+{"exam": 5, "id": "e5q14", "n": 18, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q8", "n": 19, "difficulty": 1, "context": 1, "significance": 1, "flags": ["low-context", "giveaway", "trivial"], "note": "Asks what a workspace must be assigned to; A, B and C are per-user licenses, so D is the only option a workspace can be assigned to. Licensing is a foundational fact with no skill line in the outline."}
+{"exam": 5, "id": "e5q11", "n": 20, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem says the partner may share the report with others and B is 'Reshare'; C is a workspace role, which the stem excludes."}
+{"exam": 5, "id": "e5q42", "n": 21, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B (fault tolerance), C (retry interval) and D (activity timeout) cannot raise throughput; A is the only option about parallelism."}
+{"exam": 5, "id": "e5q44", "n": 22, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "A repeats the stem's 'broadcast'; C (one shuffle partition) and D (collect()) are not serious options. Same decision as E1 #36 (e1q38): broadcast the small side of a join to avoid the shuffle."}
+{"exam": 5, "id": "e5q19", "n": 23, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q32", "n": 24, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q33", "n": 25, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q15", "n": 26, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q24", "n": 27, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "f14", "n": 28, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q35", "n": 29, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "D repeats the stem's 'driver'; A (deployment history), B (Capacity Metrics) and C (Query insights) hold no Spark logs."}
+{"exam": 5, "id": "e5q20", "n": 30, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context"], "note": "The three statements are general facts about Dataflow Gen2 incremental refresh; the scenario decides none of them."}
+{"exam": 5, "id": "e5q31", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q27", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q41", "n": 33, "difficulty": 3, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q18", "n": 34, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q17", "n": 35, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "'Try again up to 3 times, 60 seconds apart' against 'Retry = 3 and Retry interval = 60': the wording answers it."}
+{"exam": 5, "id": "e5q34", "n": 36, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "C (disable the Delta transaction log) and D (write CSV instead) are not serious options, and A (VACUUM) does not touch concurrency."}
+{"exam": 5, "id": "e5q46", "n": 37, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q12", "n": 38, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem says the column is masked and B is GRANT UNMASK; A (RLS), C (drop the column) and D (DENY SELECT) cannot show real values."}
+{"exam": 5, "id": "e5q13", "n": 39, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "D restates the stem (the view, not the table), C is its reverse and B (mask every column) is not access control."}
+{"exam": 5, "id": "e5q36", "n": 40, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (V-Order), B (recreate the workspace) and D (a retention policy) are unrelated to a source's status; C is the only option about the source."}
+{"exam": 5, "id": "f13", "n": 41, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q43", "n": 42, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B is the only option with the stem's 16; A (cache) and C (distinct) do not set a file count and D keeps 4,000."}
+{"exam": 5, "id": "e5q22", "n": 43, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem says to upsert each micro-batch and A is foreachBatch with a MERGE; B (overwrite in a loop) and C (a trigger only) are not serious options."}
+{"exam": 5, "id": "e5q50", "n": 44, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "D repeats the stem's 'replicating'; A (Spark history), B (another warehouse's Query insights) and C (deployment compare) show nothing about a mirror."}
+{"exam": 5, "id": "e5q40", "n": 45, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q37", "n": 46, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (retention), B (contains instead of has) and D (disable caching) cannot lower a join's memory use; C is the only option that reduces the data."}
+{"exam": 5, "id": "e5q29", "n": 47, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "D repeats the stem ('workspace', 'item'); B (SQL CDC) and C (sample data) cannot report workspace events."}
+{"exam": 5, "id": "e5q28", "n": 48, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem says the rows must be flagged and A is the only option that flags; B and D drop the rows and C (distinct) does neither."}
+{"exam": 5, "id": "e5q7", "n": 49, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q26", "n": 50, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q1", "n": 1, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q2", "n": 2, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q3", "n": 3, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q4", "n": 4, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q5", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q6", "n": 6, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q31", "n": 7, "difficulty": 1, "context": 2, "significance": 3, "flags": ["trivial"], "note": "WHERE before GROUP BY and HAVING after it is basic SQL that a candidate one level below this certification answers without study; the other choices (USING, ON, ORDER BY, AND) are not filters."}
+{"exam": 6, "id": "e6q27", "n": 8, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q41", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q26", "n": 10, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem says without copying; A says it copies and D writes the data into a lakehouse destination, so two distractors fall on the stem's own words."}
+{"exam": 6, "id": "e6q25", "n": 11, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q12", "n": 12, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q48", "n": 13, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q49", "n": 14, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q38", "n": 15, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q45", "n": 16, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "The stem opens with 'After running VACUUM' and A is the only option that names VACUUM. Same facts as E1 #14 (e1q36): the 7-day default retention and VACUUM breaking time travel to older versions."}
+{"exam": 6, "id": "e6q22", "n": 17, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q32", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q16", "n": 19, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q36", "n": 20, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q40", "n": 21, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q21", "n": 22, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q29", "n": 23, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q13", "n": 24, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q28", "n": 25, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (a pandas loop) is code and one node, against 'no code' and 2 TB, and D (an eventstream custom endpoint) is not a file loader; two distractors fall without Fabric knowledge."}
+{"exam": 6, "id": "e6q18", "n": 26, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q20", "n": 27, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q7", "n": 28, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q19", "n": 29, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "The stem says the activity must run only when the Copy activity fails and B is 'Upon failure'; the wording answers it."}
+{"exam": 6, "id": "e6q15", "n": 30, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q10", "n": 31, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "The stem says the pane shows updates are available and A is 'Select Update'; the wording answers it."}
+{"exam": 6, "id": "e6q8", "n": 32, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q35", "n": 33, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q11", "n": 34, "difficulty": 2, "context": 2, "significance": 3, "flags": ["ambiguous"], "note": "Statement 1 (key No): NB1 can be committed before updating by using Commit to a new branch, which E3 #19 (f3) teaches as the way round a blocked commit. The statement doesn't say the commit goes to the connected branch."}
+{"exam": 6, "id": "e6q44", "n": 35, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q17", "n": 36, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q34", "n": 37, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q30", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q24", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": ["ambiguous"], "note": "D (truncate the staging table) can run first, before C, as well as last: truncate-then-load gives the same result, and the stem gives nothing that fixes its place."}
+{"exam": 6, "id": "e6q9", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q33", "n": 41, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q50", "n": 42, "difficulty": 1, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q47", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q14", "n": 44, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q37", "n": 45, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q42", "n": 46, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q43", "n": 47, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 6, "id": "e6q39", "n": 48, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway"], "note": "Asks for the name of a throttling stage: the stem says background jobs are rejected and C is 'Background rejection'."}
+{"exam": 6, "id": "e6q23", "n": 49, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway"], "note": "No scenario: asks which column makes the best watermark. Each option describes itself (random GUID, set only on insert, set on every insert and update), so B is picked without product knowledge."}
+{"exam": 6, "id": "e6q46", "n": 50, "difficulty": 3, "context": 3, "significance": 3, "flags": ["duplicate"], "note": "Same fact and answer as E1 #12 (e1q37): V-Order is what speeds Direct Lake reads of a Spark-written table. This version adds distractors that the stem rules out one by one."}
+{"exam": 7, "id": "e7q1", "n": 1, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "All three distractors fall on the stem's own words: A and C copy more than the one file, and D is a run ID, not a file name. Case not used: the stem restates the trigger and the file arrival."}
+{"exam": 7, "id": "e7q2", "n": 2, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": "case not used: the stem restates the firewall and the Spark read, so it is scored on the stem alone."}
+{"exam": 7, "id": "e7q3", "n": 3, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q4", "n": 4, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": "case not used: the stem restates the label inheritance and states the new requirement itself."}
+{"exam": 7, "id": "e7q5", "n": 5, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A stops every run and B waits instead of skipping, so two distractors fall without product knowledge. Case not used: the stem restates the requirement."}
+{"exam": 7, "id": "e7q6", "n": 6, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B (pandas on the driver), C (convert to JSON first) and D (inference with full sampling, the scan the case wants to avoid) are not serious options."}
+{"exam": 7, "id": "e7q19", "n": 7, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q34", "n": 8, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q23", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q43", "n": 10, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem says the new column is expected, which rules out A; B (VACUUM) and C (overwrite every time) are not serious, and D is the only option about the schema."}
+{"exam": 7, "id": "e7q32", "n": 11, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "D repeats the stem's '1 minute' and is the only option that aggregates."}
+{"exam": 7, "id": "e7q17", "n": 12, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "The stem says 'keep checking ... until' and B is the Until activity; the wording answers it."}
+{"exam": 7, "id": "e7q30", "n": 13, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q44", "n": 14, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q18", "n": 15, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B says 'without parameters' and D copies the logic five times, against 'in one place'; C reuses nothing."}
+{"exam": 7, "id": "e7q22", "n": 16, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q11", "n": 17, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway", "trivial"], "note": "No scenario beyond the conflict itself: asks which way of resolving a Git conflict is supported. B is the only option about the conflict; deleting the notebook, changing capacity and a deployment pipeline are not serious options."}
+{"exam": 7, "id": "e7q16", "n": 18, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q12", "n": 19, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (a restart) and D (bypassing row-level security disables masking) fall without product knowledge, and B repeats the stem's Contributor role."}
+{"exam": 7, "id": "e7q13", "n": 20, "difficulty": 2, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B (masking folders) and C (Contributor, which widens access) fall without product knowledge, leaving only A against the key."}
+{"exam": 7, "id": "e7q25", "n": 21, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q42", "n": 22, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "The error says data would be truncated and C widens the column; the other three options don't touch column length. A standard SQL error that needs no Fabric study."}
+{"exam": 7, "id": "e7q24", "n": 23, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "C repeats the stem's 'incremental copy'; A and B are not serious for 30 tables, and D is ruled out by 'no orchestration logic'."}
+{"exam": 7, "id": "e7q29", "n": 24, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B is the only option that combines two tables; distinct and union fall without KQL knowledge, and the stem asks for the operator 'designed for' the pattern."}
+{"exam": 7, "id": "e7q35", "n": 25, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q37", "n": 26, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q33", "n": 27, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q48", "n": 28, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q49", "n": 29, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway", "trivial"], "note": "The stem says the workloads share one capacity and B separates them; A, C and D are not serious options. Common sense answers it."}
+{"exam": 7, "id": "e7q10", "n": 30, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway"], "note": "The three statements are general facts about deployment pipelines; the scenario decides neither 1 nor 2. Statement 3: the stem says the team already deploys while neither workspace is connected to Git, which answers it."}
+{"exam": 7, "id": "e7q20", "n": 31, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q31", "n": 32, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q15", "n": 33, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q9", "n": 34, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem asks for versioning and pull requests and D is the only source-control option; A (CSV exports) and C (restore points) are not serious."}
+{"exam": 7, "id": "e7q27", "n": 35, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q50", "n": 36, "difficulty": 3, "context": 3, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q21", "n": 37, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "C (totals in a dimension) and D (delete order lines) are not serious, and A's loss of detail is plain. A modeling basic that needs no study at this level."}
+{"exam": 7, "id": "e7q38", "n": 38, "difficulty": 2, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem says a colleague changed the model's refresh settings, and C is the only option that names a setting."}
+{"exam": 7, "id": "e7q14", "n": 39, "difficulty": 2, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The stem says an admin turned on diagnostic events, and A is the only option that names diagnostic events."}
+{"exam": 7, "id": "e7q26", "n": 40, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q40", "n": 41, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "Removing the user, deleting the notebook and pausing the whole capacity are not serious ways to stop one session; 'stop it now' maps to Cancel by plain words."}
+{"exam": 7, "id": "e7q46", "n": 42, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q7", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q36", "n": 44, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q41", "n": 45, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B (convert the table to CSV), C (OPTIMIZE) and D (parallelism of 1) have nothing to do with column names; A is the only option about them."}
+{"exam": 7, "id": "e7q39", "n": 46, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "A deployment rule, a Monitoring hub view and a capacity notification do not watch data values. Same decision as E5 #7 (e5q39): an Activator alert when a count of failures passes a threshold; only the place the count comes from differs."}
+{"exam": 7, "id": "e7q28", "n": 47, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q47", "n": 48, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 7, "id": "e7q45", "n": 49, "difficulty": 2, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B is the only option about libraries; a parameter cell, the attached lakehouse and throttling do not explain a missing module."}
+{"exam": 7, "id": "e7q8", "n": 50, "difficulty": 1, "context": 1, "significance": 2, "flags": ["low-context", "giveaway", "trivial"], "note": "No scenario: asks where the Spark version is chosen. D is the only option about a version, and the fact is a setting location that drives no decision."}
+{"exam": 8, "id": "e8q1", "n": 1, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (a shortcut to a web server's disk) is not serious and C and D are hourly, against 'within seconds'; B is the only streaming option."}
+{"exam": 8, "id": "e8q2", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": "case not used: the stem restates the requirement."}
+{"exam": 8, "id": "e8q3", "n": 3, "difficulty": 2, "context": 3, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "B (nightly, and a pipeline) and D (a custom notebook to maintain) fall on the case's own words. Same decision as E1 #1 (e1q1): mirroring for near-real-time replication of an operational database with nothing to maintain; only the source differs."}
+{"exam": 8, "id": "e8q4", "n": 4, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q5", "n": 5, "difficulty": 2, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The requirement is to recover from transient failures and B is the only option that retries; timeouts and concurrency rerun nothing."}
+{"exam": 8, "id": "e8q6", "n": 6, "difficulty": 2, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The case says Power BI reads the Gold tables, and A is the only profile named for Power BI."}
+{"exam": 8, "id": "e8q38", "n": 7, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q30", "n": 8, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q24", "n": 9, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q12", "n": 10, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q7", "n": 11, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q39", "n": 12, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway", "trivial"], "note": "The stem asks for an email on capacity usage and C is 'Capacity notifications'; a Fail activity, a rule on a lakehouse table and a Monitoring hub filter are not serious options."}
+{"exam": 8, "id": "e8q17", "n": 13, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem says she already has Member and cannot delete the workspace; Admin is the only role above Member, so the options answer it."}
+{"exam": 8, "id": "e8q43", "n": 14, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q26", "n": 15, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same decision as E6 #23 (e6q29): a warehouse for T-SQL loads that must commit several tables in one transaction."}
+{"exam": 8, "id": "e8q40", "n": 16, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway", "trivial"], "note": "The stem asks to see recent queries and B is '.show queries'; the wording answers it."}
+{"exam": 8, "id": "e8q45", "n": 17, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "The stem names VACUUM with a short retention as the cause, and A is the only option about VACUUM retention; B, C and D are not serious."}
+{"exam": 8, "id": "e8q23", "n": 18, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q28", "n": 19, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The stem describes pages with a next-page link and D is 'Pagination rules'; staging, a Lookup and parallelism do not follow links."}
+{"exam": 8, "id": "e8q8", "n": 20, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "Restarting the capacity and deploying to Test are not serious options, and a Git commit does not change what a notebook can import."}
+{"exam": 8, "id": "e8q44", "n": 21, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q47", "n": 22, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "C (union instead of join) and D (filter after a sort) are not serious, and A's take plainly runs after the join. Same decision as E5 #46 (e5q37): filter before a KQL join."}
+{"exam": 8, "id": "e8q35", "n": 23, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q46", "n": 24, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B changes the result and C (take 1000 at the end) runs after the summarize, so two distractors fall without product knowledge."}
+{"exam": 8, "id": "e8q18", "n": 25, "difficulty": 1, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q10", "n": 26, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The stem asks for a batch Spark job from a script and C is 'Spark job definition'; a KQL queryset, a dataflow and an environment do not run a Python script."}
+{"exam": 8, "id": "e8q11", "n": 27, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "A (a dataflow refresh) and C (a Copy activity) deploy nothing, and D repeats the stem's 'deployment'."}
+{"exam": 8, "id": "e8q19", "n": 28, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q33", "n": 29, "difficulty": 3, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q41", "n": 30, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate", "trivial"], "note": "The stem says the password was rotated and B updates the credentials; A, C and D are not serious. Same decision as E4 #17 (e4q40): an authentication failure fixed at the connection's credentials."}
+{"exam": 8, "id": "e8q50", "n": 31, "difficulty": 1, "context": 1, "significance": 3, "flags": ["low-context", "giveaway"], "note": "The three statements are general facts about the native execution engine; the scenario decides none of them. Statement 2 (rewrite notebooks in C++) is not a serious claim and contradicts statement 1."}
+{"exam": 8, "id": "e8q16", "n": 32, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q21", "n": 33, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q37", "n": 34, "difficulty": 1, "context": 2, "significance": 2, "flags": ["giveaway"], "note": "The stem asks about the state of a materialized view, and A is the only command that names one."}
+{"exam": 8, "id": "e8q42", "n": 35, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "A run cancelled after an exact time limit points at a timeout by plain words; the SKU, retries and the parameter cell are not serious options."}
+{"exam": 8, "id": "e8q36", "n": 36, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q13", "n": 37, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q9", "n": 38, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "A (a starter pool in the region) and B (a public allow rule, against 'only allows private network access') are not serious, and D repeats 'private'. Same decision as E7 #2 (e7q2): a managed private endpoint for Spark to reach a network-restricted Azure source; only the source differs."}
+{"exam": 8, "id": "e8q32", "n": 39, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q22", "n": 40, "difficulty": 2, "context": 2, "significance": 3, "flags": ["ambiguous"], "note": "C is defensible: the cited page, learn.microsoft.com/power-bi/guidance/star-schema, says a common technique is a dimension table for each role-playing instance and calls one table with several relationships possible but limited. The stem names no layer or criterion that rules C out."}
+{"exam": 8, "id": "e8q27", "n": 41, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "duplicate"], "note": "B and D copy the data, against 'without copying', and A mirrors a lakehouse. Same decision as E6 #10 (e6q26): a OneLake shortcut to use data in place without copying; only the target differs."}
+{"exam": 8, "id": "e8q20", "n": 42, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q31", "n": 43, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q34", "n": 44, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B is the only option about assigning fields to columns and repeats the stem's 'JSON'; retention, caching and a materialized view assign nothing."}
+{"exam": 8, "id": "e8q49", "n": 45, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "A (a single partition) and B (collect 500 million rows to the driver) are not serious options."}
+{"exam": 8, "id": "e8q15", "n": 46, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway", "trivial"], "note": "A record of which users did something is an audit log by plain words; Git history, the Monitoring hub and the Capacity Metrics app are not serious options."}
+{"exam": 8, "id": "e8q25", "n": 47, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "B, C and E each describe two separate steps, so the two single statements are the only atomic ones on their face."}
+{"exam": 8, "id": "e8q29", "n": 48, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q48", "n": 49, "difficulty": 3, "context": 2, "significance": 3, "flags": [], "note": ""}
+{"exam": 8, "id": "e8q14", "n": 50, "difficulty": 2, "context": 1, "significance": 3, "flags": ["low-context"], "note": "The three statements are general facts about SQL database projects (build validation, publishing only differences, declarative definitions); the scenario decides none of them."}

@@ -1,0 +1,400 @@
+{"exam":1,"id":"e1q1","n":1,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q2","n":2,"difficulty":2,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":1,"id":"e1q3","n":3,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q5","n":4,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q6","n":5,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q7","n":6,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q48","n":7,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q43","n":8,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":1,"id":"e1q8","n":9,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q42","n":10,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":1,"id":"e1q31","n":11,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q37","n":12,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q30","n":13,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q36","n":14,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":1,"id":"e1q50","n":15,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":1,"id":"f1","n":16,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q35","n":17,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q34","n":18,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q32","n":19,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q49","n":20,"difficulty":3,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q26","n":21,"difficulty":2,"context":2,"significance":3,"flags":["giveaway"],"note":"Options B, C and D are code-first (Spark job, notebook, T-SQL procedures) and the stem asks for no code, so a reader without Fabric knowledge can pick A."}
+{"exam":1,"id":"e1q13","n":22,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q46","n":23,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":1,"id":"e1q39","n":24,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q17","n":25,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q16","n":26,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":1,"id":"e1q33","n":27,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"f4","n":28,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q23","n":29,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q18","n":30,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q9","n":31,"difficulty":3,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":1,"id":"e1q20","n":32,"difficulty":2,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":1,"id":"f9","n":33,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":1,"id":"e1q12","n":34,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q11","n":35,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q38","n":36,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q29","n":37,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q19","n":38,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":1,"id":"e1q28","n":39,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":1,"id":"e1q10","n":40,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q40","n":41,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":1,"id":"e1q24","n":42,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q44","n":43,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q25","n":44,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q47","n":45,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":1,"id":"e1q45","n":46,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q15","n":47,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q14","n":48,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q41","n":49,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":1,"id":"e1q27","n":50,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q1","n":1,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q2","n":2,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q3","n":3,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q4","n":4,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q5","n":5,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q6","n":6,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q40","n":7,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q41","n":8,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q47","n":9,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q18","n":10,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q25","n":11,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":2,"id":"e2q29","n":12,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q38","n":13,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q23","n":14,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":2,"id":"f5","n":15,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q10","n":16,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q32","n":17,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"The stem says time-series and logs with a query language built for it, and C repeats that wording; the other three are relational or batch tools that fall without product knowledge."}
+{"exam":2,"id":"f2","n":18,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q43","n":19,"difficulty":1,"context":2,"significance":2,"flags":["giveaway"],"note":"A, C and D are bad practices any data professional would reject (decimal(38,18) keys, varchar(8000) everywhere, NULL in every column), so B follows from common sense."}
+{"exam":2,"id":"e2q17","n":20,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":2,"id":"e2q13","n":21,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q28","n":22,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"f10","n":23,"difficulty":3,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q15","n":24,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q48","n":25,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":2,"id":"e2q35","n":26,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":2,"id":"e2q7","n":27,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q34","n":28,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q49","n":29,"difficulty":2,"context":1,"significance":3,"flags":["low-context","duplicate"],"note":"No scenario: asks which actions reduce small files. Same decision as E1 #17 (e1q35): compact small Delta files with OPTIMIZE."}
+{"exam":2,"id":"e2q37","n":30,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q22","n":31,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q9","n":32,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q31","n":33,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q33","n":34,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"B and D are malformed aggregation chains and A groups by the wrong column, so only C reads as valid PySpark."}
+{"exam":2,"id":"e2q44","n":35,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":2,"id":"e2q42","n":36,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q45","n":37,"difficulty":3,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":2,"id":"e2q19","n":38,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q24","n":39,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q50","n":40,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q12","n":41,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q36","n":42,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q46","n":43,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q39","n":44,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q27","n":45,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q21","n":46,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q26","n":47,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q8","n":48,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":2,"id":"e2q16","n":49,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":2,"id":"e2q14","n":50,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q1","n":1,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q2","n":2,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q3","n":3,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q4","n":4,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q5","n":5,"difficulty":2,"context":2,"significance":3,"flags":["duplicate"],"note":"Same decision as E1 #48 (e1q14): hide columns from analysts with a column-list GRANT SELECT (column-level security)."}
+{"exam":3,"id":"e3q6","n":6,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q49","n":7,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q39","n":8,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":3,"id":"e3q46","n":9,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"f11","n":10,"difficulty":3,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"f6","n":11,"difficulty":3,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q24","n":12,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q41","n":13,"difficulty":3,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":3,"id":"e3q38","n":14,"difficulty":2,"context":2,"significance":3,"flags":["giveaway"],"note":"C is the only option about dependency versions; A, B and D (clear outputs, high concurrency, Starter pool) are unrelated to an ImportError."}
+{"exam":3,"id":"e3q27","n":15,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q44","n":16,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q37","n":17,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"The stem says a column changed type; D restates the fix, and A (gateway timeout) and C (Wait activity) fall without product knowledge."}
+{"exam":3,"id":"e3q32","n":18,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"f3","n":19,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q19","n":20,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q8","n":21,"difficulty":2,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":3,"id":"e3q9","n":22,"difficulty":2,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":3,"id":"e3q21","n":23,"difficulty":1,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":3,"id":"e3q45","n":24,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q48","n":25,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q15","n":26,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":3,"id":"e3q50","n":27,"difficulty":2,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":3,"id":"e3q26","n":28,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q47","n":29,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q42","n":30,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q34","n":31,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q16","n":32,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q12","n":33,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q20","n":34,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":3,"id":"e3q18","n":35,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":3,"id":"e3q25","n":36,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q33","n":37,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q22","n":38,"difficulty":2,"context":2,"significance":1,"flags":[],"note":"tagging: topic is batch ingestion, but the question is about warehouse table clones, which no outline line names."}
+{"exam":3,"id":"e3q35","n":39,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q43","n":40,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"The stem names the cause (recomputed in five actions) and D is the only option that addresses recomputation; A and C are throwaways."}
+{"exam":3,"id":"e3q7","n":41,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":3,"id":"e3q13","n":42,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q30","n":43,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q11","n":44,"difficulty":2,"context":1,"significance":3,"flags":["low-context"],"note":"No scenario: asks which definition is valid for a row-level security predicate; acceptable recall because the form (inline table-valued function with schema binding) decides how RLS is implemented."}
+{"exam":3,"id":"e3q36","n":45,"difficulty":1,"context":2,"significance":3,"flags":["duplicate"],"note":"Same decision as E1 #7 (e1q48): an on-premises source fails, so check the data gateway status and connection binding."}
+{"exam":3,"id":"e3q23","n":46,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q40","n":47,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q17","n":48,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q29","n":49,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":3,"id":"e3q10","n":50,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q1","n":1,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q2","n":2,"difficulty":2,"context":3,"significance":3,"flags":["duplicate"],"note":"Same decision as E2 #3 (e2q3): a warehouse reads lakehouse or mirrored tables in place by three-part name instead of copying them."}
+{"exam":4,"id":"e4q3","n":3,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q4","n":4,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q5","n":5,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":4,"id":"e4q6","n":6,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"f15","n":7,"difficulty":3,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q48","n":8,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q11","n":9,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q26","n":10,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q8","n":11,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q50","n":12,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q39","n":13,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q12","n":14,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q45","n":15,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q17","n":16,"difficulty":1,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":4,"id":"e4q40","n":17,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"The stem says 'Login failed', and B is the only option about credentials; A, C and D (Delta format, eventstream throughput, ForEach batch count) are unrelated."}
+{"exam":4,"id":"e4q16","n":18,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q28","n":19,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q27","n":20,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"A, C and D (top 95, 95% of max, filter above 95) are not percentile computations, and B repeats the stem's 'percentile'."}
+{"exam":4,"id":"e4q25","n":21,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q24","n":22,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q35","n":23,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q23","n":24,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q42","n":25,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"B (masking) and A (NVARCHAR) have nothing to do with insert speed, and C asks for more of the slow pattern, so D follows from common sense."}
+{"exam":4,"id":"e4q37","n":26,"difficulty":1,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q15","n":27,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q43","n":28,"difficulty":2,"context":2,"significance":2,"flags":["stale"],"note":"learn.microsoft.com/fabric/data-engineering/autotune says autotune is in preview, off by default, compatible only with Runtime 1.2 (cannot be enabled on later runtimes) and does not run with high concurrency mode or private endpoints; Runtime 2.0 is the current GA default. The question presents it as a ready option with no such caveat."}
+{"exam":4,"id":"e4q22","n":29,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"f7","n":30,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q32","n":31,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q31","n":32,"difficulty":1,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":4,"id":"e4q10","n":33,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q13","n":34,"difficulty":1,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q41","n":35,"difficulty":2,"context":2,"significance":2,"flags":["giveaway"],"note":"B, C and D use absolutes ('always', 'never', 'only') that contradict each other and the stem, so A is the only plausible statement."}
+{"exam":4,"id":"e4q9","n":36,"difficulty":1,"context":1,"significance":2,"flags":["low-context"],"note":"No scenario: asks which role is needed to assign a workspace to a pipeline stage; acceptable recall because the permission gates every pipeline setup."}
+{"exam":4,"id":"e4q7","n":37,"difficulty":1,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q44","n":38,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q47","n":39,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q19","n":40,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":4,"id":"f12","n":41,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q38","n":42,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":4,"id":"e4q30","n":43,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":4,"id":"e4q18","n":44,"difficulty":1,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":4,"id":"e4q36","n":45,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":4,"id":"e4q34","n":46,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"B and A are tools for other workloads, and C repeats the stem's 'refreshes'; a reader without Fabric knowledge picks C."}
+{"exam":4,"id":"e4q29","n":47,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q46","n":48,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"Only C is a performance feature; query insights, snapshots and clones are not, and the stem says repeated identical results."}
+{"exam":4,"id":"e4q33","n":49,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":4,"id":"e4q49","n":50,"difficulty":1,"context":2,"significance":2,"flags":["giveaway"],"note":"The stem asks for local time regardless of UTC and D is the only option naming a time zone; A, B and C are not serious options."}
+{"exam":5,"id":"e5q1","n":1,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q2","n":2,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q3","n":3,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q4","n":4,"difficulty":3,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q5","n":5,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"The requirement says 'official, trusted' and B says 'trusted, authoritative'; labels, pinning and descriptions are throwaways."}
+{"exam":5,"id":"e5q6","n":6,"difficulty":1,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q39","n":7,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q45","n":8,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":5,"id":"f8","n":9,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q48","n":10,"difficulty":2,"context":3,"significance":3,"flags":["duplicate"],"note":"Same decision as E1 #40 (e1q10): an environment set as workspace default carries libraries and Spark properties for every notebook."}
+{"exam":5,"id":"e5q30","n":11,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q49","n":12,"difficulty":2,"context":2,"significance":3,"flags":["duplicate"],"note":"Same decision as E1 #2 (e1q2): reach a firewall-protected ADLS Gen2 account from Fabric with trusted workspace access."}
+{"exam":5,"id":"e5q21","n":13,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":5,"id":"e5q9","n":14,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"The stem says deploy only one notebook and A repeats 'only that notebook'; B, C and D (deploy all, disconnect Git, recreate workspace) are drastic throwaways."}
+{"exam":5,"id":"e5q47","n":15,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q38","n":16,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q10","n":17,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":5,"id":"e5q14","n":18,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":5,"id":"e5q8","n":19,"difficulty":1,"context":2,"significance":1,"flags":["off-outline"],"note":"Tests that Fabric items need a Fabric capacity (licensing); no skill line in the DP-700 skills measured covers capacity or license requirements."}
+{"exam":5,"id":"e5q11","n":20,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q42","n":21,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q44","n":22,"difficulty":2,"context":2,"significance":3,"flags":["duplicate"],"note":"Same decision as E1 #36 (e1q38): broadcast the small dimension (hint or higher threshold) to avoid a shuffle join."}
+{"exam":5,"id":"e5q19","n":23,"difficulty":3,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":5,"id":"e5q32","n":24,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q33","n":25,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":5,"id":"e5q15","n":26,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q24","n":27,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"f14","n":28,"difficulty":3,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q35","n":29,"difficulty":1,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q20","n":30,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q31","n":31,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q27","n":32,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q41","n":33,"difficulty":3,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":5,"id":"e5q18","n":34,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":5,"id":"e5q17","n":35,"difficulty":1,"context":2,"significance":2,"flags":["giveaway"],"note":"C repeats the stem's 'up to 3 times, 60 seconds apart' as Retry = 3 and Retry interval = 60; A, B and D are unrelated settings."}
+{"exam":5,"id":"e5q34","n":36,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q46","n":37,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q12","n":38,"difficulty":1,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q13","n":39,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q36","n":40,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"f13","n":41,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q43","n":42,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q22","n":43,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q50","n":44,"difficulty":1,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":5,"id":"e5q40","n":45,"difficulty":3,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":5,"id":"e5q37","n":46,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q29","n":47,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"The stem says item created or deleted in a Fabric workspace and D is named 'Fabric workspace item events'; A, B and C are other source types."}
+{"exam":5,"id":"e5q28","n":48,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":5,"id":"e5q7","n":49,"difficulty":2,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":5,"id":"e5q26","n":50,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":6,"id":"e6q1","n":1,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q2","n":2,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q3","n":3,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q4","n":4,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q5","n":5,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q6","n":6,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q31","n":7,"difficulty":1,"context":2,"significance":2,"flags":["trivial"],"note":"Basic T-SQL: WHERE filters rows before grouping and HAVING filters groups; a candidate with general SQL knowledge answers it without Fabric study."}
+{"exam":6,"id":"e6q27","n":8,"difficulty":3,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":6,"id":"e6q41","n":9,"difficulty":2,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":6,"id":"e6q26","n":10,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"The stem says without copying; A and D copy the data and B mirrors databases, so they fall without product knowledge."}
+{"exam":6,"id":"e6q25","n":11,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q12","n":12,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q48","n":13,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":6,"id":"e6q49","n":14,"difficulty":2,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":6,"id":"e6q38","n":15,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":6,"id":"e6q45","n":16,"difficulty":2,"context":2,"significance":2,"flags":["duplicate"],"note":"Same fact as E1 #14 (e1q36): VACUUM with short retention removes the files that time travel to older versions needs."}
+{"exam":6,"id":"e6q22","n":17,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q32","n":18,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q16","n":19,"difficulty":2,"context":3,"significance":3,"flags":["duplicate"],"note":"Same decision as E5 #5 (e5q5): mark an item Certified to signal official, trusted content approved by authorized reviewers."}
+{"exam":6,"id":"e6q36","n":20,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":6,"id":"e6q40","n":21,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":6,"id":"e6q21","n":22,"difficulty":3,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":6,"id":"e6q29","n":23,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q13","n":24,"difficulty":3,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":6,"id":"e6q28","n":25,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q18","n":26,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":6,"id":"e6q20","n":27,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q7","n":28,"difficulty":3,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":6,"id":"e6q19","n":29,"difficulty":1,"context":2,"significance":2,"flags":["giveaway"],"note":"The stem says run only when the Copy activity fails and B is named 'Upon failure'; the other conditions are not serious options."}
+{"exam":6,"id":"e6q15","n":30,"difficulty":3,"context":3,"significance":3,"flags":["duplicate"],"note":"Same decision as E2 #50 (e2q14): GRANT SELECT at schema level and DENY SELECT on the one excluded table."}
+{"exam":6,"id":"e6q10","n":31,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"The stem asks to bring branch updates into the workspace and A is named Update; B is the reverse and C and D are unnecessary."}
+{"exam":6,"id":"e6q8","n":32,"difficulty":3,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":6,"id":"e6q35","n":33,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q11","n":34,"difficulty":3,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q44","n":35,"difficulty":3,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":6,"id":"e6q17","n":36,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q34","n":37,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q30","n":38,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q24","n":39,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q9","n":40,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q33","n":41,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q50","n":42,"difficulty":2,"context":3,"significance":3,"flags":["duplicate"],"note":"Statements 1 and 2 repeat what E4 #31 (e4q32) and E6 #1 (e6q1) test: query acceleration speeds shortcut queries, and accelerated shortcuts behave like external tables."}
+{"exam":6,"id":"e6q47","n":43,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q14","n":44,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q37","n":45,"difficulty":3,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":6,"id":"e6q42","n":46,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":6,"id":"e6q43","n":47,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":6,"id":"e6q39","n":48,"difficulty":1,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":6,"id":"e6q23","n":49,"difficulty":1,"context":2,"significance":3,"flags":["duplicate"],"note":"Same decision as E3 #3 (e3q3): a LastModified or LAST_UPDATE_DATE column serves as the watermark for incremental loads."}
+{"exam":6,"id":"e6q46","n":50,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q1","n":1,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q2","n":2,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q3","n":3,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q4","n":4,"difficulty":3,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":7,"id":"e7q5","n":5,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q6","n":6,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":7,"id":"e7q19","n":7,"difficulty":2,"context":2,"significance":2,"flags":["duplicate"],"note":"First blank repeats E2 #20 (e2q17): a Lookup with First row only returns its data under output.firstRow, not output.value."}
+{"exam":7,"id":"e7q34","n":8,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q23","n":9,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q43","n":10,"difficulty":1,"context":2,"significance":2,"flags":["giveaway"],"note":"The stem says the new column is expected, which rules out A, and B (VACUUM) and C (overwrite every time) are not serious fixes."}
+{"exam":7,"id":"e7q32","n":11,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"The stem asks for an average every 1 minute and D repeats it as a 1-minute tumbling window; Filter, Union and Manage fields cannot aggregate."}
+{"exam":7,"id":"e7q17","n":12,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"The stem says keep checking until a file appears and B is the Until activity; Switch, If Condition and a fixed ForEach do not loop on a condition."}
+{"exam":7,"id":"e7q30","n":13,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":7,"id":"e7q44","n":14,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q18","n":15,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q22","n":16,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q11","n":17,"difficulty":1,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q16","n":18,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q12","n":19,"difficulty":1,"context":2,"significance":3,"flags":["duplicate"],"note":"Same fact as E1 #4 (e1q5) statement 2: workspace Contributor and higher roles see unmasked data."}
+{"exam":7,"id":"e7q13","n":20,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q25","n":21,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q42","n":22,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"The error text says data would be truncated and C widens the column; A, B and D (parallelism, staging, Parquet) are unrelated to value length."}
+{"exam":7,"id":"e7q24","n":23,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q29","n":24,"difficulty":1,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q35","n":25,"difficulty":3,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":7,"id":"e7q37","n":26,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q33","n":27,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q48","n":28,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q49","n":29,"difficulty":1,"context":2,"significance":1,"flags":["off-outline"],"note":"Tests moving a workspace to its own capacity to isolate workloads; capacity assignment and sizing have no line in the DP-700 skills measured."}
+{"exam":7,"id":"e7q10","n":30,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q20","n":31,"difficulty":2,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":7,"id":"e7q31","n":32,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q15","n":33,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q9","n":34,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q27","n":35,"difficulty":3,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":7,"id":"e7q50","n":36,"difficulty":3,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":7,"id":"e7q21","n":37,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q38","n":38,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q14","n":39,"difficulty":3,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":7,"id":"e7q26","n":40,"difficulty":1,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":7,"id":"e7q40","n":41,"difficulty":1,"context":2,"significance":2,"flags":["giveaway"],"note":"Removing the user, deleting the notebook and pausing the whole capacity are drastic throwaways; only cancelling the run fits."}
+{"exam":7,"id":"e7q46","n":42,"difficulty":2,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":7,"id":"e7q7","n":43,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q36","n":44,"difficulty":2,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":7,"id":"e7q41","n":45,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":7,"id":"e7q39","n":46,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q28","n":47,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q47","n":48,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q45","n":49,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":7,"id":"e7q8","n":50,"difficulty":1,"context":2,"significance":2,"flags":["giveaway"],"note":"The stem asks where to choose a Spark version and D is the runtime version; the lakehouse properties, the language selector and capacity settings do not choose it."}
+{"exam":8,"id":"e8q1","n":1,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q2","n":2,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q3","n":3,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q4","n":4,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q5","n":5,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q6","n":6,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q38","n":7,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q30","n":8,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q24","n":9,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"The stem says history has no value and the outcome is a fix; Type 2, Type 3 and a new key all keep or split history, so only Type 1 fits."}
+{"exam":8,"id":"e8q12","n":10,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":8,"id":"e8q7","n":11,"difficulty":2,"context":3,"significance":2,"flags":[],"note":""}
+{"exam":8,"id":"e8q39","n":12,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":8,"id":"e8q17","n":13,"difficulty":1,"context":1,"significance":3,"flags":["low-context","duplicate"],"note":"Bare workspace-role recall (only Admin deletes a workspace); same option list and the same role-recall type as E2 #5 (e2q5)."}
+{"exam":8,"id":"e8q43","n":14,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q26","n":15,"difficulty":2,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q40","n":16,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":8,"id":"e8q45","n":17,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q23","n":18,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q28","n":19,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"The stem names a next-page link and D names pagination rules; the other options are unrelated copy settings."}
+{"exam":8,"id":"e8q8","n":20,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"The stem says changes are not taken up in notebooks; publish is the only option that fits and the others are throwaways."}
+{"exam":8,"id":"e8q44","n":21,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q47","n":22,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q35","n":23,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q46","n":24,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q18","n":25,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":8,"id":"e8q10","n":26,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q11","n":27,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":8,"id":"e8q19","n":28,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q33","n":29,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q41","n":30,"difficulty":1,"context":2,"significance":2,"flags":["giveaway"],"note":"The stem names a rotated password; updating the stored connection is the only option that addresses authentication."}
+{"exam":8,"id":"e8q50","n":31,"difficulty":2,"context":2,"significance":2,"flags":[],"note":""}
+{"exam":8,"id":"e8q16","n":32,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q21","n":33,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q37","n":34,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q42","n":35,"difficulty":1,"context":2,"significance":2,"flags":["giveaway"],"note":"The stem says cancelled after exactly 12 hours; timeout is the only option tied to run length."}
+{"exam":8,"id":"e8q36","n":36,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q13","n":37,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q9","n":38,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q32","n":39,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q22","n":40,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q27","n":41,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"The stem says use the tables without copying; only a shortcut avoids a copy, and the other options copy data or target external databases."}
+{"exam":8,"id":"e8q20","n":42,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q31","n":43,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q34","n":44,"difficulty":1,"context":2,"significance":3,"flags":["giveaway"],"note":"The stem says columns are assigned wrongly from JSON; only an ingestion mapping maps fields to columns."}
+{"exam":8,"id":"e8q49","n":45,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q15","n":46,"difficulty":1,"context":2,"significance":2,"flags":["giveaway"],"note":"The stem asks who exported data; the audit log is the only option that records user actions."}
+{"exam":8,"id":"e8q25","n":47,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q29","n":48,"difficulty":2,"context":2,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q48","n":49,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
+{"exam":8,"id":"e8q14","n":50,"difficulty":3,"context":3,"significance":3,"flags":[],"note":""}
