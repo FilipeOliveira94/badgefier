@@ -49,7 +49,7 @@ export function mountQuestion(el: HTMLElement, view: QuestionView, ctx: Question
 
   el.addEventListener('click', e => {
     const b = (e.target as Element).closest<HTMLButtonElement>('button');
-    if (!b || !el.contains(b) || locked) return;
+    if (!b || !el.contains(b)) return;
     const d = b.dataset;
     if (d.tab != null) {
       v.tab = +d.tab;
