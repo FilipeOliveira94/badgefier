@@ -386,7 +386,7 @@ V1 and V3 are met, V2 is missed, and V4 waits for the owner. Kappa with its 95% 
 | V4: the owner's labels on 15 questions | | | Pending |
 
 - **`trivial` failed on both sides of the change.** The lower-cost runs raised it 24 and 27 times, the reference 4 times. In pass 2 the kappas were 0.33 and 0.25. The dropped clause is gone from the disagreements, and others took its place (below).
-- **`minor` is not reliable by itself.** The runs raised it 14, 8 and 3 times, with kappas of 0.07 and 0.33 against the reference. A question marked `minor` by the lower-cost model is `rewrite` more often than not: of A's 14, 3 were settled as `minor`; of B's 8, 4.
+- **`minor` is not reliable by itself.** The runs raised it 14, 8 and 3 times, with kappas of 0.07 and 0.33 against the reference. Of A's 14, 3 were settled as `minor`, 7 as `rewrite` and 4 as no `giveaway`; of B's 8, 4, 2 and 2.
 
 ### The level rule
 
