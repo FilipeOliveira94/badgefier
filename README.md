@@ -64,7 +64,7 @@ flowchart LR
 | Databricks | ✅ Data Engineer Associate · ✅ Data Engineer Professional · ✅ Data Analyst Associate · ✅ ML Associate · ✅ ML Professional | 8 |
 | Anthropic Claude | ✅ CCDV-P Developer Professional *(experimental)* | 5 |
 
-Every certification has a short link to share: `badgefier.com/<track>`, for example [badgefier.com/dp700](https://badgefier.com/dp700).
+Every certification has its own short address to share: `badgefier.com/<track>`, for example [badgefier.com/dp700](https://badgefier.com/dp700/).
 
 <details>
 <summary>Full catalog</summary>
@@ -83,7 +83,7 @@ Claude tracks are experimental: the products change every week and the exams are
 
 ## Features
 
-| | |
+| Feature | What it does |
 | --- | --- |
 | **Study pack from your mistakes** | Ranks the doc sections behind the topics you missed and shows their key points. Deterministic, no AI. |
 | **Spaced repetition across tracks** | Missed questions come back after 1, 3, 7, 16 and 35 days, sure-but-wrong first. |
@@ -106,7 +106,7 @@ Planned work, new tracks and ideas live in the [issues](https://github.com/Filip
 content/    catalog, docs library (Markdown), tracks and question banks (Python), lessons
 docs/       contributor guides (LESSONS.md)
 web/        the site: static pages with real URLs (Astro + TypeScript)
-site/       generated content (site/data/), fonts, preview images and the previous single-page app, no longer deployed
+site/       inputs of the site's build: generated content (site/data/, site/lessons/), fonts and preview images
 tools/      grading and question-bank checks
 tests/      browser tests, old-address and saved-progress tests, deploy guard
 ```
@@ -139,6 +139,6 @@ Badgefier is an independent, unofficial study aid for learning purposes only, pr
 
 ## License
 
-- Code (`build.py`, `web/`, `site/index.html`, `tools/`, `tests/`, workflows): MIT, see [LICENSE](LICENSE).
+- Code (`build.py`, `web/`, `tools/`, `tests/`, workflows): MIT, see [LICENSE](LICENSE).
 - Content (`content/`: questions, explanations, docs, lessons): [CC BY-SA 4.0](LICENSE-CONTENT.md). Reuse is welcome with attribution, under the same license.
 - Fonts in `site/fonts/`: SIL Open Font License 1.1.

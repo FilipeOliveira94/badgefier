@@ -1,5 +1,4 @@
-/* View styles ported from site/index.html (home, track, docs, lessons, notices); the exam room and the question component are in room.css.
-   Both copies exist until #68 deletes the old file. Base, brands and nav live in theme.css. */
+/* View styles (home, track, docs, lessons, notices); the exam room and the question component are in room.css. Base, brands and nav live in theme.css. */
 .scroll{overflow-x:auto;display:flex;gap:8px;padding-bottom:4px}.scroll a,.scroll button{flex:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chip{min-height:36px;padding:4px 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-size:14px;font-weight:600}
@@ -158,7 +157,7 @@ details.full{margin-top:6px}details.full summary{cursor:pointer;font-weight:600;
 .res td.y{color:var(--ok);font-weight:600}.res td.n{color:var(--bad);font-weight:600}
 /* lesson pages without JavaScript: a note stands in for the simulation and answer boxes */
 @media(scripting:none){.lab,.ans,.objnote,.ch .how{display:none}}
-/* new site: [hidden] wins over the display of .toolbar, .lcard and the like (filters hide toolbars until their script runs);
+/* [hidden] wins over the display of .toolbar, .lcard and the like (filters hide toolbars until their script runs);
    filter chips and doc contents links reach the 44px touch target; an empty translated line takes no space */
 [hidden]{display:none!important}
 .chip,.toc a{min-height:44px;display:inline-flex;align-items:center}

@@ -1,5 +1,5 @@
-// The question component and the share card against output captured from site/index.html
-// (tests/render_capture.py): same HTML for every kind, answer and language, same canvas calls.
+// The question component and the share card against a recorded copy (render.json, from the first
+// version of the app): same HTML for every kind, answer and language, same canvas calls.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -16,7 +16,7 @@ interface Fixture {
   track: QuestionCtx['tr']; study: StudyLinks; en: Rendered; pt: Rendered;
   md: [string, string, string][]; pick: [string, string, string, string][]; share: { track: ShareTrack; o: ShareResult; calls: unknown[][] }[];
 }
-// The only intended difference: links use the new site's paths.
+// Recorded with that version's #doc- and #lesson- links; the site's are paths.
 const text = readFileSync(new URL('./render.json', import.meta.url), 'utf8')
   .replace(/#doc-([a-z0-9-]+?)--([a-z0-9-]+)/g, '/docs/$1/#$2').replace(/#lesson-([a-z0-9-]+)/g, '/lessons/$1/');
 const F = JSON.parse(text) as Fixture, Q = F.questions;
@@ -25,7 +25,7 @@ const ex = { ...F.case, qs: Q.map(x => x.q) };
 
 for (const lang of ['en', 'pt'] as const) {
   const c = ctx(lang), R = F[lang];
-  test(`question HTML equals the current app's (${lang})`, () => {
+  test(`question HTML equals the recorded one (${lang})`, () => {
     const seen = new Set<string>();
     for (const [i, a, reveal, stem, body] of R.body) {
       const { q, k } = Q[i]!, v = { q, k: reveal ? k : null, a, reveal };
@@ -49,12 +49,12 @@ test('the fixture has study and lesson links, and they are the new paths', () =>
   assert.ok(!text.includes('#doc-') && !text.includes('#lesson-'));
 });
 
-test('markdown and choosing options equal the current app', () => {
+test('markdown and choosing options equal the recorded results', () => {
   for (const [s, m, i] of F.md) { assert.equal(md(s), m); assert.equal(inline(s), i); }
   for (const [kind, a, o, want] of F.pick) assert.equal(pick({ kind: kind as Question['kind'] }, a, o), want, `${kind} ${a}+${o}`);
 });
 
-test('share card makes the same canvas calls as the current app', () => {
+test('share card makes the same canvas calls as recorded', () => {
   for (const { track, o, calls } of F.share) {
     const got: unknown[][] = [];
     const g = new Proxy({}, { set: (_, k, v) => (got.push([k, v]), true), get: (_, k) => (...a: unknown[]) => { got.push([k, ...a]); } });

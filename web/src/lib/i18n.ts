@@ -1,5 +1,5 @@
-// Interface strings, English and Portuguese, and t(key, vars). Same keys and wording as STR in site/index.html;
-// later steps move the rest of STR here as they port each view. Content (questions, docs, lessons) stays English.
+// Interface strings, English and Portuguese, and t(key, vars). Content (questions, docs, lessons)
+// stays English.
 // Pages render English HTML (the default, and what crawlers read); src/scripts/settings.ts swaps every
 // [data-i18n] element to Portuguese in the browser when bf-lang is "pt".
 import { ROOM } from './i18n-room.ts';
@@ -13,7 +13,7 @@ export const STR = {
     polH: 'Unofficial · no dumps',
     polP: 'Badgefier is an independent community project for learning, not affiliated with or endorsed by any certification vendor. Every question is original and written from public documentation. Real exam content, recalled questions and dumps are strictly forbidden and are removed on report.',
     foot: 'Badgefier · an open community project for learning purposes only. Original, unofficial practice material. Exam dumps and real exam content are strictly forbidden. Not affiliated with or endorsed by Anthropic, Microsoft, AWS, Google or Databricks; product names are trademarks of their owners.',
-    // views ported in step 3 (#64): home, track, docs, lessons index
+    // home, track, docs, lessons index
     introSum: "About this site · unofficial, no dumps · progress stays in this browser",
     heroP: "Certification prep across Claude, Microsoft, AWS, Google Cloud and Databricks: timed mock exams with full review, one docs library shared across platforms, study packs built from your mistakes, spaced-repetition reviews and interactive lessons.",
     contentEn: "",
@@ -195,7 +195,7 @@ export const STR = {
     polH: 'Não oficial · sem dumps',
     polP: 'O Badgefier é um projeto comunitário independente para aprendizado, sem afiliação ou endosso de qualquer fornecedor de certificações. Toda questão é original e escrita a partir da documentação pública. Conteúdo de prova real, questões lembradas e dumps são estritamente proibidos e removidos quando relatados.',
     foot: 'Badgefier · projeto comunitário aberto, apenas para fins de aprendizado. Material de prática original e não oficial. Dumps e conteúdo de prova real são estritamente proibidos. Sem afiliação ou endosso de Anthropic, Microsoft, AWS, Google ou Databricks; nomes de produtos são marcas de seus donos.',
-    // views ported in step 3 (#64): home, track, docs, lessons index
+    // home, track, docs, lessons index
     introSum: "Sobre o site · não oficial, sem dumps · o progresso fica neste navegador",
     heroP: "Preparação para certificações de Claude, Microsoft, AWS, Google Cloud e Databricks: simulados cronometrados com revisão completa, uma biblioteca de docs compartilhada entre plataformas, pacotes de estudo montados a partir dos seus erros, revisões espaçadas e lições interativas.",
     contentEn: "Questões, docs e lições estão em inglês, como nas provas.",

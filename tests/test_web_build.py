@@ -2,7 +2,7 @@
 sitemap's pages are open to search engines and every other page is noindex.
 
 Expected pages come from build.py's JSON (site/data/catalog.json and docs.json), so a track, doc or lesson
-the new site forgets to generate, or a page it makes that no route expects, fails here.
+the site forgets to generate, or a page it makes that no route expects, fails here.
 
 Usage: python3 build.py && (cd web && npm run build) && python3 tests/test_web_build.py
 """
@@ -93,7 +93,7 @@ class Page(HTMLParser):
 
 
 EXTERNAL = re.compile(r'^(https?:)?//')
-# the public, indexable pages (step 3, #64): each has its own title, description and preview, and is in sitemap.xml
+# the public, indexable pages: each has its own title, description and preview, and is in sitemap.xml
 indexable = {'/', '/about/', '/docs/', '/lessons/'} | {f"/docs/{d['id']}/" for d in docs} \
     | {f"/lessons/{l['id']}/" for l in cat.get('lessons', [])} | {p for t in cat['tracks'] for p in (f"/{t['id']}/", f"/{t['id']}/docs/")}
 seen_title, seen_desc, pages = {}, {}, {}

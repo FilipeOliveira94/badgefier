@@ -1,7 +1,7 @@
 // Filters and search on the listing pages: home (vendor, level, search; intro open state), docs library (platform,
 // search over every section), lessons index (platform, search) and a track's exam docs (search). Each toolbar is
-// rendered `hidden`, so with JavaScript off the page simply lists everything. Same localStorage keys and rules as
-// site/index.html (bf-home-filter, bf-home-level, bf-docs-platform, bf-lessons-platform, bf-intro).
+// rendered `hidden`, so with JavaScript off the page simply lists everything. Choices are kept in
+// localStorage (bf-home-filter, bf-home-level, bf-docs-platform, bf-lessons-platform, bf-intro).
 import { t, type Lang } from '../lib/i18n';
 
 const S = {

@@ -3,11 +3,11 @@
     python3 tools/og_images.py            # after python3 build.py (reads site/data/catalog.json)
 
 Writes:
-  site/og.png                  home page and the pages index
-  site/og/vendor-<id>.jpg      one per vendor, used by that vendor's track pages (p/<track>.html)
+  site/og.png                  home page, and any page without its own image
+  site/og/vendor-<id>.jpg      one per vendor, used by that vendor's track pages
   site/og/docs.jpg             every doc and lesson page
 
-Colours come from the BR map in site/index.html, so the images match the app.
+Colours come from the BR map in web/src/lib/brands.ts, so the images match the site.
 Brand colours only: no vendor logos. Needs requirements-dev.txt (Playwright).
 Re-run and commit the images when a vendor, its ready tracks or a theme changes.
 """
@@ -21,11 +21,11 @@ esc = html.escape
 
 
 def brand_colours():
-    src = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
-    m = re.search(r'const BR=(\{.*?\});', src)
-    if not m:
-        sys.exit('BR colour map not found in site/index.html')
-    return json.loads(re.sub(r'(\w+):\[', r'"\1":[', m.group(1)).replace("'", '"'))
+    src = open(os.path.join(ROOT, 'web', 'src', 'lib', 'brands.ts'), encoding='utf-8').read()
+    BR = {k: re.findall(r'#[0-9a-f]{6}', v) for k, v in re.findall(r"(\w+): \[((?:'#[0-9a-f]{6}'(?:, )?){5})\]", src)}
+    if 'hub' not in BR:
+        sys.exit('BR colour map not found in web/src/lib/brands.ts')
+    return BR
 
 
 CSS = '''

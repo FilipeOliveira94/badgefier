@@ -1,6 +1,6 @@
 // Core logic of the app, without DOM access (web/src/lib/core/tsconfig.json has no DOM lib, so `npm test` fails on
 // any use of document, window or localStorage here). Views pass storage and data in through createCore().
-// Golden tests (web/test/core/) hold every function to what site/index.html gives on recorded fixtures.
+// Golden tests (web/test/core/) hold every function to recorded results.
 export * from './types.ts';
 export * from './storage.ts';
 export * from './core.ts';

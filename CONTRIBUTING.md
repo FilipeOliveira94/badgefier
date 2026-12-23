@@ -65,7 +65,7 @@ Every pull request runs `.github/workflows/deploy.yml`: `python build.py --check
 | Re-add a retired question | Add it as a new question instead | Fails |
 | Forget to commit the lock | | Fails: "questions.lock.json is out of date" |
 | Unbalanced options or missing `why`/sources | Rebalance or complete them | `check_questions.py` fails |
-| Change how the app stores progress | Ask in an issue first. A numbered step in `MIGRATIONS` (`web/src/lib/core/migrations.ts`), never a reshaped key | `tests/web_saved_data.py` and `tests/golden_capture.py --check` must pass |
+| Change how the app stores progress | Ask in an issue first. A numbered step in `MIGRATIONS` (`web/src/lib/core/migrations.ts`), never a reshaped key | `npm test` (recorded results in `web/test/golden/`) and `tests/web_saved_data.py` must pass |
 
 Reviewers: read the `questions.lock.json` diff first. Any change in an `ans` column is an answer-key change and needs a source that supports it. A changed `pos` or `perm` on an existing row moves saved answers to other options; it should only appear together with a `rev` bump. A changed `opts` hash with the same `rev` is an edit someone declared wording only: check that the new text means the same thing. An `archive.json` entry should only appear together with a `rev` bump and the matching `was` entry in the lock; never edit an archived copy.
 
@@ -100,7 +100,8 @@ pip install -r requirements-dev.txt && playwright install chromium
 python3 build.py
 python3 tools/check_questions.py <track>
 python3 tools/check_questions.py --similar <track>   # near-duplicates, warning only
-python3 tests/smoke.py
+(cd web && npm ci && npm run build)                  # the site, needs Node 22
+python3 tests/web_smoke.py
 ```
 
 To audit a bank's difficulty, context and repetition, follow `docs/question-rubric.md`; results go in `docs/audits/<track>.md`.

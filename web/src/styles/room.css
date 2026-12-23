@@ -1,5 +1,4 @@
-/* Question component, exam room and review (#66), ported from site/index.html, which keeps its copy until #68
-   removes it. Imported by the pages that show a question. Shared rules (.dlg, .row, .big) are in app.css. */
+/* Question component, exam room and review. Imported by the pages that show a question. Shared rules (.dlg, .row, .big) are in app.css. */
 .ow{font-size:14px;color:var(--mute);margin-top:4px}.opt.rev.ok .ow{color:var(--ink)}
 .pbar{position:relative;height:8px;border-radius:99px;background:var(--line);margin-top:10px}.pbar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--acc)}.pbar b{position:absolute;top:-4px;width:2px;height:16px;background:var(--ink)}
 .ptog{margin-top:10px;min-height:34px}.lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;text-decoration:underline;cursor:pointer;min-height:0}

@@ -1,5 +1,5 @@
-// Saved data: the localStorage wrapper and every key the app uses (CLAUDE.md "State"). Values are JSON-encoded
-// exactly as site/index.html writes them, so progress saved by the old app carries over. Never rename a key or reshape a
+// Saved data: the localStorage wrapper and every key the app uses (CLAUDE.md "State"). Values are JSON-encoded.
+// Learners hold progress saved by every earlier version of the app. Never rename a key or reshape a
 // value here without a numbered step in MIGRATIONS (migrations.ts).
 import type { ExamNo, ExamState, HistRecord, Question, Track } from './types.ts';
 

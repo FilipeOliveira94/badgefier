@@ -1,4 +1,4 @@
-// The track page's saved-progress parts (viewTrack in site/index.html): each exam's status and buttons, progress and
+// The track page's saved-progress parts: each exam's status and buttons, progress and
 // readiness with its share card, attempts, simulations, the study tools' lines and what carries over from other exams.
 import {
   curById, allBank, ensureRecorded, getSt, hist, lastRec, latest, mastery, nextSim, overlap, readiness, sims, srsDue, swTotal, verDiff,
