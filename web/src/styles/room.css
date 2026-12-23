@@ -1,5 +1,5 @@
-/* Question component, exam room and review (#66), ported from site/index.html, which keeps its copy until the cutover
-   (#68). Imported by the pages that show a question. Shared rules (.dlg, .row, .big) are in app.css. */
+/* Question component, exam room and review (#66), ported from site/index.html, which keeps its copy until #68
+   removes it. Imported by the pages that show a question. Shared rules (.dlg, .row, .big) are in app.css. */
 .ow{font-size:14px;color:var(--mute);margin-top:4px}.opt.rev.ok .ow{color:var(--ink)}
 .pbar{position:relative;height:8px;border-radius:99px;background:var(--line);margin-top:10px}.pbar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--acc)}.pbar b{position:absolute;top:-4px;width:2px;height:16px;background:var(--ink)}
 .ptog{margin-top:10px;min-height:34px}.lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;text-decoration:underline;cursor:pointer;min-height:0}
@@ -50,8 +50,6 @@ details.case ul{padding-left:20px;margin:4px 0 10px}
 @media(max-width:900px){.room{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}}
 /* 44px touch targets for the controls that answer a question */
 .oitem .mv button{width:44px;height:44px}.conf button,.ctabs button{min-height:44px}select.dd{min-width:44px;min-height:44px;max-width:100%}
-/* page title for screen readers; the breadcrumb shows it */
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .dlg .pnote>b{white-space:normal}
 .dlg .rstat div{padding:10px 4px}.dlg .rstat b{font-size:min(22px,5.4vw)}
 /* long code-like words in questions and answers wrap instead of running out of their box on a phone */

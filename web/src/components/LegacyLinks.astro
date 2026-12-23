@@ -1,0 +1,19 @@
+---
+// Home only, in <head>: sends an address of the old app (/#dp700-exam-3) to its page. `data-leaving` hides the page and
+// keeps openApp() (src/scripts/app.ts) from migrating saved data on a page that is going away; the target does it.
+import script from '../lib/legacy-hash.js?raw';
+import { catalog, ready } from '../lib/data';
+
+const tracks = Object.fromEntries(catalog.tracks.map((tr) => {
+  const ns = ready(tr) ? tr.exams!.map((e) => e.n) : [];
+  if (ns.some((n, i) => n !== i + 1)) throw new Error(`${tr.id}: exams are not numbered 1..${ns.length}, which old links rely on`);
+  return [tr.id, ns.length];
+}));
+const code = `${script.replace(/^\/\/.*\n/gm, '')}
+(function (tracks) {
+  var to = legacyPath(location.hash, tracks), root = document.documentElement;
+  if (to) { root.setAttribute('data-leaving', ''); root.style.visibility = 'hidden'; location.replace(to); }
+  addEventListener('hashchange', function () { var to = legacyPath(location.hash, tracks); if (to) location.replace(to); });
+})(${JSON.stringify(tracks)});`;
+---
+<script is:inline set:html={code}></script>

@@ -83,6 +83,8 @@ READ = r"""(view) => {
     if (m = s.match(/^(.+)-(exam|review|pack|attempt)-(s?\d+)$/)) return `/${m[1]}/${m[2]}/${m[3]}/`;
     if (m = s.match(/^(.+)-(docs|pack|drill|weak)$/)) return `/${m[1]}/${m[2]}/`;
     return `/${s}/` };
+  // the new site's buttons also name their exam for screen readers, which the current app's do not
+  document.querySelectorAll('.acts .vh').forEach(e => e.remove());
   const link = a => [txt(a), href(a)], H = (sel, i = 0) => document.querySelectorAll(sel)[i];
   const nav = txt([...document.querySelectorAll('nav .badge')].find(e => !e.hidden));
   if (view === 'home') return { nav,

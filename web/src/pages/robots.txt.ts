@@ -1,4 +1,4 @@
-// robots.txt: crawling allowed (pages carry noindex until the cutover, #68, and crawlers must fetch a page to see it).
+// robots.txt: crawling allowed (pages left out of the sitemap carry noindex, and crawlers must fetch a page to see it).
 import { site } from '../lib/data';
 
 export function GET() {
