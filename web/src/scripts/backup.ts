@@ -1,4 +1,4 @@
-// "Back up progress" (backupDlg and doImport in site/index.html): download, copy, import from a file or pasted text.
+// "Back up progress": download, copy, import from a file or pasted text.
 // Any element with data-act="backup" opens it. The reminder's date moves only after a download or a copy that worked.
 import { exportBackup, importBackup, markBackedUp } from '../lib/core/index.ts';
 import { html } from '../lib/html';

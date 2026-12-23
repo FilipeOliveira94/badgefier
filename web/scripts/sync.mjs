@@ -1,5 +1,5 @@
 // Copies build.py's output (data/ and each lesson's script, lessons/<id>.js) and the self-hosted fonts from ../site/ into public/ before every build,
-// so each file keeps one source until the cutover (#68). Run `python3 build.py` first.
+// so each file keeps one source. Run `python3 build.py` first.
 import { cpSync, existsSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 

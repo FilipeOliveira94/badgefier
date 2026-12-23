@@ -1,6 +1,5 @@
 // Build-time helpers for the static pages: tag matching between tracks, doc sections and lessons, difficulty tiers,
-// freshness and preview images. Same rules as the helpers of the same names in site/index.html. Nothing here
-// reads saved progress; the parts of a page that depend on it are filled in the browser (step 6, #67).
+// freshness and preview images. Nothing here reads saved progress; the parts of a page that depend on it are filled in the browser.
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { BR } from './brands';
@@ -58,7 +57,7 @@ export const ogImage = (path: string) => (existsSync(resolve(SITE, path)) ? `/${
 export const trackImage = (tr: Track) => ogImage(`og/vendor-${tr.vendor}.jpg`);
 export const DOCS_IMAGE = () => ogImage('og/docs.jpg');
 
-/** Every indexable page of the new site, for sitemap.xml (app pages such as exams and reviews are left out). */
+/** Every indexable page, for sitemap.xml (app pages such as exams and reviews are left out). */
 export const sitemapPaths = () => [
   '/', '/about/', '/docs/', '/lessons/',
   ...catalog.tracks.flatMap((tr) => [`/${tr.id}/`, `/${tr.id}/docs/`]),

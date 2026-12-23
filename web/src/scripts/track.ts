@@ -1,4 +1,4 @@
-// The track page's saved-progress parts (viewTrack in site/index.html): each exam's status and buttons, progress and
+// The track page's saved-progress parts: each exam's status and buttons, progress and
 // readiness with its share card, attempts, simulations, the study tools' lines and what carries over from other exams.
 import {
   curById, allBank, ensureRecorded, getSt, hist, lastRec, latest, mastery, nextSim, overlap, readiness, sims, srsDue, swTotal, verDiff,
@@ -33,9 +33,10 @@ function exams(core: Core, tr: AppTrack, cur: Cur) {
       : e.caseName ? tl('statusNew', { c: e.count!, k: e.caseName }) : tl('statusNew0', { c: e.count! });
     el.classList.toggle('done', !!st.done);
     fill(slot('status', el), [status, d && d.n > 0 && html`<div style="color:var(--flag)">${tl('chgNote', { n: d.n })}</div>`]);
+    const what = html`<span class="vh"> ${e.title}</span>`; // eight links that all say "Start" name nothing out of context
     fill(slot('acts', el), st.done
-      ? html`<a class="btn pri" href="${reviewPath(tr.id, e.n)}">${tl('review')}</a><a class="btn" href="${packPath(tr.id, e.n)}">${tl('pack')}</a>${d && d.n > 0 && html`<button class="btn" data-act="retake" data-n="${e.n}">${tl('takeCur')}</button>`}`
-      : html`<a class="btn ${a ? 'pri' : ''}" href="${examPath(tr.id, e.n)}">${a ? tl('cont') : tl('start')}</a>`);
+      ? html`<a class="btn pri" href="${reviewPath(tr.id, e.n)}">${tl('review')}${what}</a><a class="btn" href="${packPath(tr.id, e.n)}">${tl('pack')}${what}</a>${d && d.n > 0 && html`<button class="btn" data-act="retake" data-n="${e.n}">${tl('takeCur')}</button>`}`
+      : html`<a class="btn ${a ? 'pri' : ''}" href="${examPath(tr.id, e.n)}">${a ? tl('cont') : tl('start')}${what}</a>`);
   }
 }
 

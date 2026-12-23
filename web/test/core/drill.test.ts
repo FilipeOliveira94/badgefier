@@ -1,5 +1,5 @@
 // Answering outside an exam: what a checked answer saves, cards whose question is gone, and a new simulation's number.
-// Whole sessions are compared with the current app in tests/web_progress.py.
+// tests/web_progress.py answers whole sessions in a browser.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {

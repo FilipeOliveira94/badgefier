@@ -2,7 +2,7 @@
   "name": "badgefier-web",
   "private": true,
   "type": "module",
-  "description": "The static-first rebuild of badgefier.com (#41). Reads the JSON build.py writes into ../site/data/.",
+  "description": "badgefier.com: static pages with TypeScript for saved progress (#41). Reads the JSON build.py writes into ../site/data/.",
   "engines": {
     "node": ">=22.18"
   },
@@ -12,6 +12,7 @@
     "build": "npm run sync && astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "lighthouse": "node scripts/lighthouse.mjs",
     "test": "tsc -p src/lib/core && node --test \"test/**/*.test.ts\""
   },
   "dependencies": {
@@ -20,6 +21,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@types/node": "22.20.8",
+    "lighthouse": "13.7.0",
     "typescript": "6.0.3",
     "vite": "8.4.5"
   }
