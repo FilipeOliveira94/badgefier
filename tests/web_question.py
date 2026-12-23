@@ -1,4 +1,4 @@
-"""The new site's question component and share dialog in a browser, on a test-only page (web/test/harness/): every
+"""The question component and share dialog in a browser, on a test-only page (web/test/harness/): every
 question kind answered with mouse, touch and keyboard at 1280 and 390px, keyboard focus kept, locked and revealed
 questions take no input, case tabs, and the share card copied, downloaded and posted.
 

@@ -62,7 +62,7 @@ RUN_ALL = [
     ['README.md.bak'],
     ['.github/workflows/deploy.yml'],
     ['.github/pull_request_template.md'],
-    ['site/index.html', 'README.md'],
+    ['web/src/pages/index.astro', 'README.md'],
     ['"docs/odd\\tname.md"'],
     [],
 ]

@@ -1,4 +1,4 @@
-// Lesson objectives without the DOM: the data the page embeds, the saved set and the answer check (answerOk in site/index.html).
+// Lesson objectives without the DOM: the data the page embeds, the saved set and the answer check.
 import { KEYS, type Store } from '../lib/core/storage.ts';
 
 /** `why` is HTML rendered at build time from the lesson's own Markdown. */

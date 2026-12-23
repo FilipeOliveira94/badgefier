@@ -37,6 +37,8 @@ export interface App { core: Core; cat: Catalog; track(id: string): AppTrack | u
 
 let app: Promise<App> | null = null;
 export function openApp(): Promise<App> {
+  // an old link is on its way to its page (components/LegacyLinks.astro): that page opens the app, once
+  if (document.documentElement.hasAttribute('data-leaving')) return new Promise(() => {});
   return app ||= (async () => {
     const cat = await getJson<Catalog>('/data/catalog.json');
     const tracks = cat.tracks.map(x => ({ ...x, exams: x.exams || [] })) as unknown as AppTrack[];

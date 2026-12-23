@@ -1,4 +1,4 @@
-// The small Markdown subset of question text (md() in site/index.html): fenced code, bold, inline code, bullet
+// The small Markdown subset of question text: fenced code, bold, inline code, bullet
 // lists, one paragraph per line. Everything is escaped first, so question text and saved data never become HTML.
 export const esc = (s: unknown): string =>
   String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);

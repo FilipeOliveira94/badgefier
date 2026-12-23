@@ -55,4 +55,4 @@ open(os.path.join(d, 'lesson.js'), 'w').write(f"""Badgefier.lesson('{lid}', ctx 
 }});
 """)
 print(f'created {d}; edit lesson.json (tags!) and lesson.js, then run python3 build.py')
-print(f'new site: cd web && npm run dev, then http://localhost:4321/lessons/{lid}/ (tests: docs/LESSONS.md, "Test a lesson")')
+print(f'to see it: cd web && npm run dev, then http://localhost:4321/lessons/{lid}/ (tests: docs/LESSONS.md, "Test a lesson")')

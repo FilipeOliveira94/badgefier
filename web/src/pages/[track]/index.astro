@@ -1,5 +1,5 @@
 ---
-// Track page (viewTrack in site/index.html) for every catalog track: header and facts, guide, experimental and
+// Track page for every catalog track: header and facts, guide, experimental and
 // policy notes, exam cues, practice exams grouped by level, study tools, simulation, lessons, domains, overlap.
 // Everything that depends on saved progress (exam status, progress, readiness, attempts, the "carry over" line,
 // due reviews) sits in a [data-slot] that src/scripts/track.ts fills in the browser; the static text is its empty state.
@@ -59,7 +59,7 @@ const desc = isReady
                           <div class="small" data-slot="status" {...i18n(k, v)}>{t(k, v)}</div>
                           <RevBadge tr={tr} e={e} />
                         </div>
-                        <div class="acts" data-slot="acts"><a class="btn" href={`${p}/exam/${e.n}/`} {...i18n('start')}>{t('start')}</a></div>
+                        <div class="acts" data-slot="acts"><a class="btn" href={`${p}/exam/${e.n}/`}><span {...i18n('start')}>{t('start')}</span><span class="vh"> {e.title}</span></a></div>
                       </div>
                     );
                   }) : <p class="small" {...i18n('lvNone')}>{t('lvNone')}</p>}
