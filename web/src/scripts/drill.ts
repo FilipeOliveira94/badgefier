@@ -1,5 +1,4 @@
-// /reviews/ (every track), /<track>/drill/ and /<track>/weak/ (viewReviews, viewWeak and drawReview in
-// site/index.html): one question at a time with instant feedback. Checking an answer is the only thing that saves.
+// /reviews/ (every track), /<track>/drill/ and /<track>/weak/: one question at a time with instant feedback. Checking an answer is the only thing that saves.
 import {
   answered, checkDrill, drillQuestion, ensureRecorded, srsDue, srsNextDue, weakItems, type DrillItem, type DrillQuestion,
 } from '../lib/core/index.ts';

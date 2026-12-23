@@ -1,5 +1,5 @@
 // Interface strings of the question component, the share card, the exam room and review (#66), spread into STR in
-// i18n.ts. Same keys and wording as STR in site/index.html.
+// i18n.ts.
 export const ROOM = {
   en: {
     exam: 'Exam', simN: 'Simulation {n}', loadFail: "Couldn't load this page ({e}). Reload to try again.", close: 'Close',

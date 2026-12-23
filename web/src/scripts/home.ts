@@ -1,4 +1,4 @@
-// Home's saved-progress parts (viewHome in site/index.html): per track the readiness ring, one segment per exam and
+// Home's saved-progress parts: per track the readiness ring, one segment per exam and
 // the status line; the count of reviews due; the backup tile with its age colour.
 import { backupAge, ensureRecorded, getSt, latest, mastery, readiness, srsDue, type Core } from '../lib/core/index.ts';
 import { html } from '../lib/html';

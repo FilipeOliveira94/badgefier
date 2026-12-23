@@ -4,6 +4,7 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+# written by builds from before #68; safe to delete
 site/p/
 site/sitemap.xml
 site/robots.txt

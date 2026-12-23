@@ -1,13 +1,14 @@
-"""The new site's build output (web/dist): one page per route, each noindex, themed, self-hosted.
+"""The site's build output (web/dist), as it is deployed to production: one page per route, themed, self-hosted; the
+sitemap's pages are open to search engines and every other page is noindex.
 
 Expected pages come from build.py's JSON (site/data/catalog.json and docs.json), so a track, doc or lesson
-the new site forgets to generate, or a page it makes that no route expects, fails here.
+the site forgets to generate, or a page it makes that no route expects, fails here.
 
 Usage: python3 build.py && (cd web && npm run build) && python3 tests/test_web_build.py
 """
 import json, os, re, sys
 from html.parser import HTMLParser
-from pages_server import resolve, rules
+from pages_server import headers, resolve, rules
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'site', 'data')
@@ -92,7 +93,7 @@ class Page(HTMLParser):
 
 
 EXTERNAL = re.compile(r'^(https?:)?//')
-# the public, indexable pages (step 3, #64): each has its own title, description and preview, and is in sitemap.xml
+# the public, indexable pages: each has its own title, description and preview, and is in sitemap.xml
 indexable = {'/', '/about/', '/docs/', '/lessons/'} | {f"/docs/{d['id']}/" for d in docs} \
     | {f"/lessons/{l['id']}/" for l in cat.get('lessons', [])} | {p for t in cat['tracks'] for p in (f"/{t['id']}/", f"/{t['id']}/docs/")}
 seen_title, seen_desc, pages = {}, {}, {}
@@ -107,8 +108,8 @@ for path in sorted(expected.keys() & built) + ['404']:
     where = path
     if not p.title.strip():
         fail(f'{where}: empty <title>')
-    if p.meta.get('robots') != 'noindex':
-        fail(f'{where}: no <meta name="robots" content="noindex">')
+    if p.meta.get('robots') != (None if path in indexable else 'noindex'):
+        fail(f"{where}: robots tag is {p.meta.get('robots')!r}, and the page is {'' if path in indexable else 'not '}in the sitemap")
     if p.html.get('lang') != 'en':
         fail(f'{where}: <html lang> is {p.html.get("lang")!r}, expected en (the static HTML renders English)')
     if path != '404':
@@ -212,14 +213,34 @@ for u in set(font_urls):
 if re.search(r'@import\s+url\(["\']?https?:', css):
     fail('CSS imports from another host')
 
-# Cloudflare headers: the whole preview is noindex
+# Cloudflare headers
 hdr = os.path.join(DIST, '_headers')
-if not os.path.isfile(hdr):
-    fail('web/dist/_headers is missing')
-else:
-    h = open(hdr, encoding='utf-8').read()
-    if not re.search(r'^/\*\s*\n(?:[ \t]+.*\n)*?[ \t]+X-Robots-Tag:\s*noindex', h, re.M):
-        fail('_headers has no X-Robots-Tag: noindex under /*')
+htext = open(hdr, encoding='utf-8').read() if os.path.isfile(hdr) else ''
+
+
+def sent(path, text=htext):
+    """The headers Cloudflare adds to a path (names in lower case); a later block wins."""
+    return {k.lower(): v for rx, hs in headers(text) if rx.match(path) for k, v in hs.items()}
+
+
+for path in ('/', '/dp700/', '/docs/', '/sitemap.xml'):
+    if 'x-robots-tag' in sent(path):
+        fail(f'_headers keeps {path} out of search engines')
+    if sent(path).get('x-content-type-options') != 'nosniff' or 'cache-control' in sent(path):
+        fail(f'_headers for {path}: {sent(path)}')
+if not re.search(r'^https://badgefier\.pages\.dev/\*\n\s+X-Robots-Tag: noindex$', htext, re.M):
+    fail('_headers: badgefier.pages.dev, the copy of badgefier.com, has no X-Robots-Tag: noindex')
+for path, cache in (('/_astro/x.js', 'public, max-age=31536000, immutable'), ('/fonts/x.woff2', 'public, max-age=31536000, immutable'),
+                    ('/data/catalog.json', 'public, max-age=300, must-revalidate'), ('/lessons/x.js', 'public, max-age=300, must-revalidate')):
+    if sent(path).get('cache-control') != cache:
+        fail(f"_headers: {path} is cached {sent(path).get('cache-control')!r}, want {cache!r}")
+if 'cache-control' in sent('/lessons/scd-types/'):
+    fail('_headers: lesson pages are cached like their scripts')
+# old /p/ pages: clears the 301s the old site left in browsers. Any other value would delete saved progress.
+if sent('/p/dp700').get('clear-site-data') != '"cache"' or sent('/p/dp700').get('cache-control') != 'no-store':
+    fail(f"_headers for /p/*: {sent('/p/dp700')}")
+if [v for _, hs in headers(htext) for k, v in hs.items() if k.lower() == 'clear-site-data' and v != '"cache"'] or 'clear-site-data' in sent('/dp700/'):
+    fail('_headers: Clear-Site-Data may only be "cache", and only on /p/*')
 # _redirects: simulations and attempts, any number, reach their track's page; rules win over files, so none may
 # match a page that exists under its own address; Cloudflare Pages takes at most 100 rules with placeholders
 rd = os.path.join(DIST, '_redirects')

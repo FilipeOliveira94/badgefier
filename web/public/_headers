@@ -1,14 +1,29 @@
-# Cloudflare Pages headers for the new site (web/). Copied to dist/ by the build.
-# Until the cutover (#68) this site lives only under preview aliases (next., web-pr-<N>.) and must stay
-# out of search results: every page also carries <meta name="robots" content="noindex">.
+# Cloudflare Pages headers (https://developers.cloudflare.com/pages/configuration/headers/); copied to dist/ by the build.
 /*
-  X-Robots-Tag: noindex
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   X-Frame-Options: SAMEORIGIN
 
+# Keep the default pages.dev hostname out of search results: badgefier.com is the only indexed copy.
+# (Preview deployments already get X-Robots-Tag: noindex from Cloudflare.)
+https://badgefier.pages.dev/*
+  X-Robots-Tag: noindex
+
+# Pages revalidate on every visit (Cloudflare's default). Data and lesson scripts keep their names between deploys.
 /data/*
   Cache-Control: public, max-age=300, must-revalidate
+/lessons/*.js
+  Cache-Control: public, max-age=300, must-revalidate
+# File names in _astro/ carry a hash of their content.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Old static pages, now redirects (see _redirects). The old site sent /dp700/ to /p/dp700 with a 301 that browsers
+# keep; with /p/dp700 -> /dp700/ that is an endless loop in Chromium. Clearing the cached redirect here breaks it.
+# "cache" only: "storage" or "*" would delete the visitor's saved progress. no-store keeps a rollback loop-free too.
+/p/*
+  Clear-Site-Data: "cache"
+  Cache-Control: no-store

@@ -1,8 +1,26 @@
-# Cloudflare Pages rules for the new site (web/); copied to dist/ by the build. At the cutover (#68) keep these
-# rules after the static 301s for the old URLs.
+# Cloudflare Pages rules (https://developers.cloudflare.com/pages/configuration/redirects/); copied to dist/ by the build.
+# The first match wins, even over a file, so no rule may match a page that exists (tests/test_web_build.py checks this).
+
+# Addresses of the old site; tests/test_old_urls.py lists each one with its new page. Old hash links (/#dp700-exam-3)
+# never reach the server: src/lib/legacy-hash.js sends them on from the home page. See /p/* in _headers.
+/docs-index          /docs/           301
+/docs-index/         /docs/           301
+/p                   /                301
+/p/                  /                301
+/p/index             /                301
+/p/index.html        /                301
+/p/doc-:id.html      /docs/:id/       301
+/p/doc-:id/          /docs/:id/       301
+/p/doc-:id           /docs/:id/       301
+/p/lesson-:id.html   /lessons/:id/    301
+/p/lesson-:id/       /lessons/:id/    301
+/p/lesson-:id        /lessons/:id/    301
+/p/:track.html       /:track/         301
+/p/:track/           /:track/         301
+/p/:track            /:track/         301
+
 # Simulations (s<k>) and attempts (<i>) have no fixed count, so one page per view and track serves all of them: status 200
-# keeps the address, and the page's script reads the number from it (src/lib/routes.ts). Rules win over files, so
-# no rule may match a page that exists for a numbered exam (tests/test_web_build.py checks this).
+# keeps the address, and the page's script reads the number from it (src/lib/routes.ts).
 /:track/exam/s:k     /:track/exam/s:k/     301
 /:track/review/s:k   /:track/review/s:k/   301
 /:track/pack/s:k     /:track/pack/s:k/     301
