@@ -84,10 +84,10 @@ Q('gold', 's', "Analysts query a gold aggregate many times a day; the underlying
   ["A materialized view refreshed by the pipeline", "A view over silver", "A streaming table that appends new rows", "A table rebuilt every night with CREATE TABLE AS"],
   "A", "A materialized view stores the result, so reads are fast, and each pipeline update brings it in line with silver, often incrementally.", source=LDP,
   why=["Fast and fresh.", "Recomputes each read.", "Rows already written, such as old totals, aren't updated.", "Fast, but up to a day old while silver changes hourly."]),
-Q('gold', 's', "During pipeline development you want clusters reused between updates and no automatic retries, to iterate fast. Which setting?",
-  ["Development mode", "Production mode", "Continuous mode", "Full refresh"],
-  "A", "Development mode reuses compute and disables retries.", source=LDP,
-  why=["Fast iteration.", "Retries, new compute.", "Always running.", "Rebuilds data."]),
+Q('gold', 's', "A triggered pipeline runs every night from a job. While you debug it, each update should reuse the running cluster and stop at the first error instead of retrying. With default settings, how do you start these updates?",
+  ["From the pipeline editor", "From the job, with Run now", "With a call to the Pipelines API", "From the editor, in continuous mode"],
+  "A", "Updates of a triggered pipeline started in the pipeline editor or on its monitoring page reuse the cluster and don't retry. Updates started by a job or the API restart the cluster and retry on some errors.", source=LDP + "updates",
+  why=["Built for debugging: same cluster, no retries.", "Updates started from a job retry automatically.", "Updates started through the API retry automatically.", "Continuous pipelines always retry, even from the editor."], rev=2),
 Q('gold', 's', "A streaming table has two expectations: EXPECT (amount > 0) with no ON VIOLATION clause, and EXPECT (id IS NOT NULL) ON VIOLATION DROP ROW. A row arrives with amount -5 and a valid id. What happens?",
   ["The row is written and the violation is counted", "The row is dropped, because one rule uses DROP ROW", "The update fails, because the first rule names no action", "The row is written and no violation is recorded"],
   "A", "Each expectation applies its own action. With no ON VIOLATION clause the action is warn, which keeps the row and counts the violation.", source=EXP,
@@ -200,4 +200,11 @@ Q('fgac', 's', "Which statement compares per-table filters and ABAC policies cor
   ["ABAC applies by tag across tables; a filter binds to one table", "Filters scale better than ABAC across a large catalog of tables", "ABAC only works on views", "Filters need governed tags"],
   "A", "Per-table filters are bound individually; ABAC targets tags.", source=ABAC,
   why=["Scope difference.", "Opposite.", "Tables, not views.", "They don't."]),
+
+# ---------------- replaces e5q40
+Q('uc', 's', "Analysts should be able to find any table of the finance catalog in Catalog Explorer, read its description and ask for access. They must not read rows or change anyone's privileges. What do you grant them?",
+  ["BROWSE on the catalog", "MANAGE on the catalog", "USE CATALOG and USE SCHEMA", "SELECT on information_schema"],
+  "A", "BROWSE lets people discover the objects of a catalog, see their metadata and request access, with no access to the data. It needs neither USE CATALOG nor USE SCHEMA.", source=UC + "access-control/privileges-reference",
+  why=["Metadata and access requests only.", "Lets them change privileges on everything in the catalog.", "Required to use objects; alone they give no access to any table.", "Its views list only the objects a user already has privileges on."]),
 ]
+DROP = [39]  # e5q40: any admin could answer it; the last question replaces it

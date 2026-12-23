@@ -1,0 +1,3 @@
+[
+{"id": "e5q19", "rev": 1, "exam": 5, "kind": "s", "stem": "During pipeline development you want clusters reused between updates and no automatic retries, to iterate fast. Which setting?", "opts": ["Development mode", "Production mode", "Continuous mode", "Full refresh"], "ans": "A", "why": ["Fast iteration.", "Retries, new compute.", "Always running.", "Rebuilds data."], "expl": "Development mode reuses compute and disables retries.", "t": "gold", "d": 3, "src": "https://docs.databricks.com/aws/en/ldp/", "specific": true, "ver": "2026-12", "case": "", "caseName": "", "pos": 43, "perm": [3, 1, 2, 0]}
+]
