@@ -1,5 +1,4 @@
-/* Theme for the new site, ported from site/index.html (which keeps its own copy until the cutover, #68).
-   Brands are CSS variable sets on body[data-brand=…]; dark by default; html[data-bf-theme] = light | dark | system. */
+/* Theme. Brands are CSS variable sets on body[data-brand=…]; dark by default; html[data-bf-theme] = light | dark | system. */
 @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(/fonts/inter-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format("woff2")}

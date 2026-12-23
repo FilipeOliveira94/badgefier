@@ -16,4 +16,4 @@
 
 - [ ] `python3 build.py` passes with no new warnings
 - [ ] `python3 tools/check_questions.py <track>` looks balanced (letters, domains, longest-answer share)
-- [ ] `python3 tests/smoke.py` passes
+- [ ] `python3 tests/web_smoke.py` passes (after `cd web && npm run build`)

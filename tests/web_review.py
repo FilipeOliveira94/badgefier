@@ -1,29 +1,22 @@
-"""The new site's review and past-attempt pages against the current app's, in a browser: for the same saved data both
-must show the same score, calibration, filters, domains, attempts and notes, and the same text, marks and links for
-every question. Then what only the new pages have to get right: time saved by either app, reading an attempt writes
-nothing, a retake keeps the finished attempt and never wipes one in progress, no HTML from an imported backup, links
-that lead somewhere, the share card, keyboard focus and phone widths.
-
-Intended differences: an attempt's answer code has its time (the current app writes "NaNm"), the attempts list doesn't
-link a review to itself when its record has no questions, and a search that finds nothing says "No question matches" in
-place of the question.
+"""The review and past-attempt pages in a browser. For saved data of every age, each page must show what `expect()` below
+works out from that data and the question files: score, calibration, filters, search, domains, attempts and notes, and
+for every question its text, the marks on its options, its tags and its verdict. Then the rest: time saved by either
+version of the exam room, reading an attempt writes nothing, a retake keeps the finished attempt and never wipes one in
+progress, no HTML from an imported backup, links that lead somewhere, the share card, keyboard focus and phone widths.
 
 Usage: python3 build.py && (cd web && npm run build) && python3 tests/web_review.py   (needs requirements-dev.txt)
 """
-import collections, copy, datetime, json, os, re, sys
+import copy, datetime, json, os, re, sys
 from concurrent.futures import ThreadPoolExecutor
 from playwright.sync_api import sync_playwright
+from expected import DUMP, ROOT, answered, core, data, diff, load, pct, r1, score
 from pages_server import serve
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TR = 'dp700'
 T0 = datetime.datetime(2026, 12, 1, 9, 0, 0)
-old_srv, OLD = serve(os.path.join(ROOT, 'site'))
 new_srv, NEW = serve(os.path.join(ROOT, 'web', 'dist'))
-data = lambda f: json.load(open(os.path.join(ROOT, 'site', 'data', f), encoding='utf-8'))
 CAT = next(t for t in data('catalog.json')['tracks'] if t['id'] == TR)
 ARCHIVE = data(f'{TR}/archive.json')
-DUMP = "Object.fromEntries(Object.keys(localStorage).map(k => [k, JSON.parse(localStorage.getItem(k))]))"
 # Text that ends to the right of its card or option (code blocks scroll on their own, so they don't count).
 CUT = '''() => { const out = [], w = document.createTreeWalker(document.querySelector('.room, .card').parentElement, NodeFilter.SHOW_TEXT), r = document.createRange();
   while (w.nextNode()) { const n = w.currentNode, e = n.parentElement; if (!n.data.trim() || e.closest('pre, select, .vh, [hidden]')) continue;
@@ -106,10 +99,11 @@ CHANGED = {**S2, 'rv': {**S2['rv'], 'e2q1': 9, 'e2q5': 9}}
 FULL = {**BASE, f'{TR}-e1': {**S1, **SEEN}, f'{TR}-e6': {**S6, **SEEN},
         f'{TR}-hist': [without(R1, 'a', 'cf', 'fl', 'qt'), without(R2, 'qr', 'a', 'cf', 'fl', 'qt'), R6, {**R1, 'date': '2026-11-02', 'score': 31.5}, R1]}
 AGAIN = {**FULL, f'{TR}-e6': {'ans': {}, 'flag': {}, 'conf': {}, 'left': 6000, 'done': False}}
-SCHEMA1 = {k: json.loads(v) for k, v in json.load(open(os.path.join(ROOT, 'tests', 'fixtures', 'schema1-dp700.json'), encoding='utf-8'))['keys'].items()}
+SCHEMA1 = {k: json.loads(v) for k, v in load('tests', 'fixtures', 'schema1-dp700.json')['keys'].items()}
+SIM = taken('s1', list(zip(*core('const x = await C.loadExam(core, tr(args[0]), args[1]); return [x.ex.qs, x.key]', TR, 's1'))))
 
 # name: (page, saved data, language)
-PARITY = {
+VIEWS = {
     'just finished, not recorded yet': ('review/1', {**BASE, f'{TR}-e1': without(S1, 'recorded')}, 'en'),
     'em português': ('review/1', {**BASE, 'bf-last-backup': ago(8), f'{TR}-e1': without(S1, 'recorded')}, 'pt'),
     'updated, retired and lost questions': ('review/6', {**FULL, 'bf-last-backup': ago(40)}, 'en'),
@@ -121,140 +115,208 @@ PARITY = {
     'old version, exam started again': ('attempt/3', AGAIN, 'en'),
     'recorded without its questions, two changed': ('review/2', {**BASE, f'{TR}-e2': CHANGED, f'{TR}-hist': [without(R2, 'qr', 'a', 'cf', 'fl', 'qt')]}, 'en'),
     'saved by the first version': ('review/2', SCHEMA1, 'en'),
-    'simulation': ('review/s1', None, 'en'),
+    'simulation': ('review/s1', {**BASE, f'{TR}-sims': [1], f'{TR}-es1': {**SIM[0], **SEEN}, f'{TR}-hist': [SIM[1]]}, 'en'),
 }
 
-# ---------- both apps on one page ----------
-READ = '''async () => {
+# ---------- what a page shows, and what it should ----------
+READ = """async () => {
   const t = e => e ? e.innerText.replace(/\\s+/g, ' ').trim() : '', $ = s => document.querySelector(s), all = (s, r = document) => [...r.querySelectorAll(s)];
   const wait = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0) });
-  const links = r => all('a[href]', r).map(a => a.getAttribute('href'));
-  const o = {crumb: t($('.crumb')), notes: all('.pnote').filter(e => !e.closest('#side, .exp')).map(t), badges: all('.verified').filter(e => e.offsetParent).map(t)};
-  if ($('#dlg')?.classList.contains('on')) { o.popup = t($('#dlgIn')); o.widths = all('#dlgIn .bar i').map(e => e.className + e.style.width); $('#dlg [data-act=close]').click(); }
-  if (!$('#grid .cell')) { o.page = t($('.card')); o.widths = all('.card .bar i').map(e => e.className + e.style.width); o.links = links($('.card')); return o; }
-  const cells = () => all('#grid .cell').map(c => [...c.classList].sort().join(' '));
-  o.side = t($('#side')); o.links = links($('#side')).concat(all('.pnote a').filter(a => !a.closest('#side, .exp')).map(a => a.getAttribute('href'))); o.cells = cells();
+  const bars = s => all(s).map(b => [t(b.querySelector('span')), t(b.querySelector('b')), b.querySelector('i').className, b.querySelector('i').style.width]);
+  const o = {crumb: t($('.crumb')), notes: all('.pnote').filter(e => !e.closest('#side, .exp')).map(t), popup: !!$('#dlg')?.classList.contains('on')};
+  if (o.popup) $('#dlg [data-act=close]').click();
+  if (!$('#grid .cell')) { o.page = t($('.card')); o.bars = bars('.card .bar'); return o; }
+  const cells = () => all('#grid .cell').map(c => [...c.classList].filter(x => x !== 'cell').sort().join(' '));
+  const listed = () => all('#grid .cell').flatMap((c, i) => c.classList.contains('off') ? [] : [i]);
+  const mark = e => ['ok', 'bad', 'fix'].filter(x => e.classList.contains(x)).join('');
+  o.side = t($('#side')); o.score = t($('#side .big')); o.chips = all('#side [data-filter]').map(b => +t(b).match(/\\d+$/)[0]);
+  o.attempts = all('#side table.t tbody tr').map(r => [...all('td', r).map(t), r.querySelector('a')?.getAttribute('href') || '']);
   o.questions = [];
   for (const c of all('#grid .cell').keys()) {
     all('#grid .cell')[c].click(); await wait();
-    all('#sheet details').forEach(d => { d.open = true }); await wait();
-    const s = $('#sheet');
-    o.questions.push({text: t(s), links: links(s), marks: all('[class]', s).filter(e => e.offsetParent && !e.matches('.qans')).map(e => e.getAttribute('class').trim()).join('|'), off: all('.nav button', s).map(b => b.disabled)});
+    const s = $('#sheet'), own = e => !e.closest('details'), cell = cells()[c];
+    all('details', s).forEach(d => { d.open = true }); await wait();
+    o.questions.push({cell, at: t(s.querySelector('.qn')), tags: all('.meta .tag', s).map(t), text: s.textContent.replace(/[`*\\s]/g, ''), verdict: t(s.querySelector('.why h3')).split(' · ')[0],
+      marks: all('.opt, .yn, .oitem, .stem .ddv', s).filter(own).map(mark), yours: all('.opt', s).filter(own).map(e => [...e.querySelectorAll('.pill')].map(t).join()), now: all('details.case', s).length,
+      links: all('.why a', s).map(a => a.getAttribute('href')), off: all('.nav button', s).map(b => b.disabled)});
   }
-  o.filters = {};
+  o.filters = {}; o.search = {};
   for (const f of ['wrong', 'sw', 'uw', 'ur', 'flag', 'all']) {
     $(`[data-filter=${f}]`).click(); await wait();
-    if (!cells().every(c => c.includes('off'))) o.filters[f] = {cells: cells(), at: t($('#sheet .qn')), n: t($('#prog')), on: all('[data-filter][aria-pressed=true]').map(t), nav: all('#sheet .nav button').map(b => b.disabled)};
-    $('#sheet [data-act=next]')?.click(); await wait();
-    o.filters[f + '>'] = cells().every(c => c.includes('off')) ? '' : t($('#sheet .qn'));
+    o.filters[f] = [listed(), +t($('#prog')).match(/\\d+/)[0], all('[data-filter][aria-pressed=true]').map(b => b.dataset.filter).join()];
   }
-  o.search = {};
   for (const q of ['lakehouse', 'WAREHOUSE  a ', 'delta table']) {
     $('#q').value = q; $('#q').dispatchEvent(new InputEvent('input', {bubbles: true})); await wait();
-    o.search[q] = {cells: cells(), at: t($('#sheet .qn')), n: t($('#prog'))};
+    o.search[q] = listed();
   }
-  $('[data-act=code]').click(); o.code = $('#code').value; o.codeText = t($('#dlgIn')); $('#dlg [data-act=close]').click();
-  $('[data-act=results]').click(); o.results = t($('#dlgIn')); $('#dlg [data-act=close]').click();
-  $('[data-act=share]').click(); o.share = $('#dlgIn img, #dlgIn canvas') ? t($('#dlgIn h2')) : ''; $('#dlg [data-act=close]').click();
+  $('[data-act=code]').click(); o.code = $('#code').value; $('#dlg [data-act=close]').click();
+  $('[data-act=results]').click(); o.results = t($('#dlgIn')); o.bars = bars('#dlgIn .bar'); $('#dlg [data-act=close]').click();
   return o;
-}'''
+}"""
+WORDS = {
+    'en': dict(question='Question {} of {}', case='Case study', flag='Flagged', s='You were sure', u='You were unsure', upd='Updated after you took this exam', ret='Retired question',
+               gone='the version you answered was not kept', skip='Updated since you answered · not scored', sec='{} on this question', verdict=('Right', 'Partly right', 'Wrong', 'Not answered'), yours='Your answer', key='Correct answer',
+               att='An earlier attempt ({})', noans='your answers were not saved', chg='{} questions changed since you took this exam.', parts=('updated', 'retired', 'added'), noqr='only its score and topics were saved',
+               cal='Sure: {} answers, {}% right · Unsure: {}, {}% right', ver=('Current', 'Earlier'), backup=('Last backup: {} days ago', 'No backup yet'), pas=('comfortably in pass range', 'borderline pass range', 'below pass range')),
+    'pt': dict(question='Questão {} de {}', case='Estudo de caso', flag='Marcada', s='Você tinha certeza', u='Você não tinha certeza', upd='Atualizada depois que você fez o simulado', ret='Questão retirada',
+               gone='a versão que você respondeu não foi guardada', skip='Atualizada depois da sua resposta · não pontua', sec='{} nesta questão', verdict=('Certa', 'Parcialmente certa', 'Errada', 'Não respondida'), yours='Sua resposta', key='Resposta correta',
+               att='Uma tentativa anterior ({})', noans='suas respostas não foram salvas', chg='{} questões mudaram desde que você fez este simulado.', parts=('atualizadas', 'retiradas', 'novas'), noqr='só a nota e os tópicos foram salvos',
+               cal='Com certeza: {} respostas, {}% certas · Sem certeza: {}, {}% certas', ver=('Atual', 'Anterior'), backup=('Último backup: há {} dias', 'Nenhum backup ainda'), pas=('com folga na faixa de aprovação', 'no limite da aprovação', 'abaixo da aprovação')),
+}
+mmss = lambda s: f'{s // 60}:{s % 60:02}'
+flat = lambda x: re.sub(r'[`*\s]', '', x)
+BANK = {q['id']: (e['n'], q, k) for e in CAT['exams'] for q, k in exam(e['n'])}
 
 
-def path(href):
-    """A link of the current app as the new site writes it."""
-    if href.startswith('https://github.com') and 'body=' in href:
-        return 'report'
-    if '/issues/new?' in href:
-        return 'report'
-    for a, b in ((r'#doc-(.+?)--(.+)', r'/docs/\1/#\2'), (r'#doc-(.+)', r'/docs/\1/'), (r'#lesson-(.+)', r'/lessons/\1/'), (rf'#{TR}-(\w+)-(\w+)', rf'/{TR}/\1/\2/'),
-                 (rf'#{TR}-(\w+)', rf'/{TR}/\1/'), (rf'#{TR}', f'/{TR}/')):
-        if re.fullmatch(a, href):
-            return re.sub('^' + a + '$', b, href)
-    return href
+def changes(rec):
+    """Questions updated, retired and added since an attempt; None when its questions were not recorded."""
+    if 'qr' not in rec:
+        return None
+    seen = {i: rev for i, rev, *_ in rec['qr']}
+    return (sum(i in BANK and BANK[i][1].get('rev', 1) != v for i, v in seen.items()), sum(i not in BANK for i in seen),
+            sum(n == rec['n'] and i not in seen for i, (n, *_) in BANK.items()))
 
 
-def side(browser, new, page, storage, lang, w=1280):
-    ctx = browser.new_context(viewport={'width': w, 'height': 900})
+def rows(rec, st):
+    """The questions of a review: (question, key, score, what happened to the question since, seconds)."""
+    out = []
+    if 'qr' not in rec:
+        for q, k in exam(rec['n']):
+            skip = st.get('rv', {}).get(q['id'], q.get('rev', 1)) != q.get('rev', 1)
+            out.append((q, k, score(q['kind'], k['ans'], st['ans'].get(q['id'])), 'skip' if skip else ''))
+        return out
+    for i, rev, _, s in rec['qr']:
+        now, kept = BANK.get(i), GIVEN.get(f'{i}@{rev}')
+        if now and now[1].get('rev', 1) == rev:
+            out.append((now[1], now[2], s, ''))
+        else:
+            out.append((kept['q'], kept['k'], s, 'upd' if now else 'ret') if kept else (now[1], now[2], s, 'gone'))
+    return out
+
+
+def expect(o, page, hist, st, lang, backup):
+    """Checks what READ gave for one page; `st` holds the attempt's answers, marks, flags and seconds."""
+    errs, w, view = [], WORDS[lang], page.split('/')
+    check = lambda ok, msg: ok or errs.append(msg)
+    same = lambda got, want, at: errs.extend(diff(got, want, '.' + at)[:3])
+    at = int(view[1]) if view[0] == 'attempt' else max(i for i, r in enumerate(hist, 1) if str(r['n']) == view[1])
+    rec, notes = hist[at - 1], ' | '.join(o['notes'])
+    check((w['att'].format(rec['date']) in notes) == (view[0] == 'attempt' and 'page' not in o), f'earlier-attempt note: {notes!r}')
+    bar = lambda label, s, c: [f'{label} {r1(s):g}/{c}', f'{pct(s, c)}%', 'low' if pct(s, c) < 60 else 'mid' if pct(s, c) < 80 else '', f'{pct(s, c)}%']
+    if 'page' in o:
+        check(rec['date'] in o['page'] and f"{pct(rec['score'], rec['count'])}%" in o['page'] and w['noqr'] in o['page'], f"summary: {o['page'][:300]!r}")
+        same(o['bars'], [bar(CAT['topics'].get(t, t), s, c) for t, (s, c) in rec['topics'].items()], 'topics')
+        return errs
+    qs, N = rows(rec, st), len(rec['qr'] if 'qr' in rec else exam(rec['n']))
+    ans, conf, flag = st['ans'], st['conf'], {k for k, v in st['flag'].items() if v}
+    ids = [q['id'] for q, *_ in qs]
+    scored = [i for i, x in enumerate(qs) if x[3] != 'skip']
+    total, count = (rec['score'], rec['count']) if 'qr' in rec else (sum(qs[i][2] for i in scored), len(scored))
+    same(o['score'], f'{pct(total, count)}%', 'score')
+    p = pct(total, count)
+    check(f'{r1(total):g} / {count}' in o['side'] and w['pas'][0 if p >= 80 else 1 if p >= 70 else 2] in o['side'], f"score line: {o['side'][:160]!r}")
+    diffs = changes(rec)
+    check((w['noans'] in notes) == ('qr' in rec and 'a' not in rec), f'note on missing answers: {notes!r}')
+    if diffs and sum(diffs):
+        check(w['chg'].format(sum(diffs)) in notes and all(f'{n} {x}' in notes for n, x in zip(diffs, w['parts']) if n), f'changed questions: {notes!r}, want {diffs}')
+    else:
+        check(w['chg'].split('{} ')[1] not in notes, f'a note on changed questions: {notes!r}')
+    # filters and calibration
+    keep = {'all': [*range(N)], 'wrong': [i for i in range(N) if qs[i][2] < 1], 'flag': [i for i in range(N) if ids[i] in flag]}
+    for f, c, right in (('sw', 's', False), ('uw', 'u', False), ('ur', 'u', True)):
+        keep[f] = [i for i in range(N) if conf.get(ids[i]) == c and (qs[i][2] >= 1) == right]
+    same(o['filters'], {f: [v, len(v), f] for f, v in keep.items()}, 'filters')
+    same(o['chips'], [len(set(keep[f]) & set(scored)) if f != 'all' else N for f in ('all', 'wrong', 'sw', 'uw', 'ur', 'flag')], 'chips')
+    cal = [[i for i in scored if conf.get(ids[i]) == c] for c in 'su']
+    if any(cal):
+        text = w['cal'].format(*[x for c in cal for x in (len(c), pct(sum(qs[i][2] >= 1 for i in c), len(c)) if c else 0)])
+        check(text in o['side'], f"calibration: no {text!r}")
+    for text, found in o['search'].items():
+        hay = lambda q, k: f"{q['stem']} {json.dumps(q['opts'], ensure_ascii=False)} {k['expl']} {CAT['topics'].get(k['t'], '')}".lower()
+        same(found, [i for i, (q, k, *_) in enumerate(qs) if all(x in hay(q, k) for x in text.lower().split())], f'search {text!r}')
+        check(found and len(found) < N, f'search {text!r} finds {len(found)} of {N}: it proves nothing')
+    # every question
+    for i, ((q, k, s, old), got) in enumerate(zip(qs, o['questions'], strict=True)):
+        a, c, sec, n = ans.get(q['id'], ''), conf.get(q['id']), st.get('qt', {}).get(q['id'], 0), i + 1
+        tags = [w['case']] * bool(q.get('case')) + [w['flag']] * (q['id'] in flag) + [w[x] for x in (c, old) if x] + [w['sec'].format(mmss(sec))] * bool(sec)
+        check(got['at'] == w['question'].format(n, N) and len(got['tags']) == len(tags) + 1 and all(x in y for x, y in zip(tags, got['tags'][1:])), f"question {n}: {got['at']} {got['tags']}, want {tags}")
+        same(got['cell'].split(), sorted(['cur', 'ok' if s >= 1 else 'part' if s > 0 else 'bad'] + ['flag'] * (q['id'] in flag)), f'question {n} cell')
+        if old == 'skip':
+            continue
+        same(got['verdict'], w['verdict'][0 if s >= 1 else 1 if s > 0 else 2 if a else 3], f'question {n} verdict')
+        L, kind, opts = 'ABCDEFGH', q['kind'], q['opts']
+        if kind in ('yn', 'dd'):
+            marks = [m for j, x in enumerate(k['ans']) for m in (['ok'] if a[j:j + 1] == x else ['bad'] if kind == 'yn' else ['bad', 'fix'])]
+        elif kind == 'order':
+            marks = ['ok' if x == y else 'bad' for x, y in zip(a, k['ans'])] or [''] * len(opts)
+        else:
+            marks = ['ok' if L[j] in k['ans'] else 'bad' if L[j] in a else '' for j in range(len(opts))]
+            same(got['yours'], [','.join([w['key']] * (L[j] in k['ans']) + [w['yours']] * (L[j] in a)) for j in range(len(opts))], f'question {n} answers')
+        same(got['marks'], marks, f'question {n} marks')
+        shown = [flat(x) for x in re.split(r'```\w*|\{\{\d+\}\}', q['stem'])] + ([flat(x) for x in opts] if kind != 'dd' else [])
+        lost = [x for x in shown if not re.search(r'[<>\[|#]|^-', x) and x[:80] not in got['text']]
+        check(not lost and flat(k['expl'])[:40] in got['text'], f'question {n}: text missing: {lost[:2] or k["expl"][:60]}')
+        check(k.get('src') in got['links'] and any('/issues/new?' in x and q['id'] in x for x in got['links']), f"question {n}: no source or report link: {got['links']}")
+        same(got['now'], (old == 'upd') + bool(q.get('case')), f'question {n} case study and current version')
+        same(got['off'], [i == 0, n == N], f'question {n} buttons')
+    # attempts, results, answer code, backup reminder
+    ver = lambda r: '—' if changes(r) is None else w['ver'][sum(changes(r)) > 0]
+    same(o['attempts'], [[r['date'], f"{pct(r['score'], r['count'])}%", ver(r), '' if i == at else f'/{TR}/attempt/{i}/'] for i, r in reversed([*enumerate(hist, 1)]) if r['n'] == rec['n']], 'attempts')
+    dom = {}
+    for i in scored:
+        d = dom.setdefault(str(CAT['topicDomain'].get(qs[i][1]['t']) or qs[i][1]['d']), [0, 0])
+        d[0], d[1] = d[0] + qs[i][2], d[1] + 1
+    same(o['bars'], [bar(CAT['domains'][d], r1(dom[d][0]), dom[d][1]) for d in sorted(dom)], 'domains')
+    blank = sum(not answered(qs[i][0], ans.get(ids[i])) for i in scored)
+    check(f'{p}%' in o['results'] and f'{r1(total):g}/{count}' in o['results'] and re.search(rf'\b{blank} (unanswered|em branco)', o['results']), f"results: {o['results'][:300]!r}")
+    if ans:
+        code = ' '.join(f"{i + 1}:{ans.get(q['id'], '').ljust(len(q['opts']) if q['kind'] in ('yn', 'dd') else 1, '-')}{dict(s='!', u='?').get(conf.get(q['id']), '')}" for i, (q, *_) in enumerate(qs))
+        same(o['code'], f"DP700-E{rec['n']} | time {(6000 - st['left']) // 60}m | {code}", 'code')
+    want = None if backup is not None and backup < 7 else w['backup'][0].format(backup) if backup else w['backup'][1]
+    check((want or w['backup'][1]) in o['side'] if want else not any(x.split('{')[0] in o['side'] for x in w['backup']), f'backup reminder: want {want!r}')
+    return errs
+
+
+def view(browser, name):
+    page, storage, lang = VIEWS[name]
+    ctx = browser.new_context(viewport={'width': 1280, 'height': 900})
     ctx.route('**/archive.json', lambda r: r.fulfill(json=GIVEN))
-    ctx.errors = []
-    ctx.on('page', lambda p: p.on('pageerror', lambda e: ctx.errors.append(str(e))))
-    p, base = ctx.new_page(), NEW if new else OLD
-    p.goto(base + '/fonts/')
+    errs = []
+    p = ctx.new_page()
+    p.on('pageerror', lambda e: errs.append(f'JS error: {e}'))
+    p.goto(NEW + '/fonts/')
     p.evaluate('s => { for (const k in s) localStorage.setItem(k, JSON.stringify(s[k])) }', {**storage, 'bf-lang': lang})
     p.clock.set_fixed_time(T0)
-    p.goto(f'{base}/{TR}/{page}/' if new else f"{base}/#{TR}-{page.replace('/', '-')}")
-    p.wait_for_selector('#side .cell, #sheet .big, .card .big')
-    return p
+    p.goto(f'{NEW}/{TR}/{page}/')
+    p.wait_for_selector('#side .cell, .card .big')
+    o, d = p.evaluate(READ), p.evaluate(DUMP)
+    ctx.close()
+    hist, n = d[f'{TR}-hist'], page.split('/')[1]
+    if page.startswith('attempt'):
+        rec = hist[int(n) - 1]
+        st = {'ans': rec.get('a', {}), 'conf': rec.get('cf', {}), 'flag': rec.get('fl', {}), 'qt': rec.get('qt', {}), 'left': 6000 - rec['secs']}
+    else:
+        st = d[f'{TR}-e{n}']
+    was = storage.get('bf-last-backup')
+    errs += expect(o, page, hist, st, lang, was and (ago(0) - was) // 86400000)
+    # what was saved: the exam is recorded if it was not, its results count as seen, and nothing else changes
+    k = f'{TR}-e{n}'
+    if page.startswith('review') and storage is not SCHEMA1:
+        if o['popup'] == bool(storage[k].get('seenSummary')):
+            errs.append(f"results popup: open is {o['popup']}")
+        extra = {'seenSummary', 'recorded', 'caseOpen'}
+        errs += diff(without(d[k], *extra), without(storage[k], *extra), '.saved state')
+        if not storage[k].get('recorded'):
+            mine = {x: R1[x] for x in ('n', 'count', 'secs', 'wrong', 'a', 'cf', 'fl', 'qt')}
+            errs += diff({x: hist[0][x] for x in mine}, mine, '.new record')
+            errs += diff([[*x[:3]] for x in hist[0]['qr']], [x[:3] for x in R1['qr']], '.new record') + ([] if abs(hist[0]['score'] - R1['score']) < .2 else ['new record: score'])
+    if storage is not SCHEMA1:
+        keys = [x for x in storage if x != k and x != 'bf-srs' and not (x == f'{TR}-hist' and not storage.get(k, {'recorded': 1}).get('recorded'))]
+        errs += diff({x: d.get(x) for x in keys}, {x: storage[x] for x in keys}, '.saved')
+    return [f'{name}: {x}' for x in errs[:8]]
 
 
-def diff(a, b, at=''):
-    if isinstance(a, dict) and isinstance(b, dict):
-        return [x for k in sorted(set(a) | set(b)) for x in diff(a.get(k, '(none)'), b.get(k, '(none)'), f'{at}.{k}')]
-    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
-        return [x for i, (y, z) in enumerate(zip(a, b)) for x in diff(y, z, f'{at}[{i}]')]
-    if a == b:
-        return []
-    a, b = str(a), str(b)
-    i = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
-    return [f'{at[1:]}: current …{a[max(0, i - 60):i + 160]!r}, new …{b[max(0, i - 60):i + 160]!r}']
-
-
-def simulation(browser):
-    """A simulation finished in the current app; both reviews then read the same data."""
-    p = browser.new_context().new_page()
-    p.goto(f'{OLD}/#{TR}')
-    p.click('[data-act=newsim]')
-    p.wait_for_selector('#grid .cell')
-    for i in range(12):
-        p.click(f'[data-g="{i}"]')
-        o = p.locator('#sheet [data-o]')
-        if o.count():
-            o.nth(i % 3).click()
-            p.click(f'[data-conf={"su"[i % 2]}]')
-    p.click('.room [data-act=finish]')
-    p.click('[data-act=complete]')
-    p.wait_for_function(f"(JSON.parse(localStorage.getItem('{TR}-hist')) || []).length === 1")
-    d = p.evaluate(DUMP)
-    p.context.close()
-    d[f'{TR}-es1'] = without(d[f'{TR}-es1'], 'seenSummary', 'qt')  # seconds by number, which that app's review misses
-    d[f'{TR}-hist'][0].pop('qt')
-    return d
-
-
-def parity(browser, name):
-    page, storage, lang = PARITY[name]
-    storage = storage or simulation(browser)
-    errs, out, saved = [], [], []
-    for new in (False, True):
-        p = side(browser, new, page, storage, lang)
-        o = p.evaluate(READ)
-        d = p.evaluate(DUMP)
-        for k, v in d.items():
-            if re.fullmatch(TR + r'-e\w+', k):  # the current app also saves the place, the case study and `rv` whenever a case study opens
-                d[k] = without(v, 'cur', 'caseOpen')
-        if not new:
-            for q in [o, *o.get('questions', [])]:
-                q['links'] = [path(x) for x in q['links']]
-            if page.startswith('review') and not any('qr' in r for r in d[f'{TR}-hist']):
-                o['links'].remove(f'/{TR}/attempt/1/')
-            if 'code' in o:
-                o['code'] = o['code'].replace('time NaNm', 'time 75m')
-        else:  # the backup notice's button is a link here: the backup dialog is on the home page
-            o['links'] = [x for x in o['links'] if x != '/']
-            for q in o.get('questions', []):
-                q['links'] = [path(x) for x in q['links']]
-        out.append(o)
-        saved.append(d)
-        errs += [f"{name}: JS error in the {'new' if new else 'current'} app: {e}" for e in p.context.errors]
-        p.context.close()
-    a, b = out
-    if len(a.get('questions', [0] * 45)) < 45:
-        errs.append(f'{name}: only {len(a["questions"])} questions compared')
-    d = diff(a, b) + diff(*saved, '.saved')
-    return a, errs + [f'{name}: {x}' for x in d[:6]]
-
-
-# ---------- the new pages alone ----------
+# ---------- everything else ----------
 IMG = '<img src=x onerror="window.hacked=1">'
 E1 = {**BASE, f'{TR}-e1': {**S1, **SEEN}, f'{TR}-hist': [R1]}
 side_text = lambda p: re.sub(r'\s+', ' ', p.inner_text('#side'))
@@ -286,7 +348,7 @@ def own(browser, part):
 
 
 def times(new, tab, check):
-    # seconds per question, saved by the current app (display number), the new exam room (id) or both
+    # seconds per question, saved by the first version of the app (display number), the exam room (question id) or both
     qt = {'1': 40, 'e1q2': 7, '2': 5, 'e1q3': 200}
     ctx = new({**BASE, f'{TR}-e1': {**S1, **SEEN, 'qt': qt}, f'{TR}-hist': [{**R1, 'qt': qt}]})
     p = tab(ctx, 'review/1/')
@@ -514,7 +576,7 @@ def job(name):
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         try:
-            return own(b, OWN[name]) if name in OWN else parity(b, name)[1]
+            return own(b, OWN[name]) if name in OWN else view(b, name)
         except Exception as e:
             return [f'{name}: {type(e).__name__}: {str(e)[:600]}']
         finally:
@@ -522,11 +584,11 @@ def job(name):
 
 
 if __name__ == '__main__':
-    names = [n for n in [*OWN, *PARITY] if len(sys.argv) < 2 or sys.argv[1] in n]
+    names = [n for n in [*OWN, *VIEWS] if len(sys.argv) < 2 or sys.argv[1] in n]
     with ThreadPoolExecutor(6) as ex:
         errors = [e for r in ex.map(job, names) for e in r]
     for e in errors:
         print('FAIL', e)
     print('review:', len(names), 'runs', 'FAILED' if errors else 'ok')
-    old_srv.shutdown(), new_srv.shutdown()
+    new_srv.shutdown()
     sys.exit(1 if errors else 0)

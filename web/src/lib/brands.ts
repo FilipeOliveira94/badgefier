@@ -1,4 +1,4 @@
-// Track and platform card colours (BR in site/index.html): ground, line, accent, ink, muted. Used by the static
+// Track and platform card colours: ground, line, accent, ink, muted. Used by the static
 // pages (cardVars in content.ts) and, in the browser, by the share card.
 export const BR: Record<string, readonly [string, string, string, string, string]> = {
   hub: ['#171a20', '#2a2f38', '#f2c14e', '#e8eaed', '#9aa4ae'], fabric: ['#0a1817', '#1f3d3a', '#34c6a8', '#e2f3f0', '#8fb5ae'],

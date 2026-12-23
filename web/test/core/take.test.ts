@@ -1,5 +1,5 @@
 // Failure paths of taking an exam: stale pages, a second tab, storage that keeps nothing and a key that won't load.
-// The normal path is compared with the current app, action by action, in tests/web_room.py.
+// tests/web_room.py checks the normal path, action by action.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {

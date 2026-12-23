@@ -1,5 +1,5 @@
 // sitemap.xml: every indexable page (src/lib/content.ts sitemapPaths), at site.json's url.
-// While the new site is a noindex preview this file is only checked by tests; it becomes live at the cutover (#68).
+// Pages that are not in it carry a noindex tag (layouts/Base.astro).
 import { site } from '../lib/data';
 import { sitemapPaths } from '../lib/content';
 

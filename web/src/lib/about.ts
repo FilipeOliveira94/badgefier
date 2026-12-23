@@ -1,5 +1,4 @@
-// About page text (ABOUT.en/pt in site/index.html), one HTML block per language; both are rendered and
-// settings.ts shows the one matching bf-lang. Keep the two copies in step until the cutover (#68).
+// About page text, one HTML block per language; both are rendered and settings.ts shows the one matching bf-lang.
 type About = (repo: string, contact: string, mt: string) => string;
 export const ABOUT: { en: About; pt: About } = {
 en: (repo, contact, mt) =>`<h1 class="h1">About Badgefier</h1>

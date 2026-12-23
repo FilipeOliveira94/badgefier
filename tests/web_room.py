@@ -1,37 +1,36 @@
-"""The new site's exam room against the current app's, in a browser: the same actions, with the clock paused and moved
-by hand, must show the same text and leave the same saved data after every step (exam state, history, review cards).
-Then what only the new room has to get right: no answer key before the end, one record per attempt whatever tab or
-Back does, a key that won't load, blocked storage, keyboard focus and phone widths.
-
-The one intended difference: seconds per question are saved by question id (the current app uses the display number,
-which its review never finds), so `qt` is compared by question.
+"""The exam room in a browser: with the clock paused and moved by hand, every action must show the right question,
+answers, marks, clock and counts, and leave exactly the expected saved data (exam state, history, review cards). What to
+expect comes from `Room` below, a small model of the rules in CLAUDE.md, and from tests/expected.py.
+Then the failure paths: no answer key before the end, one record per attempt whatever tab or Back does, a key that won't
+load, blocked storage, keyboard focus and phone widths.
 
 Usage: python3 build.py && (cd web && npm run build) && python3 tests/web_room.py   (needs requirements-dev.txt)
 """
-import datetime, functools, json, os, re, subprocess, sys
+import copy, datetime, json, os, re, sys
 from concurrent.futures import ThreadPoolExecutor
 from playwright.sync_api import sync_playwright
+from expected import DUMP, ROOT, answered, core, data, diff, load, record
 from pages_server import serve
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TR = 'dp700'
-T0 = datetime.datetime(2026, 12, 1, 9, 0, 0)
-old_srv, OLD = serve(os.path.join(ROOT, 'site'))
-new_srv, NEW = serve(os.path.join(ROOT, 'web', 'dist'))
-data = lambda f: json.load(open(os.path.join(ROOT, 'site', 'data', f), encoding='utf-8'))
+T0 = datetime.datetime(2026, 12, 1, 9, 0, 0, tzinfo=datetime.timezone.utc)
+srv, NEW = serve(os.path.join(ROOT, 'web', 'dist'))
+CAT = next(t for t in data('catalog.json')['tracks'] if t['id'] == TR)
+LIMIT = CAT.get('timeLimitMin', 100) * 60
 EX = data(f'{TR}/exam1.json')
-KEY = {k['id']: k['ans'] for k in data(f'{TR}/key1.json')}
 KINDS = {}
 for i_, q_ in enumerate(EX['qs']):
     KINDS.setdefault(q_['kind'], i_)
 CASE = next(i for i, q in enumerate(EX['qs']) if q.get('case'))
-DUMP = "Object.fromEntries(Object.keys(localStorage).map(k => [k, JSON.parse(localStorage.getItem(k))]))"
-TEXT = '''() => { const t = s => { const e = document.querySelector(s); return e ? e.innerText.replace(/\\s+/g, ' ').trim() : '' };
-  const on = document.querySelector('#dlg.on');
-  return {sheet: t('#sheet'), side: t('#side'), dialog: on ? t('#dlgIn') + ' | ' + document.querySelector('#code').value : '',
-    cells: [...document.querySelectorAll('#grid .cell')].map(c => [...c.classList].sort().join(' ')), low: document.querySelector('#clock').classList.contains('low'),
-    pressed: [...document.querySelectorAll('.room [aria-pressed], .room [aria-checked]')].map(b => b.innerText.trim() + (b.ariaPressed || b.ariaChecked)),
-    pace: document.querySelector('#pace').innerHTML.replace(/\\s/g, '')} }'''
+SCREEN = '''() => { const $ = s => document.querySelector(s), all = (s, f) => [...document.querySelectorAll(s)].map(f), t = s => $(s) ? $(s).innerText.replace(/\\s+/g, ' ').trim() : '';
+  const on = $('#dlg.on'), press = e => (e.ariaPressed || e.ariaChecked) === 'true';
+  return { at: t('#sheet .qn'), stem: $('#sheet .stem').textContent.replace(/\\s+/g, ' ').trim(), clock: t('#clock'), low: $('#clock').classList.contains('low'), prog: t('#prog'), pace: t('#pace'),
+    cells: all('#grid .cell', c => [...c.classList].sort().join(' ')), flag: press($('[data-act=flag]')), paused: !$('#pauseov').hidden,
+    conf: $('[data-conf]') ? all('[data-conf]', e => press(e) ? e.dataset.conf : '').join('') : null, changed: !!$('[data-chg]:not([hidden])'),
+    given: all('#sheet .opt[data-o]', e => press(e) ? e.dataset.o : '').join('') || all('#sheet select[data-dd]', e => e.value || '-').join('') || all('#sheet [data-yn]', e => press(e) ? e.dataset.yn + e.dataset.v : '').join(''),
+    dialog: on ? t('#dlgIn') : '', code: on ? $('#code').value : '' } }'''
+WORDS = {'en': ('Question {} of {}', '{} of {} answered', 'answered questions have no Sure/Unsure mark', '{} unanswered ({}):', 'on pace', '{} ahead', '{} behind'),
+         'pt': ('Questão {} de {}', '{} de {} respondidas', 'questões respondidas sem marcação de certeza', '{} sem resposta ({}):', 'no ritmo', '{} adiantado', '{} atrasado')}
 
 # Opening a case study saves from its `toggle` event, which the browser sends a little later. Events come in order, so
 # once a <details> opened now has sent its own, every earlier one has been handled.
@@ -44,43 +43,178 @@ CUT = '''() => { const out = [], w = document.createTreeWalker(document.querySel
   return out.join(' | ') }'''
 
 
-@functools.cache
-def ids(n):
-    """Display number -> question id. A simulation's come from the core module, which the golden tests hold to the current app."""
-    if not n.startswith('s'):
-        return {str(q['n']): q['id'] for q in data(f'{TR}/exam{n}.json')['qs']}
-    js = """import { readFileSync } from 'node:fs'; import { createCore, MemoryStorage, loadPublic } from './web/src/lib/core/index.ts';
-      const f = p => JSON.parse(readFileSync('site/data/' + p)), tr = f('catalog.json').tracks.find(t => t.id === process.argv[1]);
-      const loader = { exam: async (t, n) => f(`${t}/exam${n}.json`), key: async (t, n) => f(`${t}/key${n}.json`) };
-      const ex = await loadPublic(createCore({ storage: new MemoryStorage(), tracks: [tr], loader }), tr, process.argv[2]);
-      console.log(JSON.stringify(Object.fromEntries(ex.qs.map(q => [q.n, q.id]))))"""
-    return json.loads(subprocess.run(['node', '--input-type=module', '-e', js, TR, n], cwd=ROOT, check=True, capture_output=True, text=True).stdout)
+def bank(n):
+    """[(question, key)] of an exam or simulation."""
+    if not str(n).startswith('s'):
+        return list(zip(data(f'{TR}/exam{n}.json')['qs'], data(f'{TR}/key{n}.json')))
+    x = core("const x = await C.loadExam(core, tr(args[0]), args[1]); return [x.ex.qs, x.key]", TR, n)
+    return list(zip(*x))
+
+
+class Room:
+    """The exam room's rules: what is on screen (`st`, `cur`) and what is saved after each action."""
+    def __init__(self, n, storage, st=None, lang='en'):
+        self.n, self.pairs, self.lang, self.now = n, bank(n), lang, int(T0.timestamp() * 1000) + 60000
+        self.qs = [q for q, _ in self.pairs]
+        self.store = {**storage, 'bf-schema': 3, **BANK}
+        self.k, self.dialog = f'{TR}-e{n}', False
+        self.st = {'ans': {}, 'flag': {}, 'conf': {}, 'left': LIMIT, 'done': False, **copy.deepcopy(st or storage.get(self.k) or {})}
+        self.hist, self.srs = [], {}
+        rv, chg = self.st.setdefault('rv', {}), self.st.setdefault('chg', {})
+        for q in self.qs:  # a question changed since it was answered is asked again
+            i = q['id']
+            if rv.get(i, q.get('rev', 1)) != q.get('rev', 1):
+                chg[i] = 1
+                for f in ('ans', 'conf', 'rv'):
+                    self.st[f].pop(i, None)
+        if chg:
+            self.store[self.k] = copy.deepcopy(self.st)
+        if str(n).startswith('s'):
+            self.store[f'{TR}-sims'] = [int(n[1:])]
+        self.cur = self.st.get('cur', 0)
+        self.show()
+
+    q = property(lambda self: self.qs[self.cur])
+    id = property(lambda self: self.q['id'])
+
+    def save(self):
+        self.st['cur'] = self.cur
+        for q in self.qs:
+            if self.st['ans'].get(q['id']):
+                self.st['rv'].setdefault(q['id'], q.get('rev', 1))
+            else:
+                self.st['rv'].pop(q['id'], None)
+        self.store[self.k] = copy.deepcopy(self.st)
+
+    def show(self):
+        if self.q.get('case') and self.st.get('caseOpen', True):  # an open case study reports itself open
+            self.st['caseOpen'] = True
+            self.save()
+
+    def go(self, i):
+        self.cur = i
+        self.save()
+        self.show()
+
+    def do(self, a, x=None):
+        st, i = self.st, self.id
+        if a == 'time':
+            self.now += x * 1000
+            for _ in range(0 if st.get('paused') else x):
+                qt = st.setdefault('qt', {})
+                qt[i] = qt.get(i, 0) + 1
+                if st['left'] > 0:
+                    st['left'] -= 1
+                    if st['left'] % 10 == 0:
+                        self.save()
+        elif a == 'key':
+            if x == 'Escape':
+                self.dialog = False
+            else:
+                self.click('act', 'next' if x == 'ArrowRight' else 'prev', None)
+        elif a == 'jump':
+            self.dialog = False
+            self.go([j for j, q in enumerate(self.qs) if answered(q, st['ans'].get(q['id'])) and not st['conf'].get(q['id'])][x])
+        elif a == 'blank':
+            v = list(st['ans'].get(i, '').ljust(len(self.q['opts']), '-'))
+            v[x[0]] = x[1] or '-'
+            st['ans'][i] = ''.join(v)
+            self.save()
+        elif a == 'lang':
+            self.lang = x
+            self.store['bf-lang'] = x
+        elif a == 'leave':
+            self.save()
+        elif a == 'complete':
+            self.save()
+            st['done'] = st['recorded'] = True
+            rec, self.srs = record(self.n, self.pairs, st, self.now, '2026-12-01', LIMIT)
+            self.hist = [rec]
+        elif a == 'click':
+            self.click(*re.search(r'data-(act|g|conf|o|yn|mv|tab)="?([\w-]+)"?\](?:\[data-[vd]="?([\w-]+)"?\])?|details', x).groups())
+
+    def click(self, what, v, w):
+        st, i, q = self.st, self.id, self.q
+        if what is None:
+            st['caseOpen'] = not st.get('caseOpen', True)
+            self.save()
+        elif what == 'g':
+            self.go(int(v))
+        elif what == 'conf':
+            st['conf'].pop(i) if st['conf'].get(i) == v else st['conf'].update({i: v})
+            self.save()
+        elif what in ('o', 'yn', 'mv'):
+            was, n = st['ans'].get(i, ''), len(q['opts'])
+            if what == 'yn':
+                new = list(was.ljust(n, '-'))
+                new[int(v)] = w
+            elif what == 'mv':
+                new, j = list(was or 'ABCDEFGH'[:n]), int(v)
+                new[j], new[j + int(w)] = new[j + int(w)], new[j]
+            elif q['kind'] == 's':
+                new = v
+            else:  # choose N: a second click takes a pick back, and one pick too many drops the first
+                new = [c for c in was if c != v] if v in was else sorted([*was][-int(q['kind'][1]) + 1:] + [v])
+            st['ans'][i] = ''.join(new)
+            self.save()
+        elif v == 'keeporder':
+            st['ans'][i] = 'ABCDEFGH'[:len(q['opts'])]
+            self.save()
+        elif v == 'flag':
+            st['flag'][i] = not st['flag'].get(i, False)
+            self.save()
+        elif v == 'next' and self.cur == len(self.qs) - 1:
+            self.dialog = True
+        elif v in ('next', 'prev'):
+            self.go(max(0, self.cur + (1 if v == 'next' else -1)))
+        elif v in ('pause', 'resume'):
+            st['paused'] = v == 'pause'
+            self.save()
+        elif v in ('finish', 'close'):
+            self.dialog = v == 'finish'
+        elif v in ('pacing', 'conftog'):
+            k, default = ('bf-pacing', False) if v == 'pacing' else ('bf-conf', True)
+            self.store[k] = not self.store.get(k, default)
+
+    def screen(self):
+        st, i, w = self.st, self.id, WORDS[self.lang]
+        rated, n = self.store.get('bf-conf', True), len(self.qs)
+        ok = [answered(q, st['ans'].get(q['id'])) for q in self.qs]
+        cell = lambda j, q: ' '.join(sorted(c for c, on in (('cell', 1), ('cur', j == self.cur), ('done', ok[j]), ('flag', st['flag'].get(q['id'])), ('noconf', ok[j] and rated and not st['conf'].get(q['id']))) if on))
+        a, kind = st['ans'].get(i, ''), self.q['kind']
+        given = ''.join(f'{j}{c}' for j, c in enumerate(a) if c != '-') if kind == 'yn' else a.ljust(len(self.q['opts']), '-') if kind == 'dd' else '' if kind == 'order' else ''.join(sorted(a))
+        out = {'at': w[0].format(self.cur + 1, n), 'clock': f"{st['left'] // 60:02}:{st['left'] % 60:02}", 'low': st['left'] < 600, 'prog': w[1].format(sum(ok), n), 'pace': '',
+               'cells': [cell(j, q) for j, q in enumerate(self.qs)], 'flag': bool(st['flag'].get(i)), 'paused': bool(st.get('paused')), 'conf': st['conf'].get(i, '') if rated else None,
+               'changed': i in st['chg'] and not a, 'given': given, 'dialog': [], 'code': ''}
+        if self.store.get('bf-pacing'):
+            used = LIMIT - st['left']
+            late = min(n, used * n // LIMIT + 1) - 1 - sum(ok)
+            out['pace'] = w[4] if not late else w[6].format(late) if late > 0 else w[5].format(-late)
+        if self.dialog:
+            blank = [str(j + 1) for j, y in enumerate(ok) if not y]
+            unrated = sum(y and rated and not st['conf'].get(q['id']) for y, q in zip(ok, self.qs))
+            out['dialog'] = [w[3].format(len(blank), ', '.join(blank))] * bool(blank) + [f'{unrated} {w[2]}'] * bool(unrated)
+            answer = lambda q: st['ans'].get(q['id'], '').ljust(len(q['opts']) if q['kind'] in ('yn', 'dd') else 1, '-')
+            out['code'] = f"DP700-E{self.n} | time {(LIMIT - st['left']) // 60}m | " + ' '.join(f"{j + 1}:{answer(q)}{dict(s='!', u='?').get(st['conf'].get(q['id']), '')}" for j, q in enumerate(self.qs))
+        return out
 
 
 class Side:
-    """One of the two apps, open in its own browser context."""
-    def __init__(self, browser, new, storage=None, w=1280):
-        self.new, self.base, self.errors = new, NEW if new else OLD, []
-        self.ctx = browser.new_context(viewport={'width': w, 'height': 900})
+    """The exam room in its own browser context."""
+    def __init__(self, browser, storage):
+        self.errors = []
+        self.ctx = browser.new_context(viewport={'width': 1280, 'height': 900})
         self.page = p = self.ctx.new_page()
         p.on('pageerror', lambda e: self.errors.append(str(e)))
-        p.goto(self.base + '/fonts/')
-        p.evaluate('s => { for (const k in s) localStorage.setItem(k, JSON.stringify(s[k])) }', storage or {})
+        p.goto(NEW + '/fonts/')
+        p.evaluate('s => { for (const k in s) localStorage.setItem(k, JSON.stringify(s[k])) }', storage)
         p.clock.install(time=T0)
         p.clock.pause_at(T0 + datetime.timedelta(minutes=1))
 
-    def open(self, n=1):
-        p = self.page
-        if self.new:
-            p.goto(f'{self.base}/{TR}/exam/{n}/')
-        elif str(n).startswith('s'):  # "New simulation" lists it, then opens it; the new site's button is a link
-            p.goto(f'{self.base}/#{TR}')
-            p.click('[data-act=newsim]')
-        else:
-            p.goto('about:blank')
-            p.goto(f'{self.base}/#{TR}-exam-{n}')
-        p.wait_for_selector('#grid .cell')
-        p.evaluate(SETTLE)
+    def open(self, n):
+        self.page.goto(f'{NEW}/{TR}/exam/{n}/')
+        self.page.wait_for_selector('#grid .cell')
+        self.page.evaluate(SETTLE)
 
     def do(self, a, x=None):
         p = self.page
@@ -97,54 +231,17 @@ class Side:
         elif a == 'lang':
             p.click('[data-act=settings]')
             p.click(f'[data-lang={x}]')
-            p.wait_for_timeout(0)
             p.keyboard.press('Escape')
-            p.wait_for_selector('#grid .cell')
         elif a == 'leave':
             p.click(f'{x} [data-act=exit]')
-            p.wait_for_url(lambda u: 'exam' not in u)
+            p.wait_for_url(f'{NEW}/{TR}/')
         elif a == 'open':
             self.open(x)
         elif a == 'complete':
             p.click('[data-act=complete]')
-            p.wait_for_url(re.compile('review'))
-            p.wait_for_function(f"(JSON.parse(localStorage.getItem('{TR}-hist')) || []).length === {x}")
+            p.wait_for_url('**/review/*/')
+            p.wait_for_selector('#dlg.on')  # the review has read the record and opened its results
         p.evaluate(SETTLE)
-        # with pacing on, the current app shows an action in the pace line only at the next second
-        if a not in ('time', 'complete', 'leave') and p.evaluate("localStorage.getItem('bf-pacing')") == 'true':
-            p.clock.run_for(1000)
-        p.evaluate(SETTLE)
-
-    def saved(self):
-        d = self.page.evaluate(DUMP)
-
-        def by_id(st, key):
-            qt = {}
-            for k, v in (st.get('qt') or {}).items():
-                i = ids(key).get(k, k)
-                qt[i] = qt.get(i, 0) + v
-            return {**st, **({'qt': qt} if qt else {})}
-        for k in list(d):
-            m = re.fullmatch(TR + r'-e(s?\d+)', k)
-            if m:
-                d[k] = by_id(d[k], m[1])
-                if d[k].get('done'):  # the current app's review writes these three
-                    for x in ('seenSummary', 'cur', 'caseOpen'):
-                        d[k].pop(x, None)
-            elif k == TR + '-hist':
-                d[k] = [by_id(r, str(r['n'])) for r in d[k]]
-        srs = {k: v for k, v in d.pop('bf-srs', {}).items() if k != f'_seeded_{TR}'}  # the track page's marker (#67)
-        if srs:
-            d['bf-srs'] = srs
-        return d
-
-
-def diff(a, b, path=''):
-    if isinstance(a, dict) and isinstance(b, dict):
-        return [x for k in sorted(set(a) | set(b)) for x in diff(a.get(k, '(none)'), b.get(k, '(none)'), f'{path}.{k}')]
-    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
-        return [x for i, (y, z) in enumerate(zip(a, b)) for x in diff(y, z, f'{path}[{i}]')]
-    return [] if a == b else [f'{path[1:]}: current {str(a)[:300]!r}, new {str(b)[:300]!r}']
 
 
 g = lambda i: ('click', f'[data-g="{i}"]')
@@ -163,49 +260,104 @@ ANSWERS = [
 CASES = [g(CASE), ('click', '[data-tab="1"]'), ('time', 1), ('click', 'details.case summary'), act('next'), ('click', 'details.case summary'), g(CASE)]
 PAUSE = [act('pause'), ('time', 30), ('click', '#pauseov [data-act=resume]'), ('time', 5), act('pause'), ('leave', '#pauseov'), ('open', 1), ('time', 5),
          ('click', '#pauseov [data-act=resume]'), ('time', 11)]
-FINISH = [act('finish'), ('time', 2), ('click', '#dlg [data-act=close]'), act('finish'), ('jump', 0), g(49), act('next'), ('key', 'Escape'), act('finish'), ('complete', 1)]
-BANK = {f'{TR}-bank': next(t for t in data('catalog.json')['tracks'] if t['id'] == TR).get('bank', 1)}  # without it, the bank reset clears the track
+FINISH = [act('finish'), ('time', 2), ('click', '#dlg [data-act=close]'), act('finish'), ('jump', 0), g(49), act('next'), ('key', 'Escape'), act('finish'), ('complete',)]
+BANK = {f'{TR}-bank': CAT.get('bank', 1)}  # without it, the bank reset clears the track
 STARTED = {'bf-schema': 3, **BANK, f'{TR}-e1': {'ans': {'e1q1': 'A', 'e1q2': 'C', 'e1q3': 'B'}, 'flag': {'e1q2': True}, 'conf': {'e1q1': 's', 'e1q3': 'u'}, 'left': 1234, 'done': False,
                                        'cur': 6, 'qt': {'1': 40, '2': 7}, 'rv': {'e1q1': 1, 'e1q2': 99, 'e1q3': 98}}}
 LATE = [('time', 640), ('time', 1240), act('next')]  # under ten minutes, then past zero
 # saved by the first version of the app: keys by display number, no bf-schema; exam 3 is the fixture's exam 2, unfinished
-SCHEMA1 = {k: json.loads(v) for k, v in json.load(open(os.path.join(ROOT, 'tests', 'fixtures', 'schema1-dp700.json'), encoding='utf-8'))['keys'].items()}
+SCHEMA1 = {k: json.loads(v) for k, v in load('tests', 'fixtures', 'schema1-dp700.json')['keys'].items()}
 SCHEMA1[f'{TR}-e3'] = {**{k: v for k, v in SCHEMA1[f'{TR}-e2'].items() if k != 'recorded'}, 'done': False, 'left': 905}
 
-PARITY = {
+
+def right(n):
+    """Every question of exam n answered right, whatever its kind."""
+    out = []
+    for i, (q, k) in enumerate(bank(n)):
+        a, seq = k['ans'], list('ABCDEFGH'[:len(q['opts'])])
+        out.append(g(i))
+        if q['kind'] == 'yn':
+            out += [('click', f'[data-yn="{j}"][data-v={x}]') for j, x in enumerate(a)]
+        elif q['kind'] == 'dd':
+            out += [('blank', (j, x)) for j, x in enumerate(a)]
+        elif q['kind'] == 'order':
+            out += [('click', '[data-act=keeporder]')]
+            for j, x in enumerate(a):
+                for m in range(seq.index(x), j, -1):
+                    out.append(('click', f'[data-mv="{m}"][data-d="-1"]'))
+                    seq[m - 1], seq[m] = seq[m], seq[m - 1]
+        else:
+            out += [opt(x) for x in a]
+        out.append(conf('s'))
+    return out + [('time', 5), act('finish'), ('complete',)]
+
+
+NEWEST = CAT['exams'][-1]['n']
+RUNS = {
     'a whole exam': (1, {}, ANSWERS + CASES + PAUSE + FINISH),
     'em português': (1, {'bf-lang': 'pt'}, ANSWERS + CASES + PAUSE + FINISH),
     'resumed, with changed questions': (1, STARTED, [g(1), opt('A'), g(2), opt('B'), opt('C'), g(0), ('lang', 'pt'), act('next'), ('lang', 'en')] + LATE + FINISH[-2:]),
-    'saved by the first version': (3, SCHEMA1, [act('prev'), ('time', 4), act('prev'), ('time', 20), act('finish'), ('complete', 1 + len(SCHEMA1[f'{TR}-hist']))]),
-    'simulation': ('s1', {}, [opt('A'), conf('s'), ('time', 21), act('next'), g(30), act('flag'), ('time', 10), act('finish'), ('complete', 1)]),
+    'saved by the first version': (3, SCHEMA1, [act('prev'), ('time', 4), act('prev'), ('time', 20), act('finish'), ('complete',)]),
+    'every question right': (NEWEST, {}, right(NEWEST)),
+    'simulation': ('s1', {}, [opt('A'), conf('s'), ('time', 21), act('next'), g(30), act('flag'), ('time', 10), act('finish'), ('complete',)]),
 }
 
 
-def parity(browser, name):
-    n, storage, steps = PARITY[name]
-    errs, sides = [], [Side(browser, new, storage) for new in (False, True)]
-    for s in sides:
-        s.open(n)
+def by_id(st, n):
+    """An exam state saved by display number, as migration 2 leaves it."""
+    ids = {str(q['n']): q['id'] for q, _ in bank(n)}
+    st = {**st, **{f: {ids[k]: v for k, v in st[f].items()} for f in ('ans', 'flag', 'conf', 'qt') if f in st}}
+    return {**st, 'rv': {k: 1 for k in st['ans']}}
+
+
+def run(browser, name):
+    n, storage, steps = RUNS[name]
+    errs, s, old = [], Side(browser, storage), 'bf-schema' not in storage and bool(storage.get(f'{TR}-hist'))
+    room = Room(n, storage, by_id(storage[f'{TR}-e{n}'], n) if old else None, storage.get('bf-lang', 'en'))
+    s.open(n)
+    first = s.page.evaluate(DUMP)  # history and review cards from before stay as they are (migrated, when the data is old)
+    had, cards = first.get(f'{TR}-hist', []), first.get('bf-srs', {})
+    if str(n).startswith('s') and len(room.qs) != CAT.get('simSize', 50):
+        errs.append(f'{name}: {len(room.qs)} questions')
+    if old and (len(had) != len(storage[f'{TR}-hist']) or len(cards) < len(storage['bf-srs'])):
+        errs.append(f'{name}: opening the exam lost history or review cards')
     for i, step in enumerate([('start',)] + steps):
         if i:
-            for s in sides:
-                s.do(*step)
-        a, b = [s.saved() for s in sides]
-        if step[0] != 'complete' and step[0] != 'leave':
-            a['screen'], b['screen'] = [s.page.evaluate(TEXT) for s in sides]
-        for k in ('bf-theme',):
-            a.pop(k, None), b.pop(k, None)
-        d = diff(a, b)
-        if d:
-            errs += [f'{name}, step {i} {step}: {x}' for x in d[:4]]
+            s.do(*step)
+            room.do(*step)
+        d = {k: v for k, v in s.page.evaluate(DUMP).items() if k == f'{TR}-hist' or v != []}  # migrating writes an empty history for every track
+        keys = {k for k in d if not k.startswith('bf-lesson')} - {f'{TR}-hist', 'bf-srs', room.k, 'bf-theme'}
+        want = {k: v for k, v in room.store.items() if k not in (f'{TR}-hist', 'bf-srs', room.k) and (not old or not re.search(r'-e\d', k))}
+        bad = diff({k: d[k] for k in keys if k in want or not old}, want)
+        st = copy.deepcopy(room.store.get(room.k, '(none)'))
+        got = d.get(room.k, '(none)')
+        if step[0] == 'complete':
+            st = copy.deepcopy(room.st)
+            for x in ('seenSummary', 'cur', 'caseOpen'):  # the review writes the first and the last
+                st.pop(x, None), got.pop(x, None)
+        bad += diff(got, st, '.state') + diff(d.get(f'{TR}-hist', []), had + room.hist, '.history')
+        new = {k: v for k, v in d.get('bf-srs', {}).items() if k != f'_seeded_{TR}'}
+        misses = {f'{TR}|{k}': v for k, v in room.srs.items()}
+        bad += diff(new, {**{k: v for k, v in cards.items() if k != f'_seeded_{TR}'}, **misses}, '.cards')
+        if step[0] not in ('complete', 'leave'):
+            got, w = s.page.evaluate(SCREEN), room.screen()
+            text, wants = got.pop('dialog'), w.pop('dialog')
+            bad += [f'dialog: no {x!r} in {text[:300]!r}' for x in wants if x not in text] + ([f'dialog: open is {bool(text)}'] if bool(text) != room.dialog else [])
+            pace, wants = got.pop('pace'), w.pop('pace')
+            bad += [] if pace.startswith(wants) and bool(pace) == bool(wants) else [f'pace: {pace!r}, want {wants!r}']
+            stem = got.pop('stem')
+            plain = re.sub(r'[`*\s]', '', re.split(r'```|\{\{', room.q['stem'])[0])[:60]
+            bad += [] if re.sub(r'[`*\s]', '', stem).startswith(plain) else [f'question: {stem[:80]!r}, want {plain!r}']
+            bad += diff(got, w)
+        if bad:
+            errs += [f'{name}, step {i} {step}: {x}' for x in bad[:4]]
             break
     if storage is STARTED and not errs:
-        rec = sides[1].page.evaluate(DUMP)[TR + '-hist'][0]
+        rec = d[TR + '-hist'][0]
         if rec['secs'] != 6000 or rec['qt'].get('1') != 40 or rec['a'].get('e1q1') != 'A' or not rec['qt'].get('e1q2'):
             errs.append(f"{name}: earlier times were rewritten: {rec['qt']}")
-    for s in sides:
-        errs += [f"{name}: JS error in the {'new' if s.new else 'current'} app: {e}" for e in s.errors]
-        s.ctx.close()
+    errs += [f'{name}: JS error: {e}' for e in s.errors]
+    s.ctx.close()
     return len(steps), errs
 
 
@@ -347,7 +499,7 @@ def job(name):
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         try:
-            return name, (failures(b) if name == 'failures' else parity(b, name))
+            return name, (failures(b) if name == 'failures' else run(b, name))
         except Exception as e:
             return name, (0, [f'{name}: {type(e).__name__}: {str(e)[:600]}'])
         finally:
@@ -356,12 +508,11 @@ def job(name):
 
 errors, steps = [], 0
 with ThreadPoolExecutor(3) as ex:
-    for name, (k, e) in ex.map(job, [*PARITY, 'failures']):
+    for name, (k, e) in ex.map(job, [*RUNS, 'failures']):
         errors += e
         steps += k
-old_srv.shutdown()
-new_srv.shutdown()
+srv.shutdown()
 for e in errors:
     print('FAIL', e)
-print(f'exam room: {len(PARITY)} runs ({steps - 1} actions) against the current app, failures, focus and widths,', 'FAILED' if errors else 'ok')
+print(f'exam room: {len(RUNS)} runs ({steps - 1} actions), failures, focus and widths,', 'FAILED' if errors else 'ok')
 sys.exit(1 if errors else 0)

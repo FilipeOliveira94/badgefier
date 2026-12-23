@@ -1,6 +1,6 @@
 // The share card: a 1200x630 picture of a result (score ring and domain bars) in the track's colours. Draws on any
-// 2D context; src/scripts/share.ts makes the canvas and the dialog. Same drawing as drawShare() in site/index.html
-// (test/view/ compares every canvas call).
+// 2D context; src/scripts/share.ts makes the canvas and the dialog. test/view/ compares every canvas call
+// with a recorded one.
 import { BR } from './brands.ts';
 
 export const SHARE_W = 1200, SHARE_H = 630;

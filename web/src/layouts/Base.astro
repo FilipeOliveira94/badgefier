@@ -1,18 +1,18 @@
 ---
-// Base layout for every page of the new site: head (title, description, canonical, noindex), theme applied
+// Base layout for every page: head (title, description, canonical, robots), theme applied
 // before first paint, top nav with the settings island, footer and disclaimer. Pages pass their brand.
 import '../styles/theme.css';
 import { site } from '../lib/data';
 import { t } from '../lib/i18n';
-
+import { sitemapPaths } from '../lib/content';
 import '../styles/app.css';
 
 // image: path of the 1200x630 preview (src/lib/content.ts picks it); ogType: "website" for home and listings
 interface Props { title: string; description?: string; brand?: string; canonical?: boolean; image?: string; imageAlt?: string; ogType?: string }
 const { title, description = 'Free, open, community-built practice for cloud and data certifications.', brand = 'hub', canonical = true,
   image = '/og.png', imageAlt, ogType = 'article' } = Astro.props;
-// Until the cutover (#68) the new site is a preview: never indexed (also X-Robots-Tag in public/_headers).
-const NOINDEX = true;
+// Search engines get the sitemap's pages; exams, reviews, packs, drills and the 404 page only show the visitor's own data.
+const noindex = !sitemapPaths().includes(Astro.url.pathname);
 const base = site.url ? site.url.replace(/\/$/, '') : '';
 const url = base ? base + Astro.url.pathname : '';
 const img = base + image;
@@ -26,7 +26,7 @@ const fullTitle = title === 'Badgefier' ? title : `${title} · Badgefier`;
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{fullTitle}</title>
 <meta name="description" content={description}>
-{NOINDEX && <meta name="robots" content="noindex">}
+{noindex && <meta name="robots" content="noindex">}
 {canonical && url && <link rel="canonical" href={url}>}
 {canonical && <>
 <meta property="og:type" content={ogType}><meta property="og:site_name" content="Badgefier">
@@ -40,7 +40,8 @@ const fullTitle = title === 'Badgefier' ? title : `${title} · Badgefier`;
 <meta name="theme-color" content="#171a20">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3CclipPath id='c'%3E%3Crect width='40' height='40' rx='11'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='40' height='40' fill='%23f2c14e'/%3E%3Cpath d='M29 0h11v40H29zM0 29h40v11H0z' fill='%23000' fill-opacity='.32'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script is:inline>/* apply the saved theme before first paint (same key as the current app) */try{const m=JSON.parse(localStorage.getItem('bf-theme'));if(m==='light'||m==='dark'||m==='system')document.documentElement.dataset.bfTheme=m}catch(e){}</script>
+<script is:inline>/* apply the saved theme before first paint */try{const m=JSON.parse(localStorage.getItem('bf-theme'));if(m==='light'||m==='dark'||m==='system')document.documentElement.dataset.bfTheme=m}catch(e){}</script>
+<slot name="head" />
 </head>
 <body data-brand={brand}>
 <nav class="top" aria-label="Main">
