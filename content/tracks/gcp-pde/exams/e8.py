@@ -27,8 +27,8 @@ Q('sec', 'm2', "An analyst group must query only aggregated sales by region, nev
 
 Q('rel', 's', "A Pub/Sub to BigQuery path is at-least-once. Reports must not double count. Where is deduplication best done?",
   ["Downstream in BigQuery on a unique message key", "In Pub/Sub, with ordering keys on the topic", "In Pub/Sub, with exactly-once delivery", "In a filter on the BigQuery subscription"],
-  "A", "BigQuery subscriptions are at-least-once; deduplicate downstream when exact counts matter. Exactly-once delivery exists in Pub/Sub, but not for this kind of subscription.", source=PSBQ,
-  why=["Removes duplicates reliably.", "Keep messages in order; they don't remove duplicates.", "Available only for pull subscriptions, not for BigQuery ones.", "Filters look at attributes of one message; they can't spot a repeat."]),
+  "A", "BigQuery subscriptions are at-least-once; deduplicate downstream when exact counts matter. Exactly-once delivery in Pub/Sub is only for pull subscriptions, and a message that the publisher sends twice gets two IDs.", source=PSBQ,
+  why=["Removes duplicates reliably.", "Keep messages in order; they don't remove duplicates.", "Only for pull subscriptions, and it doesn't catch a message published twice.", "Filters look at attributes of one message; they can't spot a repeat."]),
 Q('rel', 's', "A batch pipeline must be restartable after failure halfway through 20 steps. What design principle helps most?",
   ["Each step writes its output idempotently", "Each step appends its output to a table", "All 20 steps run as one large task", "Each step retries until it succeeds"],
   "A", "Idempotent steps let you rerun from the failed point safely, because a second run gives the same result. Retries are only safe when the steps have this property.", source=DAGS,
