@@ -100,7 +100,7 @@ Q('batch','s', "A partner application can't be mirrored with a built-in connecto
 Q('batch','s', "A Dataflow Gen2 loads a daily snapshot of a small reference table into a lakehouse table. Each run must leave only the latest snapshot. Which destination update method should you choose?",
   ["Append","Replace","Merge","Incremental refresh"],
   "B", "Replace overwrites the table each refresh; Append would accumulate snapshots."),
-Q('load','s', "The source tables Product, Subcategory and Category are each linked to the next by a key. Reports filter sales by any of the three levels, and each filter should cost the engine a single join. How should you model them in the warehouse?",
+Q('load','s', "The source tables Product, Subcategory and Category are each linked to the next by a key. Reports often filter sales on two or three levels at once, and even then the engine should run only one join. How should you model them in the warehouse?",
   ["Keep three dimension tables linked in a snowflake","Denormalize them into one DimProduct with subcategory and category attributes","Put category attributes in the fact table","Create a bridge table"],
   "B", "Dimensions are usually denormalized: the hierarchy is flattened into one product dimension, so the fact table joins to a single table for all three levels. A snowflake keeps the extra joins, and a view only hides them."),
 Q('xf','s', "In a warehouse, you need to create a new table of daily sales totals from dbo.Sales in a single statement. What should you use?",
