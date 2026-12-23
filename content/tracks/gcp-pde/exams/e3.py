@@ -223,7 +223,7 @@ Q('mon', 'm2', "Users report that BigQuery queries are queued for a long time in
 
 Q('fail', 's', "A table was dropped 10 days ago and the time travel window is 7 days. What is the remaining recovery path?",
   ["Fail-safe, through Cloud Customer Care", "Time travel, with a 14-day window set now", "A table copy with a snapshot decorator", "The UNDROP SCHEMA statement"],
-  "A", "Fail-safe keeps deleted data 7 days beyond the window; only Customer Care can restore it. Copies with a decorator and UNDROP SCHEMA both depend on time travel.", source=TT,
+  "A", "Fail-safe keeps deleted data 7 days beyond the window; only Customer Care can grant access to it, and then you copy the table back. Copies with a decorator and UNDROP SCHEMA both depend on time travel.", source=TT,
   why=["Fail-safe covers days 8 to 14.", "The window is 7 days at most, and a change doesn't bring back older data.", "The decorator only reaches back through the time travel window.", "Restores a deleted dataset, and only within its time travel window."]),
 Q('fail', 's', "Long Spark jobs on an autoscaling cluster fail when nodes are removed during scale-down. What should you change?",
   ["Raise the graceful decommission timeout", "Disable all secondary workers on the cluster", "Shorten the idle deletion time to 5 minutes", "Use a single-node cluster for long jobs"],
