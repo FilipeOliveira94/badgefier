@@ -1,7 +1,6 @@
 // The HTML around a reviewed question: score panel, filters and grid, attempts, notes, the results popup and a past
-// attempt's summary. Pure functions; src/scripts/review.ts mounts them. Markup and wording are those of
-// site/index.html (tests/web_review.py compares both in a browser). Everything read from saved data is escaped: it
-// can come from an imported file.
+// attempt's summary. Pure functions; src/scripts/review.ts mounts them. Everything read from saved data is
+// escaped: it can come from an imported file.
 import { confAt, scoreAt, secsAt, skipAt, tally, type AttemptRow, type Filter, type Review } from './core/review.ts';
 import type { BackupAge } from './core/backup.ts';
 import type { AttemptQuestion, VerDiff } from './core/attempts.ts';

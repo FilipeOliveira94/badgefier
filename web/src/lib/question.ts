@@ -1,7 +1,7 @@
 // The question component's HTML: every kind (single, choose-N, Yes/No, put in order, dropdowns in code), before and
 // after the answer is shown, with the case study, the explanation box and the current version of an updated question.
-// Pure functions of their arguments; src/scripts/question.ts mounts them and handles input. Markup and wording are
-// those of site/index.html (test/view/ checks them against output captured from it), with path URLs for links.
+// Pure functions of their arguments; src/scripts/question.ts mounts them and handles input. test/view/ holds the
+// HTML of every kind to a recorded copy.
 import type { AttemptQuestion } from './core/attempts.ts';
 import { qScore } from './core/scoring.ts';
 import type { BankEntry } from './core/sim.ts';

@@ -1,5 +1,5 @@
-// Reviewing attempts: what is shown for records of every age, and what may be written. The screens are compared with
-// the current app in tests/web_review.py.
+// Reviewing attempts: what is shown for records of every age, and what may be written. tests/web_review.py
+// checks the screens.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {

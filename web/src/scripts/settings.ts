@@ -1,6 +1,5 @@
 // Settings island: theme (dark | light | system) and language (en | pt), on every page.
-// Uses the same localStorage keys as the current app (bf-theme, bf-lang, JSON-encoded), so a choice made on
-// one site holds on the other. The inline script in Base.astro applies bf-theme before first paint.
+// Kept in localStorage as bf-theme and bf-lang (JSON-encoded). The inline script in Base.astro applies bf-theme before first paint.
 import { STR, t, type Key, type Lang, type Vars } from '../lib/i18n';
 
 const S = {

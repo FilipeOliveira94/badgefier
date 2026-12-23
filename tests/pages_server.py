@@ -72,7 +72,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return self.redirect(*hit[::-1])
         if hit:
             self.path = hit[0]
-        elif os.path.isdir(os.path.join(self.directory, '_astro')):  # not the old app: tests move between its #routes at /index.html
+        else:
             q = '?' + query if query else ''
             if path.endswith('/index.html'):
                 return self.redirect(308, path[:-len('index.html')] + q)

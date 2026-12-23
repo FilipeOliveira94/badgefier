@@ -1,4 +1,4 @@
-"""Progress saved by the old app survives the move to the new site (#68): same origin, same localStorage keys.
+"""Progress saved by every earlier version of the app still opens: same origin, same localStorage keys.
 
 Data: schema 1 (saved by display number, tests/fixtures/schema1-dp700.json), schema 2 (history without answers) and
 schema 3 (a learner's months, the end of the golden `progress` scenario). Each is opened on the home page, on a new

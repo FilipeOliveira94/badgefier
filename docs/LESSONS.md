@@ -37,9 +37,7 @@ content/lessons/<lesson-id>/
 
 Scaffold with `python3 tools/new_lesson.py <lesson-id> <platform> "Title"`, then run `python3 build.py`. The build copies `lesson.js` to `site/lessons/<id>.js` and adds the metadata to `catalog.json`. The lesson's page is `/lessons/<id>/`.
 
-### How the new site runs a lesson
-
-The same `lesson.js` runs unchanged on both sites.
+### How the site runs a lesson
 
 - **Page** (`web/src/pages/lessons/[lesson].astro`): title, summary, objectives, takeaways and links are static HTML built from `lesson.json`, so they read with JavaScript off. A note then replaces the simulation and the answer boxes.
 - **Script**: `npm run build` and `npm run dev` copy `site/lessons/<id>.js` to `web/public/lessons/`, which serves it as `/lessons/<id>.js`.
@@ -50,7 +48,6 @@ The same `lesson.js` runs unchanged on both sites.
 
 ```
 python3 build.py                               # validates lesson.json and lesson.js; run it again after every edit
-python3 tests/smoke.py                         # the previous app, compared until it is removed
 cd web && npm ci && npm run dev                # http://localhost:4321/lessons/<id>/ (restart it after build.py)
 cd web && npm run build && cd .. && python3 tests/test_web_build.py && python3 tests/web_smoke.py
 ```
@@ -106,9 +103,9 @@ Badgefier.lesson('<lesson-id>', ctx => {
 | `ctx.esc(text)` | Escape text before putting it in HTML. |
 | `ctx.reached(id)` | Marks an auto objective complete. Call it from `update()` whenever the state satisfies the objective; repeated calls are ignored. Ids not declared as `auto` in lesson.json are ignored. |
 
-### Rules the smoke tests enforce
+### Rules the smoke test enforces
 
-`tests/smoke.py` (the previous app) and `tests/web_smoke.py` (the site) open every lesson at 1280 px and 390 px, set every select to its last option, push every range to max, toggle every checkbox, press every button and type each listed answer. They fail on JavaScript errors, on horizontal overflow, or when `ctx.say()` leaves the explanation empty. `tests/web_smoke.py` also fails when the two sites show or save something different after the same actions, so a lesson must not depend on random numbers or the current time. Design for those extremes.
+`tests/web_smoke.py` opens every lesson at 1280 px and 390 px, sets every select to its last option, pushes every range to max, toggles every checkbox, presses every button, and gives each question two wrong answers and then the first listed one. It fails on JavaScript errors, on horizontal overflow, when `ctx.say()` leaves the explanation empty, when a listed answer is rejected, and when finished objectives are gone after a reload. Design for those extremes. A lesson must not depend on random numbers or the current time, so everyone sees the same simulation.
 
 ## 3. Visual patterns to reuse
 
@@ -136,7 +133,7 @@ Drawing rules: SVG sized from `w`/`h`; labels never overlap marks (put values be
 - [ ] 3–5 `challenges` (mix auto and answer), every auto id wired to `ctx.reached`; 3–5 testable `takeaways`; `verified` set.
 - [ ] Tags match existing doc tags; the first tag is the primary concept.
 - [ ] Colours only from `c` / `ctx.colors()`; works at 390 px.
-- [ ] `python3 build.py`, both smoke tests and `tests/test_web_build.py` pass (see "Test a lesson"). A new lesson also needs its preview checked on the pull request's `pr-<N>` deploy.
+- [ ] `python3 build.py`, `tests/test_web_build.py` and `tests/web_smoke.py` pass (see "Test a lesson"). A new lesson also needs its preview checked on the pull request's `pr-<N>` deploy.
 
 ## 5. Backlog
 

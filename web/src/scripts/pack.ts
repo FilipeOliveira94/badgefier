@@ -1,4 +1,4 @@
-// Study pack (viewPack in site/index.html): the doc sections for the topics missed, most missed first, built by
+// Study pack: the doc sections for the topics missed, most missed first, built by
 // tag matching from the latest attempts (one exam's on /pack/<n>/), with the questions each section helps with.
 import { ensureRecorded, lessonsFor, missedByTopic, packWeights, r1, type Doc, type DocSection, type Question } from '../lib/core/index.ts';
 import { html, raw, type Html } from '../lib/html';

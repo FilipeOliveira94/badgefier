@@ -1,6 +1,6 @@
 // Saved-data versions (`bf-schema`). Each reshape of saved data is one numbered step in MIGRATIONS, run in order
 // on load and after a backup import. Never edit a published step and never reshape a key without a new one: a
-// learner's progress may still be at any version. Ported unchanged from site/index.html (SCHEMA 3).
+// learner's progress may still be at any version.
 import type { Core } from './core.ts';
 import { attAns } from './history.ts';
 import { loadPublic } from './sim.ts';

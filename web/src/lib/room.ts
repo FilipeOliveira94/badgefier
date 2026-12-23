@@ -1,6 +1,5 @@
 // The exam room's HTML around the question (clock and grid, Sure/Unsure, navigation, pause, the finish dialog) and
-// the answer code. Pure functions of the saved state; src/scripts/exam.ts mounts them. Markup and wording are those
-// of site/index.html (tests/web_room.py compares both in a browser).
+// the answer code. Pure functions of the saved state; src/scripts/exam.ts mounts them.
 import { answered } from './core/scoring.ts';
 import { qk, tlimit } from './core/storage.ts';
 import type { ExamNo, ExamState, Question, Track } from './core/types.ts';

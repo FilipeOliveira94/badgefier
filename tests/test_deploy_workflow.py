@@ -20,7 +20,7 @@ DEPLOY_IF = ("github.ref == 'refs/heads/main' || (github.event_name == 'pull_req
              "github.event.pull_request.head.repo.full_name == github.repository && needs.changes.outputs.docs_only != 'true')")
 # what has to pass on a build before it is deployed
 TESTS = {
-    'build': ('build.py --check', 'npm ci', 'npm run check', 'npm test', 'npm run build', 'tests/test_deploy_workflow.py', 'tests/test_web_build.py',
+    'build': ('build.py --check', 'npm ci', 'npm run check', 'npm test', 'npm run build', 'tests/test_deploy_workflow.py', 'tests/test_web_build.py', 'tests/test_track_ids.py',
               'tests/web_smoke.py', 'tests/web_question.py', 'tests/web_room.py', 'tests/web_review.py', 'tests/web_progress.py'),
     'audit': ('tests/test_old_urls.py --engines chromium,webkit', 'tests/web_saved_data.py', 'tests/web_pages.py', 'npm run lighthouse'),
     'verify': ('tests/test_old_urls.py --wait --base',),
@@ -104,7 +104,7 @@ def main():
         'pull requests deploy as main': lambda j: command(j, "format('pr-{0}', github.event.pull_request.number)", "'main'"),
         'pull requests deploy as their branch': lambda j: command(j, "format('pr-{0}', github.event.pull_request.number)", 'github.head_ref'),
         'manual runs deploy as main': lambda j: command(j, "|| github.ref == 'refs/heads/main' && 'main' || 'not-main'", "|| 'main'"),
-        'the previous app is deployed': lambda j: command(j, 'pages deploy web/dist', 'pages deploy site'),
+        'an untested folder is deployed': lambda j: command(j, 'pages deploy web/dist', 'pages deploy site'),
         'manual runs deploy': lambda j: j['deploy'].update({'if': j['deploy']['if'].replace("github.ref == 'refs/heads/main'", "github.event_name != 'pull_request'")}),
         'forks deploy': lambda j: j['deploy'].update({'if': "github.ref == 'refs/heads/main' || github.event_name == 'pull_request'"}),
         'deploy without build': lambda j: j['deploy'].update(needs=['changes', 'audit']),

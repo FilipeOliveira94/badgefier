@@ -1,7 +1,7 @@
 // Lesson runtime: runs content/lessons/<id>/lesson.js on /lessons/<id>/ unchanged, with the `Badgefier.lesson(id, fn)`
-// registration and the `ctx` API of docs/LESSONS.md, ported from viewLesson/makeCtx in site/index.html. The page
+// registration and the `ctx` API of docs/LESSONS.md. The page
 // (src/pages/lessons/[lesson].astro) is static HTML; this script fills the panel and stage, ticks the objectives saved
-// in bf-lesson-<id>-done and checks typed answers. The element ids (#lpanel, #lstage, #lnote) match the old app.
+// in bf-lesson-<id>-done and checks typed answers. The element ids (#lpanel, #lstage, #lnote) are what lesson scripts use.
 import { KEYS } from '../lib/core/storage.ts';
 import { t, tr, type Key, type Lang, type Vars } from '../lib/i18n';
 import { esc } from '../lib/md';

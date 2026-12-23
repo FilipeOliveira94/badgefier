@@ -1,6 +1,5 @@
-// Replays a golden scenario (captured from site/index.html by tests/golden_capture.py) on the core modules.
-// Each operation mirrors what tests/golden/driver.js does in the app; where the app runs a view (taking an exam,
-// a pack, the weak-topic quiz), this file calls the modules the way steps 5 and 6 will.
+// Replays a golden scenario (web/test/golden/) on the core modules. Where a page would run a view (taking an exam, a
+// pack, the weak-topic quiz), this file calls the modules as the view does.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {

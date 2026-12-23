@@ -5,7 +5,7 @@ name: Build and deploy to Cloudflare Pages
 # Previews:   pull requests from branches of this repository deploy to pr-<N>.<project>.pages.dev.
 #             Pull requests from forks are built and tested only; secrets aren't available to them.
 # Nothing else reaches production, manual runs on other branches included: tests/test_deploy_workflow.py enforces it.
-# site/ holds the content build.py compiles and the previous app, which is tested but no longer deployed (#68).
+# site/ holds what build.py compiles from content/, the fonts and the preview images; web/ builds the pages from it.
 # Rollback:   Cloudflare dashboard -> Pages -> Deployments -> an earlier production deployment -> Rollback, then
 #             revert the change on main: the next push to main deploys again.
 #
@@ -84,15 +84,11 @@ jobs:
       - run: pip install -r requirements-dev.txt && python -m playwright install --with-deps chromium
       - run: python build.py --check
       - run: python tools/check_questions.py
-      - run: python tests/test_short_links.py
       - run: python tests/test_layout_pin.py
       - run: python tests/test_rev_guard.py
       - run: python tests/test_archive.py
       - run: python tests/test_ci_docs_skip.py
       - run: python tests/test_deploy_workflow.py
-      - run: python tests/smoke.py
-      - run: python tests/golden_capture.py --check
-      - run: python tests/render_capture.py --check
       # the site (web/) reads the JSON build.py just wrote into site/data/
       - run: npm ci
         working-directory: web
@@ -103,6 +99,7 @@ jobs:
       - run: npm run build
         working-directory: web
       - run: python tests/test_web_build.py
+      - run: python tests/test_track_ids.py
       - run: python tests/web_smoke.py
       - run: python tests/web_question.py
       - run: python tests/web_room.py
