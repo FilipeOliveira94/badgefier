@@ -179,10 +179,11 @@ Q('orch', 'dd', "A Get Metadata activity named GetFiles lists a folder. Complete
   "AA", "Get Metadata returns childItems; inside ForEach, item() is the current element.", source=GETMETA),
 
 # ---------------- domain 2
-Q('load', 's', "Orders have an order date and a ship date. Both must be analysed by calendar attributes. What should you do?",
+Q('load', 's', "In a Fabric warehouse, an orders fact table has an order date and a ship date. Both must be analysed by calendar attributes. The fiscal calendar changes now and then, so the attributes of each date must be stored in a single row. What should you do?",
   ["Use one Date dimension related to both columns as role-playing dimensions", "Create two identical date tables with different names in the source", "Store year, month and day columns on the fact table", "Keep only the order date"],
-  "A", "One date dimension can play several roles (order date, ship date) through separate relationships.", source=STAR,
-  why=["One dimension, several roles.", "Duplicate tables add maintenance.", "Denormalizing calendar attributes bloats facts.", "Dropping the ship date loses analysis."]),
+  "A", "One physical date dimension can play several roles (order date, ship date): the fact table relates to it once per role. A date table per role is common in Power BI semantic models, but it stores every date once per table.", rev=2,
+  source="https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables",
+  why=["One dimension, several roles, one row per date.", "Each date would be stored in two rows, one per table.", "A date's attributes would repeat on every order with that date.", "Dropping the ship date loses analysis."]),
 Q('load', 's', "Planners must be able to look up how many units of any product were in stock on any past day, with a simple filter on the date. Some products don't move for weeks. Which table should you design?",
   ["A periodic snapshot fact table", "A transaction fact table of stock movements", "An accumulating snapshot fact table", "A fact table with the total movements per day"],
   "A", "Periodic snapshots record a measure's state at regular intervals, like daily stock levels, so there is a row for each product and day even when nothing moved. An accumulating snapshot follows one process through its milestones instead.", source=STAR,
