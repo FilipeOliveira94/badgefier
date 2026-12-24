@@ -83,9 +83,9 @@ Q('alm', 'yn', "For each statement about deployment rules, select Yes if it is t
   "YNY", "Rules live on the target stage, take effect at the next deployment and need item ownership.", source=DRULES,
   why=["Target stage only.", "Applied at next deployment.", "Ownership required."]),
 Q('alm', 's', "Git integration reports a conflict: the same report changed in your workspace and in the branch. You want the branch version. What can you do?",
-  ["Undo your change, then Update", "Commit your change, then Update", "Checkout a new branch and commit there", "Update and choose Keep current content"],
+  ["Undo your change, then Update", "Commit your change, then Update", "Checkout a new branch and commit there", "Revert the branch to its last synced commit"],
   "A", "Undo returns the item to its last synced state, so Update can bring in the branch version. Update with Accept incoming changes does the same.", source=GIT,
-  why=["Keeps the branch version.", "Commit is disabled while the item is in conflict, and it would push your version.", "It stores your version in another branch; the workspace doesn't get the branch version.", "It resolves the conflict, but keeps the workspace version."]),
+  why=["Keeps the branch version.", "Commit is disabled while the item is in conflict, and it would push your version.", "It stores your version in another branch; the workspace doesn't get the branch version.", "It clears the conflict by removing the version you want from the branch."]),
 
 # ---------------- D1 reuse (2)
 Q('reuse', 's', "Impact analysis on a semantic model lists 3 items as Limited access. What does that mean?",

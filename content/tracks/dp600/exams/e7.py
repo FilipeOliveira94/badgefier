@@ -227,9 +227,9 @@ Q('dax', 's', "You edit the DAX of a field parameter to add a field. Which funct
 
 # ---------------- D3 performance (2)
 Q('perf', 's', "While recording in Performance Analyzer you want to measure one slow visual again without refreshing the page. What should you use?",
-  ["Analyze this visual", "Refresh visuals", "Pause visuals", "Run in DAX query view"],
+  ["Analyze this visual", "Copy query", "Pause visuals", "Run in DAX query view"],
   "A", "Analyze this visual refreshes and measures that visual only.", source=PA,
-  why=["One visual.", "Whole page.", "It stops visuals from sending queries while you edit.", "It runs only the visual's query; display and other times aren't measured."]),
+  why=["One visual.", "It copies the visual's DAX to the clipboard; nothing is measured.", "It stops visuals from sending queries while you edit.", "It runs only the visual's query; display and other times aren't measured."]),
 Q('perf', 's', "A measure uses IF(HASONEVALUE(Customer[Country]), IF(VALUES(Customer[Country]) = \"Brazil\", [Sales])). What is the recommended simplification?",
   ["IF(SELECTEDVALUE(Customer[Country]) = \"Brazil\", [Sales])", "IF(VALUES(Customer[Country]) = \"Brazil\", [Sales])", "IFERROR(VALUES(Customer[Country]) = \"Brazil\", [Sales])", "IF(MAX(Customer[Country]) = \"Brazil\", [Sales], 0)"],
   "A", "SELECTEDVALUE replaces the HASONEVALUE + VALUES pattern.", source=DSEL,
