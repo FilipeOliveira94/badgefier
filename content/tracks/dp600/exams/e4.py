@@ -225,10 +225,10 @@ Q('dax', 's', "After you add a calculation group, report authors can no longer d
   why=["Required by calculation groups.", "Columns aren't hidden.", "Types don't change.", "Storage mode doesn't change."]),
 
 # ---------------- D3 performance (3)
-Q('perf', 's', "On a DirectQuery page, a table visual lists 600,000 order lines, sorted by amount from high to low. It loads slowly, and readers never look past the first screen. What should you do?",
+Q('perf', 's', "A table visual lists 2 million order lines, sorted by amount from high to low. It loads slowly, and readers never look past the first screen. What should you do?",
   ["Add a Top N visual filter by amount", "Add an aggregation table of amount per day", "Turn off cross-highlighting on the page", "Turn on Apply buttons for the page's slicers"],
-  "A", "Sorting changes the order, not the number of rows a table visual asks for. A Top N filter limits the rows it queries and renders.", source=OPT,
-  why=["Fewer rows.", "Aggregations answer summary queries; this visual lists order lines, so its query still goes to the detail table.", "A click elsewhere no longer reloads the table, but its own query stays as large.", "Fewer queries run while readers pick filters, but this visual still asks for every line."]),
+  "A", "Sorting changes the order, but the table still covers every order line. The guidance is not to leave a large table unfiltered: a Top N filter reduces the number of items it shows.", source=OPT,
+  why=["Fewer rows.", "Aggregations answer summary queries; this visual lists order lines, so it can't use the new table.", "A click elsewhere no longer changes the table, but it still works on all the order lines.", "Fewer queries run while readers pick filters; this visual still works on all the order lines."]),
 Q('perf', 'm2', "A DateTime column with second precision uses a lot of memory. Which two changes reduce its size? Each correct answer is a complete solution.",
   ["Split it into a date column and a time column", "Round the time to the minute or hour needed", "Store it as text in yyyy-mm-dd hh:mm:ss form", "Add a calculated column with the same value", "Turn on Auto date/time for the column"],
   "AB", "Lower cardinality compresses better.", source=REDUCE,
