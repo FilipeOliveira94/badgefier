@@ -27,7 +27,7 @@ Q('econ', 's', "A company runs some applications in its own data center and othe
   why=["Up-front capital cost.", "Billed for what is stored each month.", "Billed by the gigabyte.", "Billed for the time they run; it can stop them at any moment."]),
 Q('econ', 's', "A company stops paying for unused weekend capacity by scheduling development environments to shut down. Which concept is this?",
   ["Matching supply with demand", "Rightsizing the instances", "Economies of scale", "Attributing costs to their owners"],
-  "A", "Turning resources off when they aren't needed matches supply to actual demand.", source=RIGHT,
+  "A", "Turning resources off when they aren't needed matches supply to actual demand.", source=SCHEDULE,
   why=["Pay only when needed.", "Changes the size of what runs, not the hours it runs.", "Lowers AWS's prices for everyone; it isn't something a customer does.", "Shows who spends, with tags or accounts; stops nothing by itself."]),
 Q('econ', 's', "Which AWS feature helps a company with BYOL Windows Server licenses that are tied to physical cores?",
   ["EC2 Dedicated Hosts", "Amazon EC2 Spot Instances", "AWS Lambda SnapStart", "Amazon S3 Express One Zone"],

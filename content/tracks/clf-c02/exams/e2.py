@@ -27,7 +27,7 @@ Q('econ', 's', "Which cost is part of running an on-premises data center but is 
   why=["AWS runs the facilities.", "Paid by AWS customers.", "Paid by AWS customers.", "Paid by AWS customers."]),
 Q('econ', 's', "A team sets its development instances to stop every evening and start every morning on a schedule. Nobody has to remember, and the instances keep their size. Which cloud economics benefit does this show?",
   ["Automation lowers cost", "Managed services lower cost", "Economies of scale lower cost", "Commitment discounts lower cost"],
-  "A", "Automating start and stop means you pay only for the hours the instances are needed, without relying on someone to do it by hand.", source=RIGHT,
+  "A", "Automating start and stop means you pay only for the hours the instances are needed, without relying on someone to do it by hand.", source=SCHEDULE,
   why=["Automation removes idle hours.", "AWS would run the servers; here the team still does.", "AWS's lower prices, not fewer hours.", "Savings Plans lower the rate for a promised hourly spend; here the hours drop."]),
 Q('econ', 's', "A company's software vendor licenses its database per physical CPU core. Which EC2 option lets the company bring those licenses to AWS?",
   ["Dedicated Hosts", "Spot Instances", "Lambda functions", "Shared tenancy"],
