@@ -23,7 +23,7 @@ tags: dbx.pipelines
 > - A one-time **backfill** can be an append flow with `once`.
 > - **Sinks** send pipeline output to Kafka, Event Hubs, external Delta tables or custom Python data sources; they don't support expectations.
 > - **Triggered** mode processes available data and stops; **continuous** keeps running.
-> - Development mode reuses compute and skips retries; production mode restarts on recoverable errors.
+> - How an update starts sets its **run behavior**: from the pipeline editor or monitoring page, a triggered pipeline reuses its cluster and doesn't retry; from a job or the Pipelines API, and always for continuous pipelines, it restarts and retries on recoverable errors.
 
 ## AUTO CDC (formerly APPLY CHANGES)
 tags: dbx.pipelines, dbx.cdc
