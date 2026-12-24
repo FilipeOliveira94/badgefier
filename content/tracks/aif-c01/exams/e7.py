@@ -22,9 +22,9 @@ Q('ai', 's', "A mobile game sends player events to a model only a few times an h
   "A", "Serverless inference suits intermittent traffic and charges only for use.", source=SMDEPLOY,
   why=["Pay per use for sparse traffic.", "Idle cost.", "Wrong pattern for live requests.", "Idle cost."]),
 Q('ai', 's', "An insurer trains a claims model on photos of damaged cars. Each photo has a file name and an upload date. What type of data are the photos themselves?",
-  ["Unstructured images", "Structured data", "Time-series data", "Semi-structured data"],
+  ["Unstructured data", "Structured data", "Time-series data", "Semi-structured data"],
   "A", "Images, audio, video and free text are unstructured. The metadata that comes with them can be structured.", source=GD1,
-  why=["Images are unstructured.", "The name and date could fill a table; the picture itself has no fixed fields.", "Values measured over time; an upload date doesn't make photos a series.", "Data with tags or keys, such as JSON; a photo has pixels."]),
+  why=["Photos have no fixed fields.", "The name and date could fill a table; the picture itself has no fixed fields.", "Values measured over time; an upload date doesn't make photos a series.", "Data with tags or keys, such as JSON; a photo has pixels."]),
 
 Q('usecase', 's', "At a bank, a person must decide on every suspicious payment, but the analysts can't look at all 5,000 alerts on the day they arrive. Which use of AI helps them to reach the worst cases in time?",
   ["It flags risky cases so experts review them first", "It groups last year's closed cases by type of payment", "It forecasts how many alerts will arrive next month", "It drafts the letter to the customer after a decision"],
