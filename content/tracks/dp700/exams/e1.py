@@ -132,7 +132,7 @@ Q('stream','s', "In an eventstream you need the average temperature over the las
   "B", "Hopping windows have a fixed size (5 min) and hop interval (1 min), so windows overlap. Tumbling windows don't overlap."),
 Q('stream','s', "Machines send 5,000 events per second to Azure Event Hubs. A Python model must score each event within a few seconds, and the scores must go to a Delta table in a lakehouse. Which engine should you use?",
   ["Eventstream with no-code operators","Spark structured streaming in a notebook or Spark job definition","KQL update policy","Dataflow Gen2"],
-  "B", "Structured streaming reads the events continuously in small batches, can run any Python model on them and writes to a Delta table. An eventstream's operators can't run a Python model, and a scheduled batch job is too late for a limit of seconds."),
+  "B", "Structured streaming reads the events continuously in small batches, can run any Python model on them and writes to a Delta table. An eventstream's operators can't run a Python model, and trigger(availableNow=True) stops after the waiting events instead of running on."),
 Q('xf','s', "In PySpark you need to replace null quantity with 0 and null region with 'Unknown'. Which code should you use?",
   ["df.selectExpr('nullif(quantity, 0)', \"nullif(region, 'Unknown')\")", "df.fillna({'quantity': 0, 'region': 'Unknown'})", "df.replace({'quantity': 0, 'region': 'Unknown'})", "df.fillna(0, subset=['quantity', 'region'])"],
   "B", "fillna with a dict sets a default for each column. With a single value it fills only the columns of a matching type, and replace() swaps values that exist rather than filling nulls by column."),

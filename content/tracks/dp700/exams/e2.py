@@ -43,7 +43,7 @@ Q('sec','s', "Which workspace role should you assign to the operations team?",
   ["Viewer","Contributor","Member","Admin"],
   "B", "Contributors can create, edit and delete items but cannot add users or manage permissions. Members can share and add users.", case=True),
 Q('alm','s', "Which Git feature should engineers use to meet the isolation requirement?",
-  ["Switch branches in the Dev workspace", "Branch out to a new workspace", "Check out a new branch in the Dev workspace", "Commit to a new branch from the Dev workspace"],
+  ["Switch branch", "Branch out to a new workspace", "Check out a new branch", "Commit only selected items"],
   "B", "'Branch out' creates a feature branch and a new (private) workspace synced to it, which is later merged via pull request. A workspace is connected to one branch at a time, so a new branch used from Dev doesn't separate the engineers from each other.", case=True),
 
 # ---- D1
