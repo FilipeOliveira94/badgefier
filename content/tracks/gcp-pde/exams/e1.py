@@ -12,9 +12,9 @@ CASE = ""
 QS = [
 # ---------------- D1 designing (11): sec 4, rel 3, port 1, mig 3
 Q('sec', 's', "Analysts must run queries against tables in one BigQuery dataset and nothing else. Following least privilege, which roles should their group get?",
-  ["Job User on the project, Data Viewer on the dataset", "BigQuery User on the project, Data Viewer on the dataset", "Job User on the project, Data Viewer on the project", "Job User on the project, Metadata Viewer on the dataset"],
+  ["Job User on the project, Data Viewer on the dataset", "BigQuery User on the project, Data Viewer on the dataset", "Job User on the dataset, Data Viewer on the dataset", "Job User on the project, Metadata Viewer on the dataset"],
   "A", "Running a query needs permission to create jobs in a project plus read access to the data; Data Viewer on one dataset limits reads to that dataset. BigQuery User also runs jobs, but on a project it lets users create datasets, which is more than they need.", source=BQIAM,
-  why=["Job creation plus read-only access to one dataset.", "Can also create datasets and list every dataset in the project.", "Can read the tables of every dataset in the project.", "Shows table names and schemas, but no rows."]),
+  why=["Job creation plus read-only access to one dataset.", "Can also create datasets and list every dataset in the project.", "Job User can only be granted on a project, folder or organization.", "Shows table names and schemas, but no rows."]),
 Q('sec', 's', "A company policy says no new data resources may be created outside the European Union, in any project. What enforces this centrally?",
   ["An organization policy with the resource locations constraint", "An IAM deny policy on the Storage Admin role in each project", "A VPC Service Controls perimeter around EU projects", "A label on each project marking it as EU"],
   "A", "Organization Policy controls which configurations are allowed; gcp.resourceLocations restricts where new resources can be created, and it is inherited by projects.", source=ORGP,
@@ -188,9 +188,9 @@ Q('share', 's', "A data provider wants partners in other organizations to query 
   "A", "BigQuery sharing (formerly Analytics Hub) gives subscribers a read-only linked dataset with no copy, and egress controls can block copy and export. Data Viewer and authorized views also avoid a copy, but they put no limit on exporting what was read.", source=SHARE,
   why=["No copy, export can be blocked.", "Records who queries the data; doesn't block exports.", "The role includes permission to export the tables.", "Nothing is copied, but partners can save or export the results."]),
 Q('share', 's', "A team shares a view over a sensitive table with analysts. Analysts must query the view but must not get access to the source dataset. What should you do?",
-  ["Authorize the view on the source dataset", "Give the view's owner Data Viewer on the source dataset", "Give analysts Metadata Viewer on the source dataset", "Replace it with a materialized view on the same table"],
-  "A", "An authorized view gets read access to the source dataset, so users need access only to the view's dataset. Without that authorization, a query on the view needs the analysts' own access to the source, whoever created the view.", source=AV,
-  why=["View reads the source on users' behalf.", "A view uses the access of whoever queries it, not its owner's.", "Shows schemas only, so the view's query still fails.", "Needs the same authorization on the source dataset."]),
+  ["Authorize the view on the source dataset", "Move the view to its own dataset and share it", "Share a saved query that selects from the view", "Replace it with a materialized view on the same table"],
+  "A", "An authorized view gets read access to the source dataset, so users need access only to the view's dataset. Without that authorization, a query on the view needs the analysts' own access to the source, wherever the view is stored.", source=AV,
+  why=["View reads the source on users' behalf.", "Wherever it is stored, the view can't read the source until it is authorized.", "It runs with each analyst's own access, so it fails on the source table.", "Needs the same authorization on the source dataset."]),
 
 # ---------------- D5 maintaining (9): cost 3, auto 2, mon 2, fail 2
 Q('cost', 's', "Ad hoc analyst queries sometimes slow down a critical hourly reporting job that shares on-demand capacity. You want guaranteed capacity for the report. What should you do?",

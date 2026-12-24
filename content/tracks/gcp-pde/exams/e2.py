@@ -39,9 +39,9 @@ Q('rel', 's', "Analysts use Gemini in BigQuery to generate SQL that cleans custo
   why=["AI suggestions, scheduled output.", "Not scheduled and not materialized.", "Not Gemini-generated SQL in BigQuery.", "Transforms messages, not tables."]),
 
 Q('port', 's', "Customer data must stay in an AWS S3 bucket, but analysts want to query it with BigQuery SQL without copying raw data to Google Cloud. What should you use?",
-  ["BigQuery Omni with BigLake tables", "A BigQuery federated query to the bucket", "A BigLake table over S3 in a US dataset", "A Datastream stream from S3 to BigQuery"],
+  ["BigQuery Omni with BigLake tables", "A BigQuery federated query to the bucket", "A BigLake table over S3 in a US dataset", "BigQuery automatic discovery of the bucket"],
   "A", "BigQuery Omni runs the query engine in the other cloud, so the data stays in S3. The BigLake table has to be in a dataset located in the AWS region; federated queries are for databases.", source=OMNI,
-  why=["Queries data where it lives.", "EXTERNAL_QUERY reaches databases such as Cloud SQL, not S3.", "A dataset for S3 data must be in a BigQuery Omni region of AWS.", "Reads databases, not buckets, and writes a copy."]),
+  why=["Queries data where it lives.", "EXTERNAL_QUERY reaches databases such as Cloud SQL, not S3.", "A dataset for S3 data must be in a BigQuery Omni region of AWS.", "Scans Cloud Storage buckets, not S3."]),
 
 Q('mig', 's', "You must copy 80 TB from Amazon S3 to Cloud Storage and then sync new files every night. What should you use?",
   ["Storage Transfer Service, scheduled", "Storage Transfer Service, event-driven", "BigQuery Data Transfer Service, scheduled", "Transfer Appliance, then a nightly sync"],

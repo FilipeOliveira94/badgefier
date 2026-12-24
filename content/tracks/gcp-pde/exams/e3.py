@@ -39,9 +39,9 @@ Q('rel', 's', "A nightly job adds the previous day's totals to a BigQuery table 
   why=["Repeatable, complete fix.", "Time travel goes back 7 days at most, and the ten days would be missing.", "At best this returns the table from before the bug, without the last ten days.", "Each run adds only the previous day; the ten wrong days stay."]),
 
 Q('port', 's', "A company plans to grow from 5 TB to 2 PB over three years with unpredictable query peaks, and wants no capacity planning today. Which warehouse design fits?",
-  ["BigQuery with autoscaling capacity or on-demand pricing", "BigQuery with a three-year commitment for all slots", "BigQuery with a baseline reservation and no autoscaling", "AlloyDB with the columnar engine and read pools"],
-  "A", "BigQuery separates storage and compute. Editions support autoscaling slots and on-demand needs no slot planning, while commitments and fixed baselines have to be sized in advance.", source=EDS,
-  why=["Scales with growth and peaks.", "You must size the slots now, and a commitment doesn't grow with peaks.", "A fixed number of slots; someone has to size it for the peaks.", "Storage stops at 128 TiB per cluster, far below 2 PB."]),
+  ["BigQuery with autoscaling capacity or on-demand pricing", "Bigtable with autoscaling and Data Boost", "BigQuery with a baseline reservation and no autoscaling", "AlloyDB with the columnar engine and read pools"],
+  "A", "BigQuery separates storage and compute. Editions support autoscaling slots and on-demand needs no slot planning, while a fixed baseline has to be sized in advance.", source=EDS,
+  why=["Scales with growth and peaks.", "A key-value store for fast lookups, not a warehouse for analytical SQL.", "A fixed number of slots; someone has to size it for the peaks.", "Storage stops at 128 TiB per cluster, far below 2 PB."]),
 
 Q('mig', 's', "About 400 GB of files on one on-premises server must be copied once to Cloud Storage over a good network link. What is the simplest choice?",
   ["gcloud storage", "Transfer Appliance", "Datastream", "Database Migration Service"],
@@ -109,9 +109,9 @@ Q('deploy', 's', "A Google-provided template should start a Dataflow batch job a
   "A", "Templates can be launched through the API, so a Cloud Scheduler job can start them on a cron schedule without a development environment.", source=DFTPL,
   why=["Cron-style launch of the template.", "A task runs once; something must add a new one every day.", "Reacts to events, such as a new file, not to a time of day.", "Delays the start of a job you submit; it doesn't repeat it daily."]),
 Q('deploy', 's', "An event must start a pipeline as soon as a file lands in a bucket, then call two services in order. What combination fits best?",
-  ["An Eventarc trigger that starts a workflow", "An Eventarc trigger for each of the two services", "Cloud Scheduler starting a workflow every minute", "A bucket notification with two push subscriptions"],
+  ["An Eventarc trigger that starts a workflow", "An Eventarc trigger for each of the two services", "A bucket notification to a Cloud Tasks queue", "A bucket notification with two push subscriptions"],
   "A", "Workflows can be started by events (Eventarc) and then call services in sequence. Two triggers or two subscriptions react as fast, but nothing controls the order.", source=WF,
-  why=["Event-driven, ordered calls.", "Both start at once; nothing makes the second wait for the first.", "Polls on a clock instead of reacting to the file.", "Both services get the message, in no set order."]),
+  why=["Event-driven, ordered calls.", "Both start at once; nothing makes the second wait for the first.", "Bucket notifications go only to Pub/Sub, and tasks run in no set order.", "Both services get the message, in no set order."]),
 
 # ---------------- D3 storing (10): store 4, dw 4, lake 2
 Q('store', 's', "Backups must be kept for at least 1 year and are almost never read. Which Cloud Storage class is cheapest?",
