@@ -115,7 +115,7 @@ Q('get', 's', "Data scientists will work in notebooks on the Delta tables that O
   ["A measure", "A date table loaded from Excel", "A hidden dimension table", "A table with a calculated column"],
   "A", "Measures, DirectQuery tables, hybrid tables and calculation groups aren't exported.", source=SMOL,
   why=["Measures aren't data tables.", "The source doesn't matter; any Import table is exported.", "Hiding only affects the report view; it's still an Import table and is exported.", "It's an Import table, and those are exported."]),
-Q('get', 's', "A pipeline that runs unattended at night must use a shared connection that doesn't break when a person's password changes. Which authentication should the connection use?",
+Q('get', 's', "A nightly pipeline reads Azure SQL Database through a shared connection. It has failed since the engineer who created the connection had to reset their password. Which authentication should the connection use?",
   ["Service principal", "OAuth2 as the pipeline owner", "Basic through a data gateway", "Single sign-on of the viewer"],
   "A", "Service principal authentication isn't tied to a person's sign-in.", source=CONN,
   why=["Non-personal identity.", "The token belongs to a person; a password change can make it invalid.", "The gateway stores the credentials, but they are still a user's password.", "It passes on the identity of the person who opens a report; at night there is none."]),
@@ -225,10 +225,10 @@ Q('dax', 's', "After you add a calculation group, report authors can no longer d
   why=["Required by calculation groups.", "Columns aren't hidden.", "Types don't change.", "Storage mode doesn't change."]),
 
 # ---------------- D3 performance (3)
-Q('perf', 's', "A table visual lists 2 million order lines and is slow. Users only ever look at the largest orders. What should you do?",
-  ["Add a Top N visual filter by amount", "Turn the table into a matrix by order number", "Add data bars to the amount column", "Turn on Personalize visuals for the readers"],
-  "A", "Top N limits rows the visual queries and renders.", source=OPT,
-  why=["Fewer rows.", "The matrix still has a row for each order, so the query stays about as large.", "They make large amounts stand out; the visual still queries every line.", "Readers can change their own view, but the visual still opens with every line."]),
+Q('perf', 's', "On a DirectQuery page, a table visual lists 600,000 order lines, sorted by amount from high to low. It loads slowly, and readers never look past the first screen. What should you do?",
+  ["Add a Top N visual filter by amount", "Add an aggregation table of amount per day", "Turn off cross-highlighting on the page", "Turn on Apply buttons for the page's slicers"],
+  "A", "Sorting changes the order, not the number of rows a table visual asks for. A Top N filter limits the rows it queries and renders.", source=OPT,
+  why=["Fewer rows.", "Aggregations answer summary queries; this visual lists order lines, so its query still goes to the detail table.", "A click elsewhere no longer reloads the table, but its own query stays as large.", "Fewer queries run while readers pick filters, but this visual still asks for every line."]),
 Q('perf', 'm2', "A DateTime column with second precision uses a lot of memory. Which two changes reduce its size? Each correct answer is a complete solution.",
   ["Split it into a date column and a time column", "Round the time to the minute or hour needed", "Store it as text in yyyy-mm-dd hh:mm:ss form", "Add a calculated column with the same value", "Turn on Auto date/time for the column"],
   "AB", "Lower cardinality compresses better.", source=REDUCE,

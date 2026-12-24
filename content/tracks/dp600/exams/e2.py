@@ -133,10 +133,10 @@ Q('get', 's', "An Azure SQL Database must be available in OneLake as Delta table
   why=["Continuous replication.", "Scheduled copies.", "Shortcuts don't point at Azure SQL.", "Scheduled loads."]),
 
 # ---------------- D2 transform (9)
-Q('xf', 's', "A nightly load must truncate a staging table, insert new rows and update two dimension tables, with a load date passed in by a pipeline. Developers want the logic stored in the warehouse, so that other pipelines can call it too. What should hold the logic?",
+Q('xf', 's', "Several pipelines must run the same load in a warehouse, each for a different load date: empty a staging table, fill it and update two dimension tables. One definition must serve all the pipelines. What should you create?",
   ["A stored procedure with parameters", "A Script activity with parameters", "An inline table-valued function with parameters", "A T-SQL notebook that uses the warehouse"],
   "A", "Procedures run multi-statement DML with parameters, are stored in the warehouse and can be called from any pipeline.", source=CPROC,
-  why=["Multi-step DML with parameters.", "The statements would be stored in that pipeline, not in the warehouse.", "It is stored in the warehouse and takes parameters, but a function can only return rows.", "It is a separate item, and a T-SQL notebook can't use a parameter that a pipeline passes."]),
+  why=["Multi-step DML with parameters.", "The statements belong to one pipeline; the others would need their own copy.", "It takes parameters, but a function can only return rows; it can't change tables.", "It is a separate item, and a T-SQL notebook can't use a parameter that a pipeline passes."]),
 Q('xf', 's', "In a Dataflow Gen2, a customer extract has several rows for the same CustomerID, each with a different phone number. It doesn't matter which one stays, but the output needs one complete row per CustomerID. What should you do?",
   ["Select CustomerID and use Remove duplicates", "Select CustomerID and use Keep duplicates", "Select all columns and use Remove duplicates", "Group by CustomerID with the Count rows operation"],
   "A", "Remove duplicates looks only at the selected column and keeps one whole row per value. Power Query doesn't guarantee which row it keeps, so this fits only when any of them will do.", source=DUP,

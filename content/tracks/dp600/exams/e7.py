@@ -52,10 +52,10 @@ Q('query', 's', "You need to meet the requirement for Finance. Which expression 
   why=["Yearly total per row.", "Some other databases have this function; T-SQL doesn't.", "ORDER BY makes it a running total: January is always 100%.", "The denominator is the total of all years."]),
 
 # ---------------- D1 access (4)
-Q('access', 's', "Users with ReadAll on a lakehouse should no longer read its data through OneLake by default. What should you change?",
-  ["Edit or delete the DefaultReader role", "Add a role that leaves the tables out", "Revoke ReadData on the SQL endpoint", "Set the SQL endpoint to user identity mode"],
-  "A", "The DefaultReader role gives ReadAll users access; edit or delete it to remove that. A new, narrower role doesn't take anything away.", source=OLSEC,
-  why=["Controls default OneLake read.", "Roles add up: DefaultReader would still give access to all the data.", "ReadData covers T-SQL; reads through OneLake depend on ReadAll and its role.", "It changes which rules T-SQL queries follow, not who can read OneLake."]),
+Q('access', 's', "Analysts have ReadAll on a lakehouse. You add a OneLake security role that gives them only the Sales table, but in Spark they still read every table. What should you change?",
+  ["Edit or delete the DefaultReader role", "Add row-level security to the new role", "Revoke ReadData on the SQL endpoint", "Set the SQL endpoint to user identity mode"],
+  "A", "The DefaultReader role gives everyone with ReadAll access to all the data; edit or delete it to remove that. A new, narrower role doesn't take anything away.", source=OLSEC,
+  why=["Controls default OneLake read.", "It limits the rows of Sales in that role; the other tables still come from DefaultReader.", "ReadData covers T-SQL; reads through OneLake depend on ReadAll and its role.", "It changes which rules T-SQL queries follow, not who can read OneLake."]),
 Q('access', 's', "A warehouse column CreditLimit must show random numbers between 1 and 1000 to Viewers. Which mask should you use?",
   ["random(1, 1000)", "partial(1, \"X\", 1000)", "email()", "default()"],
   "A", "random() masks numeric values with a random number in a range.", source=DDM,
@@ -236,9 +236,9 @@ Q('perf', 's', "A measure uses IF(HASONEVALUE(Customer[Country]), IF(VALUES(Cust
   why=["Simpler and efficient.", "Errors with several values.", "Slow error handling.", "Changes the result."]),
 
 # ---------------- D3 Direct Lake (3)
-Q('dl', 's', "Where can you see Direct Lake framing failures for a semantic model in the Fabric portal?",
+Q('dl', 's', "A semantic model reads Delta tables straight from OneLake, and automatic updates are on. This morning's load succeeded, but reports still show yesterday's data. Where in the Fabric portal should you look for the reason?",
   ["Refresh history, Direct Lake tab", "Refresh history, Scheduled tab", "Capacity Metrics app, Compute page", "Lakehouse, Maintenance runs"],
-  "A", "Framing failures show on the Direct Lake tab of refresh history.", source=DLO,
+  "A", "The model uses Direct Lake, so it shows new data only after framing. Framing failures are on the Direct Lake tab of the refresh history.", source=DLO,
   why=["Lists framing failures.", "It lists scheduled and on-demand refreshes; framing has its own tab.", "It shows how much capacity each item used, not why framing failed.", "They show OPTIMIZE and VACUUM jobs on the tables, not the model's refreshes."]),
 Q('dl', 's', "A Delta table in a Direct Lake model has a column with a complex struct type. What should you do?",
   ["Convert it to a supported type", "Mark it as a date table key", "Set the table to Dual mode", "Enable the large storage format"],
