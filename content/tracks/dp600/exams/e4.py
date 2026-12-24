@@ -56,7 +56,7 @@ Q('access', 'yn', "For each statement about workspace roles, select Yes if it is
   "YNY", "Viewers read through SQL only; Members can add Members, Contributors and Viewers.", source=ROLES,
   why=["SQL read is allowed.", "No Spark or OneLake access.", "Members manage lower roles."]),
 Q('access', 's', "In a warehouse, an inline function checks Region against the user's mapping. What makes it restrict rows in dbo.Sales?",
-  ["A FILTER predicate security policy", "EXECUTE permission on the function", "A BLOCK predicate security policy", "SCHEMABINDING on the function"],
+  ["A FILTER predicate security policy", "EXECUTE on the function", "A BLOCK predicate security policy", "SCHEMABINDING on the function"],
   "A", "CREATE SECURITY POLICY ... ADD FILTER PREDICATE applies the function to every read of the table. BLOCK predicates act on writes.", source=WRLS,
   why=["Binds the predicate to the table.", "It lets users call the function; queries on dbo.Sales still return every row.", "BLOCK predicates stop writes that break the rule; reads still return every row.", "It ties the function to the objects it uses; dbo.Sales still doesn't call it."]),
 Q('access', 's', "A partner must be able to share a report you gave him with his own team. Which permission does he need on the report?",
@@ -90,7 +90,7 @@ Q('reuse', 's', "You create a .pbids file for a SQL Server source and want every
   "A", "The optional mode property sets DirectQuery or Import; when missing, users are prompted.", source=PBIDS,
   why=["Sets the connection mode.", "Not a valid option.", "Protocol is the source type.", "Version is the file format."]),
 Q('reuse', 's', "Ten departments build their own reports but must use the same KPIs and definitions. What should you provide?",
-  ["A certified shared semantic model", "A certified shared dataflow", "A scorecard with the KPI goals", "A template app for each department"],
+  ["A certified shared semantic model", "A certified shared dataflow", "A scorecard with the KPI goals", "A template app per department"],
   "A", "A shared, endorsed semantic model gives one set of measures to many reports. A dataflow shares tables without measures.", source=BUILD,
   why=["One governed model.", "It shares prepared tables; each department would still write its own measures.", "It tracks goals against targets; reports can't be built on its definitions.", "Each install creates its own copy of the model, and the copies drift apart."]),
 
