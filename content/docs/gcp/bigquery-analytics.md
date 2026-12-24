@@ -54,7 +54,7 @@ Use BigQuery ML when the data is in BigQuery, analysts know SQL and the model ty
 ## Generative AI, embeddings and vector search
 tags: gcp.ml
 > - **AI.GENERATE**, **AI.GENERATE_TEXT** and **AI.GENERATE_TABLE** run Gemini on table rows (classify, extract, summarize); managed functions **AI.IF**, **AI.CLASSIFY**, **AI.SCORE**.
-> - **ML.GENERATE_EMBEDDING** / **AI.EMBED** create vectors from text or images.
+> - **AI.GENERATE_EMBEDDING** creates a vector for each row of a table, **AI.EMBED** for a single value, from text or images. For new queries Google recommends AI.GENERATE_EMBEDDING over the older ML.GENERATE_EMBEDDING.
 > - **VECTOR_SEARCH** finds nearest neighbours; a **vector index** (IVF or ScaNN-based) makes it approximate and fast.
 > - **RAG** pattern: chunk documents, embed, store vectors in BigQuery, retrieve with vector search, pass the hits to Gemini.
 
