@@ -22,9 +22,9 @@ Q('compute', 's', "A group must run its notebooks on an all-purpose cluster that
   "A", "CAN ATTACH TO is the lowest level that lets users attach notebooks. CAN VIEW is below it, and CAN RESTART also lets them start and stop the cluster.", source=CLMAN,
   why=["Use only.", "It also lets them start, restart and terminate, which is more than they need.", "It shows the Spark UI and metrics; notebooks can't be attached.", "Clusters don't have it; it is for SQL warehouses and compute policies."]),
 Q('compute', 's', "Sixty analysts from several teams share one interactive cluster. A row filter on the orders table checks the groups of each analyst, so every query must run with that person's own permissions. Which access mode does Databricks recommend?",
-  ["Standard", "Dedicated to one user", "No isolation shared", "Dedicated to a group"],
+  ["Standard", "Credential passthrough", "No isolation shared", "Dedicated to a group"],
   "A", "Standard access mode isolates users on shared compute and applies each user's own Unity Catalog permissions. On a group cluster, the group's permissions replace the user's.", source=CONF,
-  why=["Multi-user with isolation.", "Only that user can run code on the cluster.", "It is a legacy mode without access to Unity Catalog.", "Queries run with the group's permissions, not with each person's."]),
+  why=["Multi-user with isolation.", "It is a legacy mode; Databricks recommends moving to Unity Catalog and a current mode.", "It is a legacy mode without access to Unity Catalog.", "Queries run with the group's permissions, not with each person's."]),
 Q('compute', 's', "A team still installs wheels from dbfs:/FileStore/libs on Databricks Runtime 15.4. What should they know?",
   ["They're deprecated and off by default on 15.1+", "DBFS root is the recommended place for libraries", "Wheels can only come from PyPI", "Libraries must be installed with init scripts"],
   "A", "Storing libraries in the DBFS root is deprecated and disabled by default from Runtime 15.1.", source=LIBS,
@@ -144,9 +144,9 @@ Q('xform', 's', "A PIVOT over a table with columns year, region, quarter and sal
   "A", "Columns not used in the aggregate or the pivot column become grouping columns.", source=PIVOT,
   why=["Unused columns group.", "Pivot column.", "Aggregated column.", "It groups implicitly."]),
 Q('xform', 's', "A batch DataFrame holds events. Some are repeated exactly, and others are repeated with a different ingest_ts. You want one full row, with all columns, for each event_id. Which call fits?",
-  ["dropDuplicates(['event_id'])", "dropDuplicates(['event_id', 'ingest_ts'])", "dropDuplicatesWithinWatermark(['event_id'])", "select('event_id').distinct()"],
+  ["dropDuplicates(['event_id'])", "dropDuplicates(['event_id', 'ingest_ts'])", "dropDuplicatesWithinWatermark(['event_id'])", "orderBy('ingest_ts').distinct()"],
   "A", "With event_id as the subset, rows that share it count as duplicates even if other columns differ, and one whole row is kept.", source=DEDUP,
-  why=["Dedups on the key.", "Repeats with another ingest_ts count as different rows.", "It works only on a streaming DataFrame with a watermark.", "It gives each event_id once, but loses the other columns."]),
+  why=["Dedups on the key.", "Repeats with another ingest_ts count as different rows.", "It works only on a streaming DataFrame with a watermark.", "distinct compares all columns, so repeats with another ingest_ts stay."]),
 
 # ---------------- D3 quality (3)
 Q('quality', 's', "A gold pipeline uses CONSTRAINT positive_total EXPECT (total >= 0) ON VIOLATION FAIL UPDATE. One order arrives with total = -5. What is the result?",
@@ -176,7 +176,7 @@ Q('pipe', 's', "A loop must call a generic loader notebook for each row of a con
   "A", "dbutils.notebook.run fits cases Jobs can't express, such as metadata-driven ETL.", source=NBWF,
   why=["Documented use case.", "%run takes no runtime parameters this way.", "Not a loop.", "Hard to manage."]),
 Q('pipe', 's', "A streaming table must reprocess its source after a bug, but its existing data must stay in place. What should you reset through the Pipelines API?",
-  ["The table's streaming checkpoints", "The table's version, with a RESTORE", "The update itself, with refresh_selection", "The table's data, with full_refresh_selection"],
+  ["The table's streaming checkpoints", "The table's version, with a RESTORE", "The update itself, with refresh_selection", "The whole table, with full_refresh_selection"],
   "A", "Without its checkpoints, the flow reads the source from the beginning and adds to what is there. A full refresh does the same after deleting the table's data.", source=UPD,
   why=["Keeps data, reprocesses.", "It brings back an older state of the table and reads nothing from the source.", "A normal refresh reads only records that are new in the source.", "A full refresh deletes the rows before it reads the source again."]),
 

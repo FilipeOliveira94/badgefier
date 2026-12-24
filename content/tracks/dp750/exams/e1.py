@@ -64,9 +64,9 @@ Q('access', 's', "You write a row filter function that takes dept INT, but the t
 
 # ---------------- D2 identity (3)
 Q('identity', 's', "Another team keeps the passwords of 20 databases in Azure Key Vault and may rotate them at any hour. Notebooks must always read the current password, with dbutils.secrets. What should you create?",
-  ["An Azure Key Vault-backed secret scope", "A Databricks-backed secret scope, updated every night", "A Databricks-managed Unity Catalog secret for each one", "A Unity Catalog service credential for the vault"],
-  "A", "An AKV-backed scope is a read-only view of the vault; secrets stay managed in Azure, and dbutils.secrets reads the current value. A Databricks-backed scope stores the secrets itself.", source=SECRETS,
-  why=["Reads the vault directly.", "After a rotation, it has the old password until the next update.", "It holds the value you stored, which is wrong after the next rotation.", "Code would need it with an Azure SDK client; dbutils.secrets can't use it."]),
+  ["An Azure Key Vault-backed secret scope", "A Unity Catalog connection for each of the databases", "A Databricks-managed Unity Catalog secret for each one", "A Unity Catalog service credential for the vault"],
+  "A", "An AKV-backed scope is a read-only view of the vault; secrets stay managed in Azure, and dbutils.secrets reads the current value. Unity Catalog secrets and connections store their own copy of a password.", source=SECRETS,
+  why=["Reads the vault directly.", "It stores its own copy of the login, and dbutils.secrets doesn't read connections.", "It holds the value you stored, which is wrong after the next rotation.", "Code would need it with an Azure SDK client; dbutils.secrets can't use it."]),
 Q('identity', 's', "Unity Catalog must read and write an ADLS Gen2 account. The security team forbids client secrets that need rotation. What should the storage credential use?",
   ["An Access Connector's managed identity", "A Databricks-managed service principal with OAuth", "An Entra ID service principal in the credential", "A user-assigned managed identity, without a connector"],
   "A", "Managed identities through the Access Connector need no secret rotation and work with firewalled storage. A storage credential can also hold an Entra ID service principal, but then with its client secret.", source=MI,

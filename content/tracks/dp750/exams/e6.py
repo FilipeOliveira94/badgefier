@@ -64,9 +64,9 @@ Q('access', 's', "Data analysts should read every current and future table in th
 
 # ---------------- D2 identity (3)
 Q('identity', 's', "You need a secret scope whose secrets are stored by Azure Databricks itself, created from a terminal. Which command?",
-  ["databricks secrets create-scope <name>", "databricks secrets create-scope <name> --scope-backend-type AZURE_KEYVAULT", "databricks secrets put-secret <name> <key>", "databricks secrets put-acl <name> <group> READ"],
-  "A", "Without a backend type, create-scope makes a Databricks-backed scope. With AZURE_KEYVAULT it makes a scope that reads from a key vault.", source=SECRETS,
-  why=["Databricks-backed scope.", "The secrets stay in Azure Key Vault, not in Databricks.", "It stores a secret in a scope that already exists.", "It sets a permission on a scope that already exists."]),
+  ["databricks secrets create-scope <name>", "databricks storage-credentials create <name>", "databricks secrets put-secret <name> <key>", "databricks secrets put-acl <name> <group> READ"],
+  "A", "Without a backend type, create-scope makes a Databricks-backed scope, which stores the secrets itself. put-secret and put-acl then add secrets and permissions to it.", source=SECRETS,
+  why=["Databricks-backed scope.", "It creates a Unity Catalog credential for cloud storage, not a secret scope.", "It stores a secret in a scope that already exists.", "It sets a permission on a scope that already exists."]),
 Q('identity', 's', "Why can a managed identity reach a storage account protected by network rules when a service principal can't?",
   ["Trusted resource instance rules allow it", "Managed identities ignore all storage firewalls", "Service principals can't hold storage roles", "Managed identities use the storage account key"],
   "A", "Managed identities can be allowed through network rules via the access connector.", source=MI,
@@ -182,9 +182,9 @@ Q('pipe', 's', "A For each task runs a notebook per country and each iteration s
 
 # ---------------- D4 jobs (4)
 Q('jobs', 's', "A nightly job takes about 20 minutes. The team selected the Duration Warning event for its email address in the job's notifications. Last night the run took 3 hours and succeeded, and no email came. What was missing?",
-  ["An expected duration threshold on the job", "A retry policy with retry on timeout", "The Failure event for the same email address", "A notification destination created by an admin"],
+  ["An expected duration threshold on the job", "A retry policy with retry on timeout", "A maximum completion time on the job", "A notification destination created by an admin"],
   "A", "The Duration Warning event fires when a run goes over the expected duration, so that threshold must be set in the job's details. Without it, there is nothing to compare with.", source=NOTIF,
-  why=["Required.", "It starts failed attempts again; it doesn't define what is slow.", "The run succeeded, so a Failure event wouldn't have sent an email.", "That is for Slack, Teams, PagerDuty or webhooks; email needs none."]),
+  why=["Required.", "It starts failed attempts again; it doesn't define what is slow.", "It stops a run that takes too long; the Duration Warning event doesn't use it.", "That is for Slack, Teams, PagerDuty or webhooks; email needs none."]),
 Q('jobs', 's', "A continuous job is paused. An engineer clicks Run now. What happens?",
   ["A new run is triggered", "Nothing; paused jobs can't run", "The job is deleted", "The job resumes continuous mode"],
   "A", "On a paused continuous job, Run now triggers a new run.", source=CONT,
