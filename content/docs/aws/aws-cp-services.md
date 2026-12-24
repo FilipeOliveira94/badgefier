@@ -29,7 +29,7 @@ High availability = deploy across **multiple AZs**. Disaster recovery, business 
 tags: aws-cp.compute
 > - **Amazon EC2**: virtual servers. Families: **general purpose** (balanced), **compute optimized** (batch, gaming, HPC), **memory optimized** (large in-memory databases), **storage optimized** (high local I/O), **accelerated computing** (GPUs for ML and graphics).
 > - **Containers**: **Amazon ECS** (AWS's orchestrator), **Amazon EKS** (managed Kubernetes), images in **Amazon ECR**.
-> - **Serverless**: **AWS Lambda** runs functions on events, billed per request and duration (max 15 minutes per invocation); **AWS Fargate** runs containers without managing servers.
+> - **Serverless**: **AWS Lambda** runs functions on events, billed per request and duration (max 30 minutes per on-demand invocation; 15 before November 2026); **AWS Fargate** runs containers without managing servers.
 > - **EC2 Auto Scaling** adds and removes instances to follow demand (elasticity); **Elastic Load Balancing** spreads traffic across healthy targets in several AZs.
 
 Load balancer types: **Application** (HTTP/HTTPS, path and host routing), **Network** (TCP/UDP, very high performance, static IPs), **Gateway** (third-party virtual appliances). **AWS Batch** runs batch jobs at any scale.
@@ -73,7 +73,7 @@ Pairs to keep apart: Polly speaks, Transcribe listens; Comprehend understands te
 ## Other service families
 tags: aws-cp.services
 > - Application integration: **SNS** (publish/subscribe notifications to many subscribers: email, SMS, Lambda), **SQS** (message queue that decouples producers and consumers), **EventBridge** (event bus and schedules that route events to targets), **Step Functions** (workflow orchestration).
-> - Business apps: **Amazon Connect** (cloud contact center), **Amazon SES** (send bulk and transactional email).
+> - Business apps: **Amazon Connect Customer** (cloud contact center, formerly Amazon Connect, the name the exam guide still uses), **Amazon SES** (send bulk and transactional email).
 > - Developer tools: **CodeBuild** (compile and test), **CodePipeline** (CI/CD release pipeline), **X-Ray** (trace requests across distributed apps).
 > - End-user computing: **Amazon WorkSpaces** (virtual desktops), **Amazon WorkSpaces Applications** (stream apps, formerly AppStream 2.0, the name the exam guide still uses). Web and mobile: **AWS Amplify**. IoT: **AWS IoT Core** connects devices.
 

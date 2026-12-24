@@ -41,12 +41,12 @@ tags: aws-cp.wellarch
 
 | Pillar | Focus | Typical design principle |
 | --- | --- | --- |
-| Operational Excellence | Run and monitor systems, improve processes | Perform operations as code; make small, reversible changes |
-| Security | Protect data, systems and assets | Apply security at all layers; enable traceability; least privilege |
+| Operational Excellence | Run and monitor systems, improve processes | Safely automate where possible; make frequent, small, reversible changes |
+| Security | Protect data, systems and assets | Apply security at all layers; maintain traceability; least privilege |
 | Reliability | Recover from failures, meet demand | Automatically recover; scale horizontally; stop guessing capacity |
-| Performance Efficiency | Use resources efficiently as demand changes | Go global in minutes; use serverless; experiment more often |
-| Cost Optimization | Deliver value at the lowest price | Adopt a consumption model; measure efficiency |
-| Sustainability | Minimise environmental impact | Maximise utilisation; use managed services |
+| Performance Efficiency | Use resources efficiently as demand changes | Deploy closer to customers; use managed services; experiment more often |
+| Cost Optimization | Deliver value at the lowest price | Adopt a consumption model; measure business outcomes relative to costs |
+| Sustainability | Minimise environmental impact | Maximise utilisation; keep only the data you need |
 
 ## The AWS Cloud Adoption Framework (AWS CAF)
 tags: aws-cp.migration
