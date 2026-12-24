@@ -77,10 +77,10 @@ Q('identity', 's', "Automation only calls Azure Databricks APIs, never other Azu
   why=["Recommended here.", "For cross-Azure access.", "Unsafe.", "Unsafe."]),
 
 # ---------------- D2 govern (3)
-Q('govern', 's', "An open-sharing recipient doesn't use Databricks. Its security team refuses to store any credential that the provider hands over. Its own identity provider issues JWTs for its applications. What should the provider use?",
+Q('govern', 's', "An open-sharing recipient doesn't use Databricks. Its applications sign in with the company's own identity provider, which issues short-lived JWTs, and they must read the share with those. What should the provider set up?",
   ["OIDC federation", "A token with an IP list", "A sharing identifier", "A one-day bearer token"],
   "A", "With OIDC federation, Databricks accepts short-lived JWTs from the recipient's own identity provider, so there is no shared token to store or rotate.", source=SHARE,
-  why=["Short-lived tokens.", "It limits where the token works; the token is still stored.", "It is the ID of a Unity Catalog metastore, which this recipient doesn't have.", "The recipient still has to store a token from the provider."]),
+  why=["Short-lived tokens.", "It limits where a Databricks token works; it doesn't accept the JWTs.", "It is the ID of a Unity Catalog metastore, which this recipient doesn't have.", "Databricks issues it; the recipient's own JWTs don't work with it."]),
 Q('govern', 's', "A table has a table-level row filter. You try to add it to a share. What happens?",
   ["Not shareable; share a view or filtered copy", "The filter is applied to recipients automatically", "The filter is removed for recipients", "Only open recipients can read it"],
   "A", "Providers can't share tables with table-level filters or masks.", source=FM,
