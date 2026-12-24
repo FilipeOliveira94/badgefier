@@ -32,8 +32,8 @@ tags: fabric.ingestion
 tags: fabric.ingestion
 > - Delta folders appear as tables only at the **top level of Tables**.
 > - Deleting a shortcut never deletes the target.
-> - OneLake shortcuts use the **caller's identity**; external ones use the connection's credential.
-> - Exception: T-SQL in **delegated identity mode** (the default for new SQL analytics endpoints) and Direct Lake over SQL reach a OneLake shortcut's target as the **item owner**.
+> - OneLake shortcuts use the **caller's identity** by default; external ones use the connection's credential.
+> - Exceptions: T-SQL in **delegated identity mode** (the default for new SQL analytics endpoints) and Direct Lake over SQL reach a OneLake shortcut's target as the **item owner**; a shortcut created with **delegated** authentication uses its connection's identity.
 > - Shortcut caching (workspace setting) reduces S3/GCS egress.
 
 Shortcuts can be created in a lakehouse's Tables or Files area and in KQL databases. Cross-workspace data is usually brought in with a shortcut, since warehouse cross-database queries only work within one workspace.
