@@ -10,9 +10,9 @@ D = "https://docs.aws.amazon.com/"
 QS = [
 # ---------------- domain 1 (17)
 Q('ingest', 's', "Sensors write to a Kinesis data stream in provisioned mode. At moments nobody can predict, traffic jumps and writes are throttled until someone adds shards. The team wants the stream's capacity to follow the load by itself. What should it use?",
-  ["On-demand capacity mode", "KPL record aggregation in the producers", "A one-time split of the busiest shards", "Enhanced fan-out for each consumer"],
+  ["On-demand capacity mode", "KPL record aggregation in the producers", "A random partition key for each record", "Enhanced fan-out for each consumer"],
   "A", "In on-demand mode Kinesis Data Streams manages the shards and adapts capacity to the traffic. In provisioned mode somebody has to change the shard count, however well the producers pack their records.", source=D + "streams/latest/dev/how-do-i-size-a-stream.html",
-  why=["Scales with traffic, no shard management.", "Fits more records into each shard, but the number of shards stays fixed.", "Adds capacity once; the next jump needs another change by hand.", "Raises read throughput; the throttled calls are writes."]),
+  why=["Scales with traffic, no shard management.", "Fits more records into each shard, but the number of shards stays fixed.", "Spreads records evenly over the shards; the total capacity stays the same.", "Raises read throughput; the throttled calls are writes."]),
 Q('ingest', 's', "Firehose delivers events for many customers to S3. Each customer's data must land under its own prefix, such as customer_id=42/. What should you configure?",
   ["Dynamic partitioning on customer_id", "One delivery stream for every customer", "A Lambda that moves files after delivery", "S3 Inventory with a filter per customer"],
   "A", "Dynamic partitioning builds S3 prefixes from fields in the records.", source=D + "firehose/latest/dev/dynamic-partitioning.html",
