@@ -3,6 +3,7 @@ from src import *
 
 VERIFIED = "2026-12"
 TITLE = "Practice Exam 5"
+DROP = [6]
 CASE_NAME = ""
 CASE = ""
 
@@ -229,4 +230,8 @@ Q('fail', 's', "A Cloud SQL instance must fail over automatically if its zone go
   ["High availability (standby in another zone)", "A read replica placed in another zone", "A cross-region read replica", "Point-in-time recovery with binary logging"],
   "A", "The HA option keeps a standby VM in another zone with the same configuration and fails over to it automatically. Read replicas have no automatic failover, wherever they are, and point-in-time recovery is a restore.", source=CSQL,
   why=["Zonal failover.", "Survives, but doesn't take over automatically.", "Someone has to promote it.", "Restores into a new instance, started by hand."]),
+Q('rel', 's', "Five apps publish order events to one Pub/Sub topic. Some events arrive without an order ID or with text in the amount field, and every subscriber has to handle them. The publish call itself should fail for such events. What should the team set up?",
+  ["An Avro schema attached to the topic", "A dead-letter topic on each subscription", "A topic message transform that filters bad events", "A BigQuery subscription that uses the table schema"],
+  "A", "A schema on the topic defines the fields and types a message must have. Pub/Sub doesn't publish a message that doesn't conform, so the app gets the error and no subscriber sees it. The other options act after the publish call has succeeded.", source=PS + "schemas",
+  why=["Messages that don't conform are not published.", "Takes messages that subscribers fail to process, after they were published.", "A filtered message is dropped, but the app still gets a success and a message ID.", "Checks messages on delivery to one table, not when they are published."]),
 ]
