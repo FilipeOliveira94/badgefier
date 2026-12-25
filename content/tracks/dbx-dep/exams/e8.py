@@ -203,7 +203,7 @@ Q('privacy', 's', "You enabled automatic tagging in data classification. When do
   ["On the next scan, usually within a day", "Immediately when you enable it", "Only after a manual full scan of the catalog", "Never; only new tables are tagged"],
   "A", "Existing detections are tagged in the next scan.", source=DCLS,
   why=["Documented.", "Not immediate.", "Not required.", "Existing ones too."]),
-Q('privacy', 's', "Events with phone numbers are streamed into silver, where analysts query them. The real numbers must never be stored in silver, not even for minutes. Where should the masking happen?",
+Q('privacy', 's', "Events with phone numbers reach the silver table within seconds, and analysts query them there. This table must never hold the real numbers, not even in old files. Where should the masking happen?",
   ["In the stream, using a shared UC function", "In an expectation on the phone column of silver", "In a column mask on the silver table", "In a dynamic view on top of silver"],
   "A", "The stream calls the function for each row before it writes, so silver only ever gets masked values. As a Unity Catalog function, other pipelines can use it too.", source=UDFUC,
   why=["Masked on arrival.", "An expectation keeps or drops a row, or stops the update; it doesn't change values.", "It masks the result of queries; the table still stores the real numbers.", "The view hides the numbers, but silver has them."]),
@@ -227,7 +227,7 @@ Q('gov', 's', "USE SCHEMA is granted on the catalog sales. What effect does it h
   why=["Inheritance.", "Not true.", "It does.", "No data access."]),
 
 # ---------------- D8 debugging & deploying (6)
-Q('debug', 's', "Which tasks of all your jobs failed most often in the last quarter, and with which result state? What should you query?",
+Q('debug', 's', "A company has 300 jobs, each with several steps. It wants a list of the steps that ended badly most often in the last quarter, with the way they ended. What should you query?",
   ["system.lakeflow.job_task_run_timeline", "system.lakeflow.job_run_timeline", "databricks jobs list-runs", "system.query.history"],
   "A", "job_task_run_timeline has the task key and the result state for each task run, for all jobs in the region, so one GROUP BY answers the question.", source=SYSJ,
   why=["Task outcomes.", "It has one result for the whole run, so you don't see which task failed.", "It reads the run history, which is kept for 60 days, less than a quarter.", "It has SQL statements; a failed Python task without one is missing."]),
@@ -235,7 +235,7 @@ Q('debug', 's', "In an earlier repair you overrode a parameter. In a new repair 
   ["Clear the key and value", "Delete the job and recreate it", "Set the parameter to NULL in the job definition", "Repair from the API only"],
   "A", "Clearing the override restores the original value.", source=REP,
   why=["Documented.", "Unneeded.", "Changes the job.", "Not needed."]),
-Q('debug', 's', "Since someone changed a script that runs on each start, a classic cluster doesn't start any more. Where do you find out what went wrong?",
+Q('debug', 's', "An engineer changed the shell commands that install a driver on the nodes of a classic cluster. Since then, the cluster stops while it is starting. Where do you find out what went wrong?",
   ["The event log and init script logs", "The compute's Metrics tab", "system.compute.clusters", "The Jobs tab of the Spark UI"],
   "A", "The event log shows when init scripts started and whether they finished. Their own logs, in the cluster's log location, have the output with the error.", source=CMAN,
   why=["Startup diagnosis.", "It shows CPU, memory and network of running nodes, not errors of a script.", "It has the configuration and its changes, not the output of scripts.", "It shows Spark jobs and stages, but no Spark job has run yet."]),
