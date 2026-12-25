@@ -2,7 +2,7 @@
 id: azure-dbx-unity-catalog
 title: Unity Catalog objects on Azure Databricks
 platform: azure
-summary: Organizing catalogs and schemas, managed storage on ADLS Gen2, workspace-catalog binding, volumes, views and materialized views, foreign catalogs with Lakehouse Federation, DDL on managed and external tables, and Genie space instructions.
+summary: Organizing catalogs and schemas, managed storage on ADLS Gen2, workspace-catalog binding, volumes, views and materialized views, foreign catalogs with Lakehouse Federation, DDL on managed and external tables, and Genie Agent instructions.
 verified: 2026-12
 ---
 Unity Catalog uses one metastore per Azure region. **Catalogs** are the main isolation boundary (by environment, business unit or both), **schemas** group objects for a team or domain, and tables, views, volumes, functions and models live in schemas.
@@ -54,10 +54,10 @@ tags: azure.dbx-uc, dbx.ingest
 
 Compute: Databricks Runtime 13.3 LTS+ with standard or dedicated access mode, or a pro/serverless SQL warehouse.
 
-## Genie spaces for data discovery
+## Genie Agents for data discovery
 tags: azure.dbx-uc, azure.dbx-governance
-> - A **Genie space** answers business questions in natural language over a curated set of tables (aim for about five).
-> - Genie relies on Unity Catalog **table and column descriptions**; add space-level synonyms and descriptions where needed.
+> - A **Genie Agent** (formerly a Genie space) answers business questions in natural language over a curated set of tables (aim for about five).
+> - Genie relies on Unity Catalog **table and column descriptions**; add synonyms and descriptions in the agent where needed.
 > - **Text instructions** carry global rules (jargon, fiscal year, time zone); **example SQL queries** and **SQL functions** teach specific question patterns; define **join relationships** (or UC foreign keys).
 > - **Trusted assets** give verified answers; **benchmarks** measure accuracy.
 
