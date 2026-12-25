@@ -89,9 +89,9 @@ Q('alm', 'yn', "For each statement about Git integration, select Yes if it is tr
   "YYY", "One branch per workspace, selective commit and both providers are supported.", source=GIT,
   why=["One branch.", "Selective commit.", "Both supported."]),
 Q('alm', 's', "The Dev, Test and Prod stages of a deployment pipeline hold the same reports. After urgent fixes in Prod, you want to deploy all of Prod back to Test, but the pipeline doesn't let you. Why?",
-  ["Test isn't an empty stage", "Test has no deployment rules", "The reports in Test and Prod are paired", "You aren't a Fabric administrator"],
+  ["Test isn't an empty stage", "Test has no deployment rules", "The reports in Test and Prod are paired", "Only selected reports can go back, not all"],
   "A", "A pipeline can deploy to an earlier stage only while that stage is empty, and only with all the items.", source=DEPLOYC,
-  why=["Backward deployment works only to an empty stage.", "Rules change settings such as data sources during a deployment; none is required.", "Pairing decides which copy a deployment overwrites. Unpaired reports would still be in Test.", "Deploying needs roles in the pipeline and its workspaces, not in the tenant."], rev=2),
+  why=["Backward deployment works only to an empty stage.", "Rules change settings such as data sources during a deployment; none is required.", "Pairing decides which copy a deployment overwrites. Unpaired reports would still be in Test.", "It's the other way round: a backward deployment must include all the items."], rev=2),
 
 # ---------------- D1 reuse (2)
 Q('reuse', 's', "An author opens a .pbids file for a SQL database. What does Power BI Desktop ask her for?",
@@ -235,9 +235,9 @@ Q('perf', 's', "You want to share Performance Analyzer results with a colleague.
   "A", "Export saves the pane's information to a .json file.", source=PA,
   why=["Shareable log.", "The pane's results aren't saved in the report file.", "It copies the DAX, without the durations.", "They hold queries, not the timings of the visuals."]),
 Q('perf', 's', "A semantic model on an F256 capacity uses scale-out. After a scheduled refresh, reports show the new numbers. After a refresh through the XMLA endpoint, SQL Server Management Studio shows the new numbers, but reports keep the old ones. What should you do?",
-  ["Synchronize the read-only replicas", "Repeat the refresh with the type full", "Publish the reports to the service again", "Turn on the large storage format"],
+  ["Synchronize the read-only replicas", "Repeat the refresh with the type full", "Refresh with ?readonly in the XMLA address", "Turn on automatic page refresh"],
   "A", "With scale-out, reports read from read-only replicas, while XMLA tools connect to the read-write model. Scheduled refreshes always sync the replicas. After an XMLA refresh, they need a manual sync when automatic sync is off.", source=SCALEOUT,
-  why=["Copies the refreshed data to the replicas that serve reports.", "It loads the read-write model again, which already has the new data.", "The reports would still read from the same replicas.", "Scale-out already requires this format."], rev=2),
+  why=["Copies the refreshed data to the replicas that serve reports.", "It loads the read-write model again, which already has the new data.", "Replicas are read-only; a refresh can only write to the read-write model.", "Visuals would query the same replicas again; no new data reaches them."], rev=2),
 
 # ---------------- D3 Direct Lake (2)
 Q('dl', 's', "OneLake security changed on a shortcut target used by a Direct Lake on OneLake model. What should you do?",
