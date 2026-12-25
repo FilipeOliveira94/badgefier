@@ -172,9 +172,9 @@ Q('viz', 's', "Analysts work out age groups from a birth_date column. They must 
   why=["Year only.", "Removes the value.", "Every row gets the same fixed date, so all ages are equal.", "The result says nothing about age."]),
 
 Q('ml', 's', "You want to search product descriptions by meaning, not by keyword, in BigQuery SQL. Which function prepares the descriptions for that search?",
-  ["ML.GENERATE_EMBEDDING", "VECTOR_SEARCH", "TEXT_ANALYZE", "AI.GENERATE_TEXT"],
-  "A", "ML.GENERATE_EMBEDDING (and AI.EMBED) create vectors for search and RAG. VECTOR_SEARCH then compares them with the vector of the search phrase.", source=GENAI,
-  why=["Creates embeddings.", "Runs the search, and needs the vectors to exist first.", "Splits text into terms, for keyword search.", "Writes new text from a prompt; it returns no vectors."]),
+  ["AI.GENERATE_EMBEDDING", "VECTOR_SEARCH", "TEXT_ANALYZE", "AI.GENERATE_TEXT"],
+  "A", "AI.GENERATE_EMBEDDING creates a vector for each row of a table (AI.EMBED does it for a single value). Google recommends it over the older ML.GENERATE_EMBEDDING for new queries. VECTOR_SEARCH then compares them with the vector of the search phrase.", source=VEC,
+  why=["Creates embeddings.", "Runs the search, and needs the vectors to exist first.", "Splits text into terms, for keyword search.", "Writes new text from a prompt; it returns no vectors."], rev=2),
 Q('ml', 's', "BigQuery ML should use a TensorFlow model trained elsewhere for batch predictions in SQL. What do you do?",
   ["Import the model from Cloud Storage", "Load the model files into a table as BYTES", "Run EXPORT MODEL to a shared bucket", "Create a DNN model with the same layers"],
   "A", "Imported models (ONNX, TensorFlow, XGBoost) load from Cloud Storage with CREATE MODEL, and then predict in SQL.", source=BQML,

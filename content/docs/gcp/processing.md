@@ -2,7 +2,7 @@
 id: gcp-processing
 title: Choosing and running processing services on Google Cloud
 platform: gcp
-summary: Dataflow vs Managed Service for Apache Spark (Dataproc) vs Data Fusion vs BigQuery SQL; cluster design, serverless Spark, autoscaling, secondary workers, workflow templates, Metastore; networking and encryption for pipelines.
+summary: Dataflow vs Managed Service for Apache Spark (Dataproc) vs Data Fusion vs BigQuery SQL; cluster design, serverless Spark, autoscaling, secondary workers, workflow templates, shared Hive metadata; networking and encryption for pipelines.
 verified: 2026-12
 ---
 Google renamed several products in 2026. The exam guide (December 2025) still uses the old names, so learn both: **Dataproc** is now **Managed Service for Apache Spark** (on clusters, or serverless, formerly Dataproc Serverless / Serverless for Apache Spark); **Cloud Composer** is **Managed Service for Apache Airflow**.
@@ -36,7 +36,7 @@ tags: gcp.spark, gcp.cost
 > - **Job-scoped (ephemeral)** clusters: create, run, delete. Lowest cost, isolation per job, sized per workload.
 > - **Workflow templates** with a **managed cluster** create a cluster, run a DAG of jobs and delete it; a **cluster selector** uses an existing labeled cluster instead.
 > - **Persistent** clusters suit interactive notebooks or many short jobs where start time matters; control cost with autoscaling and idle deletion.
-> - **Dataproc Metastore** keeps Hive metadata shared across ephemeral clusters.
+> - The **Lakehouse runtime catalog** (formerly BigLake metastore) keeps Hive metadata outside the clusters, shared by ephemeral clusters and BigQuery. It replaces **Dataproc Metastore**, now deprecated.
 
 **Serverless** Spark (batches and interactive sessions in BigQuery Studio notebooks or Jupyter) removes cluster management entirely: you submit PySpark, Spark SQL, R or Scala/Java and pay only while it runs.
 
