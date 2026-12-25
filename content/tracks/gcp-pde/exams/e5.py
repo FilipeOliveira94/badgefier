@@ -174,7 +174,7 @@ Q('viz', 's', "A masked column shows hashed values to most users. Which users se
 
 Q('ml', 's', "A team trained a churn classifier with BigQuery ML. In SQL, they want its precision, recall and ROC AUC on rows that were kept out of training. Which function returns all three?",
   ["ML.EVALUATE", "ML.ROC_CURVE", "ML.PREDICT", "ML.TRAINING_INFO"],
-  "A", "ML.EVALUATE returns evaluation metrics, including precision, recall and roc_auc for a classifier, and accepts a table of held-out rows. ML.ROC_CURVE returns the points of the curve, not the area under it.", source=BQTR,
+  "A", "ML.EVALUATE returns evaluation metrics, including precision, recall and roc_auc for a classifier, and accepts a table of held-out rows. ML.ROC_CURVE returns the points of the curve, not the area under it.", source=BQEVAL,
   why=["Evaluation metrics.", "Recall and false positive rate per threshold; no precision or AUC.", "A prediction per row, not metrics.", "Loss per training iteration."]),
 Q('ml', 's', "Search users type natural questions, and keyword matches miss relevant documents with different wording. What should you add?",
   ["Embeddings with vector search", "A search index with the SEARCH function", "Fuzzy matching with EDIT_DISTANCE", "A text analyzer that removes stop words"],

@@ -38,7 +38,7 @@ DMS replication tasks run full load, CDC only, or full load + CDC. CDC reads the
 tags: aws.transform, loading
 > - **AWS Glue** (serverless Spark/Python): ETL jobs, **job bookmarks** for incremental runs, DynamicFrames, Glue Studio.
 > - **Amazon EMR**: managed Spark/Hive/Presto clusters when you need full control or long-running clusters; EMR Serverless for no cluster management.
-> - **AWS Lambda**: small, event-driven transforms (max 15 minutes per invocation).
+> - **AWS Lambda**: small, event-driven transforms (max 30 minutes per on-demand invocation; 15 before November 2026).
 > - **Athena CTAS/INSERT INTO**: SQL transforms that write Parquet to S3.
 
 Glue job bookmarks remember what a job already processed (for S3: by file; for JDBC: by bookmark keys), so reruns only process new data. Scale Glue with worker type (G.1X, G.2X…) and number of workers; enable auto scaling. Out-of-memory errors in Glue/EMR usually mean skew, too few/too small workers, or collecting data to the driver.

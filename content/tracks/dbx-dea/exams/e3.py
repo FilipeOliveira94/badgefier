@@ -8,7 +8,7 @@ CASE = ""
 
 QS = [
 # ---------------- D1 platform (3)
-Q('plat', 's', "A new data team wants scheduled notebook jobs with no cluster configuration and billing only while code runs. What should they choose?",
+Q('plat', 's', "A new data team wants to schedule notebook jobs without choosing instance types or sizes, and to pay only while code runs. What should they choose?",
   ["Serverless compute for jobs", "An all-purpose cluster with auto termination", "A classic job cluster with pools", "A serverless SQL warehouse"],
   "A", "Serverless compute for jobs needs no cluster setup and bills only while the job runs. Classic compute, with or without a pool, has to be configured.", source=SL,
   why=["No config, pay per run.", "You configure it, and it bills while idle until it terminates.", "Still needs cluster config.", "Nothing to configure, but it runs only the SQL cells of a notebook."]),
@@ -23,9 +23,9 @@ Q('plat', 's', "An all-purpose cluster is often left running overnight with nobo
 
 # ---------------- D2 ingestion (9)
 Q('ingest', 's', "You must ingest new files every hour but don't need a stream running in between. How should the Auto Loader query run?",
-  ["With trigger(availableNow=True) from an hourly job", "With trigger(processingTime='1 hour') in a job", "With the default trigger in a continuous job", "With cloudFiles.backfillInterval set to 1 hour"],
+  ["With trigger(availableNow=True) from an hourly job", "With trigger(processingTime='1 hour') in a job", "With cloudFiles.maxFilesPerTrigger set, from an hourly job", "With cloudFiles.backfillInterval set to 1 hour"],
   "A", "availableNow processes all the files that arrived since the last run, then stops, so the hourly job pays only for that work.", source=AL,
-  why=["Incremental, then stops.", "Works every hour, but the stream and its compute stay up in between.", "Starts a micro-batch as soon as the previous one ends.", "Adds a check for missed files to a stream that is running."]),
+  why=["Incremental, then stops.", "Works every hour, but the stream and its compute stay up in between.", "Caps the size of each micro-batch; with the default trigger the stream keeps running.", "Adds a check for missed files to a stream that is running."]),
 Q('ingest', 's', "Where does Auto Loader keep track of which files it has already processed?",
   ["In the stream's checkpoint location", "In the target table's comments", "In the source folder as marker files", "In the cluster's local disk"],
   "A", "File state is stored in the checkpoint (RocksDB).", source=AL,
@@ -89,9 +89,9 @@ Q('gold', 's', "Python pipeline code uses @dp.expect_or_drop('valid_amount', 'am
   "A", "The expression says what a valid row looks like. expect_or_drop removes the rows that don't meet it and records how many.", source=EXP,
   why=["Drop and count.", "Dropped rows aren't saved; you build a quarantine yourself.", "The expression describes the valid rows, which stay.", "The action applies to each invalid row."]),
 Q('gold', 's', "Bad rows must be kept for investigation instead of dropped. What pattern should you build?",
-  ["Write failing rows to a separate quarantine table", "Drop them and find them with time travel on the table", "Drop them and read them later in the event log", "Rely on Auto Loader's _rescued_data column"],
+  ["Write failing rows to a separate quarantine table", "Read them from an older version with time travel", "Read them from the pipeline's event log", "Rely on Auto Loader's _rescued_data column"],
   "A", "Quarantining sends invalid rows to a table of their own, so they can be examined while the valid rows move on.", source=EXP,
-  why=["Keeps them aside.", "They were never written, so no version has them.", "The event log keeps counts, not the rows.", "Holds data that doesn't fit the schema, not rows that break a rule."]),
+  why=["Keeps them aside.", "A row that an expectation drops was never written, so no version has it.", "The event log keeps counts, not the rows.", "Holds data that doesn't fit the schema, not rows that break a rule."]),
 Q('gold', 's', "Which SQL statement defines a streaming table that reads new files from a volume in a pipeline?",
   ["CREATE OR REFRESH STREAMING TABLE ... STREAM read_files(...)", "CREATE VIEW t AS SELECT * FROM read_files('/Volumes/raw/files')", "CREATE TABLE t LOCATION '/Volumes/raw/files'", "COPY INTO t FROM '/Volumes/...' WITH STREAM"],
   "A", "Streaming tables read with STREAM read_files.", source=LDP,
