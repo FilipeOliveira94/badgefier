@@ -18,7 +18,7 @@ Send the trail to a bucket in a dedicated **log archive account**, encrypt it wi
 
 The S3 path for an organisation trail contains the organisation ID and then one folder per account ID. Integrity validation uses SHA-256 hashes and RSA signatures; enabling it only creates digests, you validate with the AWS CLI.
 
-**CloudTrail Lake** is closed to new customers (March 2026). For SQL over CloudTrail logs in new designs, query the trail in S3 with **Amazon Athena** or collect it in **Amazon Security Lake**.
+**CloudTrail Lake** is closed to new customers (since May 31, 2026). For SQL over CloudTrail logs in new designs, query the trail in S3 with **Amazon Athena** or collect it in **Amazon Security Lake**.
 
 ## CloudWatch Logs, agent and log data protection
 tags: aws-sec.logging, aws-sec.keys
