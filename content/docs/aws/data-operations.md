@@ -20,7 +20,7 @@ Step Functions `Retry` handles transient errors with backoff; `Catch` routes fai
 tags: aws.operations, sql
 > - **Athena**: serverless SQL over S3; pay per data scanned; workgroups set limits and result locations.
 > - **Redshift**: complex, high-concurrency BI SQL.
-> - **QuickSight**: dashboards; SPICE in-memory engine.
+> - **AWS Quick Sight** (formerly Amazon QuickSight): dashboards; SPICE in-memory engine.
 > - Athena federated queries reach other stores through connectors.
 
 Athena workgroups can enforce per-query data-scanned limits and separate costs by team. CTAS writes query results as new tables (Parquet, partitioned).

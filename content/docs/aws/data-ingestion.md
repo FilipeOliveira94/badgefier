@@ -29,7 +29,7 @@ Firehose buffers records until a size or time threshold, so latency is seconds t
 tags: aws.ingestion, loading
 > - **AWS DMS**: full load + **CDC** from relational sources to S3, Redshift, Kinesis…
 > - **AppFlow**: SaaS (Salesforce, SAP, Zendesk…) to S3/Redshift, scheduled or event-driven.
-> - **DataSync**: bulk file transfer from on-premises/NFS/SMB to S3; **Snow family** for offline petabytes.
+> - **DataSync**: bulk file transfer from on-premises/NFS/SMB to S3; **Snow Family** (Snowball Edge) for offline petabytes, closed to new customers.
 > - **Zero-ETL integrations** (Aurora/RDS/DynamoDB → Redshift) replicate without pipelines.
 
 DMS replication tasks run full load, CDC only, or full load + CDC. CDC reads the source's transaction log (binlog, WAL…), so the source must have logging configured. To land changes in S3 as files, use an S3 target endpoint; for streaming consumers, a Kinesis target.
