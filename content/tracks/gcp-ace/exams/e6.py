@@ -172,7 +172,7 @@ Q('opsnet', 'yn', "For each statement about Cloud NAT, select Yes if it is true.
 # ---------------- D3 monitoring (3)
 Q('mon', 's', "An alert fired for high latency on a Cloud Run service. Before you read any logs and metrics yourself, you want a first list of likely causes drawn from both. What should you start?",
   ["A Cloud Assist investigation", "A Cloud Profiler session", "A Log Analytics query", "A Trace Explorer search"],
-  "A", "Gemini Cloud Assist investigations analyze logs, metrics and config to suggest root causes.", source=GCA,
+  "A", "An investigation reads logs, metrics and settings and lists the likely causes. Creating one needs a Premium Support contract, or access requested through the account team.", source=GCA,
   why=["AI root-cause analysis.", "Shows which code uses CPU and memory; reads no logs.", "You write the SQL and read the rows yourself.", "Shows where requests spend time; you find the cause."]),
 Q('mon', 's', "You want a list of VMs that have been idle for weeks, with suggested actions and savings. Where should you look?",
   ["Active Assist", "The cost breakdown report", "Metrics Explorer", "Cloud Asset Inventory"],
