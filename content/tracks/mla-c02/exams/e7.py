@@ -9,10 +9,10 @@ CASE = ""
 
 QS = [
 # ---------------- D1 collect and store (5)
-Q('ingest', 's', "A training job reads millions of small objects from S3 and waits for each request. The team wants single-digit millisecond access without changing how the code calls S3. Which option does SageMaker AI support for this?",
-  ["S3 Express One Zone directory buckets", "An FSx for Lustre file system with the data", "S3 Transfer Acceleration for the bucket", "An S3 access point for the training job"],
+Q('ingest', 's', "A training job reads millions of small objects from S3 and waits for each request. The team wants single-digit millisecond access. Which option does SageMaker AI support for this?",
+  ["S3 Express One Zone directory buckets", "S3 Intelligent-Tiering for the bucket", "S3 Transfer Acceleration for the bucket", "An S3 access point for the training job"],
   "A", "Training jobs can read from S3 Express One Zone directory buckets, which answer in single-digit milliseconds and are used through the S3 API.", source=DATA,
-  why=["Lowest-latency S3 class.", "Fast, but the code would read files, not call S3.", "Speeds up transfers over long distances, not inside a Region.", "A separate name and policy for the same storage."]),
+  why=["Lowest-latency S3 class.", "Moves objects to cheaper tiers; none is faster than S3 Standard.", "Speeds up transfers over long distances, not inside a Region.", "A separate name and policy for the same storage."]),
 Q('ingest', 's', "A new training pipeline uses Pipe input mode copied from an old project. What does AWS now recommend instead?",
   ["Fast File mode", "File mode with a manifest", "Pipe mode with more pipes", "Copying data to EBS by hand"],
   "A", "Pipe mode is legacy; AWS recommends Fast File mode, which streams S3 data through a file interface.", source=DATA,

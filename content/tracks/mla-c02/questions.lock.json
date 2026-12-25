@@ -299,7 +299,7 @@
 {"id": "e6q48", "exam": 6, "rev": 1, "ans": "A", "stem": "fa9d62edbd", "opts": ["45feb89a94", "eefcc034d9", "5780f1ab71", "9ada411df0"], "kind": "s", "pos": 47, "perm": [1, 3, 2, 0]},
 {"id": "e6q49", "exam": 6, "rev": 1, "ans": "A", "stem": "0f040b2e3d", "opts": ["29e9667052", "71541180bd", "5d7e3a0b05", "7b56074134"], "kind": "s", "pos": 11, "perm": [3, 1, 0, 2]},
 {"id": "e6q50", "exam": 6, "rev": 1, "ans": "YYN", "stem": "4ea63c5860", "opts": ["9821a038fa", "62093b50c8", "de285e44bd"], "kind": "yn", "pos": 19, "perm": [0, 1, 2]},
-{"id": "e7q1", "exam": 7, "rev": 1, "ans": "A", "stem": "1426ae1a6c", "opts": ["1ad8e58a57", "e7ac64506c", "21d19bda1a", "6fdf7dc6ea"], "kind": "s", "pos": 42, "perm": [0, 1, 2, 3]},
+{"id": "e7q1", "exam": 7, "rev": 1, "ans": "A", "stem": "5e179ef21c", "opts": ["1ad8e58a57", "b588d2086d", "21d19bda1a", "6fdf7dc6ea"], "kind": "s", "pos": 42, "perm": [0, 1, 2, 3]},
 {"id": "e7q2", "exam": 7, "rev": 1, "ans": "A", "stem": "66a439ecb7", "opts": ["7fae6a84ea", "881752cdb0", "5b9c999588", "e8d5c92f82"], "kind": "s", "pos": 50, "perm": [0, 2, 3, 1]},
 {"id": "e7q3", "exam": 7, "rev": 1, "ans": "A", "stem": "beb62ff5cc", "opts": ["a42254df52", "7fae6a84ea", "13f2a84d48", "93341aa121"], "kind": "s", "pos": 34, "perm": [1, 0, 3, 2]},
 {"id": "e7q4", "exam": 7, "rev": 1, "ans": "A", "stem": "d13a0bf4fa", "opts": ["5a884a9c21", "2dfa66079d", "28e8620bbf", "3d88304c50"], "kind": "s", "pos": 29, "perm": [3, 1, 0, 2]},
