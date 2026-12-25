@@ -76,7 +76,7 @@ Q('select', 's', "An insurer receives scanned claim forms and needs the values o
   "A", "Textract extracts text, forms and tables from scanned documents without training a model.", source=TEXTRACT,
   why=["Forms and tables from scans.", "Analyzes text it is given; no OCR of forms.", "Images and video labels.", "Search service, in maintenance."]),
 Q('select', 's', "A support assistant runs on a model that was fine-tuned on the product manuals last quarter. It now describes menus that no longer exist, and agents can't tell which manual an answer came from. What should the team move to?",
-  ["Retrieval augmented generation with a knowledge base", "A guardrail with a contextual grounding check on each answer", "Continued pre-training on the changed manuals every week", "Reinforcement fine-tuning that rewards answers with a source"],
+  ["Retrieval augmented generation with a knowledge base", "A guardrail with a contextual grounding check on each answer", "A small model distilled on the changed manuals every week", "Reinforcement fine-tuning that rewards answers with a source"],
   "A", "RAG retrieves current content at query time and returns citations; updating means syncing documents again, not training a model again.", source=CHUNK,
   why=["Fresh content with citations.", "Scores an answer against a source; it finds no source.", "Still answers from memory, with no source to show.", "Trains a style; the facts and sources stay in old weights."]),
 Q('select', 's', "A retailer needs a 12-week daily sales forecast for thousands of related products, using their shared history. Which SageMaker AI built-in algorithm is designed for this?",
