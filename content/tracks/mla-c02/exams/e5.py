@@ -133,7 +133,7 @@ Q('deploy', 's', "Security requires that the inference container runs inside the
   ["Serverless Inference", "Real-time endpoint", "Asynchronous endpoint", "Batch transform"],
   "A", "Serverless Inference does not support VPC configuration or network isolation.", source=SERVERLESS,
   why=["No VPC configuration support.", "Supports VpcConfig.", "Supports VpcConfig.", "Supports VpcConfig."]),
-Q('deploy', 's', "One agent on AgentCore Runtime serves many users. The team gives each user a separate session ID and sets up nothing else. What can it count on?",
+Q('deploy', 's', "One agent on AgentCore Runtime serves many users, and the team gives each user a separate session ID. What does the runtime guarantee by itself?",
   ["No session data leaks between users", "Each user's preferences are kept for the next visit", "Each user's identity is verified at sign-in", "Each agent call stays inside the company's VPC"],
   "A", "Each session gets its own microVM with separate compute, memory and file system, and the microVM is cleaned up afterwards. Authentication, long-term memory and networking are separate features.", source=ACWHAT,
   why=["Prevents cross-user leakage.", "A session is temporary; AgentCore Memory keeps preferences.", "That is inbound authentication, set up separately.", "That is the network configuration, not the session."]),
