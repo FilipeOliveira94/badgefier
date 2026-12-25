@@ -10,7 +10,7 @@ Prompt engineering is the cheapest way to change a foundation model's behaviour:
 ## Parts of a prompt
 tags: prompting
 > - **Instruction**: the task. **Context**: background or role. **Input data**: the text to work on. **Output format**: the shape of the answer.
-> - **Negative prompts** say what to leave out (common for image models: "no text, no watermark").
+> - **Negative prompts** say what to leave out (common for image models). Name only the thing: "text, watermark", not "no text".
 > - A **system prompt** sets persistent role and rules for a conversation.
 
 Models do not remember earlier API calls; a chat application resends earlier turns as part of each prompt.
