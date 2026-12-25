@@ -75,7 +75,7 @@ Q('rbac', 's', "A custom role includes Microsoft.Compute/* in Actions and Micros
   ["Compute, minus VM delete", "All of compute; NotActions is for data actions", "Compute, and no other role can add VM delete", "Compute, except all actions on VMs"],
   "A", "NotActions subtracts the delete action from the wildcard in Actions. It isn't a deny rule: a second role assignment can still allow the deletion.", source=RDEF,
   why=["Everything in compute except VM delete.", "NotActions is for control plane actions; NotDataActions is for data.", "NotActions isn't a deny; another role can still grant the action.", "NotActions takes away only the action it lists."]),
-Q('rbac', 's', "A user is Owner of RG1 only. Can they assign the Reader role on RG2 in the same subscription?",
+Q('rbac', 's', "A user has one role assignment: Owner, made at RG1. RG2 is in the same subscription. Can the user assign the Reader role on RG2?",
   ["No, Owner applies to RG1 only", "Yes, Owner covers the subscription", "Yes, Reader is a lower role than Owner", "No, an Owner can't assign roles"],
   "A", "Role assignments are limited to their scope and the scopes below it.", source=RBAC,
   why=["Scope stops at RG1.", "Owner was assigned at RG1.", "The level of the role doesn't matter; the scope does.", "An Owner can assign roles, but only inside RG1 here."]),
@@ -120,10 +120,10 @@ Q('stor', 's', "Account stgeo uses GRS. During normal operations, can an app rea
   why=["GRS secondary is readable only after failover.", "That needs RA-GRS.", "Not how endpoints work.", "Tier doesn't matter."]),
 
 # ---------------- D3 compute (12)
-Q('iac', 'dd', "Complete the Bicep parameter so only the two environment names are accepted and the name has at least 3 characters.\n```bicep\n{{1}}([\n  'dev'\n  'prod'\n])\n{{2}}(3)\nparam environment string\n```",
+Q('iac', 'dd', "Complete the Bicep parameter so that a deployment fails for any other environment name, and for a name of fewer than 3 characters.\n```bicep\n{{1}}([\n  'dev'\n  'prod'\n])\n{{2}}(3)\nparam environment string\n```",
   [["@allowed", "@sealed", "@discriminator"], ["@minLength", "@maxLength", "@minValue"]],
   "AA", "@allowed restricts the values; @minLength sets the minimum length of a string. @minValue is for integers, and @sealed and @discriminator are for object types.", source=BICEP),
-Q('iac', 's', "You deploy a template with az deployment group create. Where do you pass a parameter file?",
+Q('iac', 's', "You deploy main.json with az deployment group create. The values for production are in main.parameters.json, in the same folder. What do you add to the command?",
   ["--parameters @main.parameters.json", "--template-uri main.parameters.json", "--query-string main.parameters.json", "--template-file main.parameters.json"],
   "A", "Parameter files are passed with --parameters, using @ for a local file.", source=DEPCLI,
   why=["Passes the parameter file.", "Points to a template.", "It carries a SAS token for linked templates.", "It is for the template itself."]),
