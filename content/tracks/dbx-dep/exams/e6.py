@@ -191,10 +191,10 @@ Q('tune', 's', "A notebook on serverless compute runs a slow query. Where do you
   why=["Available.", "Not exposed the classic way.", "Not for serverless.", "No access."]),
 
 # ---------------- D6 security & compliance (5)
-Q('acl', 's', "A job will merge changes from bronze into a silver table. Its service principal has USE CATALOG and USE SCHEMA for both, and it can already read silver. Which grants on the tables are still missing, with least privilege?",
-  ["SELECT on bronze, MODIFY on silver", "BROWSE on bronze, MODIFY on silver", "SELECT on bronze, MANAGE on silver", "SELECT on bronze, ALL PRIVILEGES on silver"],
+Q('acl', 's', "A job will merge changes from bronze into a silver table, with updates, inserts and deletes. Its service principal has USE CATALOG and USE SCHEMA for both, and it can already read silver. Which grants on the tables are still missing, with least privilege?",
+  ["SELECT on bronze, MODIFY on silver", "BROWSE on bronze, MODIFY on silver", "SELECT on bronze, MANAGE on silver", "SELECT on bronze, INSERT on silver"],
   "A", "SELECT lets the job read bronze. MODIFY lets it insert, update and delete rows in silver, which is what a merge does.", source=PRIVS,
-  why=["Minimum needed.", "BROWSE shows only metadata, so the job can't read the rows of bronze.", "MANAGE is for grants, ownership and dropping the table; it is far more than a merge needs.", "The merge would work, but the principal gets more than it needs."]),
+  why=["Minimum needed.", "BROWSE shows only metadata, so the job can't read the rows of bronze.", "MANAGE is for grants, ownership and dropping the table; it doesn't let the job write rows.", "INSERT only adds new rows, but this merge also updates existing ones."]),
 Q('acl', 's', "Why do teams move from per-table row filters to ABAC policies as the estate grows?",
   ["One policy covers all tagged tables, even new ones", "ABAC policies are faster than any filter", "Row filters can't check a user's group membership", "Row filters are deprecated"],
   "A", "ABAC scales by tags rather than per-table setup.", source=ABAC,
