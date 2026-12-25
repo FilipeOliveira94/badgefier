@@ -127,9 +127,9 @@ Q('opsvm', 's', "One sensitive VM must not accept the SSH keys added at project 
   "A", "The block-project-ssh-keys metadata option ignores project-level keys on that VM.", source=SSH,
   why=["Ignores project keys.", "Takes the access to all the other VMs away.", "Then the VM ignores all keys in metadata, its own too.", "Works next to the project keys; those still get in."]),
 Q('opsvm', 's', "An old custom image should no longer be used for new VMs, but existing references must keep working for a while. What should you do?",
-  ["Deprecate it", "Delete the image", "Mark it obsolete", "Export it"],
+  ["Deprecate it", "Delete the image", "Remove its users' Image User role", "Export it"],
   "A", "Deprecating marks an image as no longer recommended: it still works, with a warning, and image families skip it. An obsolete or deleted image can't be used any more.", source=IMG,
-  why=["Soft retirement.", "Breaks references.", "Any use then fails, also from existing references.", "Makes a copy in Cloud Storage; the image stays as it is."]),
+  why=["Soft retirement.", "Breaks references.", "Their existing references then stop working too.", "Makes a copy in Cloud Storage; the image stays as it is."]),
 # ---------------- D3 GKE / Cloud Run ops (4)
 Q('opsk8s', 's', "Pods on GKE take jobs from a Pub/Sub subscription. Most of the time a job waits for an outside API, so CPU use stays low while thousands of messages wait. How should the HorizontalPodAutoscaler scale?",
   ["On an external backlog metric", "On load balancer traffic", "On average memory utilization", "On a lower CPU target"],
