@@ -176,9 +176,9 @@ Q('ml', 's', "Support tickets are stored as text in BigQuery. You need a new col
   "A", "AI.CLASSIFY assigns categories that you list, with a model BigQuery manages, from SQL. ML.UNDERSTAND_TEXT can also classify, but through the Cloud Natural Language API, with that API's categories.", source=GENAI,
   why=["Classifies text into categories.", "Rates each row with a number.", "Answers true or false to one condition.", "Uses the Natural Language API and its own category list, not Gemini."]),
 Q('ml', 'm2', "You prepare 500,000 PDF manuals in Cloud Storage for a RAG assistant in BigQuery. Which two steps are part of preparing the data? Each correct answer is a complete solution.",
-  ["Split the extracted text into chunks with source metadata", "Generate embeddings for each chunk with ML.GENERATE_EMBEDDING", "Load the PDF files into a table with a BigQuery load job", "Tune the Gemini model on the text of the manuals", "Build a search index on the file names and their folders"],
+  ["Split the extracted text into chunks with source metadata", "Generate embeddings for each chunk with AI.GENERATE_EMBEDDING", "Load the PDF files into a table with a BigQuery load job", "Tune the Gemini model on the text of the manuals", "Build a search index on the file names and their folders"],
   "AB", "RAG data prep parses and chunks documents, keeps metadata, and stores an embedding per chunk for vector search. The model itself isn't changed: it receives the passages that the search finds.", source=VEC,
-  why=["Chunks are the retrieval unit.", "Vectors enable semantic search.", "Load jobs read CSV, JSON, Avro, Parquet and ORC, not PDF.", "RAG gives the model passages at question time; no tuning.", "Matches words in names, not the content of the manuals."]),
+  why=["Chunks are the retrieval unit.", "Vectors enable semantic search.", "Load jobs read CSV, JSON, Avro, Parquet and ORC, not PDF.", "RAG gives the model passages at question time; no tuning.", "Matches words in names, not the content of the manuals."], rev=2),
 
 Q('share', 's', "A partner subscribes to your BigQuery sharing listing and runs queries against the linked dataset. Who pays for those queries?",
   ["The subscriber", "The publisher", "Split evenly between them", "Nobody: shared queries are free"],
