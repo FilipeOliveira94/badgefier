@@ -26,7 +26,7 @@ Q('code', 's', "A serverless job behaved differently after a platform update bec
   "A", "Unpinned tasks use the latest version available at creation; pin a version for repeatable runs.", source=SENV,
   why=["Fixed runtime libraries.", "Not a serverless switch.", "Not supported on serverless.", "Cost/startup only."]),
 Q('pipe', 's', "Fraud checks read the gold table of a pipeline and need the payments of the last few seconds. The source is a Kafka topic. How should the pipeline run?",
-  ["In continuous mode", "In triggered mode, from a job with a continuous trigger", "In triggered mode, on performance-optimized compute", "In triggered mode, with smaller micro-batches"],
+  ["In continuous mode", "In triggered mode, in a continuous job", "In triggered mode, on serverless compute", "In triggered mode, with smaller micro-batches"],
   "A", "In continuous mode, the pipeline processes data as it arrives and doesn't stop. A triggered update reads what is available when it starts, and then stops.", source=PMODE,
   why=["Lowest latency.", "After each run, it can take up to a minute until the next run starts.", "Compute starts faster, but each update stops when it has read the available data.", "Smaller batches give results earlier, but the update still stops at the end of the available data."]),
 Q('pipe', 's', "A pipeline on classic compute with the Core edition fails when an AUTO CDC flow is added. What fixes it?",
