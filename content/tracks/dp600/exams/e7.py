@@ -135,8 +135,8 @@ Q('get', 's', "In the OneLake catalog's Endorsed items view, which items are lis
 
 # ---------------- D2 transform (9)
 Q('xf', 's', "A sheet has Region plus one column per month, and a new month column appears every month. Which transformation keeps working without edits?",
-  ["Unpivot other columns from Region", "Select every month, then Unpivot columns", "Select Region, then Pivot column on it", "Transpose the table, then promote headers"],
-  "A", "Unpivot other columns includes columns added later.", source=UNPIVOT,
+  ["Unpivot other columns from Region", "Select every month, then Unpivot only selected columns", "Select Region, then Pivot column on it", "Transpose the table, then promote headers"],
+  "A", "Unpivot other columns includes columns added later. Unpivot only selected columns works on the columns that were selected, so a new month stays a column.", source=UNPIVOT,
   why=["Picks up new months.", "Lists fixed columns.", "Wrong direction.", "Wrong shape."]),
 Q('xf', 's', "You want to inspect the rows that share a duplicated InvoiceID before deciding what to remove. Which Power Query action should you use?",
   ["Keep duplicates", "Remove duplicates", "Group by InvoiceID, Count rows", "Column distribution"],
