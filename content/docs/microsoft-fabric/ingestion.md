@@ -17,7 +17,7 @@ tags: fabric.ingestion
 
 | Option | Best for | Key facts |
 | --- | --- | --- |
-| Mirroring | Continuous replication of a database | Azure SQL DB, Azure SQL MI, SQL Server (via gateway), Snowflake, Cosmos DB, PostgreSQL, Azure Databricks Unity Catalog (metadata mirroring, no copy). Lands as Delta; read-only SQL analytics endpoint; replication compute free. Azure SQL needs a system-assigned managed identity and primary keys |
+| Mirroring | Continuous replication of a database | Azure SQL DB, Azure SQL MI, SQL Server (via gateway), Snowflake, Cosmos DB, PostgreSQL, Azure Databricks Unity Catalog (metadata mirroring, no copy). Lands as Delta; read-only SQL analytics endpoint; replication compute free. Azure SQL needs a system-assigned managed identity; since April 2025 tables without a primary key can be mirrored too |
 | Open mirroring | Apps with no built-in connector | App writes change files (Parquet + row marker) to the landing zone |
 | Shortcut | No copy of files/tables | OneLake, ADLS Gen2, Azure Blob, S3, S3-compatible, GCS, Dataverse |
 | Copy job | Bulk or incremental copy, least effort | Full, incremental (watermark), CDC (includes deletes) |
@@ -32,7 +32,8 @@ tags: fabric.ingestion
 tags: fabric.ingestion
 > - Delta folders appear as tables only at the **top level of Tables**.
 > - Deleting a shortcut never deletes the target.
-> - OneLake shortcuts use the **caller's identity**; external ones use the connection's credential.
+> - OneLake shortcuts use the **caller's identity** by default; external ones use the connection's credential.
+> - Exceptions: T-SQL in **delegated identity mode** (the default for new SQL analytics endpoints) and Direct Lake over SQL reach a OneLake shortcut's target as the **item owner**; a shortcut created with **delegated** authentication uses its connection's identity.
 > - Shortcut caching (workspace setting) reduces S3/GCS egress.
 
 Shortcuts can be created in a lakehouse's Tables or Files area and in KQL databases. Cross-workspace data is usually brought in with a shortcut, since warehouse cross-database queries only work within one workspace.

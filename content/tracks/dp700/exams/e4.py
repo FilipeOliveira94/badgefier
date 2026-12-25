@@ -47,8 +47,9 @@ Q('mon','s', "Which should you use to meet the alert requirement?",
 
 # ---- D1
 Q('ws','s', "You need to configure the compute used by Apache Airflow jobs in a workspace. Where is this done?",
-  ["Workspace settings > Data workflow (Apache Airflow) settings, choosing a starter or custom pool","Spark settings > Environment","Capacity settings > Notebooks","Domain settings"],
-  "A", "Data workflow workspace settings control the pool used for Airflow jobs."),
+  ["Workspace settings > Data Factory > Apache Airflow Runtime Settings","Spark settings > Environment","Capacity settings > Notebooks","Domain settings"],
+  "A", "Apache Airflow Runtime Settings, in the Data Factory section of the workspace settings, set the default pool for Airflow jobs: the starter pool or a custom pool.", rev=2,
+  source="https://learn.microsoft.com/en-us/fabric/data-factory/apache-airflow-jobs-workspace-settings"),
 Q('ws','s', "A notebook must use 3 executors with 28 GB each for one session only, without changing the workspace pool defaults. What should you put in the first cell?",
   ["%%configure with a JSON body specifying executor memory/cores/number","spark.conf.set at the end of the notebook","%pip install","A parameter cell"],
   "A", "%%configure sets session-level Spark configuration before the session starts. Executor memory, cores and count are fixed at that point, so code that runs in the session can't change them."),

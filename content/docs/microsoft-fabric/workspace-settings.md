@@ -36,13 +36,13 @@ Environments replace per-notebook `%pip install` for shared dependencies and mak
 ## Workspace-level settings
 tags: fabric.workspace
 > - OneLake: **shortcut caching** for S3/GCS/on-prem (retention 1–28 days).
-> - Data workflow: pool used by Apache Airflow jobs.
+> - **Apache Airflow Runtime Settings** (Data Factory section): default pool for Apache Airflow jobs.
 > - Domain assignment; workspace identity; capacity assignment.
 
 | Setting | Facts |
 | --- | --- |
 | OneLake | Shortcut caching for S3, GCS, S3-compatible and on-premises shortcuts |
-| Data workflows | Compute for Apache Airflow jobs |
+| Apache Airflow Runtime Settings | Default pool for Apache Airflow jobs: starter or custom |
 | Domain | One domain per workspace; domain admins manage domain settings |
 | Workspace identity | Enables trusted workspace access to firewalled ADLS Gen2 |
 | Capacity | Fabric items need a Fabric capacity (F SKU, trial or P SKU) |
