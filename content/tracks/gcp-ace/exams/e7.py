@@ -42,7 +42,7 @@ Q('bill', 's', "A budget's email alerts should also go to the project owners of 
   ["Yes; it's an option", "No; only billing admins get emails", "Only if they're Billing Account Users", "Only by exporting billing data"],
   "A", "Single-project budgets can email project owners in addition to billing roles.", source=BUDGET,
   why=["Supported option.", "Owners can be included.", "Not a requirement.", "Unrelated."]),
-Q('bill', 's', "Finance wants a dashboard of daily costs by project and service built on SQL. What should you set up first?",
+Q('bill', 's', "Finance wants a dashboard on its own SQL that shows each morning what every project and service spent the day before. What should you set up first?",
   ["Cost export to BigQuery", "A budget with Pub/Sub messages", "The cost table as a CSV file", "Asset export to BigQuery"],
   "A", "The standard export gives daily cost rows by project and service in BigQuery.", source=BEXP,
   why=["Cost data for SQL.", "Reports the total against the budget, not cost rows.", "One invoice month per download, by hand; no SQL.", "Holds resources and settings, not what they cost."]),
@@ -112,16 +112,16 @@ Q('net', 's', "Security wants intrusion prevention for traffic to VMs using Goog
   "A", "Cloud NGFW Enterprise adds intrusion prevention.", source=FWP,
   why=["Adds IPS.", "FQDN and threat intel objects.", "Basic rules.", "A routing tier."]),
 # ---------------- D2 tooling (1)
-Q('iac', 's', "Before you update an Infrastructure Manager deployment, you want to know which resources the change would create, replace or delete. What should you use?",
+Q('iac', 's', "Last week, an update of an Infrastructure Manager deployment replaced a database, which nobody had expected. What should the team use before the next update to avoid such a surprise?",
   ["A preview", "A deployment lock", "A state file export", "A new revision"],
   "A", "Infrastructure Manager previews show planned changes before applying.", source=IM,
   why=["Shows planned changes.", "Stops other updates; doesn't show what one would do.", "Shows what exists now, not what would change.", "Records an update that has been applied."]),
 
 # ---------------- D3 VM ops (3)
-Q('opsvm', 's', "You must SSH to a VM from Cloud Shell and don't want to manage keys yourself. What should you run?",
+Q('opsvm', 's', "You need a shell on a Linux VM to look at a config file. You work in Cloud Shell and have never made a key pair for this VM. Which command gets you in?",
   ["gcloud compute ssh VM_NAME --zone=ZONE", "gcloud compute start-iap-tunnel VM_NAME 22", "gcloud compute os-login ssh-keys add", "gcloud compute connect-to-serial-port VM_NAME"],
   "A", "gcloud compute ssh creates and propagates keys (or uses OS Login).", source=SSH,
-  why=["Handles keys.", "Only opens a tunnel; you still run ssh with your own key.", "Uploads a key you made; it doesn't connect.", "Opens the serial console, not SSH to the VM."]),
+  why=["Handles keys.", "Only opens a tunnel; you still run ssh with your own key.", "Uploads a key you made; it doesn't connect.", "Opens the serial console, which must first be enabled on the VM."]),
 Q('opsvm', 's', "Snapshots of production disks are created daily. Old ones pile up and cost money. How should they be removed automatically?",
   ["Schedule retention", "Lower the disk size of the VMs", "Turn on soft delete for snapshots", "Use lifecycle rules on a bucket"],
   "A", "Snapshot schedules include a retention policy that deletes old snapshots.", source=SNAPS,

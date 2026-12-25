@@ -52,7 +52,7 @@ Q('bill', 's', "A project must move from the old billing account to a new one. W
   why=["Required pair.", "Viewers can't change links.", "Costs Manager can't link projects.", "Still needs rights on the new account."]),
 
 # ---------------- D2 compute (4)
-Q('gce', 's', "A Spot VM batch worker should disappear entirely when it is preempted, so no stopped VMs pile up. What should you set?",
+Q('gce', 's', "The Spot VMs of a batch job are preempted several times a day. After a month, the project is full of stopped VMs whose disks still cost money. What should you set on new ones?",
   ["Termination action DELETE", "Termination action STOP", "Auto-delete on its disks", "A maximum run duration"],
   "A", "Spot VMs stop by default; DELETE removes them on preemption.", source=SPOT,
   why=["Removes preempted VMs.", "Leaves TERMINATED VMs.", "Removes the disks when the VM is deleted, but it's only stopped.", "Ends the VM after a set time; it doesn't change what preemption does."]),
@@ -69,7 +69,7 @@ Q('gce', 's', "A database VM must keep its block storage writable in a second zo
   "A", "Hyperdisk Balanced High Availability writes to two zones at once and lets you set IOPS and throughput. Regional Persistent Disk also covers two zones, but its performance depends on the disk's size.", source=HD,
   why=["Two-zone replication.", "Several VMs can write, but the disk stays in one zone.", "In two zones, but its performance follows its size; you can't provision it.", "Fast, but in one zone; a snapshot isn't a writable disk."]),
 # ---------------- D2 containers (3)
-Q('cont', 's', "An app must process each message published to a Pub/Sub topic with a small function and no servers. What should you deploy?",
+Q('cont', 's', "Each message in a Pub/Sub topic must go through thirty lines of Python, and the team doesn't want to look after servers. What should you deploy?",
   ["A Cloud Run function with a Pub/Sub trigger", "A Cloud Tasks queue behind the topic", "A Cloud Run job started by a scheduler", "A BigQuery subscription on the topic"],
   "A", "Cloud Run functions can be triggered by Pub/Sub messages.", source=RUNFN,
   why=["Event-driven, serverless.", "Takes tasks that a sender adds; it doesn't subscribe to topics.", "Runs at set times, not for each message.", "Writes the messages to a table; it runs no code."]),

@@ -17,7 +17,7 @@ Q('setup', 's', "An organization policy must allow new resources in europe-west1
   ["A list constraint", "A boolean constraint", "A tag binding", "An IAM deny policy"],
   "A", "List constraints hold allowed or denied values; boolean constraints are on or off.", source=ORGP,
   why=["Values list.", "Is only on or off; it can't hold region names.", "Marks resources, so that a policy can treat them differently.", "Takes permissions away from people; it isn't an organization policy."]),
-Q('setup', 's', "A Cloud Run deployment fails because the project may not use more CPU in that region. Where can you see how much is in use, how much is allowed, and ask for more?",
+Q('setup', 's', "A Cloud Run deployment fails with the message that the project has no CPU left in that region. The team wants to know how close its other regions are to the same problem. Where can it look?",
   ["Quotas & System Limits", "The service's metrics tab", "Committed use discounts", "The reservations page"],
   "A", "The Quotas page shows usage, limits and lets you request increases.", source=QUOTA,
   why=["Usage and limits.", "Shows the use of one service, not what the project may use.", "A lower price for steady use; allows no extra CPU.", "Holds Compute Engine capacity that you set aside."]),
@@ -38,7 +38,7 @@ Q('bill', 's', "Your company buys Google Cloud through a reseller, and you want 
   ["Spend caps are not available to reseller accounts", "Spend caps cover every service once enabled for you", "Spend caps apply to whole folders of projects", "Spend caps delete resources when reached"],
   "A", "Spend cap budgets are only for first-party customers, per project and supported service, and they pause usage without deleting resources.", source=SPENDCAP,
   why=["Resellers are out of scope.", "Only some services.", "Project-level only.", "Resources aren't deleted."]),
-Q('bill', 's', "A budget should ignore credits and discounts so the team sees gross costs. Where is this set?",
+Q('bill', 's', "The alerts of a budget never fire, because committed use discounts and promotional credits keep the bill low. The team wants to be warned as if it had none of these. Where is this set?",
   ["In the budget's savings options", "In the budget's amount type", "In the budget's alert thresholds", "In the filters of the billing report"],
   "A", "Budgets can include or exclude savings such as credits and discounts.", source=BUDGET,
   why=["Budget setting.", "A fixed amount or last period's spend.", "Set at which share of the budget an email goes out.", "Change only what the report shows."]),
@@ -184,7 +184,7 @@ Q('mon', 's', "Every Linux VM with the label team=web, old or new, must have the
   why=["Fleet-wide install.", "Reaches only VMs created from it, not the old ones.", "Updates packages that are already installed.", "Shows which VMs lack the agent; installs nothing."]),
 
 # ---------------- D4 IAM (5)
-Q('iam', 's', "Which principal identifier grants a role to the Google group dev-team@example.com?",
+Q('iam', 's', "The twelve members of a team all get the mail sent to dev-team@example.com in Google Workspace. A single line in the IAM policy must give the twelve of them a role. Which principal do you use?",
   ["group:dev-team@example.com", "user:dev-team@example.com", "domain:dev-team@example.com", "principalSet:dev-team@example.com"],
   "A", "Groups use the group: prefix.", source=ROLES,
   why=["Group prefix.", "For the account of one person.", "Takes a domain name, and covers everyone in it.", "For groups from workforce or workload pools, with a longer path."]),
