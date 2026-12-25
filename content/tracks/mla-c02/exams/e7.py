@@ -53,7 +53,7 @@ Q('feat', 'm2', "A company prepares data to customize a Bedrock model. Which two
   why=["Correct pairing.", "Correct pairing.", "Distillation needs prompts.", "RFT needs prompts and a reward.", "CPT uses unlabeled text."]),
 
 # ---------------- D1 quality and bias (4)
-Q('dq', 's', "Analysts prepare orders in DataBrew. Before they publish a dataset, they want a pass or fail result for two checks: amounts are positive and order IDs are unique. What should they create?",
+Q('dq', 's', "Analysts prepare orders in DataBrew. Last week a published dataset had negative amounts and repeated order IDs, and nobody noticed. What should they create so that DataBrew marks such a dataset as failed?",
   ["A DataBrew data quality ruleset", "A DataBrew schedule for the recipe job", "A DataBrew profile job with default statistics", "A DataBrew recipe with two filter steps"],
   "A", "A DataBrew ruleset holds data quality rules and is validated in a profile job, with a result for each rule. Statistics alone leave the judgement to the reader.", source=BREWDQ,
   why=["Validates business rules.", "Sets when a job runs, not what it checks.", "Describes the columns; it doesn't pass or fail them.", "Removes rows without telling whether a check failed."]),

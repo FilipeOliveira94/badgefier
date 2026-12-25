@@ -53,10 +53,10 @@ Q('feat', 's', "You prepare data to fine-tune a text model in Amazon Bedrock wit
   why=["Correct JSON Lines record shape.", "CSV is not the accepted format.", "That is continued pre-training data.", "Bedrock tokenizes for you."]),
 
 # ---------------- D1 quality and bias (4)
-Q('dq', 's', "A Glue ETL job loads daily orders. Records with a missing customer ID must be kept out of the curated table and stored separately for review. Which approach requires the least custom code?",
+Q('dq', 's', "A Glue ETL job loads 2 million orders a day into a table that reports read. A few dozen have no customer ID, and reports with such rows show wrong totals. The support team can look up the missing IDs. Which approach fits with the least custom code?",
   ["Add AWS Glue Data Quality rules in the job and route the failing records", "Add AWS Glue Data Quality rules in the job and fail it when a rule fails", "Run AWS Glue Data Quality rules on the curated table after each load", "Add the FillMissingValues transform to the job before the write step"],
   "A", "Glue Data Quality in ETL jobs evaluates DQDL rules and can identify the records that failed, so the job can write them to another location. Rules on the catalog table check the data only after it has landed.", source=GDQ,
-  why=["Rules plus row-level failure output.", "Stops the load for the good records too.", "The bad records are already in the table.", "Predicts a value for the ID and sets no record aside."]),
+  why=["Rules plus row-level failure output.", "Stops the load for the good records too.", "The reports read the bad rows before anybody acts.", "Predicts a value for the ID and sets no record aside."]),
 Q('dq', 's', "In a loan dataset, 70% of male applicants are labeled approved but only 40% of female applicants are. Which pre-training bias metric measures this difference?",
   ["Difference in proportions of labels (DPL)", "Class imbalance (CI) between the two facets", "Kullback-Leibler divergence of the features", "Accuracy difference between predicted groups"],
   "A", "DPL compares the share of positive labels between facets in the training data.", source=DPL,
@@ -83,10 +83,10 @@ Q('select', 's', "A retailer needs a 12-week daily sales forecast for thousands 
   ["DeepAR", "k-means", "Linear Learner", "Random Cut Forest"],
   "A", "DeepAR is a supervised algorithm for forecasting one-dimensional time series with RNNs and learns across related series.", source=ALGOS,
   why=["Forecasting across many series.", "Clustering, not forecasting.", "Generic regression, no time structure.", "Anomaly detection."]),
-Q('select', 's', "Two Bedrock models look similar on public benchmarks. Which approach gives the most reliable choice for a company's own summarization task?",
+Q('select', 's', "Two Bedrock models score almost the same on public benchmarks. An insurer must choose one to summarize its claim files. Which approach gives the most reliable choice?",
   ["Run a Bedrock evaluation on the company's own prompts", "Let Intelligent Prompt Routing choose between the two models", "Run a Bedrock evaluation with a built-in summarization dataset", "Compare the latency and token metrics of both in CloudWatch"],
   "A", "Evaluating candidates on your own representative prompts shows how they perform on your task. Built-in datasets come from open-source data, so they repeat what the public benchmarks already said.", source=EVAL,
-  why=["Task-specific comparison.", "Predicts per request within one family; it compares nothing for you.", "Public data again, not the company's texts.", "Speed and usage say nothing about summary quality."]),
+  why=["Task-specific comparison.", "Predicts per request within one family; it compares nothing for you.", "Public data again, not the insurer's files.", "Speed and usage say nothing about summary quality."]),
 
 # ---------------- D2 train and tune (4)
 Q('train', 's', "A training job uses a custom PyTorch script and needs two extra pip packages. You want to keep using the AWS-managed PyTorch container. What is the simplest approach?",

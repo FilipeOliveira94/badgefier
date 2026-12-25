@@ -83,10 +83,10 @@ Q('select', 's', "A team wants to use several FMs from different providers throu
   ["Amazon Bedrock", "SageMaker HyperPod", "Amazon EC2 P5", "AWS Batch jobs"],
   "A", "Bedrock offers many FMs through a single serverless API.", source=PROFILES,
   why=["Serverless, many models.", "Training clusters.", "Self-managed GPUs.", "Batch compute, self-managed."]),
-Q('select', 's', "Most customer questions are simple, but 10% need deep reasoning. A large model answers all of them today at high cost. Which design lowers cost with little quality loss?",
+Q('select', 's', "One large model answers all customer questions of an online shop, at high cost. In a review, a small model would have answered 900 of 1,000 questions equally well. Which design lowers cost with little quality loss?",
   ["Route simple questions to a small model", "Send every question to the small model", "Limit all answers to 200 output tokens", "Send every question with the Priority tier"],
   "A", "Routing simple requests to a smaller model and only hard ones to the large model cuts cost where the large model adds nothing.", source=RIGHTSIZE,
-  why=["Right-sizes per request.", "Cheaper, but the 10% that need reasoning get worse answers.", "Cuts off the long answers of the hard questions.", "Faster answers at a higher price."]),
+  why=["Right-sizes per request.", "Cheaper, but the other 100 questions get worse answers.", "Cuts off the long answers of the hard questions.", "Faster answers at a higher price."]),
 
 # ---------------- D2 train and tune (4)
 Q('train', 's', "Training loss decreases very slowly and is still falling steadily after many epochs, with no sign of overfitting. What is a likely cause?",
@@ -143,7 +143,7 @@ Q('deploy', 's', "Batch scoring of 10 million rows runs once a week on a SageMak
   why=["No persistent endpoint.", "Always on.", "Per request, small payloads.", "Always on."]),
 
 # ---------------- D3 provisioning (4)
-Q('infra', 's', "An asynchronous endpoint must tell the client application when each prediction is ready or has failed. What should you configure?",
+Q('infra', 's', "A client sends videos to an asynchronous endpoint and then asks S3 every few seconds for the result. When a prediction breaks, it asks forever. What should you configure instead?",
   ["Amazon SNS success and error topics", "An S3 event notification on the output path", "An EventBridge rule on endpoint status changes", "A CloudWatch alarm on the request backlog"],
   "A", "Asynchronous inference can send a message to one SNS topic for each success and to another for each error, with the location of the result.", source=ASYNC,
   why=["Built-in notifications.", "A failed prediction writes no object there.", "Reports the state of the endpoint, not of one prediction.", "Shows how many requests wait, not which are done."]),
@@ -155,7 +155,7 @@ Q('infra', 's', "During load tests, an endpoint adds instances too slowly when t
   ["Decrease the scale-out cooldown", "Decrease the scale-in cooldown", "Raise the target metric value", "Raise the maximum capacity"],
   "A", "The scale-out cooldown is the wait between two scale-out activities; a shorter one lets the next instances start sooner. A higher target value would delay scaling.", source=ASPOL,
   why=["Faster scale-out.", "Removes instances sooner after the spike.", "Delays scale-out.", "The limit wasn't reached; the instances just come late."]),
-Q('infra', 's', "When a pipeline starts, it gets a list of store regions, at times 12 and at times 30. It must train one model for each region, all at the same time. Which pipeline step fits?",
+Q('infra', 's', "A pipeline trains one model per store region, with a copy of the same training step for every region. Last week two regions were added to the input table, but nobody added steps for them. Which step type avoids this?",
   ["ForEach step", "Tuning step", "Lambda step", "Condition step"],
   "A", "The ForEach step runs its body once for each item of a list that is known only at run time.", source=PSTEPS,
   why=["Fan-out over a list.", "Runs many jobs on the same data with other hyperparameters.", "Calls one Lambda function and waits for its result.", "Chooses one of two branches."]),
@@ -169,7 +169,7 @@ Q('mlops', 's', "A new model version is low risk. The team wants the update to f
   ["All at once", "Canary", "Linear", "Rolling"],
   "A", "All-at-once shifts all traffic to the new fleet in one step, followed by a single baking period in which an alarm can trigger a rollback.", source=BG,
   why=["One switch with baking.", "Waits once after the small part and once after the rest.", "Waits after each of several equal parts.", "Replaces the fleet in batches, each with its own wait."]),
-Q('mlops', 's', "Version 5 of a prompt gives worse answers than version 4, and nobody remembers what was changed. What can the team do in Prompt Management?",
+Q('mlops', 's', "Since an application moved from version 4 to version 5 of a prompt, its answers are worse. The team wants to find the cause. What can it do in Prompt Management?",
   ["Compare two versions of a prompt", "See the test scores saved with each version", "Merge good lines of version 4 into version 5", "Undo the changes of version 5 one by one"],
   "A", "Prompt Management shows two versions side by side with their differences. To go back, applications can point to version 4 again.", source=PM,
   why=["Version comparison.", "A version keeps text and settings, not test scores.", "A version can't be edited; only the draft can.", "A version is a snapshot; single edits are not kept."]),
@@ -219,7 +219,7 @@ Q('sec', 's', "Auditors need a record of every data-plane call to an MLflow App 
   ["CallMlflowApp data events", "CreateMlflowApp management events", "CloudTrail Insights events", "InvokeEndpoint data events"],
   "A", "Data-plane calls to MLflow Apps appear in CloudTrail as CallMlflowApp data events, which must be enabled explicitly and cost extra.", source=MLFLOW,
   why=["Captures data-plane calls.", "Show who created the app, not who logs runs in it.", "Flag unusual rates of calls; they don't list each call.", "Record calls to inference endpoints."]),
-Q('sec', 's', "Security wants Amazon Inspector findings for ML container images to appear next to the findings of other services, in one place. Where can they flow?",
+Q('sec', 's', "A security team watches the findings of several AWS services in one console and doesn't want to open Amazon Inspector for its ML container images. Which service can receive the findings of Inspector?",
   ["AWS Security Hub CSPM", "Amazon Macie", "AWS CloudTrail Lake", "Amazon GuardDuty"],
   "A", "Inspector findings can flow to AWS Security Hub CSPM, which collects findings of several services, and to Amazon EventBridge.", source=INSPECT,
   why=["Central security findings.", "Finds sensitive data in S3.", "Stores events of API calls for queries.", "Detects threats from logs; it takes in no Inspector findings."]),

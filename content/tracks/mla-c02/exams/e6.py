@@ -53,10 +53,10 @@ Q('feat', 's', "A knowledge base with fixed-size chunking misses some facts. The
   why=["Keeps boundary text together.", "More borders, so more sentences are cut.", "Changes the order; each chunk still has half a sentence.", "Adds keyword matches; the sentences stay cut."]),
 
 # ---------------- D1 quality and bias (4)
-Q('dq', 's', "A Glue ETL job loads partner files into a data lake table that many training pipelines read. Rows that break a rule must never become visible in the table. Where should the Glue Data Quality rules run?",
+Q('dq', 's', "A Glue ETL job loads partner files into a data lake table every night. Training pipelines read the table while the load is still running. Where should the Glue Data Quality rules run?",
   ["Inside the Glue ETL job before writing", "On the Data Catalog table after each load", "In the crawler that updates the table", "In each training pipeline that reads the table"],
   "A", "Data quality rules in the ETL job are proactive: they filter bad rows before the job writes. Rules on a Data Catalog table check data that has already landed.", source=GDQ,
-  why=["Stops bad data before load.", "Finds the rows when readers can already see them.", "A crawler finds schemas and partitions; it runs no rules.", "Every reader repeats the check, and the rows are in the table."]),
+  why=["Stops bad data before load.", "Rows that pipelines have already read are checked too late.", "A crawler finds schemas and partitions; it runs no rules.", "Every reader repeats the check, and the rows are in the table."]),
 Q('dq', 's', "A skin condition classifier performs poorly for darker skin tones. Of its 10,000 training images, 40 show them. What helps most?",
   ["Collect more images of that group", "Copy the 40 images until the groups are equal", "Report accuracy for each skin tone", "Remove the skin tone column from the metadata"],
   "A", "Forty images can't show how a condition looks across a whole group. New, varied examples fix the gap in the data; copies and reports don't.", source=BIASPRE,
@@ -79,7 +79,7 @@ Q('select', 's', "A web service has a year of login records without fraud labels
   ["IP Insights", "Random Cut Forest", "Object2Vec", "K-Means"],
   "A", "IP Insights learns from (entity, IPv4 address) pairs without labels and scores how unexpected a new pair is.", source=ALGOS,
   why=["IP-to-entity patterns.", "Finds anomalies in numeric data, not in ID and address pairs.", "Learns from pairs that carry a label.", "Groups numeric rows by distance."]),
-Q('select', 's', "An HR assistant must answer questions about 12,000 policy documents. Dozens of them change every month, and employees want to check each answer against its source. What is the most suitable design?",
+Q('select', 's', "An HR assistant must answer questions about 12,000 policy documents, and dozens of them change every month. After a wrong answer, HR must be able to find out which document misled it. What is the most suitable design?",
   ["RAG over a knowledge base with citations", "Supervised fine-tuning on the policy text", "An Amazon Lex bot with an intent per policy", "All policies in a cached system prompt"],
   "A", "RAG retrieves from documents that a sync keeps current, and returns the sources of each answer. A fine-tuned model can't say where an answer comes from.", source=KBRET,
   why=["Current, cited answers.", "No citations; stale monthly.", "A bot allows far fewer intents, each built by hand.", "So many documents don't fit in a context window."]),
@@ -89,7 +89,7 @@ Q('select', 's', "A startup must add document sentiment to its app this week. It
   why=["Ready to use, no training.", "Its text classification is trained on labeled sentences.", "Needs a column with the right answers to learn from.", "Must be trained on labeled documents."]),
 
 # ---------------- D2 train and tune (4)
-Q('train', 's', "A PyTorch training job on eight GPU nodes uses DistributedDataParallel and spends a third of its time exchanging gradients. The team wants to change only a few lines of code. What can it use on SageMaker AI?",
+Q('train', 's', "A PyTorch training job on eight GPU nodes keeps a full copy of the model on each GPU and spends a third of its time exchanging gradients. The team wants to change only a few lines of code. What can it use on SageMaker AI?",
   ["The SMDDP library as the DDP backend", "The SMP library to split the model", "FastFile mode for the training data", "Managed warm pools for the cluster"],
   "A", "SMDDP provides collective operations optimized for the AWS network and works as a backend for PyTorch DDP and FSDP.", source=DIST,
   why=["Optimized collectives for DDP.", "For models too large for one GPU, not for faster exchange.", "Speeds up reading data from S3.", "Saves startup time between jobs."]),
@@ -115,7 +115,7 @@ Q('eval', 's', "A team wants to shadow test a new model version that currently r
   ["Shadow tests do not support serverless endpoints", "Shadow tests need at least three production variants", "Shadow tests return shadow responses to all callers", "Shadow tests work only with GPU instance types"],
   "A", "Endpoints using serverless or asynchronous inference cannot use shadow tests.", source=SHADOW,
   why=["Documented exclusion.", "Not a requirement.", "Shadow responses are not returned.", "Not a requirement."]),
-Q('eval', 's', "A trained loan model approves 62% of applicants under 40 and 38% of those over 40. Which kind of metric reports this gap?",
+Q('eval', 's', "A loan model approves 62% of applicants under 40 and 38% of those over 40. Which kind of metric reports this gap?",
   ["A post-training bias metric on predictions", "A pre-training bias metric on raw labels", "A data drift metric such as PSI", "A feature attribution metric such as SHAP"],
   "A", "Post-training bias metrics compare model predictions across groups, for example the difference in positive proportions in predicted labels. Pre-training metrics look at the labels in the data.", source=POSTBIAS,
   why=["Compares predicted outcomes.", "Looks at data labels, not predictions.", "Compares a feature between two periods, not two groups.", "Explains which features drive a score, not gaps between groups."]),
