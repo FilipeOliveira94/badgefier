@@ -233,10 +233,10 @@ Q('perf', 'm2', "A DateTime column with second precision uses a lot of memory. W
   ["Split it into a date column and a time column", "Round the time to the minute or hour needed", "Store it as text in yyyy-mm-dd hh:mm:ss form", "Add a calculated column with the same value", "Turn on Auto date/time for the column"],
   "AB", "Lower cardinality compresses better.", source=REDUCE,
   why=["Two low-cardinality columns.", "Fewer distinct values.", "Text compresses worse.", "Duplicates data.", "Adds hidden tables."]),
-Q('perf', 's', "An incremental refresh filter uses OrderDate >= RangeStart and OrderDate <= RangeEnd. Some orders appear twice. How should you fix it?",
-  ["Use < RangeEnd for the upper bound", "Use > RangeStart for the lower bound", "Add Remove duplicates to the query", "Turn on Detect data changes for it"],
-  "A", "One bound inclusive and one exclusive keeps boundary rows in a single partition.", source=IR,
-  why=["Exclusive upper bound.", "Loses boundary rows.", "Breaks folding and hides the bug.", "Doesn't fix boundaries."]),
+Q('perf', 's', "An incremental refresh filter uses OrderDate >= RangeStart and OrderDate <= RangeEnd. Some orders appear twice, but each order must be loaded exactly once. How should you fix it?",
+  ["Use < RangeEnd for the upper bound", "Use > RangeStart and < RangeEnd", "Add Remove duplicates to the query", "Turn on Detect data changes for it"],
+  "A", "With one bound inclusive and the other exclusive, a row on the boundary belongs to exactly one partition.", source=IRCONF,
+  why=["The lower bound stays inclusive, so a boundary row is in one partition.", "With no equal sign, an order exactly on a boundary is in no partition.", "Each partition runs the query on its own, so the copy in the other partition stays.", "It only skips refreshing periods without changes."]),
 
 # ---------------- D3 Direct Lake (2)
 Q('dl', 's', "The first query on a Direct Lake model after a refresh is slower than later ones. Why?",
