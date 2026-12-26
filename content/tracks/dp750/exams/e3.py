@@ -77,10 +77,10 @@ Q('identity', 's', "A notebook prints a secret obtained with dbutils.secrets.get
   why=["Redacted output.", "Redaction hides literal values.", "Printing isn't blocked.", "Not hashed."]),
 
 # ---------------- D2 govern (3)
-Q('govern', 's', "Catalog Explorer offers AI-suggested comments for a table. What should a steward do with them?",
-  ["Review and edit them before accepting", "Have a user with BROWSE save them", "Review them after a catalog-wide rollout", "Use them to find columns with PII"],
-  "A", "AI-generated comments are suggestions you can accept or edit. They can be inaccurate, so review them before saving.", source=COMMENTS,
-  why=["Review keeps them accurate.", "Saving needs ownership or MODIFY; BROWSE only shows comments.", "There is no catalog-wide toggle; each comment is generated on request.", "The docs say not to rely on the model to detect PII."]),
+Q('govern', 's', "You run CREATE TABLE sales_eu.orders DEEP CLONE sales.orders to give a team its own copy of a governed table. What does the data steward still have to set on the copy?",
+  ["The Unity Catalog tags", "The table properties", "The partitioning", "The NOT NULL constraints"],
+  "A", "A clone copies the schema, partitioning, invariants, nullability and table properties. It doesn't copy the table description, the table history or Unity Catalog properties such as tags.", source=CLONE, rev=2,
+  why=["Tags aren't part of the metadata that a clone copies.", "TBLPROPERTIES are copied by both deep and shallow clones.", "Partitioning information is part of the cloned metadata.", "Invariants and nullability are part of the cloned metadata."]),
 Q('govern', 's', "A user renames a table. What happens to its lineage?",
   ["Lineage isn't kept after renames", "Lineage is copied to the new name", "Lineage is deleted for all tables", "Lineage moves to the system catalog"],
   "A", "Renamed objects don't keep their lineage.", source=LINEAGE,
@@ -199,10 +199,10 @@ Q('jobs', 's', "By default, how many runs of the same job can be active at once?
   why=["Default concurrency.", "Not the default.", "Not the default.", "Not the default."]),
 
 # ---------------- D4 devops (4)
-Q('devops', 's', "Which branch naming pattern follows the recommended convention for a new feature?",
-  ["feature/customer-scoring", "users/ana/feature-customer-scoring", "dev/feature-customer-scoring", "customer-scoring-feature"],
-  "A", "Consistent prefixes such as feature/ and bugfix/ are recommended.", source=BRANCH,
-  why=["Clear, consistent.", "users/ is the pattern for personal development work.", "dev/ isn't one of the recommended prefixes.", "The type of work goes first, as a prefix."]),
+Q('devops', 's', "An engineer cloned a repository into a Git folder in sparse checkout mode. The team now needs the Git folder to work without sparse checkout. What should the engineer do?",
+  ["Clone the repository into a new Git folder", "Turn off sparse checkout in the folder's settings", "Delete the cone patterns in the folder's settings", "Reset the branch to its remote branch"],
+  "A", "Sparse checkout is chosen when the Git folder is created and can't be disabled afterwards. In an existing folder you can only edit the cone patterns, which choose the directories it contains.", source=GITOPS, rev=2,
+  why=["The mode is set only when the folder is created.", "The settings let you edit the cone patterns, not leave the mode.", "Without a pattern the default applies: only the files in the root.", "A reset replaces the branch's contents and history, not the checkout mode."]),
 Q('devops', 's', "Where should user acceptance testing of a new revenue pipeline take place?",
   ["Staging that mirrors production", "A test catalog for integration tests", "Development with synthetic data", "Production with a pilot group"],
   "A", "UAT runs in staging with realistic data, done by business users.", source=TEST,

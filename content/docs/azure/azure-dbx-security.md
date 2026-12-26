@@ -37,7 +37,7 @@ Creating the connector needs Contributor/Owner on a resource group; assigning ro
 
 ## Comments and metadata for discovery
 tags: azure.dbx-governance
-> - `COMMENT ON TABLE t IS '...'`; `ALTER TABLE t ALTER COLUMN c COMMENT '...'`; or `COMMENT` clauses in `CREATE TABLE`.
+> - `COMMENT ON TABLE t IS '...'`; `ALTER TABLE t ALTER COLUMN c COMMENT '...'` or `COMMENT ON COLUMN t.c IS '...'`; or `COMMENT` clauses in `CREATE TABLE`.
 > - **AI-generated comments** can be suggested for tables and columns in Catalog Explorer; review before accepting.
 > - Users with `BROWSE` can see comments; editing a table comment needs ownership or `MODIFY` + `SELECT`.
 > - **Governed tags** (with `APPLY TAG`) classify data and drive ABAC policies.
@@ -67,7 +67,7 @@ Use downstream lineage for impact analysis before changing or dropping a table.
 ## Audit logging
 tags: azure.dbx-governance, azure.dbx-monitor
 > - **`system.access.audit`** is the recommended way to query audit events with SQL.
-> - **Diagnostic settings** on the Azure Databricks resource stream diagnostic (audit) logs to a **Log Analytics workspace**, a storage account or **Event Hubs** (Premium plan).
+> - **Diagnostic settings** on the Azure Databricks resource stream diagnostic (audit) logs to a **Log Analytics workspace**, a storage account or **Event Hubs**.
 > - In Log Analytics, categories land in tables such as `DatabricksJobs`, `DatabricksClusters`, `DatabricksUnityCatalog`.
 > - Logs usually arrive within about 15 minutes; automated actions show as `System-User`.
 
