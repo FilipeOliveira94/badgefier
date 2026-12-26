@@ -24,10 +24,10 @@ CASE = """
 
 QS = [
 # ---------------- Case study (6)
-Q('access', 's', "You need to meet the requirement for regional managers. What should you add to Sales Model?",
+Q('access', 's', "You need to meet the requirement for regional managers. When a manager moves to another region, updating the mapping data must be enough. What should you add to Sales Model?",
   ["A role with the filter UserRegion[Email] = USERPRINCIPALNAME()", "A role per region with a fixed filter on Region", "A calculated column that stores USERNAME() for each row", "A security policy on the lakehouse SQL analytics endpoint tables"],
   "A", "Dynamic RLS: one role filters the mapping table by the signed-in user's UPN, and the relationship carries the filter to the facts. Managers are Viewers, so RLS applies to them.", case=True, source=RLS,
-  why=["One role, filtered per user.", "Works but needs four roles to maintain.", "Calculated columns don't know the query user.", "SQL-endpoint RLS isn't used by Direct Lake on OneLake."]),
+  why=["One role, filtered per user from the mapping table.", "The fixed filters don't read the mapping table, so each move also means changing the members of two roles.", "Calculated columns don't know the query user.", "SQL-endpoint RLS isn't used by Direct Lake on OneLake."]),
 Q('access', 's', "You need to meet the requirement for the Product[UnitCost] column. What should you configure?",
   ["Object-level security with metadata permission none on it", "A perspective of Sales Model that leaves the column out", "The Is hidden property on the column in Sales Model", "Column-level security on it in the SQL analytics endpoint"],
   "A", "OLS hides the column and its metadata from the role's members, so they can't discover it. Hidden columns and perspectives only change what the field list shows.", case=True, source=OLS,
@@ -196,10 +196,10 @@ Q('model', 's', "Sales is a DirectQuery fact table. Date and Product are used by
   ["Dual", "Import", "DirectQuery", "Direct Lake"],
   "A", "Dual dimensions answer slicer queries from cache and join to DirectQuery facts at the source, avoiding limited relationships.", source=STORAGE,
   why=["Works with both Import and DirectQuery tables.", "Creates limited relationships with Sales.", "Slow slicers and limited joins to targets.", "Not available for these sources."]),
-Q('model', 's', "Customers can share bank accounts, and one customer can have several accounts. Transactions relate to accounts. Users must filter transactions by customer. How should you model it?",
-  ["Add a CustomerAccount bridge table with two one-to-many relationships", "Relate Customer directly to Account with many-to-many cardinality", "Merge Customer into Account, with one row per customer and account", "Add CustomerID to Transactions, with one row per account owner"],
-  "A", "A bridge table resolves the many-to-many between dimensions; one bi-directional relationship lets customer filters reach transactions.", source=M2M,
-  why=["Recommended bridge pattern.", "Neither table holds the other's IDs, and the guidance is not to relate the two dimensions directly.", "A shared account would repeat its AccountID, so Account can't be the one side for Transactions.", "A transaction on a shared account would be in the table twice and double the totals."]),
+Q('model', 's', "A semantic model has Direct Lake on OneLake tables. You must add a Stock table from an Azure SQL database to it in DirectQuery mode. Which tool can add the table?",
+  ["An XMLA tool, such as Tabular Editor", "Get data in Power BI web modeling", "Live editing in Power BI Desktop", "OneLake catalog in web modeling"],
+  "A", "DirectQuery and Direct Lake tables can be combined in one model only through the XMLA endpoint. Web modeling combines Direct Lake with Import tables.", source=COMPOSITE,
+  why=["The only supported way to mix these two modes.", "It adds Import tables to a Direct Lake model, not DirectQuery tables.", "Live editing a Direct Lake model can add more Direct Lake tables only.", "It adds Direct Lake tables from Fabric items."], rev=2),
 Q('model', 's', "Sales has OrderDate and ShipDate, both related to Date. Most visuals use order date; one measure must count orders by ship date. What should you do?",
   ["Keep ShipDate inactive and use USERELATIONSHIP in the measure", "Make both relationships active at the same time", "Set both relationships to filter in both directions", "Delete the ShipDate relationship and use LOOKUPVALUE in the measure"],
   "A", "Only one active path is allowed; USERELATIONSHIP activates the inactive one inside a calculation.", source=USEREL,
