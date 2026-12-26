@@ -142,7 +142,7 @@ Q('prompt', 's', "In Amazon Bedrock Prompt Management, what are prompt variables
 
 Q('tune', 's', "Which describes continued pre-training?",
   ["More training on new, unlabeled domain data", "Training only on labeled input and output pairs", "Adjusting temperature at each inference request", "Compressing a model into a smaller student"],
-  "A", "Continued pre-training extends learning on unlabeled domain data.", source=GENLENS,
+  "A", "Continued pre-training extends learning on unlabeled domain data.", source=CPT,
   why=["Unlabeled domain data.", "That is fine-tuning.", "An inference setting.", "That is distillation."]),
 Q('tune', 's', "Which data practice supports responsible fine-tuning?",
   ["Checking data rights and removing PII", "Adding the test set to get more examples", "Using any text that is public on the web", "Keeping PII but encrypting the storage"],
