@@ -128,9 +128,9 @@ Q('fmapp', 's', "A knowledge base finds the right sentence, but the model gets t
   why=["Child match, parent returned.", "Repeats some tokens of the neighbouring chunks, not the whole section.", "Returns more text, but matches larger pieces, so the match gets less precise.", "Splits where the meaning changes; it returns the chunk that matched, not a larger section."]),
 
 Q('prompt', 's', "Which prompt is an example of zero-shot prompting?",
-  ["\"Classify this review as positive or negative: ...\"", "\"Here are five labeled reviews. Now classify this one: ...\"", "\"Here is one labeled review. Now classify this one: ...\"", "\"Think step by step, then classify this review: ...\""],
+  ["\"Classify this review as positive or negative: ...\"", "\"Here are five labeled reviews. Now classify this one: ...\"", "\"Here is one labeled review. Now classify this one: ...\"", "\"Here is a review with the reasoning for its label. Now classify this one: ...\""],
   "A", "Zero-shot gives the task with no examples.", source=PROMPTGUIDE,
-  why=["No examples.", "Few-shot.", "One-shot.", "Chain-of-thought."]),
+  why=["No examples.", "Few-shot.", "One-shot.", "One worked example with its reasoning: one-shot chain-of-thought."], rev=2),
 Q('prompt', 's', "Which is a recommended practice for prompts to text models on Amazon Bedrock?",
   ["State the task, format and length clearly", "Put the question first and long input text after it", "Describe the task in one long, detailed sentence", "Leave out the choices when asking for a category"],
   "A", "Specific, concise prompts with a clear format give better results. The Bedrock guide also suggests placing the question or instruction at the end, after the input text.", source=PE,
