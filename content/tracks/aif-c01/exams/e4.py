@@ -142,7 +142,7 @@ Q('prompt', 'm2', "Which two measures reduce the risk of prompt injection in a B
 
 Q('tune', 's', "A legal firm wants a model to learn legal terminology from millions of unlabeled court documents before any task training. Which method fits?",
   ["Continued pre-training", "Prompt templates", "Few-shot prompting", "Instruction tuning"],
-  "A", "Continued pre-training on unlabeled domain text adapts the model to the field.", source=GENLENS,
+  "A", "Continued pre-training on unlabeled domain text adapts the model to the field.", source=CPT,
   why=["Unlabeled domain text.", "No training.", "No training.", "Needs labeled pairs."]),
 Q('tune', 's', "Which data preparation step is most important before fine-tuning a customer service model?",
   ["Removing errors and keeping examples realistic", "Adding more examples until the quota is reached", "Splitting the examples into overlapping chunks", "Converting the examples into a single CSV file"],

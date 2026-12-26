@@ -14,7 +14,7 @@ tags: aws.ai-security
 > - **Encryption** in transit (TLS) and at rest (**AWS KMS** keys); **AWS PrivateLink** (VPC interface endpoints) keeps traffic to Amazon Bedrock off the public internet.
 > - **Amazon Macie** finds sensitive data such as PII in Amazon S3 before it is used for training or RAG.
 
-Amazon Bedrock runs models in AWS-operated deployment accounts; model providers have no access to customer prompts, completions or logs, and Bedrock does not share your content with model providers. You control whether inference data is retained through the account or project **data retention** setting.
+Amazon Bedrock runs models in AWS-operated deployment accounts; model providers have no access to customer prompts, completions or logs, and Bedrock does not share your content with model providers. The exception is a Bedrock gateway that routes a request to a **third-party endpoint**: that prompt and response leave AWS, under the other provider's terms. You control whether inference data is retained through the account or project **data retention** setting.
 
 ## Agent security on AWS
 tags: aws.ai-security, aws.agentcore

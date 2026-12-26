@@ -142,7 +142,7 @@ Q('prompt', 'm2', "Which two are benefits of Amazon Bedrock Prompt Management? E
 
 Q('tune', 's', "What is the main difference between fine-tuning and continued pre-training?",
   ["Fine-tuning uses labeled pairs; the other uses raw text", "Fine-tuning uses unlabeled text; continued pre-training uses labeled pairs", "Both need only a single prompt with no data", "Continued pre-training happens at inference time"],
-  "A", "Fine-tuning learns tasks from labeled pairs; continued pre-training learns a domain from raw text.", source=FINETUNE,
+  "A", "Fine-tuning learns tasks from labeled pairs; continued pre-training learns a domain from raw text.", source=CPT,
   why=["Correct contrast.", "Reversed.", "Both need data.", "It's a training job."]),
 Q('tune', 's', "Which data issue most harms a fine-tuned model's fairness?",
   ["Over-representing one customer group", "Too few examples from all groups", "Long examples next to short ones", "Spelling errors in random examples"],
