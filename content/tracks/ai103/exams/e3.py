@@ -41,9 +41,9 @@ Q('rai', 's', "The assistant's guardrail has only the default controls. Which co
 
 # ---------------- D1 plan (4)
 Q('plan', 's', "Model X leads the quality leaderboard. Your app summarizes insurance claims in Portuguese. What should you do before you adopt Model X?",
-  ["Evaluate it on your own data", "Check its place in the quality and cost chart", "Check its score on each benchmark dataset", "Check its rank in the scenario leaderboards"],
-  "A", "Leaderboards score models on public datasets. Only a test with your own claims shows how the model does on this language and this kind of text.", source=FBENCH,
-  why=["Confirms fit for your task.", "Shows the trade-off for the same general score.", "Public datasets still aren't your claims.", "Closer to a type of task, but still on public data."]),
+  ["Evaluate it on your own data", "Reserve provisioned throughput", "Fine-tune it on past claims", "Deploy it behind model router"],
+  "A", "Leaderboards score models on public datasets. Only a test with your own claims shows how the model does on this language and this kind of text. Tuning it or reserving capacity makes sense only after that test.", source=FBENCH,
+  why=["Confirms fit for your task.", "Secures capacity and steady latency, whether or not the summaries are good.", "A gain isn't guaranteed, and without a tested baseline you can't see one.", "The router picks a model for each prompt; it doesn't show how well Model X does."]),
 Q('plan', 's', "An assistant should learn how each user likes their weekly report built and reuse those steps. Which memory type fits?",
   ["Procedural memory", "User profile memory", "Chat summary memory", "Vector store memory"],
   "A", "Procedural memory holds reusable how-to routines inferred from past interactions.", source=MEMORY,
