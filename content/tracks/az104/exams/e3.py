@@ -182,10 +182,10 @@ Q('app', 's', "Only traffic from your Azure Front Door profile and the office IP
   ["Access restrictions on the app", "VNet integration on the app", "A Hybrid Connection", "Deployment slot traffic routing"],
   "A", "Access restrictions are allow and deny rules for inbound traffic by IP, service tag or subnet.", source=ASNET,
   why=["Inbound allow and deny rules.", "Outbound only.", "Outbound to on-premises.", "Splits traffic across slots."]),
-Q('app', 's', "An App Service app uses an Azure SQL database, and the team wants the app files and the database in one App Service backup. Which backup type allows this?",
-  ["Custom backup to a storage account", "Automatic backup", "A deployment slot", "Blob versioning"],
-  "A", "Custom backups can include linked databases; automatic backups don't.", source=ASBK,
-  why=["Supports linked databases.", "Doesn't include databases.", "Not a backup.", "Not an App Service feature."]),
+Q('app', 's', "A release at noon damaged the files of an App Service app and the data in its Azure SQL database. Both run on Standard tiers with the default backup settings. How can the team return both to their state before noon?",
+  ["Restore the app from an automatic backup and the database to a point in time", "Restore the app from an automatic backup, with its linked database included", "Restore an automatic backup to a new slot, then swap the slot into production", "Restore both from a recovery point in the Recovery Services vault"],
+  "A", "App Service takes automatic backups every hour, but they never include a database. Azure SQL Database keeps its own automated backups, and a point-in-time restore creates a new database next to the old one, so the app must then use the restored one.", source=ASBK,
+  why=["Each service restores its own part from its own backups.", "Automatic backups don't include linked databases.", "This brings back the files without downtime, but not the data.", "Azure Backup doesn't protect App Service apps or Azure SQL databases."], rev=2),
 
 # ---------------- D4 networking (4)
 Q('vnet', 's', "VM10 runs a DNS server that other VMs use. Its private IP must never change. What should you do?",
