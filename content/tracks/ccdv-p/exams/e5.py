@@ -95,10 +95,10 @@ Q('reliab', 's', "A Messages API request carries six scanned contracts in base64
   why=["Size limit.", "Rate limits.", "The request is refused before any processing that could time out.", "It's for problems with the format or content of a request."]),
 
 # ---------------- D3 (6)
-Q('obs', 's', "After a prompt change, users complain that Claude declines more of their questions. Which metric shows whether that's true?",
-  ["Rate of stop_reason refusal", "Rate of stop_reason end_turn", "Rate of 4xx responses", "Average output tokens"],
-  "A", "Refusal rate directly measures declined responses.", source=P + "build-with-claude/handling-stop-reasons",
-  why=["Direct signal.", "It mixes good answers with every other normal ending.", "A declined request returns HTTP 200.", "Answers can get shorter for many reasons."]),
+Q('obs', 's', "After a prompt change, you suspect that safety classifiers stop more of your users' requests than before. Which metric shows it?",
+  ["Rate of stop_reason refusal", "Rate of stop_reason end_turn", "Rate of 4xx responses", "Share of answers that say \"I can't help\""],
+  "A", "When a safety classifier declines a request, the response is HTTP 200 with stop_reason refusal. When Claude declines in its own words, the response is ordinary text, so this rate doesn't count it.", source=P + "build-with-claude/handling-stop-reasons",
+  why=["Direct signal.", "It counts normal endings, good answers included.", "A request that a classifier stops returns HTTP 200.", "That's Claude declining in its own words, which comes back as ordinary text."]),
 Q('obs', 's', "You submitted a batch an hour ago and want to download the results as soon as they exist. What should you check?",
   ["The batch's processing status", "The result type of its first request", "The status code of the create call", "The expiry time of the batch"],
   "A", "Batches report processing status until results are ready.", source=P + "build-with-claude/batch-processing",

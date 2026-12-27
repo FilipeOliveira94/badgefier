@@ -133,7 +133,7 @@ Q('incident', 's', "An API key works for most calls, but one resource returns a 
   ["The key lacks permission for that resource", "The key is invalid or has been revoked", "The account has a payment problem", "The resource doesn't exist any longer"],
   "A", "403 means the key isn't permitted to access the resource.", source=P + "api/errors",
   why=["Authorization issue.", "That's 401 authentication_error.", "That's 402 billing_error.", "That's 404 not_found_error."]),
-Q('incident', 's', "An agent suddenly loops on a search tool after the search provider started returning empty results. What should the tool do?",
+Q('incident', 's', "An agent suddenly loops on a search tool after the search provider started returning empty results. What should the tool return?",
   ["A clear empty-result message", "The last results that it found", "An is_error result without text", "A result with an empty list"],
   "A", "Clear tool feedback lets the model change strategy or stop.", source=P + "agents-and-tools/tool-use/handle-tool-calls",
   why=["Actionable feedback.", "Old results would pass as answers to the new query.", "Claude learns that something failed, but not what.", "That's what the agent already gets, and it keeps searching."]),
