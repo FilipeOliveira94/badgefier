@@ -36,7 +36,7 @@ Provisioned Throughput is billed per hour per model unit whether used or not; it
 tags: aws.ml-cost
 > - **AWS Budgets** alerts (and budget actions) when actual or forecast spend passes a threshold.
 > - **Cost Explorer** analyzes spend by service, tag, account and usage type.
-> - **Cost allocation tags** must be activated in Billing before they appear; they are not retroactive.
+> - **Cost allocation tags** must be activated in Billing before they appear. A management account can request a **backfill** for up to 12 past months, but only usage that already had the tag gets it.
 > - Bedrock **application inference profiles** carry tags so model usage is attributed per team or application.
 
 Tag SageMaker AI jobs, endpoints and domains by project. Delete idle endpoints and stop notebook spaces; endpoints bill per instance hour even with no traffic.
