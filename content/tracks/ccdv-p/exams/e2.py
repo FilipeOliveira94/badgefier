@@ -225,7 +225,7 @@ Q('fleet', 's', "Developers want Claude to respond when someone writes @claude i
   "A", "Claude Code GitHub Actions run Claude on PRs and issues, triggered by mentions.", source=C + "github-actions",
   why=["PR/issue integration.", "It runs after a tool call inside a Claude Code session.", "It gives a session access to GitHub; it doesn't start one.", "It runs at set times, not when someone comments."]),
 Q('fleet', 's', "Claude Code should run `npm run test` with any arguments, such as `--watch`, without asking. Every other npm script must still ask. Which allow rule?",
-  ["Bash(npm run test *)", "Bash(npm run *)", "Bash(npm run test)", "Bash(npm run test*)"],
-  "A", "A trailing * after a space matches the command with or without arguments, and the space stops it from matching other scripts whose names start with test.", source=C + "settings",
-  why=["Only the test command.", "It allows every npm script.", "It matches the exact command only, with no arguments.", "Without the space it also matches scripts such as test:deploy."]),
+  ["Bash(npm run test *)", "Bash(npm run *)", "Bash(npm run test)", "Bash(npm test *)"],
+  "A", "A rule matches the text of the command. With a space and a * at the end, it covers the command alone and with any arguments.", source=C + "settings",
+  why=["Only the test command.", "It allows every npm script.", "It matches the exact command only, with no arguments.", "It matches npm test, which is a different command text."]),
 ]
