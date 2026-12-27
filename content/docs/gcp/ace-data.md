@@ -26,7 +26,7 @@ tags: gcp.storage
 tags: gcp.storage, gcp.cost
 > - **Standard** (hot, no minimum), **Nearline** (about monthly, 30-day minimum), **Coldline** (about quarterly, 90-day), **Archive** (less than yearly, 365-day). Colder classes are cheaper to store but charge **retrieval** and **early deletion**.
 > - Class is set **per object**; the bucket has a default class.
-> - Locations: **region** (cheapest), **dual-region** (two regions; optional **turbo replication** within 15 minutes), **multi-region**. The location **can't be changed** after creation.
+> - Locations: **region** (cheapest), **dual-region** (two regions; optional **turbo replication** within 15 minutes), **multi-region**. **Bucket relocation** moves a bucket to another location under the same name; it needs **Storage Intelligence**. Without it, copy the data to a new bucket.
 > - **Autoclass** moves each object between classes based on access, with no retrieval or early deletion fees.
 
 Estimate cost with the **Pricing Calculator**: storage per GB-month by class and location, operations, retrieval and network egress.

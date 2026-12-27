@@ -33,7 +33,7 @@ tags: dbx.pipelines, dbx.cdc
 > - `STORED AS SCD TYPE 1` (default) overwrites; `SCD TYPE 2` keeps versions with `__START_AT` / `__END_AT` (current row: `__END_AT` is NULL).
 > - `TRACK HISTORY ON` a column subset: changes to other columns update the current version in place.
 
-Requires serverless or the Pro/Advanced edition. AUTO CDC is not available in open-source Spark Declarative Pipelines. A table targeted by AUTO CDC can only receive other AUTO CDC flows. To stream downstream from an AUTO CDC target, read its **change data feed**, not the table as an append-only stream.
+Requires serverless or the Pro/Advanced edition. For open-source Spark Declarative Pipelines the vendors' pages differ: Apache Spark's current guide documents AUTO CDC, while Databricks still lists it as a Lakeflow-only feature, so check your Spark version. A table targeted by AUTO CDC can only receive other AUTO CDC flows. To stream downstream from an AUTO CDC target, read its **change data feed**, not the table as an append-only stream.
 
 ## AUTO CDC FROM SNAPSHOT
 tags: dbx.pipelines, dbx.cdc
