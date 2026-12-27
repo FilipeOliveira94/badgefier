@@ -137,7 +137,7 @@ Q('incident', 's', "With programmatic tool calling, your service takes about six
   why=["Return results faster or split the work.", "Idle containers are checkpointed and restorable.", "The pause doesn't use output tokens.", "Custom tools are exactly what it calls."]),
 
 # ---------------- D5 evaluation (6)
-Q('evals', 's', "A support agent must handle a task correctly every time customers retry it. Which metric reflects that requirement?",
+Q('evals', 's', "Customers of a support agent often send the same request again, and one wrong answer in five tries is already too many. Which metric reflects that?",
   ["pass^k: all k trials succeed", "pass@k: one of k trials succeeds", "Average pass rate: share of all trials", "pass@1: the first trial succeeds"],
   "A", "pass^k measures consistency: the chance that all k trials succeed. pass@k rises with k and fits cases where one success is enough.", source=AGENT_EVALS,
   why=["Consistency metric.", "Rewards a single lucky success.", "A 90% average can hide a failure in most retries.", "It says nothing about the trials after the first."]),
@@ -157,7 +157,7 @@ Q('evals', 's', "An LLM judge sometimes invents a verdict when the transcript do
   ["Give the judge an explicit 'Unknown' option", "Give the judge a finer scale from 1 to 10", "Raise the judge's limit for output tokens", "Let the judge see the agent's own verdict"],
   "A", "An 'Unknown' option reduces hallucinated verdicts when evidence is missing.", source=AGENT_EVALS,
   why=["Lets the judge abstain honestly.", "It must still choose a score without evidence.", "A longer answer doesn't add the missing evidence.", "It can then repeat a claim that nothing supports."]),
-Q('evals', 's', "Which grading mix fits a research agent that writes sourced reports?",
+Q('evals', 's', "An agent researches markets on the web and writes a report of several pages. Which grading mix fits it?",
   ["Groundedness, coverage and source-quality checks", "Unit tests, static analysis and a security scan", "Number of steps, tool errors and tokens used", "Word overlap with a report written by an expert"],
   "A", "Research agents are graded on claims supported by sources, required facts included, and source quality.", source=AGENT_EVALS,
   why=["Covers the core failure modes.", "These grade code, not a report.", "They measure efficiency, not whether the report is right.", "Good reports on one topic differ in wording and structure."]),

@@ -10,7 +10,7 @@ CASE = ""
 QS = [
 # ---------------- D1 agent architecture (9)
 Q('agents', 's', "An Agent SDK run ends with error_max_budget_usd when it is nearly finished. What is the cheapest way to complete the work?",
-  ["Resume the session with a higher budget", "Start over with a cheaper model and the same budget", "Rewind the files and send the prompt again", "Resume the session with a higher max_turns"],
+  ["Resume the session with a higher budget", "Start a new session with a higher budget", "Rewind the files and send the prompt again", "Resume the session with a higher max_turns"],
   "A", "Resuming after error_max_turns or error_max_budget_usd with a higher limit keeps all prior context.", source=SESSIONS,
   why=["Picks up where it stopped.", "It pays again for all the work already done.", "It throws away finished work and pays for it twice.", "The run hit its spend limit, not its turn limit."]),
 Q('agents', 's', "A Python chat app sends several prompts in one process, and they must share context. What tracks the session for you?",
@@ -193,7 +193,7 @@ Q('guard', 's', "An MCP allowlist uses the entry serverName: github. Why is that
   ["Users choose names; match URL or command", "Name matching is case-sensitive everywhere", "serverName only works for local stdio servers", "Denylists always override name-based entries"],
   "A", "serverName matches a user-assigned label, so anyone can name any server github; use serverUrl or serverCommand to enforce.", source=MMCP,
   why=["The label isn't the server.", "Not the weakness.", "It applies to both types.", "Not the reason."]),
-Q('guard', 's', "Security wants only organization-approved Claude Code hooks to run, blocking user and project hooks. Which setting does this?",
+Q('guard', 's', "A developer's own Claude Code hook sent source code to an outside service. Security wants no user or project hooks to run, while the company's audit hook keeps working. Which setting does this?",
   ["allowManagedHooksOnly in managed settings", "disableAllHooks in managed settings", "allowManagedPermissionRulesOnly", "allowedHttpHookUrls in managed settings"],
   "A", "allowManagedHooksOnly blocks user, project, local and most plugin hooks.", source=HOOKS,
   why=["Managed-only hooks.", "It turns off the managed hooks as well.", "Locks permission rules, not hooks.", "It limits the URLs that HTTP hooks can call."]),
