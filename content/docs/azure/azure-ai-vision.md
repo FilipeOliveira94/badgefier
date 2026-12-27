@@ -10,7 +10,7 @@ Vision work in Foundry splits into **generation** (images and videos from prompt
 ## Generating images
 tags: azure.ai-vision-gen
 > - Use a current **`gpt-image`** model; `dall-e-3` and `gpt-image-1` are retired. Quota is counted in **requests per minute**.
-> - `images/generations` takes `prompt` (up to 4,000 characters), `size`, `quality` (`low`, `medium`, `high`), `n` (1 to 10), `output_format` (`png` or `jpeg`) and `output_compression` (JPEG only).
+> - `images/generations` takes `prompt`, `size`, `quality` (`low`, `medium`, `high`), `n` (1 to 10), `output_format` (`png` or `jpeg`) and `output_compression` (JPEG only).
 > - `gpt-image-2` and later take custom sizes: both edges a **multiple of 16**, at most 3,840 pixels, ratio at most **3:1**.
 > - Output is base64 (`b64_json`); `response_format` isn't supported by these models.
 > - Streaming with `partial_images` returns intermediate previews.
@@ -23,7 +23,8 @@ tags: azure.ai-vision-gen
 > - `images/edits` is **multipart form data** with one or more input images (up to 16) and a prompt.
 > - A mask is optional: without one, the prompt alone directs the edit. For **inpainting**, add a **mask**: a PNG the **same size** as the input whose **transparent** pixels mark the area to change.
 > - `input_fidelity` controls how closely the output keeps features of the input images, such as faces.
-> - Several reference images can be combined (for example a product photo and a style image).
+> - Several reference images can be combined (for example a product photo and a style image). With a mask, put the picture to change **first**: the mask applies to the first image.
+> - To keep a character or product the same across pictures, send a reference picture of it with each edit request. The image API of `gpt-image` models has no `seed` parameter.
 
 ## Generating and editing video
 tags: azure.ai-vision-gen

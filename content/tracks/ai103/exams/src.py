@@ -23,7 +23,6 @@ REASON = "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasonin
 ROUTER = "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router"
 QUOTA = "https://learn.microsoft.com/azure/foundry/openai/how-to/quota"
 QLIMITS = "https://learn.microsoft.com/en-us/azure/foundry/openai/quotas-limits"
-MODELS = "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure"
 PROMPT ="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
 FDTYPES = "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types"
 FRBAC = "https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry"
@@ -43,7 +42,8 @@ CSAFE = "https://learn.microsoft.com/azure/ai-services/content-safety/overview"
 C2PA = "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/content-credentials"
 # Vision
 IMG = "https://learn.microsoft.com/en-my/Azure/foundry/openai/how-to/dall-e"
-IMGTOOL = "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/image-generation"
+IMGREF = "https://learn.microsoft.com/en-us/azure/foundry/openai/reference-preview"
+IMGTOOL ="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/image-generation"
 VISION = "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision"
 VMIG = "https://learn.microsoft.com/azure/ai-services/computer-vision/migration-options"
 # Text and speech

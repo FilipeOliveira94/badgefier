@@ -175,10 +175,10 @@ Q('vgen', 's', "Designers want many quick drafts before they choose one image to
   ["quality set to low", "partial_images set to 3", "n set to 10", "output_compression set to 50"],
   "A", "Low quality generates each image faster and with fewer tokens. Compression only shrinks the file, and partial images only show progress.", source=IMG,
   why=["Faster, cheaper drafts.", "Shows previews earlier; the full image is still made.", "Returns ten images in one call, and each one costs the same.", "Makes the JPEG file smaller after the image is made."]),
-Q('vgen', 's', "Your app gets simple pictures from a gpt-image deployment without trouble. Requests for detailed posters always end after 20 seconds, with no answer from the service. What should you change?",
-  ["Raise the request timeout in the app","Raise the requests-per-minute quota", "Send the request again when it fails", "Lower output_compression for the posters"],
-  "A", "A complex prompt can take up to 60 seconds, and here the app stops waiting after 20. Streaming, a simpler prompt or a smaller size also help.", source=IMG, rev=2,
-  why=["Gives the service time to finish.", "Allows more requests; each one takes as long as before.", "The new request takes as long as the first one.", "Sets how a JPEG is compressed, not how long the drawing takes."]),
+Q('vgen', 's', "A story app draws each page with a gpt-image deployment, through the image generations API. The fox in the story looks different on each page. Which change does most to keep it the same?",
+  ["Send a picture of the fox to the edits API for each page", "Send the same seed value with the request for each page", "Repeat the same description of the fox in each prompt", "Set quality to high in the request for each page"],
+  "A", "The generations API draws every picture from text alone. The edits API also takes input images, so an approved picture of the fox can guide each new page.", source=IMGREF, rev=2,
+  why=["The model sees the fox that it has to draw.", "The image API of gpt-image models has no seed parameter.", "Helps a little, but the model still draws a new fox from text.", "Renders finer detail, of a fox that is still new each time."]),
 
 # ---------------- D3 vision (3)
 Q('vision', 'm2', "A model answers questions about photos of shelves. Testers found product names in its answers that aren't on the photo. Which two prompt rules prevent this? Each correct answer is a complete solution.",
