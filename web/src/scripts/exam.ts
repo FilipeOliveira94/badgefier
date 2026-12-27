@@ -15,8 +15,14 @@ const $ = <T extends HTMLElement = HTMLElement>(s: string, el: ParentNode = docu
 const room = $('[data-room]'), sheet = $('#sheet'), side = $('#side'), note = $('[data-slot=unsaved]');
 
 function start(core: App['core'], tr: AppTrack, x: Take) {
-  const { n } = x, store = core.s, review = () => location.replace(reviewPath(tr.id, n));
-  let cur = 0, busy = false;
+  const { n } = x, store = core.s;
+  let cur = 0, busy = false, leaving = false;
+  /** Goes to the review, once: a late event (the clock, a case study's `toggle`, another tab's save) must not start it over. */
+  function review() {
+    if (leaving) return;
+    leaving = true;
+    location.replace(reviewPath(tr.id, n));
+  }
   const place = () => { cur = Math.min(x.st.cur || 0, x.ex.qs.length - 1); };
   const view = (): RoomView => ({ tr, n, qs: x.ex.qs, st: x.st, cur, pacing: !!store.get(KEYS.pacing), conf: store.get(KEYS.conf) !== false, lang: lang() });
   const q = () => x.ex.qs[cur]!;
@@ -150,7 +156,7 @@ function start(core: App['core'], tr: AppTrack, x: Take) {
   // Back can restore this page as it was left, and another tab can finish the same exam: go by what is saved.
   window.addEventListener('pageshow', e => {
     if (!e.persisted) return;
-    busy = false;
+    busy = leaving = false;
     closeDialog();
     if (!rereadTake(core, x)) { review(); return; }
     place(); drawAll();
