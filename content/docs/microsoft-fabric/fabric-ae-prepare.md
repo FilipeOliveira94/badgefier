@@ -21,13 +21,13 @@ tags: fabric.discover, fabric.ingestion
 ## OneLake integration for eventhouses and semantic models
 tags: fabric.discover, fabric.ingestion
 > - **Eventhouse OneLake availability** (database or table): writes a Delta copy of KQL data that lakehouses, warehouses, notebooks and **Direct Lake** can read.
-> - Choose **Apply to existing tables** to backfill; default write latency up to **3 hours**, `TargetLatencyInMinutes` down to **5**.
+> - Choose **Apply to existing tables** to backfill. New rows arrive in **near real time**.
 > - While on: no table rename, no column type change, no RLS, no delete/purge.
 > - **Semantic model OneLake integration** (Import models, F/P capacity): each refresh writes the imported tables as Delta under `.SemanticModel`; consume with a **shortcut**.
 
 - Semantic model export happens only during refresh; measures, DirectQuery, hybrid and calculation-group tables aren't exported.
 - When the model has RLS/OLS roles, only users with write access can read the exported data.
-- Eventhouse retention also applies to the OneLake copy; turning availability off soft-deletes it.
+- Eventhouse retention also applies to the OneLake copy; turning availability off soft-deletes it, and turning it on again brings back all the table's data, history included.
 
 ## Choosing where analytics data lives
 tags: fabric.ingestion, fabric.warehouse
