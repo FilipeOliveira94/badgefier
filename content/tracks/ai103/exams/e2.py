@@ -171,7 +171,7 @@ Q('vgen', 's', "You use the image edits API to put a portrait in front of a new 
   ["input_fidelity", "quality", "size", "background"],
   "A", "input_fidelity sets how closely the result matches features of the input image, above all faces. High quality renders more detail, but the face can still change.", source=IMG,
   why=["Preserves input features.", "Sets how finely the image is rendered, not how close it stays to the input.", "Sets the dimensions of the result.", "Switches between automatic and transparent; it doesn't protect the face."]),
-Q('vgen', 's', "A shop needs cut-out product images to place on coloured pages. A GPT-image-1 request with background=transparent and output_format=jpeg returns an error. What should you change?",
+Q('vgen', 's', "A shop needs cut-out product images to place on coloured pages. An image request with background=transparent and output_format=jpeg returns an error. What should you change?",
   ["Use png output", "Set input_fidelity to high", "Set output_compression to 100", "Set the background to auto"],
   "A", "Transparent backgrounds need PNG output.", source=IMG,
   why=["PNG supports transparency.", "It is about matching an input image, not about the output format.", "It sets the JPEG quality; JPEG still has no transparency.", "The error goes away, but the image may come with a background."]),
