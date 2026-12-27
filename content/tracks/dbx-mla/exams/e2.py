@@ -56,9 +56,9 @@ Q('track', 'yn', "For each statement about Databricks Autologging, select Yes if
   "YNN", "Signatures are logged by default; input examples are not; only the driver is covered.", source=AUTOLOG,
   why=["Yes: log_model_signatures defaults to True.", "No: log_input_examples defaults to False.", "No: workers must call mlflow.autolog()."]),
 Q('track', 's', "Two runs have 60 parameters each, and only three of them have different values. You open the page that compares the two runs. What do you use to see only these three?",
-  ["Show diff only", "Parallel coordinates", "Scatter plot", "Contour plot"],
+  ["Show diff only", "Parallel coordinates", "The search field", "Group by"],
   "A", "The Parameters and Metrics tables of the comparison page have a switch that hides the rows with the same value in all the selected runs.", source=RUNS,
-  why=["Hides identical values.", "It draws the parameters you select, whether they differ or not.", "It draws one point per run for the two fields that you choose.", "It draws one metric against two parameters that you choose."]),
+  why=["Hides identical values.", "It draws the parameters you select, whether they differ or not.", "It filters the list of runs, not the parameters of a run.", "It puts runs with the same parameter value together; it doesn't hide parameters."]),
 
 Q('reg', 's', "Your notebook uses MLflow 2 on a workspace whose default catalog is not in Unity Catalog. What do you call so models register in Unity Catalog?",
   ["mlflow.set_registry_uri(\"databricks-uc\")", "mlflow.set_tracking_uri(\"databricks\")", "mlflow.set_experiment(\"/Shared/uc\")", "mlflow.autolog(registry=\"uc\")"],
