@@ -47,9 +47,9 @@ Q('feat', 's', "A semantic search system worked well until a developer released 
   ["Embed queries and documents with the same model", "Add a reranker model after the vector search", "Normalize the query vectors to unit length first", "Set the index to the new model's dimensions"],
   "A", "Vectors from different embedding models live in different spaces; queries and documents must use the same model. Either go back to the old model for queries or embed all documents again with the new one.", source=KBSTORE,
   why=["Same vector space for both.", "Reorders the results, which already miss the right documents.", "Does not align two spaces.", "The stored vectors still come from the old model."]),
-Q('feat', 's', "A pharmaceutical company wants a Bedrock model to learn its internal terminology from 2 GB of unlabeled research reports. Which customization method uses this kind of data?",
+Q('feat', 's', "A pharmaceutical company wants an Amazon Nova model to learn its internal terminology from a large archive of unlabeled research reports. Which customization method uses this kind of data?",
   ["Continued pre-training", "Supervised fine-tuning", "Reinforcement fine-tuning", "Model distillation"],
-  "A", "Continued pre-training uses unlabeled domain text; fine-tuning needs labeled prompt and completion pairs, and distillation needs prompts for a teacher model.", source=CUSTOM,
+  "A", "Continued pre-training uses unlabeled domain text; fine-tuning needs labeled prompt and completion pairs, and distillation needs prompts for a teacher model.", source=NOVACPT,
   why=["Learns from unlabeled domain text.", "Needs labeled input-output pairs.", "Needs prompts plus a reward function.", "Needs prompts, for which a teacher model writes answers."]),
 
 # ---------------- D1 quality and bias (4)

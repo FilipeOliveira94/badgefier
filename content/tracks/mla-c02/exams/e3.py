@@ -47,10 +47,10 @@ Q('feat', 's', "A Glue ETL job copies support tickets to the training bucket. Em
   ["The Glue Detect PII transform", "A Glue Data Quality ruleset", "Macie discovery jobs on S3", "The Glue DropFields transform"],
   "A", "Glue's Detect PII transform finds sensitive entities in columns during ETL and can mask them, so the ticket text stays usable. Macie only reports, and only after the data is in the bucket.", source=GLUEPII,
   why=["Detects and masks in the job.", "Checks values against rules; it changes none of them.", "Report PII in objects that have already landed.", "Removes whole columns, with the rest of the ticket text."]),
-Q('feat', 's', "A team logged a year of prompts and responses from a large Bedrock model and wants to distill a smaller model from them. What must be true for the invocation logs to be used?",
+Q('feat', 's', "A team logged a year of prompts and responses from a large Bedrock model and wants to distill a smaller model from them. The job should train on the logged responses instead of generating new ones. What must be true?",
   ["The teacher must be the logged model", "The logs must be converted to CSV files first", "The student model must be larger than the teacher", "The logs must come from Provisioned Throughput"],
-  "A", "Distillation can reuse logged prompt-response pairs only when the job's teacher model matches the model in the logs.", source=DISTILL,
-  why=["Teacher must match the logs.", "JSON Lines input; no CSV.", "Student is smaller by design.", "Not a requirement."]),
+  "A", "Distillation can reuse logged prompt-response pairs only when the job's teacher model matches the model in the logs. With the other option, prompts only, the teacher writes new responses, so the logs can come from any model.", source=DISTILL,
+  why=["Logged responses count only if the teacher wrote them.", "JSON Lines input; no CSV.", "Student is smaller by design.", "Not a requirement."]),
 
 # ---------------- D1 quality and bias (4)
 Q('dq', 's', "A data steward wants suggested quality rules for dozens of tables already in the Glue Data Catalog, without writing rules by hand. What should they use?",
