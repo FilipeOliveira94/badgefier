@@ -204,7 +204,7 @@ Q('guard', 's', "An assistant puts customer emails into its prompt to summarize 
   why=["Data stays data.", "The system prompt gives it more authority.", "Claude can't tell where the document ends and you begin.", "It mixes trusted and untrusted text."]),
 Q('guard', 's', "A remote MCP server gives its sessions the IDs 1001, 1002, 1003 and so on. What risk does this create?",
   ["Session hijacking by guessing IDs", "A confused deputy in the OAuth proxy", "Request forgery from the MCP client", "Token passthrough to a downstream API"],
-  "A", "Predictable session IDs can be guessed; use secure random IDs bound to the user.", source=MCPSEC,
+  "A", "Predictable session IDs can be guessed; use secure random IDs bound to the user. Protocol version 2026-07-28 has no sessions of its own, so this is about servers on earlier versions.", source=MCPSEC,
   why=["Guessable sessions.", "That abuses consent and a static client ID.", "That comes from fetching malicious URLs.", "That's about accepting tokens issued for others."]),
 
 # ---------------- D8 (5)
