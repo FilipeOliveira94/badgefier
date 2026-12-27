@@ -35,7 +35,7 @@ tags: azure.ai-search-ingest, azure.ai-plan
 > - A **knowledge base** orchestrates retrieval over one or more **knowledge sources** (indexed: a search index; remote: SharePoint, OneLake, web and others).
 > - The app sends a **retrieve** action with the query and conversation history; an LLM can plan **subqueries**, run them in parallel and rerank with the semantic ranker.
 > - Retrieval reasoning effort: **minimal** (no query planning), **low** (default), **medium**.
-> - Output: merged content with **citations**, an optional activity log and optional **answer synthesis** (preview).
+> - Output: merged content by default, or a written answer with **answer synthesis**; source references and an activity log are optional.
 > - Permissions can be enforced at query time with the caller's Entra identity; several agents can share one knowledge base.
 
 ## Content Understanding analyzers
@@ -44,7 +44,7 @@ tags: azure.ai-content-understanding
 > - Content extraction analyzers: `prebuilt-read` (OCR), `prebuilt-layout` (tables, sections, figures); they need no model deployment.
 > - RAG analyzers: `prebuilt-documentSearch` (layout-aware **markdown**, figure descriptions, chunks), plus image, audio and video search analyzers.
 > - Custom analyzers derive from `prebuilt-document`, `prebuilt-image`, `prebuilt-audio` or `prebuilt-video` with a **field schema**; methods **extract**, **classify**, **generate**.
-> - `estimateFieldSourceAndConfidence` returns **confidence** (0 to 1) and **grounding** (source location) per field.
+> - `estimateFieldSourceAndConfidence` returns **confidence** (0 to 1) and **grounding** (source location) per field, for **document** analyzers only.
 
 Custom analyzers use your own generative and embedding model deployments. Output is markdown for search and reasoning, or JSON for automation.
 

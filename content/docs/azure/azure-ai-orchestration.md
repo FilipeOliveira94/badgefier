@@ -37,8 +37,8 @@ Use approvals for actions with side effects; keep read-only tools automatic so t
 
 ## Retiring designers: Foundry workflows and prompt flow
 tags: azure.ai-orchestration, azure.foundry-prompts
-> - The Foundry portal **workflow** designer (preview: sequential, group chat and human-in-the-loop templates, Power Fx expressions) retires on **1 December 2026**.
-> - Export the workflow **YAML** and migrate to Agent Framework declarative workflows deployed as a hosted agent, Azure Logic Apps or A2A endpoints.
+> - The Foundry portal **workflow** designer (preview: sequential, group chat and human-in-the-loop templates, Power Fx expressions) was retired on **1 December 2026**; calls to such a workflow return HTTP 410.
+> - Where to go: **Agent Framework** (reuses the workflow's **YAML**, deployed as a hosted agent), **Azure Logic Apps** (keeps a visual designer) or **A2A** endpoints (one agent simply calls another).
 > - **Prompt flow** is unavailable from **20 April 2027**; migrate flows to Agent Framework.
 
 New multi-step designs should start in Agent Framework code or declarative YAML.

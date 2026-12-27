@@ -170,10 +170,10 @@ Q('tune', 's', "You have three prompt variants. How should you pick the best one
   why=["Fair comparison.", "Users ask different questions, and bad answers reach them.", "A variant can win because its questions were easier.", "Scores from different evaluators can't be compared."]),
 
 # ---------------- D3 vgen (2)
-Q('vgen', 's', "Your subscription can't deploy gpt-image-1. What is the likely reason?",
-  ["It is limited access and needs an approved application", "It is only available as a Global Batch deployment", "It requires a provisioned deployment of 100 PTUs", "It needs a Content Understanding resource first"],
-  "A", "The GPT-Image-1 series is limited access; you apply for access.", source=IMG,
-  why=["Access must be approved.", "Not the reason.", "Not the reason.", "Not required."]),
+Q('vgen', 's', "An agent has the image generation tool. Your image deployment is called posters-eu, which differs from the name of its model, and picture requests fail. Where should the app give the name posters-eu?",
+  ["In an HTTP header of the request to the agent","In the model setting of the image generation tool", "In the model setting of the agent's definition", "In the agent's instructions, next to the tool's name"],
+  "A", "The tool definition keeps the model name. When the deployment has another name, the request carries it in the x-ms-oai-image-generation-deployment header.", source=IMGTOOL, rev=2,
+  why=["Points the tool to the deployment.", "This stays the name of the image model.", "This is the chat model that runs the agent.", "The model reads instructions; they don't route the call."]),
 Q('vgen', 's', "An image request fails with error code contentFilter and the message \"Your task failed as a result of our safety system.\" What happened?",
   ["Safety blocked the prompt", "Safety blocked the finished image", "The deployment hit its rate limit", "The prompt was above the length limit"],
   "A", "The safety system found the prompt harmful, so no image was made. When the finished image is blocked, the message says \"Generated image was filtered as a result of our safety system.\"", source=IMG,
@@ -223,7 +223,7 @@ Q('search', 's', "You don't set imageAction on an indexer. What happens to image
   "A", "imageAction defaults to none, so no image processing happens.", source=IMGSEARCH,
   why=["Default none.", "Needs images and an OCR skill.", "Needs a skill.", "Needs a skill."]),
 Q('search', 's', "A knowledge base should return a written answer with citations, not just content. What should you enable?",
-  ["Answer synthesis (preview)", "Semantic answers", "Low reasoning effort", "Extracted data output"],
+  ["Answer synthesis","Semantic answers", "Low reasoning effort", "Extracted data output"],
   "A", "With answer synthesis, the knowledge base uses its model to write an answer with references to the sources. By default it returns only the content it found.", source=AGENTIC,
   why=["Generates the answer.", "Copies a passage from a document, word for word.", "Plans queries with a model; it writes no answer.", "The default: returns content, and no written answer."]),
 Q('search', 's', "Which costs appear when a knowledge base uses LLM query planning?",

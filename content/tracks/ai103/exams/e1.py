@@ -87,9 +87,9 @@ Q('rai', 's', "An agent reads web pages that may hide instructions such as 'igno
   "A", "Indirect attacks are instructions embedded in content the model reads, such as web pages or tool results. User prompt attacks come from the person who types.", source=GUARD,
   why=["Covers injected instructions in content.", "Covers jailbreaks typed by the user.", "Marks documents as less trusted for models; it doesn't apply to agents.", "Checks whether tool calls match the user's request, not what a page says."]),
 Q('rai', 'yn', "For each statement about Foundry guardrails, select Yes if it is true.",
-  ["The tool call intervention point applies to agents only.", "An agent's own guardrail fully overrides its model's guardrail.", "Agents can use the annotate-only action."],
-  "YYN", "Tool call and tool response points are agent-only; an agent guardrail replaces the model's; annotate alone is for models.", source=GUARD,
-  why=["Tool points exist only for agents.", "Agent guardrail takes full precedence.", "Agents use annotate and block."]),
+  ["The tool call intervention point applies to agents only.", "On a hosted agent, the agent's guardrail replaces the guardrail of its model deployment.", "Agents can use the annotate-only action."],
+  "YNN", "Tool call and tool response points are agent-only, and annotate alone is for models. A hosted agent's guardrail works at the agent boundary, while the model deployment's guardrail still checks each model call. On a prompt agent without the Copilot harness, the agent's guardrail does replace the model's.", source=GUARD, rev=2,
+  why=["Tool points exist only for agents.", "Both apply: one at the agent boundary, one on the model calls.", "Agents use annotate and block."]),
 
 # ---------------- D2 gen (5)
 Q('gen', 's', "You chain turns with previous_response_id. A new privacy rule makes you set store=false. What changes?",
@@ -175,10 +175,10 @@ Q('vgen', 's', "An app requests response_format=url from a gpt-image deployment 
   ["Read the base64 image data instead", "Switch the deployment to dall-e-3", "Request output_format=webp", "Set n to zero and send the request again"],
   "A", "gpt-image models return b64_json only; response_format isn't supported.", source=IMG,
   why=["Output is base64.", "dall-e-3 is retired.", "WEBP isn't supported.", "n must be at least 1."]),
-Q('vgen', 's', "How does an app get a finished Sora video?",
-  ["Create a job, poll its status, then download it", "Wait on one HTTP call for the video bytes", "Stream partial frames over a WebSocket", "Read it from the agent's file search store"],
-  "A", "Video generation is asynchronous: create, poll until done, then download the content.", source=VIDEO,
-  why=["Async job pattern.", "Generation takes minutes.", "Not how the API delivers video.", "Unrelated tool."]),
+Q('vgen', 's', "An agent runs on a GPT-5 series deployment, the only deployment in its project. You add the image generation tool. Chat answers still work, but every request for a harmless picture fails. What should you do?",
+  ["Deploy an image model in the same project", "Switch the agent itself to an image model", "Set tool_choice to required for the image tool", "Set the quality of the image tool to low"],
+  "A", "The tool needs two deployments in one project: a chat model that runs the agent, and an image model that makes the picture.", source=IMGTOOL, rev=2,
+  why=["The tool needs a model that draws.", "The agent still needs a chat model to run the conversation.", "Forces the call, which fails for the same reason.", "Makes pictures faster, but there is no model to make them."]),
 
 # ---------------- D3 vision (3)
 Q('vision', 's', "A model describes photos of machine parts well, but it often gets the small serial numbers on them wrong. The request leaves detail at its default. Which value should you set?",

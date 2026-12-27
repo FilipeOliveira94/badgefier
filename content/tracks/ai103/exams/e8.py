@@ -15,7 +15,7 @@ CASE = """
 - Traffic is low most of the year and spikes in December.
 
 **Requirements.**
-- Damage photos must be sorted into fixed categories, with a confidence value used to send unsure cases to staff.
+- Damage photos must be sorted into fixed categories, and photos that fit none of them must go to staff.
 - Phone callers must be able to talk naturally and interrupt the agent.
 - Shared tools must be defined once, with credentials managed centrally.
 - The company must pay only for tokens used, while handling the December spike.
@@ -23,10 +23,10 @@ CASE = """
 
 QS = [
 # ---------------- case study (4)
-Q('vision', 's', "How should the damage photos be sorted?",
-  ["A custom analyzer based on prebuilt-image with a classify field and confidence", "A chat model asked to describe each photo in free text", "An image generation model that redraws each damaged toy", "The prebuilt-read analyzer applied to each photo"],
-  "A", "Classify picks from fixed categories, and confidence scores support routing unsure cases.", case=True, source=CU,
-  why=["Fixed categories plus confidence.", "No fixed labels or confidence.", "Creates images.", "Reads text only."]),
+Q('vision', 's', "How should a custom Content Understanding image analyzer sort the damage photos?",
+  ["A classify field with an extra Other category", "A classify field with confidence scores turned on", "A generate field that names the damage", "An extract field that reads the damage type"],
+  "A", "A classify field picks one of the categories you define. An Other category catches the photos that fit none, and the app sends those to staff. Only document analyzers return confidence scores.", case=True, source=CUBEST, rev=2,
+  why=["Fixed categories, and outliers stand out.", "Image analyzers don't return confidence scores.", "Writes free text, so the labels vary.", "Extract works for documents only."]),
 Q('speech', 's', "Which capability best meets the phone requirement?",
   ["Voice Live with barge-in", "Batch transcription of recorded calls", "Text to speech with SSML pauses", "A custom speech model on its own"],
   "A", "Voice Live provides robust interruption and end-of-turn detection for live voice agents.", case=True, source=VOICE,
@@ -91,10 +91,10 @@ Q('rai', 's', "Do guardrails filter prompts and completions of audio transcripti
   ["No, those are excluded", "Yes, with the same controls", "Yes, but only for French", "Only with a blocklist"],
   "A", "Guardrails cover Foundry Models sold by Azure except audio transcription prompts and completions.", source=GUARD,
   why=["Documented exclusion.", "Excluded.", "No such rule.", "Not how it works."]),
-Q('rai', 's', "A new harassment meme spreads on your forum as text posts and as pictures. The built-in harm categories miss it. What should you use to block it?",
-  ["Custom categories (rapid)", "A lower severity level", "Protected material detection", "A blocklist of its words"],
-  "A", "Custom categories (rapid) learns a new pattern from a few samples and scans both text and images for it. A blocklist only matches the terms you list.", source=CSAFE,
-  why=["Fast custom patterns.", "The built-in categories still don't know the meme.", "Finds known copyrighted text, such as song lyrics.", "Matches text only, so the pictures get through."]),
+Q('rai', 's', "Writers of crime novels use your app. The guardrail stops scenes that it classifies as medium-severity violence. These should pass, but high-severity scenes must still be stopped. Which setting fits the violence control?",
+  ["Blocking level Low", "Blocking level Medium", "Blocking level High", "Annotate only"],
+  "A", "The blocking level says how strict the control is, not which severity it blocks. Low is the least strict and blocks only high-severity content. High is the strictest and blocks low, medium and high severity.", source=GUARD, rev=2,
+  why=["Blocks high severity only.", "Blocks medium and high severity.", "Blocks low, medium and high severity.", "Marks the scenes, but stops none of them."]),
 Q('rai', 'm2', "Which two tools should require human approval in a support agent? Each correct answer is a complete solution.",
   ["Issue a refund to a card", "Delete a customer account", "List the orders of a customer", "Calculate the amount of a refund", "Check if an account has open orders"],
   "AB", "Ask for approval before actions that can't easily be undone, such as deleting data or moving money. Lookups and calculations can run on their own.", source=MCP,
@@ -145,10 +145,10 @@ Q('multi', 's', "A store assistant answers short questions. It has one tool for 
   ["A single agent", "A graph workflow", "A handoff workflow", "Concurrent agents"],
   "A", "One agent is enough when a single model call, with or without tools, does the job. Workflows are for several agents or functions that must be coordinated.", source=MAF,
   why=["Simplest fit.", "For steps that must run in a fixed order.", "For passing control between specialists.", "For several agents that work on the same task at once."]),
-Q('multi', 's', "Which is a listed migration option for a retiring Foundry portal workflow?",
-  ["Azure Logic Apps", "Prompt flow", "Bot Framework v3 bots", "Azure Batch"],
-  "A", "Migration options are Agent Framework, Azure Logic Apps or A2A endpoints.", source=WORKFLOW,
-  why=["Listed option.", "Also retiring.", "Not listed.", "Not listed."]),
+Q('multi', 's', "Process managers who don't write code kept an approval workflow in the Foundry portal's visual designer, which has been retired. They want to go on editing the steps on a canvas. Where should the workflow move?",
+  ["Azure Logic Apps", "Prompt flow", "Agent Framework", "An A2A endpoint"],
+  "A", "Azure Logic Apps has a full visual designer and can call Foundry agents as steps. Agent Framework is the first choice for teams that work with YAML or code.", source=WORKFLOW,
+  why=["A visual designer that can call Foundry agents.", "It has a canvas, but retires on 20 April 2027.", "Workflows are written in YAML or code.", "Lets one agent call another; it has no steps to edit."]),
 Q('multi', 's', "You want to log every agent call and block some inputs without changing each agent's code. What Agent Framework feature fits?",
   ["Middleware", "Tool approval", "Session state", "OpenTelemetry tracing"],
   "A", "Middleware runs around each agent call, so it can log the call and stop an input before the model sees it. Tracing only observes.", source=MAF,
@@ -173,18 +173,18 @@ Q('tune', 's', "An app shows photos of damaged cars to a vision model. The model
   why=["Sets clear expectations.", "Allows a longer answer, not a more useful one.", "Shows more of the image, which the model already reads well.", "Both are supported and show the same photo."]),
 
 # ---------------- D3 vgen (3)
-Q('vgen', 's', "Which SDK call applies a targeted change to an existing Sora video?",
-  ["client.videos.remix", "client.videos.retrieve", "client.images.edit", "client.videos.list"],
-  "A", "videos.remix creates a new version of a completed video with targeted changes.", source=VIDEO,
-  why=["Edits a video.", "Gets status.", "Images only.", "Lists videos."]),
+Q('vgen', 's', "A toy design agent has one tool, image generation. On some turns it only describes the toy in words. Every turn must give a picture. Which change is the most reliable?",
+  ["Set tool_choice to required", "Tell it in the instructions to always draw", "Raise the agent's reasoning effort", "Set parallel_tool_calls to true"],
+  "A", "With tool_choice at auto, the model decides whether it calls a tool. Required makes it call one, and image generation is the only one here. Instructions help, but the model can still skip the tool.", source=TOOLBP, rev=2,
+  why=["Forces a tool call on every turn.", "Makes a call likelier, but doesn't force it.", "It plans longer, and still decides for itself.", "Allows several calls in one turn, but forces none."]),
 Q('vgen', 's', "Marketing asks for a catalogue photo of a toy shelf with a smiling seven-year-old, in a realistic camera style. The request is blocked. Why?",
   ["Photorealistic images of minors are blocked", "Photorealistic people of any age are blocked", "Realistic photos need a reference image", "Catalogue photos need a transparent background"],
   "A", "By default, the service blocks photorealistic images of minors. Customers can request access to this capability.", source=IMG,
   why=["Documented default.", "Adults are allowed; only minors need approved access.", "A text prompt is enough.", "The background is an optional setting."]),
-Q('vgen', 's', "You don't set quality on a gpt-image-1 request. Which quality is used?",
-  ["high", "low", "medium", "auto"],
-  "A", "The default quality is high (gpt-image-1-mini defaults to medium).", source=IMG,
-  why=["Default.", "Must be set.", "Mini's default.", "Not documented as default here."]),
+Q('vgen', 's', "A shop's app makes product pictures with a gpt-image model on a Global Standard deployment. During a campaign, many calls return HTTP 429. Which limit should you ask to raise?",
+  ["Requests per minute (RPM)", "Tokens per minute (TPM)", "Images per request (n)", "Provisioned throughput units (PTUs)"],
+  "A", "Standard quota for gpt-image models is counted in requests per minute, and the quota tables give them no TPM value. Chat models have both limits.", source=QLIMITS, rev=2,
+  why=["The quota of gpt-image models.", "Chat models have this limit; the tables list none for gpt-image.", "A fixed range of 1 to 10, not a quota.", "They belong to provisioned deployments, not to Global Standard."]),
 
 # ---------------- D3 vision (2)
 Q('vision', 's', "Users upload photos of a bar chart and ask which month had the most sales. How should the request be built?",
