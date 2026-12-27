@@ -44,6 +44,7 @@ tags: dbx.code, dbx.testing, pyspark
 > - `pyspark.testing.assertDataFrameEqual(actual, expected)` compares rows (row order ignored by default; `rtol`/`atol` for floats).
 > - `assertSchemaEqual(actual_schema, expected_schema)` compares `StructType`s - catch a silent type change.
 > - Write transformations as functions and chain them with `df.transform(fn)`; test each function on small, fake DataFrames, never on production data.
+> - To test a workflow on the real rows of a production table, run it on a **shallow clone**: it copies only metadata, reads the source's data files, and changes to it don't affect the source. A deep clone copies the data too.
 > - Use a pytest fixture that creates one SparkSession per test session.
 > - Integration tests run the deployed job or pipeline in a test target (e.g. `databricks bundle run -t test`) against test catalogs, and check outputs.
 
