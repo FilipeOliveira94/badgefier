@@ -154,7 +154,7 @@ Q('multi', 'yn', "For each statement about Microsoft Agent Framework, select Yes
 Q('multi', 's', "An Agent Framework agent works locally and should run on Foundry with its own Entra identity. What should you deploy?",
   ["A hosted agent container", "A prompt agent copy", "A Foundry portal workflow", "A model router endpoint"],
   "A", "Hosted agents run your framework code as a container with a dedicated agent identity.", source=HOSTED,
-  why=["Runs your code with identity.", "Loses the code.", "Retiring and not code.", "Routes model calls only."]),
+  why=["Runs your code with identity.", "Loses the code.", "Retired on 1 December 2026, and it never ran your own code.", "Routes model calls only."]),
 
 # ---------------- D2 tune (4)
 Q('tune', 's', "Which parameter caps total output, including reasoning, for a reasoning model in the Responses API?",

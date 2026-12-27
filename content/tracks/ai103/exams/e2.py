@@ -91,8 +91,8 @@ Q('rai', 's', "Texts from a public web form go to a ticket queue, where staff re
   "A", "Prompt Shields detects user prompt attacks, whatever the wording, and can be called without a model. Analyze text looks for harmful content, and these messages contain none.", source=CSAFE,
   why=["Detects jailbreak attempts.", "Checks an agent's tool calls, not the text of a user.", "Find listed terms; new wording gets through.", "Scores hate, violence, sexual content and self-harm."]),
 Q('rai', 'yn', "For each statement about guardrails, select Yes if it is true.",
-  ["Model deployments get Microsoft.DefaultV2 unless you assign another guardrail.", "An agent without its own guardrail inherits its model deployment's guardrail.", "Guardrails apply to every agent registered in the Foundry Control Plane."],
-  "YYN", "DefaultV2 is the model default; agents inherit from their model; guardrails apply only to Foundry Agent Service agents.", source=GUARD,
+  ["Model deployments get Microsoft.DefaultV2 unless you assign another guardrail.", "A prompt agent without its own guardrail inherits its model deployment's guardrail.", "Guardrails apply to every agent registered in the Foundry Control Plane."],
+  "YYN", "DefaultV2 is the model default, and guardrails apply only to Foundry Agent Service agents. A prompt agent (without the Copilot harness) inherits from its model. A hosted agent has a guardrail at its own boundary only when its definition names one; the model's guardrail still checks its model calls.", source=GUARD, rev=2,
   why=["Default for models.", "Inheritance when none is assigned.", "Only Agent Service agents are covered."]),
 
 # ---------------- D2 gen (5)
