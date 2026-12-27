@@ -39,9 +39,9 @@ Q('fs', 's', "A model was logged with `fe.log_model(..., training_set=ts)`. A ba
   "A", "score_batch looks up the packaged features using the keys in the input DataFrame.", source=FSTRAIN,
   why=["Features are fetched automatically.", "Works but duplicates packaged logic.", "Models are not read as tables.", "Online store is for real-time serving."]),
 Q('fs', 'm2', "Which two are true of online feature tables in the Databricks Online Feature Store? Each correct answer is a complete solution.",
-  ["They are powered by Lakebase for low-latency key lookups", "They are populated from Unity Catalog tables with publish_table", "They are updated when a job calls write_table on them", "They scale to zero when no endpoint has read them for a while", "They keep every past value of a time series feature table"],
+  ["They are powered by Lakebase for low-latency key lookups", "They are populated from Unity Catalog tables with publish_table", "They are updated when a job calls write_table on them", "They scale to zero when no endpoint has read them for a while", "They are fully deleted when you run DROP TABLE on them in SQL"],
   "AB", "The online store runs on Lakebase, and publish_table copies the data from the offline feature table. The offline table stays the source of truth.", source=FSONLINE,
-  why=["Lakebase serves fast lookups.", "publish_table syncs the offline table.", "write_table writes to the offline table; publish_table syncs it.", "The online store doesn't support scale to zero, so an unused one still costs money.", "Only the latest value of each key is published for such a table."]),
+  why=["Lakebase serves fast lookups.", "publish_table syncs the offline table.", "write_table writes to the offline table; publish_table syncs it.", "The online store doesn't support scale to zero, so an unused one still costs money.", "DROP TABLE leaves the table in the database storage; delete_online_table removes it there too."]),
 
 Q('track', 's', "A training script has saved a residual plot as `/tmp/residuals.png`. Which call stores this file with the active MLflow run?",
   ["mlflow.log_artifact", "mlflow.log_image", "mlflow.log_figure", "mlflow.log_input"],

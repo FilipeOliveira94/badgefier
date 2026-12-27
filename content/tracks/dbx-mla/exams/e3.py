@@ -112,9 +112,9 @@ Q('prep', 's', "In production, `StringIndexer` fails on a country that wasn't in
   "A", "With keep, all unknown values get one extra index, and the row stays. The default is error.", source=FEAT,
   why=["Extra bucket for unseen values.", "It changes only the order in which the indexes are given.", "The same index could then mean another country than in training.", "It removes the rows with an unknown country, so these customers get no score."]),
 Q('prep', 's', "When is one-hot encoding usually unnecessary?",
-  ["For tree-based models on low-cardinality categories", "For k-nearest neighbors on a category without order", "For linear models on a category with many values", "For neural networks on a category with an index"],
+  ["For tree-based models on low-cardinality categories", "For k-nearest neighbors on a category without order", "For linear models on a category with many values", "For logistic regression on five unordered categories"],
   "A", "A tree can split on the index of a category, and Spark ML's trees handle categories directly. Models that multiply or measure distances need one-hot encoding or something similar.", source=FEAT,
-  why=["Trees handle indices.", "The distance between two indexes means nothing.", "A linear model would read the indexes as amounts. With many values, hashing also helps.", "The network would also read the index as an amount."]),
+  why=["Trees handle indices.", "The distance between two indexes means nothing.", "A linear model would read the indexes as amounts. With many values, hashing also helps.", "It would multiply the index by one coefficient, as if it were an amount."]),
 
 # ---------------- D3 Model Development (14)
 Q('algo', 's', "A streaming site wants to recommend films from user ratings. Which Spark ML algorithm is designed for this?",
