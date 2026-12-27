@@ -1,0 +1,3 @@
+[
+{"id": "e8q33", "rev": 1, "exam": 8, "kind": "s", "stem": "A company stores data on-premises and in two clouds and wants to analyze it without copying it all into one place. Which product family helps?", "opts": ["BigQuery Omni", "Cloud SQL", "Memorystore", "Cloud CDN"], "ans": "A", "why": ["Cross-cloud analytics.", "Database.", "Cache.", "Content caching."], "expl": "BigQuery Omni analyzes data where it sits in other clouds.", "t": "infra", "d": 4, "src": "https://docs.cloud.google.com/bigquery/docs/omni-introduction", "specific": true, "ver": "2026-12", "case": "", "caseName": "", "pos": 18, "perm": [3, 2, 1, 0]}
+]
