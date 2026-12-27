@@ -100,9 +100,9 @@ Q('eda', 's', "Which chart compares the share of churners across five plan types
   why=["Category by category.", "It needs two numbers, and here both features are categories.", "It needs a number, and here each customer has only yes or no.", "It shows how many customers each plan has, but not who cancels."]),
 
 Q('prep', 's', "When might you drop rows with missing values instead of imputing?",
-  ["Few rows, missing at random", "Most rows are missing", "The label is never missing", "The column is the key"],
+  ["Few rows, missing at random", "Most rows are missing", "The label is never missing", "Outliers distort the mean"],
   "A", "Dropping a small, random share loses little information.", source=FEAT,
-  why=["Low loss.", "Loses most data.", "Not a reason.", "Keys shouldn't be missing."]),
+  why=["Low loss.", "Loses most data.", "Not a reason.", "Impute the median instead; outliers barely move it."]),
 Q('prep', 's', "Why is it a problem to impute missing values using statistics from the whole data set before splitting?",
   ["Test data leaks into training", "The split is no longer random", "The test set has fewer rows", "Test rows get another fill value"],
   "A", "The fill value then also depends on the test rows, so the model has indirectly seen them. The test score can look better than it should.", source=FEAT,
