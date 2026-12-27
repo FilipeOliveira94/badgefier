@@ -12,7 +12,8 @@ tags: azure.admin-iac
 > - JSON with `$schema`, `contentVersion`, `parameters`, `variables`, `functions`, `resources` and `outputs`; only `$schema`, `contentVersion` and `resources` are required.
 > - Expressions sit in square brackets: `[parameters('name')]`, `[variables('x')]`, `[resourceGroup().location]`, `[resourceId('Microsoft.Network/virtualNetworks', 'vnet1')]`, `[concat(...)]`, `[uniqueString(resourceGroup().id)]`.
 > - `dependsOn` sets deployment order; parameters can have `allowedValues`, `defaultValue`, `minLength`; `securestring` keeps secrets out of logs.
-> - Deployment **modes**: **Incremental** (default; leaves resources not in the template alone) and **Complete** (deletes resources in the resource group that aren't in the template).
+> - Deployment **modes**: **Incremental** (default; leaves resources not in the template alone) and **Complete** (deletes resources in the resource group that aren't in the template; no longer recommended).
+> - A **deployment stack** tracks the resources a file deploys. Its **action on unmanage** decides what happens to resources that leave the file: `deleteResources`, `deleteAll` (resource groups too) or `detachAll` (they stay in Azure).
 
 Deploy with `az deployment group create --resource-group rg1 --template-file azuredeploy.json --parameters @params.json` or `New-AzResourceGroupDeployment`. Use `az deployment sub create` (or `New-AzSubscriptionDeployment`) for subscription-scope templates such as resource groups and policy assignments. **What-if** (`az deployment group what-if`) previews changes without applying them.
 
@@ -84,8 +85,8 @@ tags: azure.admin-appservice
 ## App Service backup and networking
 tags: azure.admin-appservice
 > - **Automatic backups** (Basic and up): hourly, kept 30 days, no storage account, up to 30 GB, no databases.
-> - **Custom backups**: your own schedule and retention into a **storage account** (SAS), up to 10 GB including linked databases; restore to the same app, another app or a slot.
+> - **Custom backups**: your own schedule and retention into a **storage account** (SAS), up to 10 GB; restore to the same app, another app or a slot.
 > - **Inbound**: **access restrictions** (allow/deny by IP, service tag or subnet), **private endpoints** (private IP), service endpoints.
 > - **Outbound**: **VNet integration** (reach resources in a VNet in the same region, or other regions over peering), **Hybrid Connections** (one TCP host:port on-premises).
 
-Restore to a slot and swap to limit production downtime. VNet integration needs a dedicated, delegated subnet.
+Back up a database with its own service (Azure SQL Database has automated backups and point-in-time restore): new custom backups can no longer include linked databases, and existing ones stop including them on 31 March 2028. Restore to a slot and swap to limit production downtime. VNet integration needs a dedicated, delegated subnet.
