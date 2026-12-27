@@ -29,7 +29,7 @@ tags: dbx.streaming, streaming
 tags: dbx.streaming, streaming
 > - Stateful operators: streaming aggregations, `distinct`/`dropDuplicates`, stream-stream joins and custom logic (`transformWithState`, the successor to `flatMapGroupsWithState`/`applyInPandasWithState`).
 > - Databricks recommends the **RocksDB** state store with **changelog checkpointing** for stateful queries.
-> - Shuffle partitions for a stateful query are fixed when the checkpoint is created; changing them needs a new checkpoint (except on-demand repartitioning in recent runtimes).
+> - Shuffle partitions for a stateful query are fixed when the checkpoint is created; up to Databricks Runtime 17.3 LTS, changing them needs a new checkpoint. From 18 LTS, set `spark.sql.streaming.stateStore.partitions` and restart: the query (RocksDB state store) repartitions its state and keeps the checkpoint.
 > - Chaining several stateful operators (e.g. a windowed aggregation feeding a join) works in **append** mode only.
 
 Unbounded state (no watermark on an aggregation, dedup or join) is the classic cause of growing micro-batch duration and memory pressure.
@@ -67,4 +67,4 @@ Writing to Kafka needs a `value` column; idempotent producer writes are on by de
 tags: dbx.streaming, dbx.pipelines
 > - **Lakeflow pipelines** (Spark Declarative Pipelines): declarative tables, managed dependencies, retries, expectations, `AUTO CDC`, event log; recommended for most new ETL.
 > - **Structured Streaming in a job**: full control - custom `foreachBatch` logic, arbitrary sinks, custom state with `transformWithState`, fine-grained trigger and checkpoint handling.
-> - `AUTO CDC` is a Lakeflow (Databricks) feature, not part of open-source Apache Spark Declarative Pipelines.
+> - Open-source Apache Spark Declarative Pipelines shares streaming tables, materialized views, append flows and sinks with Lakeflow pipelines; **expectations**, the queryable event log and continuous mode are Lakeflow additions.

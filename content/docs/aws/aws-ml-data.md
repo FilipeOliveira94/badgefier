@@ -58,7 +58,7 @@ tags: aws.ml-features
 > - **Offline store**: historical records in S3 (Glue or **Iceberg** table format) for training and batch scoring; query with Athena.
 > - Ingest with **PutRecord** (streaming) or batch ingestion from Spark, Data Wrangler or Processing jobs.
 
-With both stores enabled they stay in sync, which avoids training-serving skew. Online storage types: `Standard`, `Standard_V2` (partial updates with `UpdateRecord`, rejects out-of-order writes by event time) and `InMemory` (ElastiCache-backed, lowest latency, online only, no offline store). Use the offline store for point-in-time correct training sets: join labels to features as they were at the label's event time.
+With both stores enabled they stay in sync, which avoids training-serving skew. Online storage types: `Standard`, `Standard_V2` (adds partial updates with `UpdateRecord`, which rejects an update with an older event time) and `InMemory` (ElastiCache-backed, lowest latency, also supports `UpdateRecord`, online only, no offline store). Every online store keeps only the record with the latest event time. Use the offline store for point-in-time correct training sets: join labels to features as they were at the label's event time.
 
 ## Transformation tools
 tags: aws.ml-features, aws.transform

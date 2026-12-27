@@ -367,8 +367,12 @@ def failures(browser):
     url = f'{NEW}/{TR}/exam/1/'
     hist = lambda p: len(p.evaluate(f"JSON.parse(localStorage.getItem('{TR}-hist')) || []"))
 
+    left = {}  # per tab, how many times it set off for the review
+
     def tab(ctx, to=url, deaf=False):
         p = ctx.new_page()
+        left[p] = 0
+        p.on('request', lambda r: left.update({p: left[p] + (r.is_navigation_request() and r.url.endswith('/review/1/'))}))
         if deaf:  # never hears of other tabs' saves; its clock is stopped, so only the test's click saves
             p.add_init_script("window.addEventListener('storage', e => e.stopImmediatePropagation())")
             p.clock.install(time=T0)
@@ -393,10 +397,15 @@ def failures(browser):
     one.click('[data-act=next]')
     one.click('.room [data-act=finish]')
     check(not keys, f'the answer key was downloaded during the exam: {keys}')
-    one.dblclick('[data-act=complete]')
+    # the second tab's review waits for the first one's: only the first to load opens the results
+    held = []
+    two.route('**/review/1/', held.append)
+    with two.expect_request('**/review/1/', timeout=5000):
+        one.dblclick('[data-act=complete]')
     one.wait_for_url('**/review/1/')
-    two.wait_for_url('**/review/1/', timeout=5000)
     one.wait_for_selector('#dlg.on')  # the review has opened its results, and saved that it did
+    held[0].continue_()
+    two.wait_for_url('**/review/1/', timeout=5000)
     done = one.evaluate(DUMP)
     check(len(done[TR + '-hist']) == 1 and done[TR + '-e1']['done'], f"finishing recorded {len(done[TR + '-hist'])} attempts")
     three.click('#sheet [data-o=B]')  # this tab missed the event: its next save finds the exam finished
@@ -413,10 +422,12 @@ def failures(browser):
     kept.evaluate("s => { localStorage.setItem('dp700-e1', s) }", json.dumps({**done[TR + '-e1'], 'done': False, 'recorded': False, 'cur': 1, 'ans': {'e1q1': 'A', 'e1q2': 'D'}}))
     kept.evaluate("window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}))")
     check(kept.get_attribute('#sheet [data-o=D]', 'aria-checked') == 'true' and 'Question 2 ' in kept.inner_text('#sheet'), 'a restored page shows an old state')
-    kept.evaluate("s => { localStorage.setItem('dp700-e1', s) }", json.dumps(done[TR + '-e1']))
-    kept.evaluate("window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}))")
+    # one step, so no event comes between; the case study it drew reports that it is open once the page is leaving
+    kept.evaluate('''s => { localStorage.setItem('dp700-e1', s); const d = document.querySelector('#sheet details.case');
+      window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true})); d.dispatchEvent(new Event('toggle')) }''', json.dumps(done[TR + '-e1']))
     kept.wait_for_url('**/review/1/')
     check(kept.evaluate("localStorage.getItem('dp700-e1')") == json.dumps(done[TR + '-e1']), 'a restored page wrote over a finished exam')
+    check([left[p] for p in (two, three, kept)] == [1, 1, 1], f'tabs set off for the review more than once: {[left[p] for p in (two, three, kept)]}')
     ctx2.close()
     ctx.close()
 

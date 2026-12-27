@@ -42,7 +42,7 @@ tags: azure.sqladmin-iac
 > - Resource types: `Microsoft.Sql/servers`, `Microsoft.Sql/servers/databases`, `Microsoft.Sql/servers/elasticPools`, `Microsoft.Sql/managedInstances`, `Microsoft.SqlVirtualMachine/sqlVirtualMachines`.
 > - In Bicep a database names its server with `parent:`; the SKU (`name`, `tier`, `capacity`) sets the service objective.
 > - Mark passwords `@secure()` and pass them from Key Vault, or use Entra-only admins.
-> - Deploy with `az deployment group create` or `New-AzResourceGroupDeployment`; **incremental** mode (default) leaves other resources alone, **complete** mode deletes resources not in the template.
+> - Deploy with `az deployment group create` or `New-AzResourceGroupDeployment`; **incremental** mode (default) leaves other resources alone, **complete** mode deletes resources not in the template and is no longer recommended; use a **deployment stack** to delete what leaves the file.
 
 ```bicep
 resource sqlServer 'Microsoft.Sql/servers@2022-05-01-preview' = {
