@@ -221,8 +221,8 @@ Q('sa', 's', "On a project's IAM page an admin finds the principal service-12345
   ["A service agent", "A user-managed account", "A federated identity", "A default account"],
   "A", "Service agents are service accounts that Google creates and manages, so that a service such as Pub/Sub can act on your resources. Their addresses often have gcp-sa and the service's name after the @.", source=SAOV,
   why=["Google-managed for services.", "Its address has the project ID after the @, not gcp-sa.", "Appears as a principal:// identifier, not as an email address.", "Its address ends in -compute@developer.gserviceaccount.com."]),
-Q('sa', 's', "Org policy blocks service account key creation, but an on-premises script must call Google APIs. The data center has no external identity provider. What is the best option?",
+Q('sa', 's', "Org policy blocks service account key creation. Every quarter an engineer runs a script by hand on an on-premises server, and it must call Google APIs as a service account. The data center has no external identity provider. What is the best option?",
   ["Run it as a user who impersonates the SA briefly", "Ask security to allow one key and document the exception", "Embed a user's password in the script file", "Grant allUsers the role the script needs"],
-  "A", "Short-lived impersonated credentials avoid keys; if no federation is possible, a documented exception is a last resort.", source=IMP,
-  why=["Short-lived, no key.", "A last resort, not the best option.", "Insecure and against policy.", "Makes the resource public."]),
+  "A", "The engineer is there to sign in, so the script can use short-lived credentials from impersonation and no key is needed. A key is the last resort, for example for an unattended workload outside Google Cloud that can't use Workload Identity Federation.", source=IMP,
+  why=["Short-lived, no key.", "Leaves a long-lived secret to protect, though the engineer can sign in without one.", "Insecure and against policy.", "Makes the resource public."], rev=2),
 ]
