@@ -65,7 +65,7 @@ Account-to-account copies with AzCopy run server to server. A source account can
 tags: azure.admin-blob-files, azure.storage
 > - Container **public access level**: Private (default), Blob (anonymous read of blobs) or Container (anonymous read and list); it only works if the account allows anonymous access.
 > - Tiers: **Hot**, **Cool** (min **30** days), **Cold** (min **90** days), **Archive** (offline, min **180** days). Early deletion or tier change before the minimum is charged pro rata.
-> - The account **default tier** can be Hot, Cool or Cold, not Archive. Archive needs LRS, GRS or RA-GRS.
+> - The account **default tier** must be an online tier (Hot, Cool or Cold, or **Smart** on zone-redundant general-purpose v2 accounts), never Archive. Smart moves blobs between Hot, Cool and Cold by last access. Archive needs LRS, GRS or RA-GRS.
 > - An archived blob must be **rehydrated** (Set Blob Tier or Copy Blob, **Standard** or **High** priority) before it can be read; this can take up to 15 hours at Standard priority.
 
 **Lifecycle management** policies are JSON rules with filters (`blobTypes`, `prefixMatch`, blob index tags) and actions on base blobs, versions and snapshots: `tierToCool`, `tierToCold`, `tierToArchive`, `delete`, with conditions such as `daysAfterModificationGreaterThan`, `daysAfterCreationGreaterThan` or `daysAfterLastAccessTimeGreaterThan` (needs **last access time tracking**). An active policy runs periodically; a new or changed policy can take up to 24 hours to act. Lifecycle rules can't rehydrate from Archive.
