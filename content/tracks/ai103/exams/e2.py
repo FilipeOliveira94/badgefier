@@ -112,7 +112,7 @@ Q('gen', 's', "You want to run the relevance and coherence evaluators on saved q
   ["A judge model deployment", "A grading prompt for each evaluator", "A ground truth answer for each question", "The retrieved context of each answer"],
   "A", "Relevance and coherence are scored by a language model, so they need a deployment that acts as judge. Their inputs are the query and the response.", source=EVALS,
   why=["The judge model is required.", "Built-in evaluators bring their own; custom ones need it.", "Needed by evaluators such as response completeness, not by these two.", "Needed by groundedness; these two read the question and the answer."]),
-Q('gen', 's', "Which call gives you an OpenAI client already pointed at your Foundry project?",
+Q('gen', 's', "Your Python code must call responses.create, sometimes for a model and sometimes for one of your project's agents. Which call gives you an object that can do both?",
   ["project.get_openai_client()", "OpenAI(base_url=openai_endpoint)", "AIProjectClient(endpoint, credential)", "FoundryChatClient(credential=credential)"],
   "A", "AIProjectClient.get_openai_client returns an authenticated OpenAI client for the project endpoint, so it can also call agents. A client created with the /openai/v1 URL reaches models, but not the project's agents.", source=SDK,
   why=["Returns a project-bound client.", "Points at the /openai/v1 endpoint of the resource, not at the project.", "The project client itself; it isn't an OpenAI client.", "The chat client of Agent Framework, not an OpenAI client."]),
@@ -149,7 +149,7 @@ Q('multi', 's', "An Agent Framework run returns user_input_requests for a paymen
   why=["Resumes the paused call.", "It is a normal message; the approval request stays unanswered.", "A new session doesn't know the paused call.", "Answers approval requests of MCP tools in the Responses API."]),
 
 # ---------------- D2 tune (4)
-Q('tune', 's', "A reasoning model skips steps when it plans complex projects. Its answers are never cut off. Which setting should you raise?",
+Q('tune', 's', "An agent on a GPT-5 series model skips steps when it plans complex projects. Its answers are never cut off. Which setting should you raise?",
   ["reasoning_effort", "top_p", "max_output_tokens", "verbosity"],
   "A", "reasoning_effort controls how much the model thinks before it answers. verbosity changes only how long the written answer is.", source=REASON,
   why=["More reasoning for harder tasks.", "Unsupported on reasoning models.", "Raises the cap, and the answers never reach it.", "Makes the final text longer, not the thinking."]),

@@ -54,7 +54,7 @@ Q('plan', 's', "An app must describe what is happening in photos users upload. W
   why=["Reads images and writes text.", "Lists objects and their positions, not what is going on.", "Reads printed or handwritten text in the photo.", "Turns images into vectors for search; it writes no text."]),
 
 # ---------------- D1 setup (3)
-Q('setup', 's', "A lead must build agents in a project, manage its connections and give colleagues access, but not create Foundry resources. Which role fits?",
+Q('setup', 's', "A lead must build agents, set up their connections and give colleagues access, but not create Foundry resources. Which role fits?",
   ["Foundry Project Manager", "Foundry Account Owner", "Foundry Owner", "Foundry User"],
   "A", "Foundry Project Manager (formerly Azure AI Project Manager) builds in projects, manages them and can assign the Foundry User role. The two Owner roles can also create Foundry resources.", source=SDK,
   why=["Manages project and connections.", "Creates resources and gives access, but can't build in a project.", "Can do all of this, but also creates Foundry resources.", "Can build in the project, but can't give access to others."]),
@@ -112,7 +112,7 @@ Q('gen', 's', "Users ask one thing and get a correct, well-sourced answer about 
   ["Relevance", "Groundedness", "Fluency", "Coherence"],
   "A", "Relevance checks whether the response addresses the query. An answer can be grounded and well written and still miss the question.", source=RAGEVAL,
   why=["Measures answering the query.", "Rates whether the answer stays within the sources, and it does.", "Rates grammar and readability.", "Rates how well the text flows, whatever it is about."]),
-Q('gen', 's', "Users need to check RAG answers against the source documents. What should you add to the prompt?",
+Q('gen', 's', "Users want to verify single statements in a RAG answer, but they can't tell which document to open. What should you add to the prompt?",
   ["An instruction to cite the source of each claim", "An instruction to use only the retrieved text", "An instruction to repeat the question first", "An instruction to say how sure the model is"],
   "A", "Asking for citations lets users trace each claim to a retrieved document.", source=HYBRID,
   why=["Traceable answers.", "Keeps answers grounded, but users don't see where a claim comes from.", "Shows how the model read the question, not its sources.", "A confidence remark doesn't lead to a document."]),
@@ -153,7 +153,7 @@ Q('tune', 's', "Customers write refund requests in their own words. How much may
   ["Code checks the limits; the LLM reads the request", "A model fine-tuned on past refunds decides", "One LLM decides, and a second LLM checks the limits", "The LLM decides at temperature 0 with the limits in its prompt"],
   "A", "The model does what needs language: it reads the request. Fixed rules have one right result, so code applies them.", source=MAF,
   why=["Rules stay exact.", "It learns what was usual, not what the rules say.", "Two models can both misread a fixed rule.", "More consistent, but the model can still get a rule wrong."]),
-Q('tune', 's', "A non-reasoning model gets multistep word problems wrong: it answers at once, with only a number. Which prompt change helps?",
+Q('tune', 's', "A non-reasoning model often returns a wrong number for word problems that need several calculations. Which prompt change helps?",
   ["Ask it to work through the steps first", "Ask it how sure it is of the result", "Give it the role of a maths teacher", "Ask it for a JSON object with the result"],
   "A", "Chain-of-thought style prompting helps non-reasoning models on multistep tasks.", source=PROMPT,
   why=["Step-by-step reasoning.", "A confidence remark comes after the wrong number.", "Changes the tone; it can still answer at once.", "Fixes the form of the answer, not the calculation."]),
@@ -209,17 +209,17 @@ Q('text', 's', "How is translation billed when you choose an LLM instead of NMT?
   why=["Token-based.", "That is NMT billing.", "Not the text API model.", "Not how it is billed."]),
 
 # ---------------- D4 speech (2)
-Q('speech', 's', "Customers leave recorded complaints. A model must judge what they say and how they say it straight from the audio, with no transcription step before it. Which API fits?",
+Q('speech', 's', "Customers leave recorded complaints. One model call must judge what they say and how they say it, such as an ironic or angry tone. Which API fits?",
   ["Audio completions", "Batch transcription", "Speech translation", "Audio transcriptions"],
   "A", "Audio completions accept audio in chat completions so the model reasons over it directly.", source=AUDIO,
-  why=["Audio in, reasoning out.", "Is itself a transcription step.", "Returns the words in another language, not a judgement.", "Returns only the words; tone of voice is lost."]),
+  why=["Audio in, reasoning out.", "Returns the words later; tone of voice is lost.", "Returns the words in another language, not a judgement.", "Returns only the words; tone of voice is lost."]),
 Q('speech', 's', "A brand wants its own synthetic voice. What should you expect?",
   ["Custom voice is a limited access feature", "Any project can train it without approval", "It is built from a text dataset only", "It needs a custom speech recognition model"],
   "A", "Custom voice is listed under limited access.", source=SPEECH,
   why=["Needs approval.", "Access is limited.", "Needs voice recordings.", "Recognition is separate."]),
 
 # ---------------- D5 search (4)
-Q('search', 's', "A knowledge base must answer from SharePoint documents that change every few minutes, so any copy would be out of date. Which knowledge source type fits?",
+Q('search', 's', "A knowledge base must answer from SharePoint documents that change every few minutes, and staff need what a document says right now. Which knowledge source type fits?",
   ["A remote knowledge source", "An indexed SharePoint knowledge source", "A blob knowledge source", "A search index knowledge source"],
   "A", "A remote knowledge source queries the platform when the question comes in, so there is no copy. SharePoint also has an indexed kind, which fills an index with an indexer.", source=AGENTIC,
   why=["Queried in place.", "An indexer copies the content on a schedule.", "Reads a storage container, and indexes it.", "Uses an index that you fill yourself."]),
@@ -245,7 +245,7 @@ Q('docx', 's', "You have custom Document Intelligence models for three form type
   ["A custom composed model", "A custom template model", "The prebuilt layout model", "A read model"],
   "A", "Composed models combine several custom models.", source=DI,
   why=["Combines models.", "One layout only.", "No custom fields.", "Text only."]),
-Q('docx', 's', "A custom Content Understanding analyzer returns text and tables, but not the summary field that you defined with the generate method. What is likely missing?",
+Q('docx', 's', "A custom Content Understanding analyzer returns text and tables, but not the summary field that you defined. What is likely missing?",
   ["A generative model deployment", "The enableFigureDescription setting", "The estimateFieldSourceAndConfidence setting", "A labelled training sample"],
   "A", "Text and layout come without a generative model. Fields need a chat completion model, which you deploy in your Foundry resource and connect to Content Understanding.", source=CU,
   why=["Needed for generated fields.", "Describes figures in the document, not the whole text.", "Adds the source and confidence of a value; it doesn't create it.", "Samples can improve a field; they aren't required."]),

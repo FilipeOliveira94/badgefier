@@ -40,7 +40,7 @@ Q('text', 's', "Which feature fits the extraction requirement for clinical notes
   why=["Medical entities.", "Generic phrases.", "Language only.", "Opinions only."]),
 
 # ---------------- D1 plan (4)
-Q('plan', 's', "A router step sorts millions of short messages a day into four intents. A small and a large model reach the same score on your own test set. What should you use?",
+Q('plan', 's', "A router step sorts millions of short messages a day into four intents. Every model you tried, from the cheapest to the strongest, reaches the same score on your own test set. What should you use?",
   ["A small language model", "A large model on provisioned units", "A reasoning model at low effort", "A large model with cached prompts"],
   "A", "When a small model passes your own tests, it does a narrow, high-volume task faster and for less money. The other choices make a large model faster or cheaper, but not as cheap.", source=FBENCH,
   why=["Cheap and fast for a narrow task.", "Gives steady latency, but reserves more capacity than the task needs.", "Still adds reasoning tokens to a task that doesn't need them.", "Caching needs long shared prompts; these messages are short."]),
@@ -66,7 +66,7 @@ Q('setup', 's', "Since a new version of an agent went live, customers complain a
   ["Roll back to the prior version", "Trace the new version's wrong answers", "Raise the new version's reasoning effort", "Compare both versions in an evaluation run"],
   "A", "Every agent version is kept, so you can go back to the one that worked and look for the cause without time pressure.", source=AGENTS,
   why=["Restores the known-good version.", "Helps to find the cause; it fixes nothing yet.", "May help or not, and has to be tested first.", "Shows what got worse; customers still get the bad answers."]),
-Q('setup', 's', "Your MCP server has only a private endpoint in your virtual network. Which agent setup is required?",
+Q('setup', 's', "Your MCP server can only be reached through a private endpoint. Which agent setup is required?",
   ["Standard setup with your own VNet", "Standard setup with public networking", "Basic setup with a project connection", "Basic setup with an IP allow rule"],
   "A", "To reach a private MCP server, the agents must run in your virtual network, which only the standard setup with private networking offers.", source=MCP,
   why=["Reaches private endpoints.", "Your own storage and search, but no way into the network.", "The connection holds credentials; it opens no network path.", "It filters public traffic; the server has no public address."]),
@@ -104,7 +104,7 @@ Q('gen', 's', "Without previous_response_id, how can you continue a conversation
   ["Add earlier output items to the input", "Send the last response ID in the metadata", "Reuse the same prompt_cache_key on each call", "Set store to true on every call you make"],
   "A", "You can chain by hand: add the output items of earlier turns to the next input list. previous_response_id does this for you on the service side.", source=RESP,
   why=["Manual chaining.", "Metadata is only a label; the model doesn't see it.", "Speeds up repeated prompts; it carries no messages.", "Keeps each response, but links none of them."]),
-Q('gen', 's', "Your release script should start evaluation runs and keep their results in the Foundry project. Which Python SDK should you use?",
+Q('gen', 's', "Your release script should start evaluation runs in Microsoft Foundry and keep their results there. Which Python SDK should you use?",
   ["azure-ai-projects", "agent-framework", "azure-monitor-opentelemetry", "azure-ai-contentsafety"],
   "A", "The Foundry SDK (azure-ai-projects) runs evaluations in the project.", source=SDK,
   why=["Foundry SDK.", "Builds agents and workflows; it can use the project's SDK.", "Sends traces and metrics to Application Insights.", "Checks text and images for harmful content."]),
@@ -133,7 +133,7 @@ Q('agent', 's', "An agent without background mode calls an MCP tool that works f
   ["MCP calls time out after 100 seconds", "The approval of the call ran out", "The tool returned too many tokens", "The server only allows streamed calls"],
   "A", "MCP tool calls in a normal run time out after 100 seconds. For longer work, run the agent in background mode and poll for the result.", source=MCP,
   why=["Documented timeout.", "A call that waits for approval hasn't reached the server.", "Three minutes of work says nothing about the size of the result.", "The server took the call and finished it."]),
-Q('agent', 's', "Staff documents live in SharePoint. An agent must answer from them with each person's own permissions, and without a copy of the files. Which built-in tool fits?",
+Q('agent', 's', "Staff keep documents in the team sites of Microsoft 365. An agent must answer from them, and each person may only get what they can open there. Which built-in tool fits?",
   ["SharePoint", "File search", "Web search", "Fabric data agent"],
   "A", "The SharePoint tool retrieves content at the time of the question and passes on the user's identity, so SharePoint permissions still apply.", source=TOOLCAT,
   why=["SharePoint content.", "Works on files that you upload to a vector store.", "Finds public pages, not internal sites.", "Uses the person's permissions, but on data in Microsoft Fabric."]),
@@ -241,7 +241,7 @@ Q('search', 'm2', "Which two settings must an indexer have to extract images fro
   why=["Generates images.", "Required content setting.", "Must be default.", "Disables images.", "No content extracted."]),
 
 # ---------------- D5 docx (2)
-Q('docx', 's', "Call recordings must yield topics, sentiment and key insights as ready-made fields. Which analyzer fits?",
+Q('docx', 's', "Recordings of a support hotline must yield topics, sentiment and key insights as ready-made fields. Which analyzer fits?",
   ["prebuilt-callCenter", "prebuilt-videoSearch", "prebuilt-audio", "prebuilt-audioSearch"],
   "A", "prebuilt-callCenter extracts topics, sentiment and insights from call recordings.", source=CUPRE,
   why=["Call recordings.", "Describes the segments of a video.", "A base for custom analyzers; you would define the fields.", "Returns a transcript and a summary for search, but no sentiment."]),

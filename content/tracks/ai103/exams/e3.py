@@ -149,11 +149,11 @@ Q('multi', 's', "Your team uses Semantic Kernel and AutoGen. Which SDK is their 
   why=["Same teams, successor SDK.", "Retiring.", "Workflow service, not the successor.", "Not the successor."]),
 
 # ---------------- D2 tune (4)
-Q('tune', 's', "Answers have the right facts, but the layout differs from your house style, although the prompt already describes that style in words. What should you add to the prompt first?",
+Q('tune', 's', "Answers have the right facts, but don't look like your house style, although the prompt already describes that style in words. What should you add to the prompt first?",
   ["A few examples of the layout", "An instruction to cite the sources", "A request to think step by step", "Grounding text with more details"],
   "A", "Few-shot examples show the model the exact layout that a description leaves open.", source=PROMPT,
   why=["Shows the target format.", "Supports facts, and those are right.", "Helps with reasoning, not with layout.", "Supports facts, and those are right."]),
-Q('tune', 's', "Model router runs in its default mode for a tool that tags short messages. Testers would accept slightly weaker tags in exchange for a lower bill. Which routing mode should you choose?",
+Q('tune', 's', "Model router runs in its default mode for a tool that tags millions of short messages a day. Testers say that tags could be up to 5% worse without any harm. Which routing mode should you choose?",
   ["Cost", "Quality", "Balanced", "Balanced, over all models"],
   "A", "Cost mode accepts a wider quality range (for example 5-6%) than Balanced (for example 1-2%) and picks the most cost-effective model in it.", source=ROUTER,
   why=["Cheapest within a wider band.", "Picks the best model and ignores cost.", "This is the default; it allows only a small quality difference.", "The pool is larger, but the narrow quality range stays."]),
@@ -181,7 +181,7 @@ Q('vgen', 's', "An image-to-video request with a staff photo is rejected. Why?",
   why=["Documented restriction.", "No such rule.", "JPEG, PNG and WEBP are accepted.", "Masks are for image edits."]),
 
 # ---------------- D3 vision (3)
-Q('vision', 'm2', "A model answers questions about photos of shelves. Testers found product names in its answers that aren't on the photo. Which two prompt rules keep answers grounded in the image? Each correct answer is a complete solution.",
+Q('vision', 'm2', "A model answers questions about photos of shelves. Testers found product names in its answers that aren't on the photo. Which two prompt rules prevent this? Each correct answer is a complete solution.",
   ["Answer only from what is visible in the image", "Say 'not visible' when the answer isn't shown", "Use the shop's product list for unreadable labels", "Add a confidence from 0 to 1 to every answer", "Return every answer in the same JSON format"],
   "AB", "Limiting answers to what is visible, with a set reply for everything else, leaves the model no reason to fill gaps. A confidence value or a format doesn't stop an invented name.", source=VISION,
   why=["Ties answers to the image.", "Avoids invented details.", "It picks a likely product, not one that can be seen.", "The model still names products that aren't there.", "It fixes the form of the answer, not its content."]),
@@ -203,7 +203,7 @@ Q('text', 's', "An LLM translates your product texts with Azure Translator, but 
   ["Up to five reference translation pairs", "A tone value of formal", "A gender value of neutral", "A custom model's category ID"],
   "A", "Adaptive custom translation shows the LLM up to five pairs of source and translation, or a dataset of them, and it follows their wording and style.", source=TRANSL,
   why=["Few-shot examples of your style.", "Sets how formal the text is, not its wording.", "Sets grammatical gender, not the wording.", "Selects a trained NMT model, not the LLM."]),
-Q('text', 's', "Structured outputs fail when the model calls several functions at once. What should you set?",
+Q('text', 's', "An agent uses strict structured outputs. Arguments fit the schema when a question needs one tool, but not when it needs the stock and the price tool together. What should you set?",
   ["parallel_tool_calls to false", "strict to false on the schema", "text.format to json_object", "tool_choice to required"],
   "A", "Structured outputs aren't supported with parallel function calls.", source=STRUCT,
   why=["Disables parallel calls.", "The calls work, but arguments may break the schema.", "JSON mode returns valid JSON, but doesn't enforce a schema.", "It forces a call, and the model can still make several."]),

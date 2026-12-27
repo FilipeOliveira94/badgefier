@@ -71,7 +71,7 @@ Q('setup', 's', "Pull requests that change agent instructions must not merge if 
   why=["Quality gate.", "Looks for unsafe behaviour, not for a drop in quality.", "Scores live traffic, so only after the merge.", "Shows changes to resources, not to answers."]),
 
 # ---------------- D1 ops (4)
-Q('ops', 's', "A provisioned deployment starts returning 429 at peak. Which metric confirms it is at capacity?",
+Q('ops', 's', "A deployment with reserved throughput units (PTUs) starts returning 429 at peak. Which metric tells you whether it needs more units?",
   ["ProvisionedUtilization", "ModelRequests, split by StatusCode", "TimeToResponse", "InputTokens"],
   "A", "At 100% provisioned utilization the deployment returns 429.", source=FMON,
   why=["Shows capacity use.", "Counts the 429 responses that you already know about.", "Rises for other reasons too, such as long prompts.", "Shows the volume, not the share of capacity it takes."]),
@@ -79,14 +79,14 @@ Q('ops', 's', "Indexer execution history shows status transientFailure for one r
   ["The run failed, but a retry may succeed", "The run failed, and it needs a change by you", "The run didn't start, as the indexer was reset", "The run ended, but some documents failed"],
   "A", "transientFailure means the run failed in a way that can be retried.", source=IXMON,
   why=["Retryable failure.", "That is persistentFailure.", "That is reset.", "Then the status is success, with a count of failed items."]),
-Q('ops', 's', "You must spot drift in answer quality on live traffic without scoring every request. What should you configure?",
+Q('ops', 's', "You must spot drift in answer quality on live traffic, and the cost must stay low while the traffic grows. What should you configure?",
   ["Sampled continuous evaluation", "Tracing with Application Insights", "Scheduled red teaming", "Scheduled evaluation"],
   "A", "Continuous evaluation scores a sample of production traffic with the evaluators you choose. Scheduled evaluation uses a test dataset, so it misses new kinds of questions.", source=OBS,
   why=["Samples and scores live traffic.", "Records each run, but gives no scores.", "Attacks the agent to find safety gaps.", "Runs on a test dataset, not on live traffic."]),
-Q('ops', 's', "You use the AzureOpenAI Python client. How can it retry throttled calls with exponential backoff?",
+Q('ops', 's', "An app uses the AzureOpenAI Python client. At busy moments, users see an error with code 429, though the same call works a few seconds later. What should you change?",
   ["Set max_retries on the client", "Set a longer timeout on the client", "Set background to true for each call", "Set service_tier for each call"],
   "A", "The client's max_retries setting retries with automatic exponential backoff.", source=QUOTA,
-  why=["Built-in retries.", "It waits longer for one call; 429 comes back at once.", "The task runs in the service; a rejected call still isn't sent again.", "Chooses priority or standard processing, not retries."]),
+  why=["Built-in retries.", "It waits longer for one call; 429 comes back at once.", "The task runs in the service; a rejected call still isn't sent again.", "Asks for priority or standard processing; a rejected call isn't sent again."]),
 
 # ---------------- D1 rai (1)
 Q('rai', 's', "An agent must read each user's own mailbox with that user's permissions. Which tool authentication fits?",
@@ -107,11 +107,11 @@ Q('gen', 'm2', "Which two credentials can an app use with the /openai/v1 endpoin
   ["An Entra token from a bearer token provider", "The resource's API key passed as api_key", "The Application Insights connection string", "An Entra token for the Azure management API", "The API key of another Foundry resource"],
   "AB", "The v1 endpoint accepts Entra tokens (scope https://ai.azure.com/.default) or an API key.", source=SDK,
   why=["Keyless and recommended.", "Supported for v1.", "Tells the app where to send traces.", "Right kind, wrong scope: the endpoint needs https://ai.azure.com.", "A key works only for its own resource."]),
-Q('gen', 's', "A new agent version must not ship unless it beats the current one by a real margin. What does the evaluation action report?",
+Q('gen', 's', "In your pipeline, the evaluation action compares each new agent version with the one in production. What does it report?",
   ["Scores with statistical significance against a baseline", "The average rating that users gave to each version", "The number of test questions that each version completed", "The differences between the instructions of both versions"],
   "A", "The action reports scores for each metric and tests whether the difference from the baseline agent is significant or could be chance.", source=EVALGHA,
   why=["Comparison with significance.", "The action runs a dataset before release, without users.", "Both can complete all of them and differ in quality.", "A code review shows that, not an evaluation."]),
-Q('gen', 's', "A team wants coherence, fluency and groundedness scores for 300 logged chats without calling the app again. What should they do?",
+Q('gen', 's', "A team has 300 logged chats, with each question, answer and retrieved text. They want coherence, fluency and groundedness scores for them. What should they do?",
   ["Run an evaluation on the existing dataset", "Load the chats as traces in the project", "Call the groundedness detection API", "Turn on continuous evaluation for it"],
   "A", "A dataset with queries, responses and context is enough for these evaluators. The app isn't called again, because its answers are already in the data.", source=EVALS,
   why=["Scores the logged data.", "Traces show what happened, without scores.", "Covers one of the three scores.", "Samples new traffic, not these 300 chats."]),
@@ -160,7 +160,7 @@ Q('tune', 's', "A reflection loop should judge drafts against the retrieved sour
   ["A groundedness evaluator with a pass threshold", "A retrieval evaluator with a pass threshold", "A relevance evaluator with a pass threshold", "A coherence evaluator with a pass threshold"],
   "A", "A groundedness evaluator checks the draft against the retrieved context, and its threshold tells the loop when to stop.", source=RAGEVAL,
   why=["Measurable faithfulness.", "Checks the chunks that were found, not the draft.", "Checks the draft against the question, not the sources.", "Checks how well the text flows."]),
-Q('tune', 's', "Ops wants token usage per deployment in Azure Monitor. How should they view the token metrics?",
+Q('tune', 's', "Two teams use the same model and version in one Foundry resource, and each team has a deployment of its own. Ops wants to see how many tokens each team uses. How should they view the token metrics in Azure Monitor?",
   ["Split by ModelDeploymentName", "Split by ApiName", "Split by ModelName", "Filtered by ModelVersion"],
   "A", "Token metrics can be split by deployment name.", source=FMON,
   why=["Per-deployment view.", "Shows the API that was called.", "Adds up all deployments of the same model.", "Two deployments can run the same version."]),
@@ -204,7 +204,7 @@ Q('text', 's', "A French translation must use feminine forms for a female audien
   why=["Gender control.", "Sets formality, not gender.", "Only LLM translation supports the gender option.", "Fixes single terms, but not the grammar around them."]),
 
 # ---------------- D4 speech (3)
-Q('speech', 's', "Marketing wants a talking presenter video created from a script. Which Speech feature fits?",
+Q('speech', 's', "Marketing needs a video tour of a product. They have only a script, and nobody wants to stand in front of a camera. Which Speech feature fits?",
   ["Text to speech avatar", "Viseme events", "Personal voice", "Video translation"],
   "A", "TTS avatar creates talking-human video from text.", source=SPEECH,
   why=["Video presenter.", "Give mouth positions for a character that you animate yourself.", "Speaks the script in a person's voice, without a picture.", "Dubs a video that already exists."]),
