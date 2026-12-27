@@ -73,9 +73,9 @@ Q('reg', 's', "Which statement about aliases in Unity Catalog is true?",
   "A", "Each alias maps to one version and can be reassigned.", source=UCMIG,
   why=["One version per alias.", "Stages allowed several, aliases do not.", "Names are custom.", "They are mutable."]),
 Q('reg', 's', "Staging and prod are separate catalogs. You must promote a validated version from `staging.ml.churn` to `prod.ml.churn` without retraining. What do you call?",
-  ["MlflowClient().copy_model_version", "mlflow.register_model on the run", "set_registered_model_alias", "transition_model_version_stage"],
+  ["MlflowClient().copy_model_version", "MlflowClient().create_registered_model", "set_registered_model_alias", "transition_model_version_stage"],
   "A", "copy_model_version copies a version between registered models.", source=UCM,
-  why=["Copies across catalogs.", "Possible but loses the staged version link.", "Only moves an alias within a model.", "Stages are not supported."]),
+  why=["Copies across catalogs.", "Creates an empty model in prod; the version stays in staging.", "Only moves an alias within a model.", "Stages are not supported."]),
 
 # ---------------- D2 Data Processing (9)
 Q('eda', 's', "You need only the 10th and 90th percentiles and the count of a column. Which call fits?",
@@ -112,9 +112,9 @@ Q('prep', 's', "In production, `StringIndexer` fails on a country that wasn't in
   "A", "With keep, all unknown values get one extra index, and the row stays. The default is error.", source=FEAT,
   why=["Extra bucket for unseen values.", "It changes only the order in which the indexes are given.", "The same index could then mean another country than in training.", "It removes the rows with an unknown country, so these customers get no score."]),
 Q('prep', 's', "When is one-hot encoding usually unnecessary?",
-  ["For tree-based models on low-cardinality categories", "For k-nearest neighbors on a category without order", "For linear models on a category with many values", "For logistic regression on five unordered categories"],
+  ["For tree-based models on low-cardinality categories", "For k-nearest neighbors on a category without order", "For linear models on a category indexed by StringIndexer", "For logistic regression on five unordered categories"],
   "A", "A tree can split on the index of a category, and Spark ML's trees handle categories directly. Models that multiply or measure distances need one-hot encoding or something similar.", source=FEAT,
-  why=["Trees handle indices.", "The distance between two indexes means nothing.", "A linear model would read the indexes as amounts. With many values, hashing also helps.", "It would multiply the index by one coefficient, as if it were an amount."]),
+  why=["Trees handle indices.", "The distance between two indexes means nothing.", "The indexes are only numbered labels, but a linear model would read them as amounts.", "It would multiply the index by one coefficient, as if it were an amount."]),
 
 # ---------------- D3 Model Development (14)
 Q('algo', 's', "A streaming site wants to recommend films from user ratings. Which Spark ML algorithm is designed for this?",
