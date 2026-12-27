@@ -144,9 +144,9 @@ Q('xform', 's', "A price column arrives as STRING and some values like 'n/a' are
   "A", "try_cast returns NULL when a value can't be converted.", source=TRYCAST,
   why=["NULL on failure.", "Fails on bad values under ANSI.", "Fails on bad values under ANSI.", "Needs a format and fails on bad input."]),
 Q('xform', 's', "silver.customers must be synced with a full daily extract: update changed rows, insert new ones, and delete customers missing from the extract. Which statement does it in one step?",
-  ["MERGE with WHEN NOT MATCHED BY SOURCE THEN DELETE", "INSERT OVERWRITE with the extract", "MERGE with only WHEN NOT MATCHED THEN INSERT", "DELETE then INSERT INTO in two jobs"],
+  ["MERGE with WHEN NOT MATCHED BY SOURCE THEN DELETE", "INSERT INTO ... REPLACE USING (customer_id)", "MERGE with only WHEN NOT MATCHED THEN INSERT", "DELETE then INSERT INTO in two jobs"],
   "A", "WHEN NOT MATCHED BY SOURCE handles target rows absent from the source.", source=MERGE,
-  why=["Upsert plus deletes in one step.", "Rewrites all rows; loses unchanged history.", "Insert-only.", "Two steps and not atomic."]),
+  why=["Upsert plus deletes in one step.", "It replaces the customers that are in the extract; the missing ones stay.", "Insert-only.", "Two steps and not atomic."]),
 
 # ---------------- D3 quality (3)
 Q('quality', 's', "You add a CHECK constraint to an existing table, but some existing rows violate it. What happens?",
