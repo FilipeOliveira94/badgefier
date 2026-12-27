@@ -60,6 +60,7 @@ WS = B + "workstations/docs/overview"
 # Data and storage
 CLS = B + "storage/docs/storage-classes"
 LOC = B + "storage/docs/locations"
+RELOC = B + "storage/docs/bucket-relocation/overview"
 LIFE = B + "storage/docs/lifecycle"
 AUTOC = B + "storage/docs/autoclass"
 SOFT = B + "storage/docs/soft-delete"

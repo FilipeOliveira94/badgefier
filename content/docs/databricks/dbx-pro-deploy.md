@@ -35,5 +35,6 @@ tags: dbx.cicd
 tags: dbx.cicd
 > - Develop in a **Git folder** on a feature branch; open a pull request in the Git provider.
 > - CI (e.g. GitHub Actions) on the PR: unit tests + `databricks bundle validate`; on merge: `bundle deploy -t staging`, integration tests, then `bundle deploy -t prod`.
+> - `databricks bundle validate` checks the configuration; `databricks bundle plan` shows the actions a deploy would take on the target's resources, without making them. A deploy removes a job it created earlier when the job is no longer in the bundle.
 > - CI authenticates as a **service principal** (OAuth / workload identity federation), never a personal token.
 > - A production Git folder can be updated by CI (`databricks repos update` to a branch or tag), but bundles are the recommended deployment unit.

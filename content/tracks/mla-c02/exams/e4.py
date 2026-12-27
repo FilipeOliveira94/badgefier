@@ -25,10 +25,10 @@ Q('ingest', 's', "A team builds a voice assistant dataset with audio files, tran
   ["Audio and transcripts in S3, metadata in a queryable table", "Audio and transcripts in S3, metadata in S3 object tags", "Audio and transcripts in DynamoDB, metadata in S3", "Audio, transcripts and metadata files in Amazon EFS"],
   "A", "Large binary objects belong in S3; small structured metadata belongs in a table that can be queried and joined. Object tags describe an object but are not a table.", source=S3CLASS,
   why=["Objects in S3, metadata queryable.", "At most 10 short tags per object, and SQL can't query them.", "A DynamoDB item holds at most 400 KB.", "Files are shared, but nobody can filter them by accent."]),
-Q('ingest', 's', "Two Feature Store writers sometimes deliver updates out of order, and an older value overwrites a newer one in the online store. Which change prevents this?",
-  ["Use the Standard_V2 online storage type", "Use the InMemory online storage type", "Turn off the offline store for the group", "Write records without an event time"],
-  "A", "Standard_V2 uses each update's EventTime to reject out-of-order writes.", source=FSON,
-  why=["Rejects stale updates by event time.", "Faster, but not this protection.", "Unrelated to write order.", "Event time is required."]),
+Q('ingest', 's', "Several jobs each refresh a few features of the same customer records in Feature Store. Each job reads the whole record from the Standard online store, changes its own features and writes the record back, so a slow job can undo another job's update. Training reads the group's offline store. What should the team change?",
+  ["Use the Standard_V2 online storage type", "Use the InMemory online storage type", "Read with BatchGetRecord before each write", "Write each record with the current time as event time"],
+  "A", "Standard_V2 supports UpdateRecord: each job sends only its own features and Feature Store keeps the rest. An update with an older event time than the record's is rejected. InMemory supports UpdateRecord too, but its feature groups can't have an offline store.", source=FSON, rev=2,
+  why=["UpdateRecord changes single features and keeps the rest.", "Online only: training would lose the offline store.", "Reads many records in one call; each write still replaces the whole record.", "The newest event time wins, even when the record holds old values."]),
 
 # ---------------- D1 transform and features (5)
 Q('feat', 's', "A data scientist built a visual data flow with dozens of transforms in Data Wrangler in SageMaker Canvas. It must now run weekly on the full dataset in production. What should they do?",
