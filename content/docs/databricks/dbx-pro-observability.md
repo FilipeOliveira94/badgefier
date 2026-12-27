@@ -12,7 +12,7 @@ tags: dbx.monitoring
 > - Read-only Unity Catalog tables under `system`: `system.billing.usage` and `list_prices` (cost), `system.access.audit` (who did what), `system.access.table_lineage`, `system.compute.clusters` / `node_timeline` / `warehouse_events`, `system.lakeflow.jobs`, `job_run_timeline`, `job_task_run_timeline`, `pipelines`, `system.query.history`, `system.storage.predictive_optimization_operations_history`.
 > - Access: `USE CATALOG` on `system` plus `USE SCHEMA` and `SELECT` on the schemas (granted by an admin).
 > - Default retention **395 days** for most tables (billing usage indefinite); not real-time.
-> - Join `billing.usage` (`usage_metadata.job_id`, `dlt_pipeline_id`, custom tags) with `list_prices` to cost each job or pipeline.
+> - To cost each job or pipeline, join `billing.usage` with `list_prices` on `sku_name` and the period the price was valid, then group by `usage_metadata.job_id`, `dlt_pipeline_id` or custom tags.
 
 ## Pipeline event log
 tags: dbx.monitoring, dbx.pipelines

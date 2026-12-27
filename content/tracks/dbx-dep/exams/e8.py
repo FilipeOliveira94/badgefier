@@ -67,10 +67,10 @@ Q('orch', 's', "A For each input is a list of objects like {\"table\": \"orders\
   why=["Correct syntax.", "Not valid.", "Not valid.", "Job parameter."]),
 
 # ---------------- D2 ingestion & acquisition (7)
-Q('acq', 's', "Which privileges does an engineer need to set up a SQL Server ingestion pipeline with a new connection?",
-  ["CREATE CONNECTION plus USE CATALOG/USE SCHEMA", "Only workspace admin rights in the workspace", "MODIFY on the source SQL Server database", "BROWSE on the system catalog and its schemas"],
-  "A", "Creating the connection and writing to UC needs these privileges.", source=LCSQL,
-  why=["Documented set.", "Not UC privileges.", "Source privilege, not UC.", "Unrelated."]),
+Q('acq', 's', "An engineer sets up a SQL Server ingestion pipeline with a new connection and an existing target schema. Besides USE CATALOG and USE SCHEMA, which Unity Catalog privileges do they need?",
+  ["CREATE CONNECTION, CREATE TABLE and CREATE VOLUME", "USE CONNECTION, CREATE TABLE and CREATE VOLUME", "CREATE CONNECTION, CREATE TABLE and MODIFY", "CREATE FOREIGN CATALOG, CREATE TABLE and CREATE VOLUME"],
+  "A", "CREATE CONNECTION is on the metastore; CREATE TABLE and CREATE VOLUME are on the schema. The gateway stages the extracted data in a volume before the pipeline loads the tables.", source=LCSQL,
+  why=["Connection, target tables and staging volume.", "USE CONNECTION is for a connection that already exists.", "Without CREATE VOLUME there is no place to stage the data.", "Foreign catalogs are for querying the source through Lakehouse Federation."], rev=2),
 Q('acq', 's', "An engineer wants a streaming read with STREAM read_kafka(...) inside a plain scheduled INSERT INTO on a SQL warehouse. What applies?",
   ["It works only in pipelines or streaming tables", "Streaming reads work in any scheduled SQL query", "read_kafka requires Python", "read_kafka works only in notebooks on classic compute"],
   "A", "Streaming SQL is supported only in Lakeflow pipelines or streaming tables.", source=KAFKA,
