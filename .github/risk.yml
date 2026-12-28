@@ -1,0 +1,32 @@
+# What a changed file is rated. A pull request takes the rating of its riskiest file.
+# A file no rule covers takes the default. In a path, * also matches /. Keep one key per line and JSON values.
+version: 1
+default: "Med"
+rules:
+  - risk: "Hi"
+    area: "saved-data"
+    why: "learners' saved progress and settings, and the rules that keep saved answers valid"
+    paths: ["web/src/lib/core/*", "web/src/scripts/store.ts", "web/src/scripts/app.ts", "web/src/scripts/backup.ts", "web/src/scripts/exam.ts", "web/src/scripts/filters.ts", "web/src/scripts/lesson.ts", "web/src/scripts/lesson-counts.ts", "web/src/scripts/lesson-data.ts", "web/src/scripts/nav.ts", "web/src/scripts/settings.ts", "web/src/layouts/Base.astro", "build.py"]
+  - risk: "Hi"
+    area: "saved-data"
+    why: "the tests that guard saved data"
+    paths: ["web/test/core/*", "web/test/golden/*", "tests/test_layout_pin.py", "tests/test_rev_guard.py", "tests/test_archive.py", "tests/web_saved_data.py", "tests/web_progress.py"]
+  - risk: "Hi"
+    area: "exam-coverage"
+    why: "new exams or tracks, domains, topics and domain weights"
+    paths: ["content/catalog.json", "content/tracks/*/track.json", "content/tracks/*/exams/common.py"]
+  - risk: "Hi"
+    area: "sources"
+    why: "new content sources"
+    paths: ["content/source-domains.json"]
+  - risk: "Hi"
+    area: "deploy"
+    why: "deploy, Cloudflare Pages config, and every workflow, since one can use the deploy token"
+    paths: [".github/workflows/*", "web/public/_headers", "web/public/_redirects", "site/_headers", "site/_redirects", "tests/test_deploy_workflow.py"]
+  - risk: "Hi"
+    area: "agent-ci"
+    why: "these rules and the agents' workflow rules"
+    paths: [".github/risk.yml", "AGENTS.md", ".claude/*"]
+  - risk: "Lo"
+    why: "docs that are not site content"
+    paths: ["docs/*", "README.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "LICENSE", "LICENSE-CONTENT.md"]
