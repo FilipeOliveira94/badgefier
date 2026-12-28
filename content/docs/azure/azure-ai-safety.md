@@ -13,7 +13,8 @@ tags: azure.ai-safety
 > - Risks: **hate**, **sexual**, **violence**, **self-harm**, **user prompt attacks** (jailbreaks), **indirect attacks** (instructions hidden in documents or tool results), **protected material** for text and for code, PII (preview), task adherence (preview).
 > - Intervention points: **user input** and **output** (models and agents); **tool call** and **tool response** (agents only, preview).
 > - Actions: **annotate** (models only) or **annotate and block**.
-> - Models get `Microsoft.DefaultV2` by default; an agent without its own guardrail inherits its model deployment's guardrail, and an agent guardrail fully overrides the model's.
+> - Models get `Microsoft.DefaultV2` by default. A **prompt agent** (without the Copilot harness) inherits its model deployment's guardrail, and its own guardrail overrides the model's. On a **hosted agent** both apply: the agent's at the agent boundary, the model's on each model call.
+> - Blocking level for harm categories: **Low** blocks only high severity, **Medium** blocks medium and high, **High** blocks low, medium and high.
 
 Blocked prompts return an error with code `content_filter` (or `contentFilter` for images); filtered completions end with `finish_reason` `content_filter`. Handle both in the app.
 
@@ -23,7 +24,7 @@ tags: azure.ai-safety
 > - **Prompt Shields**: detect user prompt attacks and document (indirect) attacks before the model sees them.
 > - **Groundedness detection** (preview): checks a response against supplied sources.
 > - **Protected material detection**: known text such as lyrics or articles in generated output.
-> - **Blocklists**: custom terms to block on top of the classifiers; **custom categories** (preview) train your own classes.
+> - **Blocklists**: custom terms to block on top of the classifiers; **custom categories** are going away (standard was due to retire on 1 September 2026, rapid retires on 30 April 2027).
 
 Use the standalone APIs when you need moderation outside a model call, for example on user-uploaded images before they reach a gallery, or on text that never goes to an LLM.
 
@@ -42,7 +43,7 @@ tags: azure.ai-safety, azure.ai-vision
 > - Text inside an image (a sign, a screenshot, a scanned page) can carry **indirect prompt injection**; treat extracted text as data, not instructions.
 > - Use **indirect attack** detection on content the model reads, delimit untrusted content in the prompt (spotlighting), and keep tools behind approvals.
 > - **Analyze image** classifies unsafe visual content; image generation applies content filtering to prompts and outputs.
-> - Brand and policy rules (prohibited symbols, logo use) can be checked with a multimodal model and a strict rubric, plus custom categories.
+> - Brand and policy rules (prohibited symbols, logo use) can be checked with a multimodal model and a strict rubric.
 
 ## Auditing and provenance
 tags: azure.ai-safety, azure.genai-observability

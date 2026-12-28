@@ -175,10 +175,10 @@ Q('vgen', 's', "Designers want many quick drafts before they choose one image to
   ["quality set to low", "partial_images set to 3", "n set to 10", "output_compression set to 50"],
   "A", "Low quality generates each image faster and with fewer tokens. Compression only shrinks the file, and partial images only show progress.", source=IMG,
   why=["Faster, cheaper drafts.", "Shows previews earlier; the full image is still made.", "Returns ten images in one call, and each one costs the same.", "Makes the JPEG file smaller after the image is made."]),
-Q('vgen', 's', "An image-to-video request with a staff photo is rejected. Why?",
-  ["Input images with human faces are rejected", "Videos must be longer than twelve seconds each", "Sora accepts only GIF files as reference images", "Reference images always need a matching mask file"],
-  "A", "Sora rejects input images that contain human faces.", source=VIDEO,
-  why=["Documented restriction.", "No such rule.", "JPEG, PNG and WEBP are accepted.", "Masks are for image edits."]),
+Q('vgen', 's', "A story app draws each page with a gpt-image deployment, through the image generations API. The fox in the story looks different on each page. Which change does most to keep it the same?",
+  ["Send a picture of the fox to the edits API for each page", "Send the same seed value with the request for each page", "Repeat the same description of the fox in each prompt", "Set quality to high in the request for each page"],
+  "A", "The generations API draws every picture from text alone. The edits API also takes input images, so an approved picture of the fox can guide each new page.", source=IMGREF, rev=2,
+  why=["The model sees the fox that it has to draw.", "The image API of gpt-image models has no seed parameter.", "Helps a little, but the model still draws a new fox from text.", "Renders finer detail, of a fox that is still new each time."]),
 
 # ---------------- D3 vision (3)
 Q('vision', 'm2', "A model answers questions about photos of shelves. Testers found product names in its answers that aren't on the photo. Which two prompt rules prevent this? Each correct answer is a complete solution.",
@@ -231,10 +231,10 @@ Q('search', 's', "OCR in your skillset stops after 20 images per day. What shoul
   ["Attach a billable Foundry resource to the skillset", "Reset the indexer and run it again later that day", "Lower the indexer batch size to 20 documents", "Move the search service to a higher pricing tier"],
   "A", "Beyond the free 20 per indexer per day, OCR needs a billable Foundry resource attached to the skillset.", source=IMGSEARCH,
   why=["Lifts the free limit.", "It starts over with the same images and the same limit.", "It changes how many documents go in one batch, not the limit.", "The tier changes storage and throughput, not the free OCR amount."]),
-Q('search', 's', "What does a knowledge base retrieve action always return?",
-  ["Merged content", "A synthesized answer", "A vector of floats", "A trained model"],
-  "A", "Merged content is always returned; source references, activity log and answer synthesis are optional.", source=AGENTIC,
-  why=["Always returned.", "Optional and in preview.", "Not the output.", "Not the output."]),
+Q('search', 's', "A knowledge base keeps its default output mode. What does a retrieve action return?",
+  ["Merged content", "A synthesized answer", "A list of subqueries", "Links to the sources only"],
+  "A", "By default, a knowledge base extracts data: it merges the best passages from its sources. With answer synthesis turned on, it returns a written answer instead. Source references and an activity log are optional.", source=AGENTIC,
+  why=["Passages from the sources, without a written answer.", "Only when answer synthesis is turned on.", "The service runs these itself, before it merges the results.", "References can be added, but the content is the result."]),
 
 # ---------------- D5 docx (3)
 Q('docx', 's', "You start a custom analyzer for a new document type and want a suggested field list. Which analyzer helps?",

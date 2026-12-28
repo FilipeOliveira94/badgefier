@@ -112,10 +112,10 @@ Q('gen', 's', "A streamed response stops, but the HTTP status was 200. Where sho
   ["In an error event inside the stream", "In the HTTP status code returned at the start", "In the response headers sent before the text", "In the model deployment's diagnostic logs"],
   "A", "Mid-stream errors can arrive as error events while the status stays 200.", source=RESP,
   why=["Errors arrive in the stream.", "It was already 200.", "Headers came before the error.", "The app must handle the event."]),
-Q('gen', 's', "Which Responses API tool lets the model run Python with an automatic container?",
-  ["code_interpreter", "image_generation", "function", "web_search_preview"],
-  "A", "code_interpreter with container type auto runs Python in a managed container.", source=RESP,
-  why=["Runs code.", "Creates images.", "Your code runs it.", "Searches the web; runs no code."]),
+Q('gen', 's', "In a Responses API app, code interpreter writes an Excel report. Users who open the download link the next morning get an error, because the file is gone. What should the app do?",
+  ["Save the file to storage when the response arrives", "Set store to true on the request", "Send previous_response_id in the morning", "Create the report in background mode"],
+  "A", "The file lives in the tool's container, and the service deletes a container that isn't used, after 20 minutes in the Responses API. Download the file while the container is active.", source=RESP, rev=2,
+  why=["Keeps a copy outside the container.", "Keeps the response, not the container with its files.", "Brings back the conversation; the container is already deleted.", "Helps with long runs, and the file still goes with its container."]),
 Q('gen', 's', "An app uses the Anthropic SDK with a Claude deployment in Foundry. Which endpoint shape applies?",
   ["https://<resource>.services.ai.azure.com/anthropic", "https://<resource>.openai.azure.com/openai/v1", "https://<resource>.cognitiveservices.azure.com/", "https://<resource>.search.windows.net/anthropic"],
   "A", "The Anthropic SDK uses the /anthropic path on the services endpoint.", source=SDK,
@@ -154,7 +154,7 @@ Q('multi', 'yn', "For each statement about Microsoft Agent Framework, select Yes
 Q('multi', 's', "An Agent Framework agent works locally and should run on Foundry with its own Entra identity. What should you deploy?",
   ["A hosted agent container", "A prompt agent copy", "A Foundry portal workflow", "A model router endpoint"],
   "A", "Hosted agents run your framework code as a container with a dedicated agent identity.", source=HOSTED,
-  why=["Runs your code with identity.", "Loses the code.", "Retiring and not code.", "Routes model calls only."]),
+  why=["Runs your code with identity.", "Loses the code.", "Retired on 1 December 2026, and it never ran your own code.", "Routes model calls only."]),
 
 # ---------------- D2 tune (4)
 Q('tune', 's', "Which parameter caps total output, including reasoning, for a reasoning model in the Responses API?",
@@ -183,10 +183,10 @@ Q('vgen', 's', "output_compression seems to have no effect. What is the likely r
   ["The output format is PNG", "The quality is set to low", "The prompt is too short", "n is greater than 1"],
   "A", "output_compression applies to JPEG output only.", source=IMG,
   why=["Only JPEG is compressed.", "Unrelated.", "Unrelated.", "Unrelated."]),
-Q('vgen', 's', "A nightly job creates videos and downloads them two days later, but they are gone. Why?",
-  ["Video jobs expire after 24 hours", "Videos are deleted after 1 hour", "Downloads need a separate Sora Pro plan", "Remix replaced the originals"],
-  "A", "Video generation jobs expire after 24 hours; download promptly.", source=VIDEO,
-  why=["Documented expiry.", "Wrong duration.", "No such plan.", "Remix creates a new video."]),
+Q('vgen', 's', "An agent draws a report cover with the image generation tool, and a script must save the cover as a file. How does the response hand over the picture?",
+  ["As base64 data in the tool call's output item", "As a file citation in the message's annotations", "As a download URL in the message's content", "As a Markdown image in output_text"],
+  "A", "The picture is base64 data in the result field of an image_generation_call output item. Decode it, then write the file. If there is no such item, the tool wasn't called.", source=IMGTOOL, rev=2,
+  why=["The script decodes it and writes the file.", "That is how code interpreter returns its files.", "The tool returns the data itself, not a link.", "output_text holds only the agent's written answer."]),
 
 # ---------------- D3 vision (3)
 Q('vision', 's', "You don't set detail when sending an image. What does the model use?",

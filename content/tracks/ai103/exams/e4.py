@@ -143,10 +143,10 @@ Q('multi', 's', "In .NET Agent Framework, how do you require approval before a t
   ["Wrap the AIFunction in ApprovalRequiredAIFunction", "Set RequireApproval to always on a hosted MCP tool", "Set approval_mode to always_require on the function", "Set tool_choice to auto and ask in the instructions"],
   "A", "The wrapper makes the run return an approval request instead of calling the function. In Python, the same is done with approval_mode='always_require'.", source=APPROVAL,
   why=["Built-in approval wrapper.", "Works for MCP tools that the service calls, not for your own function.", "That is the Python way.", "The model decides whether to ask; nothing stops the call."]),
-Q('multi', 's', "You must keep a portal-built Foundry workflow running after the designer retires. What should you do?",
-  ["Export its YAML and deploy it as a hosted agent", "Keep running it in the designer after retirement", "Rebuild it as a prompt flow with the same node graph", "Convert it into a single prompt agent's instructions"],
-  "A", "YAML workflow definitions still run when deployed as a hosted agent.", source=WORKFLOW,
-  why=["Supported after retirement.", "Designer runs aren't supported.", "Prompt flow is retiring.", "Loses the workflow logic."]),
+Q('multi', 's', "The Foundry portal no longer runs workflows that were built in its visual designer. Your team saved the YAML of its claims workflow in time. How do you get the same steps running in Foundry with the least work?",
+  ["Deploy the YAML as a hosted agent", "Rebuild the steps as a prompt flow", "Paste the YAML into a prompt agent's instructions", "Connect the agents through A2A endpoints"],
+  "A", "Agent Framework runs declarative YAML workflows, often with few changes, and you deploy the result as a hosted agent. The portal designer was retired on 1 December 2026.", source=WORKFLOW, rev=2,
+  why=["Foundry still runs YAML workflows this way.", "A rebuild on a tool that retires on 20 April 2027.", "A model reads the steps as text and may skip some.", "Lets one agent call another, without the steps of a workflow."]),
 
 # ---------------- D2 tune (4)
 Q('tune', 's', "Customers write refund requests in their own words. How much may be refunded follows from fixed company rules. How should you design the flow?",
@@ -175,10 +175,10 @@ Q('vgen', 's', "A banner must combine a product photo, a logo and a background s
   ["Send all three as input images", "Send three separate generation requests", "Send the logo as the mask for the photo", "Send the images as one JPEG collage"],
   "A", "The edits API accepts several input images (up to 16) to combine.", source=IMG,
   why=["Multiple reference images.", "Results won't be combined.", "A mask marks the edit area only.", "Loses control over each element."]),
-Q('vgen', 's', "An image-to-video request fails because the reference image is 1024 by 1024 and the video is 720 by 1280. What should you do?",
-  ["Resize the image to 720 by 1280", "Raise the video length to 20 seconds", "Change the generation quality to low", "Send the image as a mask instead"],
-  "A", "The input_reference image must match the requested output size.", source=VIDEO,
-  why=["Sizes must match.", "Length isn't the issue.", "Not a video setting.", "Masks aren't used here."]),
+Q('vgen', 's', "An edit with a product photo and its PNG mask worked. To save bandwidth, the app now sends the photo as a JPEG at half the width and height, and the edit fails. What should you do?",
+  ["Send the mask at the photo's new size", "Swap the mask's clear and opaque areas", "Send the photo as a PNG, like the mask", "Set the size parameter to the photo's new size"],
+  "A", "The mask must have the same dimensions as the input image, so resize both together.", source=IMG, rev=2,
+  why=["The mask must match the photo.", "Changes which area is edited; the sizes still differ.", "The photo may be a PNG or a JPEG; the sizes still differ.", "It sets the size of the result; the photo and the mask still differ."]),
 
 # ---------------- D3 vision (3)
 Q('vision', 's', "An animated GIF is sent to a multimodal model. What does the model see?",

@@ -10,7 +10,7 @@ An AI app or agent on Azure is built in a **Microsoft Foundry** project. Plannin
 ## Choosing a model for each task
 tags: azure.ai-plan
 > - **LLMs** (large chat models) for open-ended reasoning and generation; **small language models** for cheap, fast, narrow tasks; **reasoning models** for multistep problems (they spend extra reasoning tokens).
-> - **Multimodal models** accept images (and some audio) with text; **image** (`gpt-image` series) and **video** (Sora) models generate media.
+> - **Multimodal models** accept images (and some audio) with text; **image** models (`gpt-image` series) generate pictures. The video model, Sora 2, was retired in 2026.
 > - **Foundry Tools** (Azure Speech, Language, Translator, Vision, Document Intelligence, Content Understanding, Content Safety) give task-specific APIs with fixed output shapes.
 > - Use the **model router** when request difficulty varies and you want one deployment to pick a model per request.
 
@@ -75,7 +75,7 @@ Agent versions are snapshotted when created, so a pipeline can compare and roll 
 
 ## Quotas, rate limits and 429 errors
 tags: azure.ai-ops
-> - Quota is **tokens per minute (TPM)** per subscription, region, model and deployment type; each deployment takes a share and gets a proportional **RPM** (for older chat models 6 RPM per 1,000 TPM).
+> - Quota is **tokens per minute (TPM)** per subscription, region, model and deployment type; each deployment takes a share and gets a proportional **RPM**. The ratio varies by model: 6 RPM per 1,000 TPM for older chat models, only 1 for many newer ones.
 > - RPM is enforced over short windows (1 or 10 seconds), so bursts can throttle below the minute total.
 > - A throttled call gets **HTTP 429** with `retry-after-ms`; retry with backoff and jitter; failed calls still count.
 > - Fix sustained 429s with more TPM, more deployments or regions, smaller prompts and outputs, **batch** for offline work, or **provisioned** throughput.
