@@ -181,10 +181,10 @@ Q('cost', 's', "Throughput is capped by ITPM, and every request starts with the 
   ["Prompt caching of the shared prefix", "Lower max_tokens on each request", "Higher effort on fewer requests", "A new API key for half the traffic"],
   "A", "Cache reads are excluded from ITPM.", source=P + "api/rate-limits",
   why=["Frees input capacity.", "It limits output; ITPM counts input.", "More thinking per request adds output, not input capacity.", "All keys of the organization share the limit."]),
-Q('cost', 's', "Extended thinking budgets above 32k tokens time out in synchronous calls. What does the documentation suggest?",
-  ["Use batch processing for very large budgets", "Disable streaming", "Lower max_tokens below the budget", "Use temperature 0"],
-  "A", "Large budgets can hit timeouts; batches avoid them.", source=P + "build-with-claude/extended-thinking",
-  why=["Avoids timeouts.", "Makes timeouts likelier.", "Invalid configuration.", "Unrelated."]),
+Q('cost', 's', "A monthly report job calls Claude Haiku 4.5 with extended thinking and a budget of 40,000 tokens. Many of the requests time out. What does the documentation suggest?",
+  ["Use batch processing for very large budgets", "Switch to adaptive thinking on the same model", "Lower the effort and keep the same budget", "Turn on interleaved thinking for the requests"],
+  "A", "For budgets over 32,000 tokens, the documentation suggests batch processing to avoid timeouts. Claude Haiku 4.5 still takes a thinking budget; Claude 4.7 and later models reject budget_tokens and use adaptive thinking with effort.", source=P + "build-with-claude/extended-thinking",
+  why=["No connection has to stay open while Claude thinks.", "Claude Haiku 4.5 has no adaptive thinking.", "Claude Haiku 4.5 doesn't support effort.", "It adds thinking between tool calls; it doesn't shorten a request."]),
 
 # ---------------- D7 (5)
 Q('guard', 's', "An MCP client receives tool annotations claiming a tool is read-only from an unknown server. How should it treat them?",
