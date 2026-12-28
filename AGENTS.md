@@ -9,6 +9,7 @@ Language, size and risk, review gates and model policy: `~/.agents/claude/workfl
 - **Profile:** solo
 - **Language:** English for everything; the interface is bilingual (en + pt-BR) through `STR.en` / `STR.pt`
 - **Hi risk here:** saved-data migrations (`MIGRATIONS`, localStorage keys, questions lock); new exams or tracks not in `content/catalog.json`; changes in exam coverage (domains, topics, domain weights); new content sources (`content/source-domains.json`); deploy (`.github/workflows/deploy.yml`, Cloudflare Pages config `web/public/_headers`, `web/public/_redirects`)
+- **Risk rules:** `.github/risk.yml` rates a pull request by the files it changes; a file it does not list is Med, and so is a change to only `questions.lock.json`
 - **Skip review:** n/a (solo)
 - **Plan stops:** above Sm + Lo (the default)
 - **Model exceptions:** none
