@@ -178,7 +178,7 @@ Q('fallback', 's', "During an HBase to Bigtable live migration, why do you disab
   ["So HBase buffers writes", "So HBase stops taking writes", "So both clusters stay in sync", "So Bigtable rejects old writes"],
   "A", "Disabling the peer buffers new writes; re-enabling drains them after the offline copy.", source=BTHB,
   why=["Buffer then drain.", "The app keeps writing to HBase.", "The opposite: Bigtable falls behind until the peer is enabled.", "The peer setting acts on HBase, not on Bigtable."]),
-Q('fallback', 's', "When does a migration reach the point of no return?",
+Q('fallback', 's', "A team moves an app from MySQL to Spanner with a tested fallback path to MySQL. When does the migration reach the point of no return?",
   ["When reverse replication to the source stops", "When the app first writes to the target", "When the source stops taking app writes", "When data validation passes on the target"],
   "A", "While reverse replication runs, the source has the new writes and the app can go back. Once it stops, falling back means losing data.", source=SPCUT,
   why=["Source falls behind.", "Reverse replication can still carry these writes back.", "It can still receive new writes by reverse replication.", "The source can still take over again."]),
