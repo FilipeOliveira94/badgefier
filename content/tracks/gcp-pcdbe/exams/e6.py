@@ -180,7 +180,7 @@ Q('fallback', 's', "A 50 GB database serves an office that is closed at weekends
   why=["Simple.", "Its extra pipeline pays off only with little downtime.", "The app must keep two databases in step.", "Adds replication and a promotion to manage."]),
 
 # ---------------- D4 deploy (10)
-Q('deploy', 's', "Terraform will create a Cloud SQL instance for a regulated team. Which detail must be right on day one?",
+Q('deploy', 's', "Terraform will create a Cloud SQL instance. By company rules, the security team must be able to make its stored data unreadable at any time. Which detail must be right on day one?",
   ["A same-region key", "The right edition", "The final machine type", "The data cache setting"],
   "A", "The encryption method can't change later, and the key must be in the instance's region. Edition, machine type and data cache can all be changed.", source=SQLCMEK,
   why=["Fixed at creation.", "Can be changed after creation.", "Can be changed after creation.", "Can be turned on or off later."]),
