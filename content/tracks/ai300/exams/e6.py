@@ -198,10 +198,10 @@ Q('prompt', 's', "What is true of Microsoft Agent Framework compared with prompt
   why=["Code-first.", "That was prompt flow.", "Not true.", "Not true."]),
 
 # ---------------- D4 evaluation (3)
-Q('geval', 's', "The reference answer says \"Shipping is free\". The agent says \"You pay nothing for delivery\". Which evaluator gives this a high score?",
+Q('geval', 's', "The reference answer says \"Shipping is free\". The agent says \"You pay nothing for delivery\". Which evaluator compares the two and gives a high score?",
   ["Similarity", "BLEU", "Relevance", "F1 score"],
   "A", "Similarity asks a model whether both texts mean the same. F1 score and BLEU count shared words, and here there are none.", source=EVALS,
-  why=["Judged by a model.", "N-gram overlap.", "Looks at the question, not at the reference answer.", "Token overlap."]),
+  why=["Judged by a model.", "N-gram overlap.", "Rates the answer against the question; it doesn't use the reference answer.", "Token overlap."]),
 Q('geval', 's', "You don't set evaluation_level on a run. Which level is used?",
   ["Turn", "Conversation", "Session", "Project"],
   "A", "Turn is the default level; conversation must be set.", source=EVALS,
