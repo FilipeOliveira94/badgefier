@@ -1,0 +1,3 @@
+[
+{"id": "e6q33", "rev": 1, "exam": 6, "kind": "s", "stem": "Which source is NOT a homogeneous DMS path to Cloud SQL?", "opts": ["Oracle to Cloud SQL for PostgreSQL", "MySQL to Cloud SQL for MySQL", "SQL Server to Cloud SQL for SQL Server", "PostgreSQL to Cloud SQL for PostgreSQL"], "ans": "A", "why": ["Heterogeneous.", "Homogeneous.", "Homogeneous.", "Homogeneous."], "expl": "Oracle to PostgreSQL changes engine, so it is heterogeneous.", "t": "mig", "d": 3, "src": "https://docs.cloud.google.com/database-migration/docs/overview", "specific": true, "ver": "2026-12", "case": "", "caseName": "", "pos": 46, "perm": [0, 2, 1, 3]}
+]
