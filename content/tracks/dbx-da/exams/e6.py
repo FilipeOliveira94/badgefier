@@ -112,7 +112,7 @@ Q('perf', 's', "What happens to the local result cache of a SQL warehouse when t
   ["It is cleared", "It is moved to Lakebase", "It is kept for 24 hours", "It becomes a materialized view"],
   "A", "The local cache is cleared on stop or restart; the remote cache persists.", source=CACHE,
   why=["Cleared on stop.", "No.", "That's the remote cache.", "No."]),
-Q('perf', 's', "A performance insight COVERAGE_FILTER_KEYS_CLUSTERING appears. What does it suggest?",
+Q('perf', 's', "A large table is clustered by customer_id. A slow query on it uses only the product in its WHERE clause, and its profile shows a performance insight about this. What does the insight suggest?",
   ["Filter on the table's clustering keys", "Choose fewer columns in the SELECT list", "Compact the small files of the table", "Change the join to return fewer rows"],
   "A", "The table is clustered, but the query doesn't filter on the clustering keys. Without such a filter, Databricks can skip fewer files.", source=PI,
   why=["Enables data skipping.", "This is the advice for WIDE_PROJECTION.", "This is the advice for DATA_FILE_SIZE.", "This is the advice for EXPLODING_JOIN."]),

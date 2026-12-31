@@ -148,10 +148,10 @@ Q('dash', 's', "Which visualization is built for one number such as 'Open ticket
   "A", "A counter shows one value in large type. It can also compare it with a second value, such as last week.", source=VIZT,
   why=["Single KPI.", "It puts bars and lines on one axis.", "It counts how many values fall in each range.", "It is a table that groups values by rows and columns."]),
 
-Q('share', 's', "A viewer wants to print all pages of a published dashboard for a meeting. They can't edit the dashboard. What can they do?",
-  ["Get a PDF", "Get a schedule", "Get a CSV", "Get an edit link"],
+Q('share', 's', "A viewer wants to print all pages of a published dashboard for a meeting. What can they do?",
+  ["Get a PDF", "Get a PNG", "Get a CSV", "Get a JSON file"],
   "A", "Viewers can download one page, several pages or all pages of a published dashboard as one PDF.", source=DSHARE,
-  why=["PDF download.", "It sends updates later, but viewers can't create one.", "It has the data of a chart, not the pages.", "The viewer has no edit access, and a link is nothing to print."]),
+  why=["PDF download.", "Slack and Teams messages contain one, but the download is another format.", "It has the data of a chart, not the pages.", "An export has the definition of the dashboard, not its pages."]),
 Q('share', 'm2', "Which two can be dashboard subscribers? Each correct answer is a complete solution.",
   ["A Microsoft Teams channel destination", "A workspace user", "A generic webhook", "A Unity Catalog volume", "A PagerDuty service"],
   "AB", "Dashboard schedules send snapshots by email, to Slack or to Microsoft Teams. An admin sets up the channels as notification destinations first.", source=SCHED,

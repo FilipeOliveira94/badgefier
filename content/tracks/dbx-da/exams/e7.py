@@ -202,7 +202,7 @@ Q('sec', 's', "Forty analysts need the same 20 tables, and people join and leave
   ["Grant to groups, not individuals", "Grant ALL PRIVILEGES to every user", "Make the analysts the table owners", "Grant to each analyst on each table"],
   "A", "The owner grants SELECT once to a group. When people join or leave, only the members of the group change.", source=PRIV,
   why=["Scales well.", "Analysts who only read data would also be able to change it.", "Owners can also drop the tables and give access to others.", "Each person who joins or leaves means 20 more changes."]),
-Q('sec', 's', "The function mask_salary returns '***' for users outside the group payroll. Which statement makes every query on the table use it for the column salary?",
+Q('sec', 's', "The function hide_pay returns '***' for users outside the group payroll. Which statement makes every query on the table use it for the column salary?",
   ["ALTER TABLE ... ALTER COLUMN ... SET MASK", "GRANT EXECUTE ON FUNCTION ... TO `payroll`", "ALTER TABLE ... SET ROW FILTER ... ON (salary)", "ALTER TABLE ... ALTER COLUMN ... SET TAGS"],
   "A", "SET MASK connects the function to the column. From then on, each query on the table shows the result of the function.", source=FM,
   why=["Correct binding.", "It lets the group call the function, but connects it to no column.", "A row filter hides rows and needs a function that returns true or false.", "It adds a tag to the column and no function."]),

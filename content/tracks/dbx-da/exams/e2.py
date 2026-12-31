@@ -32,7 +32,7 @@ Q('objects', 's', "Which query reads a metric view sales_metrics correctly?",
   why=["MEASURE() plus GROUP BY.", "SELECT * isn't allowed.", "Measures need MEASURE().", "Use MEASURE(), not a new SUM."]),
 
 # ---------------- D2 managing data (4)
-Q('discover', 's', "A tool outside Databricks loads Salesforce data into a gold table, and a Tableau workbook reads this table. The lineage graph in Catalog Explorer shows neither Salesforce nor Tableau. What adds them to the graph?",
+Q('discover', 's', "Salesforce data goes through an ETL product into a gold table, and a Tableau workbook reads this table. In Catalog Explorer, the graph of the table shows neither Salesforce nor Tableau. What adds them?",
   ["Register external lineage", "Tag the table with both systems", "Query system.access.table_lineage", "Grant BROWSE on the parent catalog"],
   "A", "Unity Catalog records lineage for queries that run on Databricks. For other systems, you create external metadata objects and link them to the table.", source=LIN,
   why=["Adds outside systems to the graph.", "Tags help people find the table; the graph doesn't use them.", "It lists only lineage that Unity Catalog has already recorded.", "It lets people see the lineage graph, but adds nothing to it."]),
@@ -152,7 +152,7 @@ Q('share', 's', "A company shows a dashboard in its customer portal. Customers s
   ["External-user embedding", "Basic embedding with shared data permissions", "Sharing with Anyone in my account can view", "An embedded Genie Agent as an iframe"],
   "A", "With embedding for external users, the portal signs in with a service principal and an OAuth token. The customers don't need a Databricks account.", source=EMBED,
   why=["No Databricks account needed.", "Viewers still have to sign in to Databricks.", "Viewers must be registered in the Databricks account.", "It also asks viewers to sign in to Databricks."]),
-Q('share', 's', "A weekly dashboard schedule has 40 subscribers. Nobody should get the email in December, and in January everything should go on as before. What takes the least work?",
+Q('share', 's', "A weekly dashboard schedule has 40 subscribers. The office is closed in December, and nobody should get the email then. What takes the least work, in December and after it?",
   ["Pause the schedule and resume it later", "Delete the schedule and create it again", "Set the schedule to Inactive for me", "Remove the PDF pages from the attachments"],
   "A", "A paused schedule keeps its settings and subscribers, but it doesn't refresh the dashboard or send anything until you resume it.", source=SCHED,
   why=["Keeps settings, stops emails.", "This also deletes the subscribers, and you must add all 40 again.", "It stops the emails for you, not for the other subscribers.", "The schedule still sends an email every week."]),
