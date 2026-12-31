@@ -114,7 +114,7 @@ Q('reg', 's', "From past sales data, marketing wants to estimate how many extra 
   ["Causal analysis", "Error analysis", "Model interpretability", "Counterfactual what-if"],
   "A", "Causal analysis estimates what a treatment, here the discount, does to a real outcome. The other components explain or test the model.", source=RAI,
   why=["Treatment effects.", "Error cohorts.", "Shows what drives the predictions, not real sales.", "Shows how the prediction would change, not real sales."]),
-Q('reg', 's', "Training rows have timestamps. How does offline feature retrieval avoid using future feature values?",
+Q('reg', 's', "A failure model looks perfect in training, because some rows contain sensor values from after the failure. Which way to retrieve the features prevents this?",
   ["A point-in-time join on the timestamp", "A split of the rows by date", "A lookup in the online store", "A join on each feature's latest value"],
   "A", "For each row, the join takes the value that was valid at that row's timestamp. The latest value would leak information from the future.", source=FRS,
   why=["Values valid at that time.", "Splits training and test data; rows can still get later values.", "It serves the values needed for scoring now.", "The latest value can be newer than the training row."]),

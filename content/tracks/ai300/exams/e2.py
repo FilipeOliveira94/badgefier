@@ -78,7 +78,7 @@ Q('assets', 's', "Three teams copy the same data-cleaning script into their pipe
   why=["Reusable versioned step.", "Fixes the packages, but not the script and its inputs.", "Scores data on request; it isn't a pipeline step.", "Can version the script file, but not its inputs and packages."]),
 
 # ---------------- D1 IaC (2)
-Q('iac', 's', "A GitHub workflow signs in with azure/login and OIDC. The federated credential in Azure is right, but GitHub issues no token for the run. Which setting is missing from the workflow?",
+Q('iac', 's', "A GitHub workflow signs in with azure/login and OIDC. The federated credential in Azure is right, but the login step fails before it contacts Azure. Which setting is missing from the workflow?",
   ["permissions with id-token set to write", "an audience input on azure/login", "a client-secret input on azure/login", "permissions with contents set to write"],
   "A", "OIDC needs the workflow to request a GitHub ID token with id-token: write.", source=GHA,
   why=["Lets the job request an ID token.", "Optional; the default fits the public Azure cloud.", "Belongs to sign-in with a secret; OIDC has none.", "Gives access to repository files, not to ID tokens."]),
