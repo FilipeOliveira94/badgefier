@@ -83,7 +83,7 @@ Q('mlflow', 's', "A custom pyfunc model needs a fitted label encoder, saved as a
   ["Log it via the artifacts argument", "Log it via the code_paths argument", "Log it via the model_config argument", "Log it with mlflow.log_artifact"],
   "A", "The artifacts argument maps a name to a file. MLflow copies the file into the model, and context.artifacts returns its path at load time.", source=CUSTOM,
   why=["Packaged with the model.", "It is for Python code to import; the context has no path to the file.", "It takes configuration values, such as a dictionary or a YAML file.", "The file is stored with the run, not in the model that the endpoint loads."]),
-Q('mlflow', 's', "A custom pyfunc model has 40 input columns. It can't be registered in Unity Catalog, because it has no signature. What gives it an input and an output schema with the least work?",
+Q('mlflow', 's', "A custom pyfunc model has 40 input columns. It can't be registered in Unity Catalog, because the types of its inputs and outputs are not described anywhere. What supplies them with the least work?",
   ["infer_signature on a sample", "autolog in the training code", "A ColSpec entry per column", "df.schema of the input table"],
   "A", "infer_signature takes sample inputs and the predictions for them and derives both schemas.", source=CUSTOM,
   why=["Derives both schemas.", "Autologging covers supported libraries, not your own pyfunc class.", "It works, but you write every column and type by hand.", "It is a Spark schema without the output, not an MLflow signature."]),

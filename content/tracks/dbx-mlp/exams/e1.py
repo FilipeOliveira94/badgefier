@@ -164,10 +164,10 @@ Q('env', 's', "A bundle defines a training job once. The job must write to the `
   ["Use a catalog variable overridden per target", "Set mode: production in the prod target", "Set presets.name_prefix in each target", "Set the default of a catalog variable to prod"],
   "A", "The job refers to a variable such as ${var.catalog}, and each target gives it a value. The job definition stays the same.", source=BUNDLES,
   why=["One bundle, per-target values.", "The mode checks and changes deployment behavior; it doesn't choose a catalog.", "It adds a prefix to resource names, not to the catalog that the job writes to.", "Without another value for dev, both deployments would write to prod."]),
-Q('env', 's', "Only the prod workspace can read the production data. The model must learn from this data again every week, and the team can train it in a few minutes. Which way to production fits?",
+Q('env', 's', "The dev and staging workspaces hold only small, masked samples. The model must learn from the full data every week, which takes a few minutes. Which way to production fits?",
   ["Promote training code and run training in prod", "Promote the model and retrain it in dev each week", "Promote training code and run training in staging", "Promote the model and refresh features in prod"],
-  "A", "This is the deploy code pattern. The training code is reviewed and tested, and then it runs in production, where it can read the data.", source=DEPLOYPAT,
-  why=["Code moves; training happens in prod.", "Dev can't read the production data either.", "Staging trains on a limited subset for tests, and it can't read the production data.", "New feature values change the inputs, but the model learns nothing from them."]),
+  "A", "This is the deploy code pattern. The training code is reviewed and tested, and then it runs in production, where the full data is.", source=DEPLOYPAT,
+  why=["Code moves; training happens in prod.", "Dev has only a sample of the data.", "Staging has only a sample, so its training is just a test.", "New feature values change the inputs, but the model learns nothing from them."]),
 
 Q('retrain', 's', "What does Databricks recommend as the starting point for retraining a production model?",
   ["Scheduled periodic retraining", "Retraining on drift alerts", "Retraining with each code release", "Retraining after each table update"],
@@ -229,10 +229,10 @@ Q('health', 's', "An endpoint logs its traffic to an inference table. A job prep
   why=["Profiles need flat feature and prediction columns.", "It makes refreshes cheaper, but the features are still inside one JSON string.", "Labels are optional and give quality metrics; they don't give a column per feature.", "This column holds the whole JSON response, not the predicted value."]),
 
 # ---------------- D3 Model Deployment (7)
-Q('rollout', 's', "Version 7 of a model passed its offline tests. The team wants a few real users to get its answers today, and more users each day while the error rate stays low. Which strategy is this?",
+Q('rollout', 's', "Version 7 of a model passed its offline tests. The team wants to learn from real reactions from today on, but the damage on the first day must stay small. If nothing goes wrong, all users should be on version 7 by the end of the week. Which strategy fits?",
   ["Canary", "Shadow", "In-place version update", "A/B test with a fixed split"],
   "A", "A canary release starts with a small share of the live traffic and raises it step by step, so a bad version reaches few users.", source=SAFE,
-  why=["Small share first.", "The new version gets copies of the requests, and no user sees its answers.", "All requests move to the new version as soon as it is ready.", "The shares stay the same until the test ends."]),
+  why=["Small share first.", "The new version gets copies of the requests, and no user sees its answers.", "All requests move to the new version as soon as it is ready.", "The shares stay the same, so version 7 never reaches all users."]),
 Q('rollout', 's', "On a Model Serving endpoint with versions 4 and 5 as served entities, which traffic split is valid?",
   ["90 and 10", "90 and 5", "50 and 60", "0.9 and 0.1"],
   "A", "Percentages are whole numbers that sum to 100.", source=MULTI,
@@ -242,7 +242,7 @@ Q('rollout', 's', "Two versions of a model share one endpoint, and requests are 
   "A", "Update the configuration with all served entities and the new percentages. The current split keeps answering until the new one is ready.", source=MULTI,
   why=["Zero-downtime update.", "It has another URL, and a traffic split works only inside one endpoint.", "Requests to that URL skip the split, and the clients would have to change.", "The routes name served entities; an alias in Unity Catalog doesn't change them."]),
 
-Q('custom', 's', "Version 3 of a model is registered in Unity Catalog, but no endpoint serves it yet. A notebook must make it available to a web app over REST. Which MLflow call does this?",
+Q('custom', 's', "A web app should call version 3 of a model over REST from tomorrow on. So far, the version is only registered in Unity Catalog. Which MLflow call prepares this?",
   ["get_deploy_client(\"databricks\").create_endpoint", "mlflow.pyfunc.spark_udf with the model URI", "get_deploy_client(\"databricks\").predict", "MlflowClient().set_registered_model_alias"],
   "A", "The MLflow Deployments client creates, updates and queries endpoints. create_endpoint takes the served entities with the model name and version.", source=CREATE,
   why=["Deployments SDK.", "It scores a Spark DataFrame in batch, with no REST address.", "It sends a request to an endpoint that already exists.", "It gives the version a name in Unity Catalog and starts no compute."]),

@@ -17,7 +17,7 @@ Q('sparkml', 's', "A pipeline has eight numeric columns and a `GBTClassifier`. I
   ["VectorAssembler", "StandardScaler", "VectorSlicer", "VectorIndexer"],
   "A", "Spark ML classifiers read one vector column, by default named features. VectorAssembler combines the numeric columns into it.", source=SPARKFEAT,
   why=["Combines columns into one vector.", "It scales a vector column that already exists; it doesn't build one from eight columns.", "It picks some features out of an existing vector column.", "It finds categorical features inside a vector column that already exists."]),
-Q('sparkml', 's', "Tuning budget is tight and the training set is large. Which tuner evaluates each parameter combination only once?",
+Q('sparkml', 's', "The training set is large, and each fit takes an hour. The parameter grid has 12 combinations, and there is time for about 12 fits and a final refit. What should tune the model?",
   ["TrainValidationSplit", "CrossValidator with parallelism=1", "CrossValidator with numFolds=2", "ParamGridBuilder with baseOn"],
   "A", "TrainValidationSplit makes a single split, so each combination is fitted once. It is cheaper than cross-validation, but less reliable when the training set is small.", source=SPARKTUNE,
   why=["One split per combination.", "It runs the fits one after the other, but still one per fold.", "The smallest number of folds still fits each combination twice.", "It fixes some parameters of the grid; it fits and evaluates nothing."]),
@@ -177,7 +177,7 @@ Q('retrain', 's', "A drift alert runs every day. It often fires for a single day
   ["Require drift for several windows", "Alert on a lower drift threshold", "Compute the drift on hourly windows", "Compare each day with the day before"],
   "A", "A lasting change shows up in several windows in a row, while noise is gone in the next one. The query of the alert can check this before it starts the training.", source=MLOPS,
   why=["Filters transient spikes.", "The alert would fire more often, not less.", "Smaller windows have fewer rows, so their metrics jump even more.", "One unusual day would then give two alerts: when it comes and when it goes."]),
-Q('retrain', 's', "Batch jobs load `models:/prod.sales.churn@Champion`. Version 12 got the alias yesterday and gives bad predictions; version 11 was fine. What is the fastest fix?",
+Q('retrain', 's', "Batch jobs load `models:/prod.sales.churn@Champion`. Since yesterday they use version 12, and its predictions are bad; version 11 was fine. What is the fastest fix?",
   ["Move the alias back", "Tag version 11 as the approved one", "Delete version 12", "Register version 11 again as version 13"],
   "A", "Set the Champion alias on version 11 again. The jobs use it on their next run, without a new training or a code change.", source=UCM,
   why=["Instant and code-free.", "Tags describe a version; the jobs load the one with the alias.", "The alias would then point to no version, and the jobs would fail.", "The alias would still be on version 12."]),
@@ -229,7 +229,7 @@ Q('health', 's', "An endpoint has normal latency and no errors, but the sales te
   why=["Measures whether predictions are right.", "The logs hold what the model code prints, not whether customers bought the product.", "It measures speed and capacity.", "They show that the predictions changed, not whether they are right."]),
 
 # ---------------- D3 Model Deployment (7)
-Q('rollout', 's', "A new fraud model did well offline. The team wants to see how it handles today's live payments, but no payment may be blocked by its answers yet. Which strategy fits?",
+Q('rollout', 's', "A new fraud model did well offline. Before it decides on a single payment, the team wants to know how it copes with today's request rate and with the newest fraud patterns. Which strategy fits first?",
   ["Shadow traffic", "Canary release", "A/B test", "Replay of old requests"],
   "A", "The current model answers every request, and the new model gets a copy of them. Its answers are stored for comparison and don't go back to the caller.", source=SAFE,
   why=["Users see only the old model.", "A small share of the payments would already get the new model's answers.", "One group of customers would get the new model's answers.", "It uses last month's payments, not the live ones of today."]),
