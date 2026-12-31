@@ -113,7 +113,7 @@ Q('backup', 's', "A team must keep Cloud SQL backups for 7 years in a separate p
   "A", "Enhanced backups use a central backup project, enforced retention up to 10 years and another region.", source=SQLBK,
   why=["Long, enforced, central.", "At most 365 daily backups.", "Same project, not enforced.", "Not enforced without retention policies."]),
 
-Q('perf', 's', "Most reads on a Spanner table fetch a customer's newest orders first. The key is (CustomerId, OrderTime). What helps?",
+Q('perf', 's', "An app screen shows each customer's last ten orders. The Spanner table's key is (CustomerId, OrderTime). What makes this read cheaper?",
   ["Store OrderTime in descending order", "Interleave the table under Customers", "Add a hash shard as the first key part", "Add a secondary index on OrderTime"],
   "A", "With OrderTime in descending order, each customer's newest rows come first under CustomerId. Interleaving alone keeps the ascending order.", source=SPSCH,
   why=["Newest rows read first.", "Keeps orders near the customer, still oldest first.", "Spreads one customer's orders over many shards to read.", "Mixes all customers and hotspots on the growing time."]),
