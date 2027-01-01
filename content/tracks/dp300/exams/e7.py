@@ -29,7 +29,7 @@ Q('scale', 's', "Which compute option meets the development and test requirement
   "A", "Serverless bills compute per second and pauses when idle, leaving only storage charges.", case=True, source=SERVERLESS,
   why=["No compute billing while paused.", "Billed every hour.", "Billed for provisioned compute.", "Billed every hour."]),
 Q('auth', 's', "How can the Bicep files meet the authentication requirement?",
-  ["Set Entra-only on the server resource", "Run az sql server ad-only-auth enable after each deployment", "Assign the built-in policy with the Audit effect", "Set an Entra admin on the server resource"],
+  ["Set Entra-only on the server resource", "Run az sql server ad-only-auth enable after each deployment", "Assign the built-in policy with the Audit effect", "Set an Entra admin on the server"],
   "A", "Entra-only authentication can be set in an ARM or Bicep template when the server is created.", case=True, source=ENTRAONLY,
   why=["Enforced from creation.", "Leaves a window after creation.", "Only reports servers that break the rule.", "Adds an admin; logins with a password still work."]),
 Q('iac', 's', "Which command should the pipeline run to deploy main.bicep?",
@@ -93,7 +93,7 @@ Q('auth', 's', "Which principals can add a login to a server role such as ##MS_D
   "A", "Only the server admin or the Entra admin can add or remove logins from server roles.", source=LOGINS,
   why=["Documented rule.", "Creates logins only.", "Database scope only.", "Azure role; no SQL rights."]),
 Q('auth', 's', "Forty analysts need the same read permissions in a database. People join and leave every month, and you don't want to change the database each time. How should you grant access?",
-  ["Grant access to their Entra group", "Create an Entra user for each analyst", "Create an application role for the analysts", "Make the analysts SQL DB Contributors in Azure"],
+  ["Grant access to their Entra group", "Add an Entra user per analyst", "Create an application role for the analysts", "Make the analysts SQL DB Contributors in Azure"],
   "A", "Granting to an Entra security group keeps permission changes in Entra.", source=LOGINS,
   why=["Membership managed in Entra.", "The database would change with every person who joins or leaves.", "They would all have to share its password.", "The role manages the database, but gives no access to its data."]),
 Q('auth', 's', "A developer gets error 40615 when connecting from home to an Azure SQL Database. What is wrong?",
@@ -200,7 +200,7 @@ Q('iac', 's', "A PowerShell script creates the logical server before its databas
   why=["Creates the logical server.", "Creates a managed instance.", "Creates a database.", "Creates an elastic pool."]),
 
 # ---------------- D4 jobs (2)
-Q('jobs', 's', "A logical server has an elastic pool with one database per customer, plus single databases for your own teams. New databases of both kinds appear every week. A nightly elastic job must update the statistics of all customers. What should its target group contain?",
+Q('jobs', 's', "A logical server has an elastic pool with one database per customer, plus single databases for your own teams. New databases of both kinds appear every week. A nightly elastic job must update the statistics in the customers' databases and leave those of your teams alone. What should its target group contain?",
   ["The elastic pool as a member", "Each database of the pool as a member", "The server, with today's single databases excluded", "The logical server as a member"],
   "A", "Pools are enumerated at run time, so new pooled databases are included.", source=EJOBS,
   why=["Covers future databases.", "Misses the ones added later.", "Includes single databases that are added later.", "Includes the single databases."]),
