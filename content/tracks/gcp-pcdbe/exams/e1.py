@@ -31,7 +31,7 @@ Q('ha', 's', "A Cloud SQL for MySQL instance must keep serving if its zone fails
   "A", "HA replicates synchronously to a standby in a second zone and keeps the same IP after failover. Replicas are asynchronous, and Cloud SQL doesn't fail over to them on its own.", source=SQLHA,
   why=["Synchronous standby, same IP.", "Async, and the promoted replica has its own IP address.", "Serves reads only and can't be promoted.", "The name stays, but async replication can lose recent writes."]),
 Q('ha', 's', "Your retail team forbids database maintenance during the three weeks around a big sale. What should you set on the Cloud SQL instances?",
-  ["A deny maintenance period", "A maintenance window on Sunday", "Order of update set to Week 5", "Opt-in maintenance notifications"],
+  ["A deny maintenance period", "A maintenance window on Sunday", "Maintenance timing set to Week 5", "Opt-in maintenance notifications"],
   "A", "Deny maintenance periods block maintenance for up to 90 days.", source=SQLMAINT,
   why=["Blocks maintenance for the dates you set.", "Maintenance can still happen weekly.", "Only delays relative to notification.", "Only warns, doesn't block."]),
 Q('ha', 's', "A payments database on Spanner must stay available through a full regional outage, with 99.999% availability. Which setup fits?",
