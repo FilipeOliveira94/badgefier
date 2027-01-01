@@ -43,7 +43,7 @@ Q('tables', 's', "A web farm stores short-lived session state with heavy latch c
   ["A SCHEMA_ONLY memory-optimized table", "A disk-based heap with a nonclustered index", "A clustered columnstore table for the state", "A temporal table with a short retention period"],
   "A", "Memory-optimized tables avoid latches; SCHEMA_ONLY skips logging the data, which suits transient state.", source=INMEM,
   why=["Latch-free and no data persistence cost.", "Still latch-bound and logged.", "Built for analytics, not hot point writes.", "Adds history writes to every change."]),
-Q('tables', 's', "Most queries on dbo.Ticket read only open tickets, about 2% of rows. Which index is smallest and cheapest to maintain for them?",
+Q('tables', 's', "Most queries on dbo.Ticket look for tickets that still need work, about 2% of the rows. Which index is smallest and cheapest to maintain for them?",
   ["A filtered index with WHERE Status = 'Open'", "A nonclustered index with Status as its key", "A nonclustered index partitioned by Status", "A nonclustered columnstore index on Status"],
   "A", "A filtered index covers only the qualifying rows, so it is small and updated only for those rows.", source=FILTIX,
   why=["Indexes the 2% that queries need.", "It holds all rows, and all of them must be maintained.", "Queries read one partition, but the index still holds every row.", "It compresses well, but still holds every row."]),

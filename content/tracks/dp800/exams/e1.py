@@ -197,7 +197,7 @@ Q('integ', 's', "Every insert and update on dbo.Orders must be pushed to Azure E
   why=["Pushes changes to Event Hubs.", "Records changes; consumers must poll.", "Writes change tables to poll.", "Synchronous and needs custom sending code."]),
 
 # ---------------- D3 models and embeddings (4)
-Q('models', 's', "The external model Emb is ready, and 10,000 product descriptions need vectors in the column Embedding VECTOR(1536). Which assignment should your UPDATE use?",
+Q('models', 's', "10,000 product descriptions need vectors in the column Embedding VECTOR(1536). The endpoint of the embedding model is already registered in the database. Which assignment should your UPDATE use?",
   ["SET Embedding = AI_GENERATE_EMBEDDINGS(Description USE MODEL Emb)", "SET Embedding = AI_GENERATE_EMBEDDINGS(Description, 1536)", "SET Embedding = AI_GENERATE_CHUNKS(SOURCE = Description)", "SET Embedding = CAST(Description AS VECTOR(1536))"],
   "A", "AI_GENERATE_EMBEDDINGS calls the registered external model and returns the vector for each row.", source=EMB,
   why=["Calls the embedding model per row.", "The function needs USE MODEL; the size comes from the model.", "It returns a table of text pieces, not a vector.", "The cast accepts a JSON array of numbers, not a text."]),
@@ -205,7 +205,7 @@ Q('models', 's', "A user can create external models but gets a permission error 
   ["EXECUTE ON EXTERNAL MODEL::Emb", "ALTER ANY EXTERNAL MODEL", "REFERENCES ON DATABASE SCOPED CREDENTIAL", "EXECUTE ANY EXTERNAL ENDPOINT"],
   "A", "Using a model in AI functions requires EXECUTE on that external model.", source=EXTMODEL,
   why=["Needed to use the model.", "It manages models but doesn't allow their use.", "It lets a user name the credential, not run the model.", "It is for sp_invoke_external_rest_endpoint."]),
-Q('models', 's', "Product descriptions average 12,000 characters, with one embedding each. A search for a detail from the middle of a description rarely finds the product. What should you do?",
+Q('models', 's', "Product descriptions average 12,000 characters. Vector search finds products by their main use, but rarely by a detail from the middle of a description. What should you do?",
   ["Chunk the descriptions and embed each chunk", "Search with exact kNN in place of a vector index", "Use a model with more dimensions per embedding", "Store the vectors as float32, not as float16"],
   "A", "With one embedding per chunk, a detail has its own vector and isn't averaged with everything else in the description.", source=CHUNKS,
   why=["Focused chunks give sharper matches.", "It finds the nearest vectors exactly, but they still blur the details.", "One vector still has to stand for the whole text.", "The numbers get more precise, but still cover the whole text."]),

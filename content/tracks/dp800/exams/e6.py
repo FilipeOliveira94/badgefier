@@ -118,7 +118,7 @@ Q('sec', 's', "dbo.Patient.Ssn uses Always Encrypted. The app shows the SSN of a
   ["Randomized encryption blocks equality lookups", "The Ssn column has no nonclustered index", "The app can't read the column master key", "The connection string lacks Column Encryption Setting"],
   "A", "Randomized encryption gives different ciphertext each time; equality needs deterministic encryption or enclaves.", source=AE,
   why=["No operations on randomized columns.", "The query would be slow, but it wouldn't fail.", "Then it couldn't decrypt the SSN that it shows.", "Then the app couldn't show the SSN either."]),
-Q('sec', 's', "A legacy app encrypts one column in T-SQL with a symmetric key protected by a certificate. Which functions does it use?",
+Q('sec', 's', "A legacy app opens an AES_256 key, which a certificate protects, and then encrypts one column in T-SQL. Which functions does it use?",
   ["ENCRYPTBYKEY and DECRYPTBYKEY", "ENCRYPTBYCERT and DECRYPTBYCERT", "ENCRYPTBYPASSPHRASE and DECRYPTBYPASSPHRASE", "ENCRYPTBYASYMKEY and DECRYPTBYASYMKEY"],
   "A", "Column-level encryption with symmetric keys uses ENCRYPTBYKEY and DECRYPTBYKEY.", source=CLE,
   why=["Symmetric-key encryption.", "They encrypt the data itself with the certificate.", "They derive the key from a passphrase.", "They use a key pair, not a symmetric key."]),
@@ -136,7 +136,7 @@ Q('sec', 's', "The web app at https://shop.contoso.com calls Data API builder at
   why=["Allows only that origin.", "The pages of every site could then call the API.", "It shows more error details and adds no allowed site.", "It allows cookies and tokens, but names no site."]),
 
 # ---------------- D2 performance (4)
-Q('perf', 's', "A plan shows CONVERT_IMPLICIT on an indexed varchar column, and the index is scanned. What is the likely fix?",
+Q('perf', 's', "An app looks up customers by Code. The plan shows CONVERT_IMPLICIT on that indexed column, and the whole index is scanned. What is the likely fix?",
   ["Pass the parameter as varchar, not nvarchar", "Add OPTION (RECOMPILE) to the query", "Add the missing columns to the index", "Update the statistics of the column"],
   "A", "An nvarchar parameter against a varchar column forces conversion and blocks a seek.", source=PLANS,
   why=["Matching types allow a seek.", "The new plan has the same conversion.", "Fewer lookups, but the conversion still prevents a seek.", "Estimates improve, but the types still differ."]),
@@ -219,7 +219,7 @@ Q('search', 's', "FREETEXT finds 'automobile' when users search 'car'. Which com
   ["The thesaurus", "The stoplist", "The word breaker", "The stemmer"],
   "A", "FREETEXT uses the thesaurus for synonyms by default.", source=FTQ,
   why=["Synonym expansion.", "Removes noise words.", "Splits text into words.", "Finds other forms of a word, such as 'cars'."]),
-Q('search', 's', "A catalogue has one row for each size and color of a product, all with the same description. Searches through the vector index return poor results. What should you do before you create the index again?",
+Q('search', 's', "A catalogue has one row for each size and color of a product, and the vectors come from the product descriptions. Searches through the vector index return poor results. What should you do before you create the index again?",
   ["Deduplicate identical vectors", "Switch the metric to dot", "Use a model with more dimensions", "Normalize all vectors to length 1"],
   "A", "Many duplicate vectors crowd out relevant results; deduplicate first.", source=VINDEX,
   why=["Documented guidance.", "Doesn't fix duplicates.", "Equal texts still give equal vectors.", "The copies would still be equal to each other."]),

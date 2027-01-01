@@ -147,11 +147,11 @@ Q('perf', 's', "You need the cached queries that used the most CPU since the pla
   ["sys.dm_exec_query_stats", "sys.dm_exec_requests", "sys.dm_tran_locks", "sys.dm_os_waiting_tasks"],
   "A", "sys.dm_exec_query_stats aggregates worker time and other stats per cached plan.", source=DMQS,
   why=["Cumulative stats per cached plan.", "Only queries running now.", "Current locks.", "Current waits."]),
-Q('perf', 's', "After each deployment, some queries get a new plan that is slower than the old one. You want Azure SQL Database to react by itself. What should you enable?",
+Q('perf', 's', "After updates of the statistics, some queries run much slower for days, although nobody changed them. You want Azure SQL Database to react by itself. What should you enable?",
   ["Automatic tuning FORCE_LAST_GOOD_PLAN", "Automatic tuning with the DROP_INDEX option", "Automatic tuning CREATE_INDEX", "Query Store with QUERY_CAPTURE_MODE = ALL"],
   "A", "FORCE_LAST_GOOD_PLAN detects plan regressions and forces the previous good plan.", source=AUTOTUNE,
   why=["Corrects plan regressions.", "Removes unused indexes.", "It adds missing indexes; the slow plan can stay.", "It records more queries, but doesn't change a plan."]),
-Q('perf', 's', "Read-only reports on a Business Critical database compete with writes. Which setting in the reports' connection string moves them off the primary replica?",
+Q('perf', 's', "Reports on a Business Critical database compete with the writes of the app. Which setting in the reports' connection string moves them off the primary replica?",
   ["ApplicationIntent=ReadOnly", "Application Name=ReadOnly", "Failover Partner=<replica>", "MultiSubnetFailover=True"],
   "A", "Read scale-out routes ReadOnly-intent connections to a readable replica.", source=READSCALE,
   why=["Routes reads to a replica.", "It is only a label that monitoring shows.", "It belongs to database mirroring, which Azure SQL Database doesn't have.", "It speeds up connecting after a failover."]),
@@ -189,7 +189,7 @@ Q('integ', 's', "An ETL process must load both the old and new value of every ch
   why=["Keeps before and after values.", "Records only which rows changed.", "Concurrency, not change capture.", "Indexing, not change capture."]),
 
 # ---------------- D3 models and embeddings (4)
-Q('models', 's', "Products are described only in English. Shoppers in Spain and Japan type in their own language, and vector search returns unrelated products. Which model property matters most?",
+Q('models', 's', "Products are described only in English. Shoppers in London find what they want with vector search, but shoppers in Madrid and Osaka get unrelated products. Which model property matters most?",
   ["Multilingual embedding support", "More dimensions for each vector", "A top score in English search tests", "A higher limit for input tokens"],
   "A", "A multilingual model places the same meaning in different languages close together.", source=EMBEVAL,
   why=["Matches across languages.", "More numbers don't teach the model a language.", "It says nothing about other languages.", "It allows longer texts; the queries are short."]),

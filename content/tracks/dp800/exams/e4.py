@@ -39,7 +39,7 @@ Q('tables', 's', "An auditor asks for every version of row 42 in a temporal tabl
   ["FOR SYSTEM_TIME BETWEEN '2026-03-01' AND '2026-03-31'", "FOR SYSTEM_TIME AS OF '2026-03-31'", "FOR SYSTEM_TIME CONTAINED IN ('2026-03-01', '2026-03-31')", "FOR SYSTEM_TIME FROM '2026-03-01' TO '2026-03-31'"],
   "A", "BETWEEN returns all row versions active at any time in the range, including one that became active at the upper limit. AS OF returns one point in time.", source=TEMPQ,
   why=["All versions active in the range.", "One version at one instant.", "Only versions that both began and ended in the period.", "Leaves out a version that began exactly at the upper limit."]),
-Q('tables', 's', "The history table of a temporal table keeps growing. Auditors look back two years at most, and nobody uses older rows. What should you set?",
+Q('tables', 's', "The history table of a temporal table has kept every version since 2015, and it is now larger than all other tables together. Auditors only ask about recent changes. What should you set?",
   ["HISTORY_RETENTION_PERIOD = 2 YEARS", "PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)", "DATA_CONSISTENCY_CHECK = ON for the history table", "DATA_COMPRESSION = PAGE on the history table"],
   "A", "A history retention period lets the engine clean up old history rows automatically.", source=TEMPRET,
   why=["Automatic cleanup of old history.", "It names the columns that hold each version's validity.", "It checks that row versions don't overlap.", "Rows take less space, but the old ones stay."]),
@@ -61,7 +61,7 @@ Q('tables', 's', "A partition function uses RANGE RIGHT with boundary '2026-02-0
   why=["Boundary goes right.", "That's RANGE LEFT.", "Rows live in one partition.", "Every value maps to a partition."]),
 
 # ---------------- D1 programmability (4)
-Q('prog', 's', "Sales.GetPay reads HR.Pay, a table with another owner. The owner of GetPay may read HR.Pay, but users who run the procedure get a permission error. What should you add?",
+Q('prog', 's', "Ana owns the procedure Sales.GetPay, which reads HR.Pay, a table of another user. Ana can run it, but everyone else gets a permission error on HR.Pay. What should you add?",
   ["EXECUTE AS OWNER in the procedure", "DB_CHAINING ON for the database", "EXECUTE AS CALLER in the procedure", "REVERT at the start of the procedure"],
   "A", "With EXECUTE AS OWNER the procedure runs with its owner's rights, which helps when an ownership chain is broken.", source=CPROC,
   why=["Runs as the owner's context.", "It extends ownership chains across databases, but the owners must still match.", "This is the default: each user still needs rights on HR.Pay.", "It ends an earlier EXECUTE AS and gives no rights."]),
@@ -154,7 +154,7 @@ Q('perf', 'm2', "Which two benefits does optimized locking bring? Each correct a
   why=["One TID lock instead of many.", "Escalation is largely avoided.", "It avoids some types of deadlock, not all.", "Accelerated database recovery does this.", "Row versioning in read committed snapshot isolation does this."]),
 
 # ---------------- D2 CI/CD (4)
-Q('cicd', 's', "You must create a SQL project from an existing production database to start source control. What should you use?",
+Q('cicd', 's', "A production database has grown for years, and none of its table definitions are in Git. From now on, changes must go through pull requests and a build. What should you do first?",
   ["Extract the schema into a project", "Export the database to a .bacpac file", "Save a publish profile for the database", "Register it as a data-tier application"],
   "A", "Importing or extracting the schema creates object files you can commit.", source=FROMDB,
   why=["Imports the existing schema.", "It packs schema and data to load into another database.", "It stores deployment settings, not table definitions.", "It records a definition on the server and creates no project files."]),
@@ -194,7 +194,7 @@ Q('models', 's', "Your team wants one place to manage and evaluate the embedding
   ["Microsoft Foundry", "Azure Data Factory", "Azure Logic Apps", "Microsoft Purview"],
   "A", "Microsoft Foundry is used to select, manage and evaluate the models that generate embeddings, while another process handles change detection.", source=EMBMAINT,
   why=["Model management and evaluation.", "Data movement.", "Workflows.", "Governance."]),
-Q('models', 's', "One statement chunks 500 documents with AI_GENERATE_CHUNKS. The result has 500 chunks with chunk_order 1, and you can't tell which belong together. Which argument helps?",
+Q('models', 's', "One statement chunks 500 documents with AI_GENERATE_CHUNKS and inserts the result in one table. Now there are 500 rows with chunk_order 1, and you can't put a document back together. Which argument helps?",
   ["ENABLE_CHUNK_SET_ID = 1", "OVERLAP = 50", "CHUNK_TYPE = FIXED", "CHUNK_SIZE = 500"],
   "A", "chunk_set_id groups all chunks from one source row.", source=CHUNKS,
   why=["Adds a per-source grouping ID.", "Repeats text between chunks.", "The only chunk type.", "Sets how many characters a chunk can hold."]),
@@ -231,9 +231,9 @@ Q('search', 's', "Which view shows a vector index's background maintenance state
 
 # ---------------- D3 RAG (3)
 Q('rag', 'm2', "Users complain that the assistant invents policy details. Which two prompt rules reduce this? Each correct answer is part of the solution.",
-  ["Answer only from the supplied policy context", "Say you don't know when the context lacks the answer", "Use general knowledge to fill gaps in the context", "Begin each answer with the name of a policy", "Return each answer in fixed JSON fields"],
+  ["Answer only from the supplied policy context", "Say you don't know when the context lacks the answer", "Answer in the style of the policy documents", "Begin each answer with the name of a policy", "Return each answer in fixed JSON fields"],
   "AB", "Grounding rules keep the model on the retrieved context and let it admit missing information.", source=RAGPROMPT,
-  why=["Grounds answers in context.", "Avoids guessing.", "The model then invents details the policies don't have.", "Sets the form; the model can name a policy that doesn't exist.", "The fields are valid, but their text can still be invented."]),
+  why=["Grounds answers in context.", "Avoids guessing.", "Sets the tone; the details can still be invented.", "Sets the form; the model can name a policy that doesn't exist.", "The fields are valid, but their text can still be invented."]),
 Q('rag', 's', "The context JSON must be wrapped as {\"policies\": [...]} for the prompt template. What should you add to FOR JSON PATH?",
   ["ROOT('policies')", "WITHOUT_ARRAY_WRAPPER", "INCLUDE_NULL_VALUES", "AUTO"],
   "A", "ROOT adds a single top-level key around the array.", source=FORJSON,
