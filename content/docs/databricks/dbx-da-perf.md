@@ -48,6 +48,6 @@ tags: dbx.query-perf, dbx.optimize, delta
 tags: dbx.query-perf, sql
 > - Too many rows after a join → duplicate keys on one side (fan-out) or a missing join key; check with `GROUP BY key HAVING count(*) > 1`.
 > - Rows missing after a join → INNER where a LEFT join was needed, or a filter on the right table in `WHERE` that turns a LEFT join into an inner one (move it into `ON`).
-> - Wrong averages → NULL handling (`avg` ignores NULLs; `coalesce` if zero is meant) or integer division.
+> - Wrong averages → NULL handling (`avg` ignores NULLs; `coalesce` if zero is meant) or integer division with `div`, which drops the fraction (`/` on two INT columns returns a DOUBLE).
 > - Wrong counts → `count(col)` skips NULLs; `UNION` silently removed duplicates that `UNION ALL` would keep.
 > - Validate with Delta history: compare `VERSION AS OF` results before and after a change.
