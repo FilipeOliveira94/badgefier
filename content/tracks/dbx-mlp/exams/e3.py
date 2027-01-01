@@ -160,7 +160,7 @@ Q('env', 's', "A model registered in the prod catalog must be served from a work
   ["Both workspaces attached to the same metastore", "An export of the model to a ZIP file", "A copy of the experiment into each of the workspaces", "A Feature Serving endpoint in front of it"],
   "A", "UC models are visible to every workspace on the metastore.", source=UCM,
   why=["Shared registry.", "Not needed with UC.", "Experiments are separate from the registry.", "Unrelated."]),
-Q('env', 's', "A training job that runs a notebook was set up by hand in the workspace UI.The team now wants their bundle to manage it, starting from the job's current settings. Which command do they run first?",
+Q('env', 's', "A training job that runs a notebook was set up by hand in the workspace UI. The team now wants their bundle to manage it, starting from the job's current settings. Which command do they run first?",
   ["`databricks bundle generate`","`databricks bundle deployment bind`", "`databricks bundle init`", "`databricks bundle deploy`"],
   "A", "bundle generate job reads an existing job and writes its configuration into the bundle. bundle deployment bind then links that definition to the job, so that a deployment updates it instead of creating a second one.", source=B + "dev-tools/cli/bundle-commands",
   why=["It writes the configuration from the existing job.", "It links a resource that the bundle already defines to one in the workspace; it writes no definition.", "It creates a new bundle project from a template.", "It sends what the bundle defines to the workspace, and the job isn't defined in it yet."], rev=2),
