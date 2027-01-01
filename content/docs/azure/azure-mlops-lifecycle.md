@@ -9,7 +9,7 @@ After training, a model is **registered**, checked with **Responsible AI** tools
 
 ## Registering MLflow models
 tags: azure.ml-registry
-> - Register from a run with `runs:/<run-id>/model` or from any job output with `azureml://jobs/<job>/outputs/artifacts/paths/model/`.
+> - Register from the default artifact location with `runs:/<run-id>/model` or `azureml://jobs/<job>/outputs/artifacts/paths/model/`, and from a named output with `azureml://jobs/<job>/outputs/<output-name>/paths/model/`.
 > - Model types: `mlflow_model` (MLmodel file, dependencies included), `custom_model`, `triton_model`.
 > - **MLflow models deploy without a scoring script or environment** (no-code deployment) to online and batch endpoints.
 > - Each registration creates a **version**; models are immutable except **description and tags**.

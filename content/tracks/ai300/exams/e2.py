@@ -110,10 +110,10 @@ Q('train', 'm2', "Which two sampling algorithms in a sweep job can explore a con
   why=["Discrete and continuous.", "Supports uniform.", "Only choice values.", "A termination policy.", "A termination policy."]),
 
 # ---------------- D2 registration (2)
-Q('reg', 's', "A model was saved as a named job output but not logged with MLflow. Which path registers it?",
-  ["azureml://jobs/<job>/outputs/artifacts/paths/model/", "runs:/<run-id>/outputs/model", "models:/<model-name>/versions/latest", "azureml://datastores/<job>/outputs/model/"],
-  "A", "The azureml://jobs path works for any job output.", source=MODELS,
-  why=["Any job output.", "runs: needs an MLflow-logged model.", "Not an Azure Machine Learning path.", "Datastore paths don't take job names."]),
+Q('reg', 's', "A training job saved a folder `model` in its named output `trained`, without logging it with MLflow. Which path registers it?",
+  ["azureml://jobs/<job>/outputs/trained/paths/model/", "azureml://jobs/<job>/outputs/artifacts/paths/trained/model/", "runs:/<run-id>/trained/model", "azureml://datastores/<job>/paths/trained/model/"],
+  "A", "A named output is addressed by its name: outputs/<output-name>/paths/<path>. outputs/artifacts and runs:/ reach only the default artifact location.", source=MODELS,
+  why=["Points into the named output.", "artifacts is the default location, not the named output.", "runs: reaches only the default artifact location.", "A datastore URI takes a datastore name, not a job name."], rev=2),
 Q('reg', 's', "Where must feature_retrieval_spec.yaml be placed so lineage to the feature sets is tracked?",
   ["In the root folder of the model artifact", "In the scoring script's code folder", "In the feature store's offline store", "In the environment's Docker context"],
   "A", "The spec must sit at the root of the model folder.", source=FRS,
