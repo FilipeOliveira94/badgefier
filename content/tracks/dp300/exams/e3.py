@@ -72,9 +72,9 @@ Q('scale', 's', "A sharded app stores many small tenants in one shard. One tenan
   why=["Moves tenant data between shards.", "Copies the whole database.", "Copies the whole database.", "Not the elastic scale tool."]),
 
 # ---------------- D1 migrate (3)
-Q('migrate', 's', "An SSMS assessment gives a 300 GB database the status Ready with conditions for SQL Managed Instance. What should you do?",
+Q('migrate', 's', "An SSMS assessment finds that a 300 GB database can move to SQL Managed Instance, but it doesn't give the database the plain status Ready. What should you do?",
   ["Review the listed issues first", "Choose a different Azure target", "Start the migration right away", "Run the assessment as sysadmin"],
-  "A", "Ready with conditions lists issues, warnings and affected objects to review before the migration.", source=SSMSMIG,
+  "A", "The status is then Ready with conditions. The report lists the issues, warnings and affected objects to review before the migration.", source=SSMSMIG,
   why=["Conditions to review first.", "The database can still move to this target once the findings are handled.", "The status isn't an approval; only Ready means that nothing is left to review.", "Missing rights would be an assessment error, not this status."]),
 Q('migrate', 's', "You must migrate a SQL Server 2022 database to a Business Critical managed instance online, with only minutes of downtime. Which method should you use?",
   ["Managed Instance link", "Online migration with Azure DMS", "Failover group with the instance", "Log Replay Service, continuous"],

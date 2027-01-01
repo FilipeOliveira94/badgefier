@@ -107,7 +107,7 @@ Q('auth', 's', "You take over an Azure SQL logical server. Which T-SQL tells you
 
 # ---------------- D2 protect (2)
 Q('protect', 's', "A database is geo-replicated to a server in another region. After a failover, the same offices must get in from the same public addresses, but nobody keeps the settings of the two servers in step. Which rules should you use?",
-  ["Database-level IP firewall rules", "Server-level IP firewall rules", "Outbound firewall rules on both servers", "Virtual network rules on both servers"],
+  ["Database-level IP firewall rules", "Server-level IP firewall rules", "Outbound firewall rules", "Virtual network rules"],
   "A", "Database-level rules are stored in the database, so they travel with it.", source=FIREWALL,
   why=["Stored in the database.", "Stored in master of one server.", "They limit where a server may connect to, not who gets in.", "They let in Azure subnets, not public addresses, and belong to one server."]),
 Q('protect', 's', "Always Encrypted with Intel SGX enclaves on Azure SQL Database needs attestation. Which service provides it?",
@@ -134,7 +134,7 @@ Q('monitor', 's', "A request is running right now and you want its current wait 
   why=["Current waits.", "Aggregates after completion.", "Resource history.", "Index usage."]),
 
 # ---------------- D3 query (4)
-Q('query', 's', "A database must move to half of its vCores. Which Query Store report shows you which queries to tune first to save CPU?",
+Q('query', 's', "A database must move to half of its vCores, but at the moment it needs more CPU than that. Which Query Store report helps you choose what to tune first?",
   ["Top Resource Consuming Queries", "Regressed Queries", "Queries With High Variation", "Overall Resource Consumption"],
   "A", "Top Resource Consuming Queries ranks queries by a chosen metric such as CPU over a period.", source=QS,
   why=["Ranks by resource use.", "Finds plan regressions.", "Finds unstable queries.", "Shows totals per hour or day, not the single queries."]),

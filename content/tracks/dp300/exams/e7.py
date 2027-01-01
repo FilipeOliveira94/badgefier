@@ -200,7 +200,7 @@ Q('iac', 's', "A PowerShell script creates the logical server before its databas
   why=["Creates the logical server.", "Creates a managed instance.", "Creates a database.", "Creates an elastic pool."]),
 
 # ---------------- D4 jobs (2)
-Q('jobs', 's', "An elastic job must run on every database in one elastic pool, including databases added later. Single databases on the same server must be left alone. What should the target group contain?",
+Q('jobs', 's', "A logical server has an elastic pool with one database per customer, plus single databases for your own teams. New databases of both kinds appear every week. A nightly elastic job must update the statistics of all customers. What should its target group contain?",
   ["The elastic pool as a member", "Each database of the pool as a member", "The server, with today's single databases excluded", "The logical server as a member"],
   "A", "Pools are enumerated at run time, so new pooled databases are included.", source=EJOBS,
   why=["Covers future databases.", "Misses the ones added later.", "Includes single databases that are added later.", "Includes the single databases."]),

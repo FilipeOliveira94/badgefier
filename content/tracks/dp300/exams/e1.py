@@ -213,9 +213,9 @@ Q('jobs', 's', "An Azure Automation runbook must run T-SQL against an Azure SQL 
 
 # ---------------- D5 hadr (3)
 Q('hadr', 's', "A managed instance must recover from a regional outage. The business accepts 12 hours of downtime and up to 1 hour of data loss, and wants the lowest cost. What should you rely on?",
-  ["Geo-restore from geo-redundant backups", "A failover group with a license-free standby", "Weekly long-term retention backups on GRS", "A link to a SQL Server VM in the paired region"],
+  ["Geo-restore from geo-redundant backups", "A failover group with a license-free standby", "Long-term retention backups on GRS", "A link to a SQL Server VM in the paired region"],
   "A", "Geo-restore has about 12 hours RTO and 1 hour RPO and costs nothing extra beyond GRS backup storage.", source=MIBC,
-  why=["Meets the targets at the lowest cost.", "Meets the targets, but you still pay for the compute of a second instance.", "They survive the outage, but can be a week old.", "Meets the targets, but you pay for the VM all the time."]),
+  why=["Meets the targets at the lowest cost.", "Meets the targets, but you still pay for the compute of a second instance.", "They survive the outage, but are at most weekly, so you could lose a week.", "Meets the targets, but you pay for the VM all the time."]),
 Q('hadr', 's', "Which Azure SQL Database tier can't be made zone-redundant?",
   ["Standard (DTU)", "Premium (DTU)", "General Purpose (vCore)", "Business Critical (vCore)"],
   "A", "Basic and Standard use remote storage without a zone-redundant option.", source=HAZONE,

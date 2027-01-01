@@ -192,7 +192,7 @@ Q('agent', 's', "On a SQL Server VM, an operator must get an email as soon as so
   ["WMI event alert", "Performance condition alert", "Severity-based event alert", "Error number event alert"],
   "A", "Agent can listen to WMI events, and SQL Server publishes DDL changes as such events. The other alert types react to logged errors and to performance counters.", source=AGALERTS,
   why=["Responds to WMI events.", "Watches a counter, such as free log space.", "Reacts to logged errors of one severity.", "Creating a table raises no error that gets logged."]),
-Q('agent', 's', "On a SQL Server VM, a cleanup job slows down the users. The server has quiet periods, but at different times every day. Which schedule type fits?",
+Q('agent', 's', "On a SQL Server VM, a cleanup job slows down the users. They work in shifts that change from week to week, and nobody tells you when. Which schedule type fits?",
   ["Start whenever the CPUs become idle", "Start automatically when Agent starts", "One time, on Sunday at 03:00", "Recurring, every night at 03:00"],
   "A", "The CPU idle schedule type starts jobs when the CPUs become idle (not available on Managed Instance).", source=SCHED,
   why=["Runs at idle times.", "Runs after a restart, not in the quiet periods.", "Runs once, and the server may be busy then.", "Some nights the server is busy at that time."]),
