@@ -68,7 +68,7 @@ The raw inference table stores JSON `request` and `response` strings; a schedule
 
 ## Inference tables
 tags: dbx.ml-health, dbx.ml-monitoring
-> - **AI Gateway-enabled inference tables** log requests and responses of a serving endpoint to a Unity Catalog Delta table (custom models, external models, provisioned throughput).
+> - **AI Gateway-enabled inference tables** (marked legacy; AI Gateway is now Unity Gateway) log requests and responses of a serving endpoint to a Unity Catalog Delta table (custom models, external models, provisioned throughput).
 > - Columns include `request_id`, `event_time`, `status_code`, `latency_ms`, `request`, `response`, `requester` and the destination model.
 > - Rows can take **up to an hour** to appear; payloads above **10 MiB** are not logged (flagged in `logging_error_codes`).
 > - Enable them on a new or existing endpoint in the Serving UI or with the REST API; you need `CREATE TABLE`, `USE CATALOG` and `USE SCHEMA` on the target.
