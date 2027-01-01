@@ -52,7 +52,7 @@ Use a separate Bigtable app profile with single-cluster routing (or **Data Boost
 
 ## Maintenance windows and notifications
 tags: gcp-db.maint, gcp-db.ha
-> - Cloud SQL: choose a **day and hour** (one-hour window) and an **order of update** (Week 1, Week 2, Week 5 or Any) so test instances update before production.
+> - Cloud SQL: choose a **day and hour** (one-hour window) and a **maintenance timing** (formerly order of update: Week 1, Week 2, Week 5 or Any) so test instances update before production.
 > - **Deny maintenance periods** block maintenance for up to **90 days** (for example a sales season); not allowed if the maintenance version is more than 12 months old.
 > - **Notifications** are opt-in emails at least a week ahead; you can **reschedule** (up to 24 hours before) or apply **self-service maintenance** at any time.
 > - Downtime: Enterprise a short disconnect (under 30 seconds of lost connectivity on average); Enterprise Plus **under 1 second**.

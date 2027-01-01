@@ -53,7 +53,7 @@ tags: gcp-db.choose
 ## Bigtable, Firestore and Memorystore
 tags: gcp-db.choose
 > - **Bigtable**: one sorted row key, column families, single-row transactions only, no joins; scale with nodes; replication across up to 8 regions.
-> - **Firestore**: serverless documents. **Standard** edition (Native or Datastore API) and **Enterprise** edition (Native API or **MongoDB compatibility**, advanced query engine). The access mode is chosen at creation.
+> - **Firestore**: serverless documents. **Standard** edition (Native or Datastore API) and **Enterprise** edition (Native API or **MongoDB compatibility**, advanced query engine). Enterprise can change a database's access mode after creation; Standard only while the database is empty.
 > - **Memorystore for Valkey**: cluster mode enabled (one or more shards) or disabled (one shard), up to **5 replicas per shard** spread across zones. **Memorystore for Redis** Standard tier has a replica and automatic failover; **Basic** tier is a single node with no replication.
 > - Datastore mode is for existing Datastore and App Engine apps.
 
