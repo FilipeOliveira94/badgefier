@@ -48,7 +48,7 @@ Q('sec', 's', "A Cloud Run service needs a database password that the security t
   ["Mount the secret as a volume using latest", "Expose the secret as a variable using latest", "Mount the secret as a volume pinned to version 3", "Read the secret with the client library at startup"],
   "A", "Cloud Run fetches a mounted secret when the file is read, so latest returns the new version in running instances. Environment variables are resolved only at instance startup.", source=SECRUN,
   why=["Volume reads get the current version.", "Env vars resolve once, when an instance starts.", "A pinned mount keeps returning version 3.", "Running instances keep the value they read at startup."]),
-Q('sec', 's', "Compliance requires invoice PDFs in a bucket to be undeletable for seven years, and nobody, including admins, may shorten that rule later. What should you do?",
+Q('sec', 's', "A regulator requires that invoice PDFs in a bucket can't be deleted for seven years. In an audit, a storage admin shows that they can remove the bucket's retention policy and then delete a file. What should you do?",
   ["Set a 7-year retention policy and lock it", "Enable versioning with a 7-year lifecycle rule", "Set a 7-year retention policy and hold each object", "Set soft delete on the bucket to seven years"],
   "A", "A locked retention policy (Bucket Lock) can't be reduced or removed, so objects stay for the full period. An unlocked policy, holds and lifecycle rules can all be changed by an admin.", source=LOCK,
   why=["Locked retention is permanent WORM protection.", "Noncurrent versions can still be deleted, and the rule edited.", "An unlocked policy can be cut, and an admin can release holds.", "Soft delete keeps deleted objects for 90 days at most."]),

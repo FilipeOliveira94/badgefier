@@ -145,7 +145,7 @@ Q('run', 's', "A team must choose between deploying code as a Cloud Run function
   ["Both run on the Cloud Run platform", "Functions can't use Eventarc triggers at all", "Services can't be built from source code", "Functions need GKE to run event triggers"],
   "A", "Cloud Run functions are Cloud Run services built from function source.", source=RUNFN,
   why=["Same platform.", "They support Eventarc.", "Services support source deploys.", "They run on Cloud Run."]),
-Q('run', 's', "A developer has tested the Cloud Run revision tagged v2. In the meantime, a newer revision was deployed that nobody has tested. Users should now get v2, and its tag should stay. Which command fits?",
+Q('run', 's', "A developer has tested the Cloud Run revision tagged v2. In the meantime, a newer revision was deployed that nobody has tested. All users should now get v2. Which command fits?",
   ["update-traffic --to-tags=v2=100", "update-traffic --remove-tags=v2", "deploy --tag=v2 --no-traffic", "update-traffic --to-latest"],
   "A", "--to-tags moves a share (here 100%) of traffic to a tagged revision.", source=RUNTR,
   why=["Moves all traffic to the tag.", "Removes the tag and moves no traffic.", "Creates another revision and moves the tag to it.", "Sends users to the newest revision, which is untested."]),
@@ -154,7 +154,7 @@ Q('run', 'm2', "An Eventarc trigger sends Cloud Storage finalized events to a pr
   "AB", "The trigger runs as a service account that must be allowed to invoke the destination.", source=EVGCS,
   why=["Trigger identity.", "Lets it call the service.", "Makes the service public.", "Eventarc pushes events.", "Not event-driven."]),
 # ---------------- D3 GKE (6)
-Q('gke', 's', "At peak, Pods of a GKE app are killed because they run out of memory. Their CPU use stays flat, so the HPA on CPU adds no Pods, although each Pod would hold less data if there were more. What should the HPA use?",
+Q('gke', 's', "At peak, Pods of a GKE app restart with the reason OOMKilled. Their CPU use stays flat, so the HPA on CPU adds no Pods, although each Pod would hold less data if there were more. What should the HPA use?",
   ["A memory resource metric", "A per-container CPU metric", "An external restart metric", "A longer stabilization window"],
   "A", "HPA can scale on memory usage as a percentage of requests. It then adds Pods before the limit is reached.", source=HPA,
   why=["Tracks the real load.", "Each container's CPU stays flat as well.", "It moves only after Pods have been killed.", "Delays scaling down; nothing would scale up."]),

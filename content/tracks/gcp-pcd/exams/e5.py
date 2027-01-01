@@ -9,7 +9,7 @@ CASE = ""
 
 QS = [
 # ---------------- D1 design (3)
-Q('arch', 's', "A Cloud Run service wraps an image library that isn't thread-safe. Under load, outputs get corrupted. What should you set?",
+Q('arch', 's', "A Cloud Run service wraps an old image library that keeps its work in global variables. Tests by one person always pass. Under load, some images contain parts of other users' images. What should you set?",
   ["Concurrency to 1", "CPU to 1 vCPU", "Max instances to 1", "Session affinity to on"],
   "A", "Concurrency 1 makes each instance handle one request at a time. Limits on instances or CPU don't stop requests from sharing an instance.", source=RUNCC,
   why=["One request per instance.", "One vCPU still runs several requests side by side.", "One instance can still take many requests at the same time.", "Sends a client to the same instance, still with parallel requests."]),
@@ -57,7 +57,7 @@ Q('sec', 's', "An app behind IAP must let business partners who aren't in the co
   "A", "IAP users can sign in with Google accounts, a workforce IdP or Identity Platform.", source=IAP,
   why=["External users with their own sign-in.", "Requires company accounts.", "Not for people.", "Not identity."]),
 # ---------------- D1 auth (3)
-Q('authn', 's', "Code that fetches an ID token from metadata.google.internal works on Cloud Run but fails on a developer's laptop. Why?",
+Q('authn', 's', "A service gets its ID tokens with an HTTP request to a fixed internal address, without a library. This works on Cloud Run but fails on a developer's laptop. Why?",
   ["Metadata only exists on Google Cloud", "The developer has no Invoker role", "No local ADC file was created", "Users can't be given ID tokens"],
   "A", "The metadata server isn't reachable outside Google Cloud; use client libraries with ADC locally.", source=S2S,
   why=["Not available off Google Cloud.", "The role is needed to call the service, not to fetch a token.", "Client libraries read that file; this code calls a URL directly.", "gcloud auth print-identity-token gives a user one."]),
@@ -158,7 +158,7 @@ Q('gke', 's', "An HPA targets 50% CPU. Average use is 53%. Why doesn't it scale?
   ["The 10% tolerance band", "The 300-second window", "A missing liveness probe", "The cluster has no GPUs"],
   "A", "HPA ignores ratios within 10% of the target.", source=HPA,
   why=["Within tolerance.", "That delays scale-down.", "Unrelated.", "Unrelated."]),
-Q('gke', 's', "Pods of an API on GKE slow down at about 200 requests per second each. Their CPU use hardly changes with the load, so the CPU-based HPA adds no Pods. What does the HPA need?",
+Q('gke', 's', "Each Pod of an API on GKE gets slow once too many calls reach it, while its CPU use hardly changes. The CPU-based HPA adds no Pods. What does the HPA need?",
   ["A custom RPS metric", "A lower CPU target", "A per-container CPU metric", "A shorter stabilization window"],
   "A", "Custom metrics such as requests per second can drive HPA. Use one when CPU and memory don't show the real limit.", source=HPA,
   why=["Tracks the real limit.", "CPU hardly moves, so a new target wouldn't follow the load.", "Separates sidecars from the app, but it still measures CPU.", "Changes how fast it acts, not what it measures."]),

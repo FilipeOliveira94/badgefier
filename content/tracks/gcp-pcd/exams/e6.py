@@ -17,7 +17,7 @@ Q('arch', 's', "A Cloud Run service must use a Memorystore instance that has onl
   ["Direct VPC egress", "Private Google Access", "Internal ingress", "A serverless NEG"],
   "A", "Direct VPC egress sends Cloud Run traffic into the VPC without a connector. The other settings are about calls into the service or calls to Google APIs.", source=DVPC,
   why=["Path into the VPC.", "Lets VMs without external IPs reach Google APIs, not Memorystore.", "Limits who can call the service, not where it can connect.", "Lets a load balancer send traffic to the service."]),
-Q('arch', 's', "An app runs on three VMs behind a load balancer. Last month an outage of one zone stopped the whole app for two hours. What should the team do?",
+Q('arch', 's', "An app runs on three VMs behind a load balancer. Last month all three were down for two hours, while VMs of other teams in the same region kept working. What should the team do?",
   ["Spread instances across zones in the region", "Turn on live migration for all three VMs", "Use a zonal instance group with autohealing", "Keep hourly disk snapshots in two regions"],
   "A", "Zones are separate failure domains; spreading across zones survives a single-zone failure. A regional managed instance group does this and replaces failed VMs.", source=REGZ,
   why=["Survives a zone failure.", "Moves a VM to another host in the same zone.", "It recreates failed VMs, but in the same zone.", "The data survives, but someone must restore it first."]),

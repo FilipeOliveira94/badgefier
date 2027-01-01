@@ -144,7 +144,7 @@ Q('run', 's', "A Cloud Run service must call a VPC resource and have network cos
   ["Direct VPC egress", "A VPC connector", "A Cloud VPN tunnel", "A bastion host VM"],
   "A", "Direct VPC egress needs no connector, so network costs scale to zero with the service.", source=DVPC,
   why=["No always-on connector.", "Connector instances keep running.", "Not for this.", "Always-on VM."]),
-Q('run', 's', "A deploy fails because the source has no Dockerfile and buildpacks can't detect the language. What is the simplest fix?",
+Q('run', 's', "gcloud run deploy --source fails for a service written in a language that Google Cloud's buildpacks don't support. What is the simplest fix?",
   ["Add a Dockerfile to the source", "Turn on base image updates", "Add a Procfile to the source", "Set GOOGLE_RUNTIME_VERSION"],
   "A", "With a Dockerfile present, source deploys build from it instead of buildpacks.", source=SRCDEP,
   why=["Builds from the Dockerfile.", "Patches the OS later; the build itself still fails.", "Sets the start command, but the language must be known first.", "Picks a version of a language that was already detected."]),
@@ -195,7 +195,7 @@ Q('integ', 's', "A Cloud Run app overwrites a Cloud Storage object, then another
   "A", "Read-after-write and read-after-overwrite are strongly consistent.", source=GCSCONS,
   why=["Strong consistency.", "Not for non-cached reads.", "No error.", "Not possible."]),
 # ---------------- D4 APIs (3)
-Q('apis', 's', "A nightly script lists thousands of Compute Engine VMs but uses only the name and zone of each. It downloads hundreds of megabytes. What should it change?",
+Q('apis', 's', "A nightly script lists thousands of Compute Engine VMs to find names that break the team's naming rule. It downloads hundreds of megabytes. What should it change?",
   ["Ask for fewer fields", "Skip unused data on arrival", "Ask for larger pages", "Read the list in batches"],
   "A", "Partial responses with fields reduce response size. The server then sends only the parts that the script uses.", source=PERF,
   why=["Less data.", "The data has already been sent by then.", "Fewer calls, but each VM still arrives in full.", "Saves connections, not data."]),

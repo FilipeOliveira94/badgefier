@@ -9,7 +9,7 @@ CASE = ""
 
 QS = [
 # ---------------- D1 design (3)
-Q('arch', 's', "Each instance of a Cloud Run service takes one request at a time and spends most of it waiting for other services. At peak, hundreds of nearly idle instances run and the bill is high. The code is thread-safe. What should you change first?",
+Q('arch', 's', "At peak, a Cloud Run service runs hundreds of instances with nearly idle CPUs, because each request mostly waits for other services. The bill is high. The code is thread-safe. What should you change first?",
   ["Raise concurrency", "Lower max instances", "Raise min instances", "Turn on CPU boost"],
   "A", "Higher concurrency lets one instance serve many requests that wait on I/O, so fewer instances run. Min and max instances don't change how much work each instance takes.", source=RUNCC,
   why=["Fewer instances for the same load.", "Requests would queue or fail; each still needs its own instance.", "Keeps more instances running, which costs more.", "Adds CPU during startup only."]),
@@ -108,7 +108,7 @@ Q('build', 's', "A Cloud Deploy pipeline sends each release to prod as soon as s
   ["requireApproval on prod", "A deploy policy on prod", "Approval on the build trigger", "verify: true on staging"],
   "A", "Targets with requireApproval hold rollouts until someone with the approver role accepts them. Pub/Sub messages can start external approval flows.", source=DEPLOY,
   why=["Built-in approval gate.", "Restricts rollouts by rules such as dates; nobody reviews a release.", "Someone approves before the image is even built.", "Runs automated checks after the deploy; no person decides."]),
-Q('build', 's', "A scan finds CVEs in the OS packages of a Cloud Run service that was deployed from source months ago. The code hasn't changed. How can the team get such fixes from now on with no new build or deploy?",
+Q('build', 's', "A scan finds CVEs in the OS packages of a Cloud Run service that was deployed from source eight months ago. Nobody has touched the service since, and fixed packages came out long ago. What would have kept it patched?",
   ["Automatic base image updates", "Automatic scanning in the registry", "Binary Authorization for the service", "A remote repository for base images"],
   "A", "Automatic updates replace the base image under the app with zero downtime and no new revision. Scanning only reports the problem.", source=SRCDEP,
   why=["Patches without rebuilding.", "Finds CVEs in images; it doesn't patch anything.", "Decides which images may deploy; it doesn't patch.", "Caches base images for builds; running services don't change."]),
@@ -203,7 +203,7 @@ Q('apis', 's', "Code using a Cloud Client Library wraps every call in its own re
   ["Retries stack on the library's own retries", "The library never retries any operation", "Ten attempts is below the required minimum", "Retries should use a fixed 100ms delay"],
   "A", "Libraries already retry idempotent calls; stacking retries multiplies attempts.", source=RETRY,
   why=["Documented anti-pattern.", "Most libraries retry idempotent calls.", "No such minimum.", "Fixed delays don't back off."]),
-Q('apis', 's', "A list call returns 100 items and a nextPageToken. What should the code do to read everything?",
+Q('apis', 's', "A script lists the resources of a Google API and handles 100 of them, but the console shows 4,300. The call succeeds, and the script ignores one field of the response. What should the code do to read everything?",
   ["Follow the token to the end", "Read until a page is not full", "Ask for all items with maxResults", "Request all pages in parallel"],
   "A", "Pass the token in the next call until a response comes without one. The number of items in a page doesn't tell you that the list has ended.", source=PERF,
   why=["Reads every page.", "A page can hold fewer items and still have a next page.", "The server caps the page size, so a token can still come back.", "Each token comes only with the page before it."]),
