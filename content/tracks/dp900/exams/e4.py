@@ -203,7 +203,7 @@ Q('rt', 'yn', "For each statement about big data architectures, select Yes if it
   ["A lambda architecture has a batch path and a speed path.", "A kappa architecture processes all data as a stream.", "Kappa needs two copies of the processing logic."],
   "YYN", "Lambda duplicates logic across two paths; kappa uses one stream path.", source=BIGDATA,
   why=["Cold and hot paths.", "Single stream path.", "That's lambda's drawback."]),
-Q('pbi', 's', "A regional manager travels a lot. The phone should give an alert when a figure on a dashboard passes a limit, and the manager then wants to open the report right there. What should they install?",
+Q('pbi', 's', "A regional manager is often on the road without a laptop. When a figure on a dashboard passes a limit, the manager wants an alert and wants to open the report right there. What should they install?",
   ["Power BI Mobile", "Power BI Desktop", "Power BI Report Builder", "Power BI Embedded"],
   "A", "The Power BI mobile apps show dashboards and reports on phones and tablets, and they can send data alerts.", source=PBI,
   why=["View on phones.", "For building reports on a Windows PC.", "For designing paginated reports on a Windows PC.", "For developers who show reports inside their own app."]),

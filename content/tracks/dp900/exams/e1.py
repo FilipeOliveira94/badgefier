@@ -53,7 +53,7 @@ Q('work', 's', "You look at the query log of a database that you don't know. Whi
   ["Read-heavy queries that aggregate history", "Many small inserts and updates per second", "Many users who change the same few rows", "Short reads that find one row by its key"],
   "A", "Analytical systems mostly read, and they summarize a lot of historical data in one query. Short reads and writes of single rows point to a transactional system.", source=AOLAP,
   why=["Aggregations over large history.", "Typical of OLTP: each business event is saved.", "Typical of OLTP, which uses locks to keep such changes apart.", "Typical of OLTP: an app opens one order or one customer."]),
-Q('roles', 's', "An auditor asks why a former employee can still open the production database, and when its last backup was made. Who usually has to answer?",
+Q('roles', 's', "An auditor asks why a former employee can still sign in to the SQL Server of the order system, and when its last backup was made. Who usually has to answer?",
   ["Database administrator", "Data analyst", "Data engineer", "AI engineer"],
   "A", "Database administrators grant and revoke access to databases and plan their backup and recovery.", source=ROLES,
   why=["Security, backup and recovery are DBA duties.", "Explores data and builds reports.", "Builds and monitors pipelines; access to the database is not their task.", "Builds AI features that use the company's data."]),
