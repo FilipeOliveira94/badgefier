@@ -161,10 +161,10 @@ Q('fdy', 's', "Public access to the Foundry resource is disabled. How can a deve
   ["Via VPN into the virtual network", "With the resource key instead of a sign-in", "With the Foundry Owner role on the resource", "Through the Foundry portal in a browser"],
   "A", "With public access off, a client needs a path into the virtual network, for example a VPN or a VM behind Azure Bastion.", source=FPL,
   why=["Private network path.", "A key changes who may call, not from where.", "Roles don't open the network.", "The portal also needs a network path to the resource."]),
-Q('fdy', 'm2', "Which two Foundry roles can create projects? Each correct answer is a complete solution.",
+Q('fdy', 'm2', "Which two Foundry roles can create Foundry resources? Each correct answer is a complete solution.",
   ["Foundry Account Owner", "Foundry Owner", "Foundry User", "Foundry Agent Consumer", "Foundry Project Manager"],
-  "AB", "Account Owner and Foundry Owner can create projects and accounts.", source=FRBAC,
-  why=["Can create projects.", "Can create projects.", "Builds only.", "Calls agents only.", "Can't create projects."]),
+  "AB", "Foundry Account Owner and Foundry Owner can create Foundry resources (accounts). The other three roles work inside one that already exists.", source=FRBAC,
+  why=["Can create resources.", "Can create resources.", "Builds only.", "Calls agents only.", "Manages work in projects; can't create a resource."], rev=2),
 
 # ---------------- D3 model deployment (5)
 Q('models', 's', "EU documents must be summarised overnight at the lowest cost, with processing kept in the EU. Which type fits?",
