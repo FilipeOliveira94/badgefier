@@ -37,7 +37,7 @@ Q('store', 's', "Why are CSV and JSON files popular for exchanging data between 
   ["They are plain text that most tools can read", "They let a query read single columns only", "They need less space than binary formats", "They store the data type of every field"],
   "A", "People and nearly all programs can read text formats. They take more space and are slower to analyze than Parquet or Avro.", source=FILES,
   why=["Readable and widely supported.", "Parquet does that, because it stores data by column.", "Parquet and Avro compress the data and are smaller.", "CSV has only text; Avro has a schema."]),
-Q('store', 's', "For each customer, a store keeps the address details together in one group and the order details in another. Customers can have different details in a group. Which non-relational model is this?",
+Q('store', 's', "A store looks like a table, with one row per customer. Its fields are divided into two groups, one for the address and one for the orders, and a row doesn't need to have every field. Which non-relational model is this?",
   ["Column family", "Document store", "Graph database", "Key-value store"],
   "A", "A column-family database divides the columns into groups of related columns. Rows don't need to have the same columns.", source=DBS,
   why=["Columns grouped in families.", "JSON documents.", "Nodes and edges.", "The value has no columns that the database knows."]),
