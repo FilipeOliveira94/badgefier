@@ -17,7 +17,7 @@ For high-traffic applications, canary and gradual rollouts limit the blast radiu
 ## Rollout with Model Serving
 tags: dbx.ml-rollout, dbx.model-serving
 > - Serve both versions as **served entities** on one endpoint and set **`traffic_config.routes`** (`served_entity_name`, `traffic_percentage`, whole numbers that **sum to 100**).
-> - Move traffic with `PUT /api/2.0/serving-endpoints/{name}/config` or **Edit configuration**: 100/0 → 90/10 → 50/50 → 0/100; updates are **zero-downtime** (old configuration keeps serving until the new one is ready).
+> - Move traffic with `PUT /api/2.0/serving-endpoints/{name}/config` or **Edit** on the endpoint page: 100/0 → 90/10 → 50/50 → 0/100; updates are **zero-downtime** (old configuration keeps serving until the new one is ready).
 > - Inference tables log each request with its destination, so quality per version can be compared.
 > - Call one version directly at `/serving-endpoints/{endpoint}/served-models/{served_model}/invocations` for smoke tests (ignores the split).
 
@@ -34,7 +34,7 @@ tags: dbx.custom-model, dbx.model-serving
 tags: dbx.custom-model, dbx.model-serving
 > - Three ways: **Serving UI** (Create serving endpoint), **REST API** (`POST /api/2.0/serving-endpoints` with `served_entities`), **MLflow Deployments SDK** (`get_deploy_client("databricks").create_endpoint(name, config)`). The Databricks SDK (`WorkspaceClient().serving_endpoints.create`) and bundles also work.
 > - Each served entity sets `entity_name`, `entity_version`, `workload_size` (Small, Medium, Large) or a concurrency range, `workload_type` (CPU or a GPU type) and `scale_to_zero_enabled`.
-> - A new version takes about **10 minutes** to deploy; CPU builds time out after 30 minutes.
+> - A change to an endpoint can take **10 to 25 minutes** to deploy, depending on what changed; CPU builds time out after 30 minutes.
 > - **Scale to zero** saves cost but adds a cold start of seconds to minutes; avoid it for latency-sensitive production traffic.
 
 ```python

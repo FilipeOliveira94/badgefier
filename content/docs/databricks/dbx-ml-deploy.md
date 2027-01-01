@@ -58,7 +58,7 @@ tags: dbx.model-serving
 > - One endpoint can host several **served entities** (models or versions) with a `traffic_config` of **routes**; `traffic_percentage` values are whole numbers that must **sum to 100**.
 > - Use it for **A/B tests** and gradual rollouts (90/10 champion/challenger), then shift to 100/0.
 > - Query one served entity directly at `/serving-endpoints/<endpoint>/served-models/<name>/invocations` (ignores the split).
-> - Update the split with `PUT /api/2.0/serving-endpoints/<name>/config` or Edit configuration in the UI; updates are zero-downtime.
+> - Update the split with `PUT /api/2.0/serving-endpoints/<name>/config` or **Edit** on the endpoint page in the UI; updates are zero-downtime.
 
 Custom models, external models and provisioned-throughput foundation models cannot share one endpoint. Inference tables log requests and responses to Unity Catalog for comparison.
 
