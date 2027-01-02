@@ -45,9 +45,9 @@ Q('async', 's', "An uploaded file must be scanned for viruses, then turned into 
   why=["Ordered steps with retries.", "Not an Eventarc destination, and tasks have no fixed order.", "Every subscriber would start at once, before the scan ends.", "Three triggers would start all steps at the same time."]),
 # ---------------- D1 security (3)
 Q('sec', 's', "An image is re-tagged from v1.4 to stable without changes. Will Artifact Analysis scan it again?",
-  ["No, scans run once per digest", "Yes, every new tag is rescanned", "Yes, but only on the next pull", "No, retagged images aren't scanned"],
+  ["No, scans run once per digest", "Yes, every new tag is rescanned", "Yes, but only on the next pull", "Yes, if v1.4 went 30 days without a pull"],
   "A", "Automatic scanning runs once per image digest; adding or changing tags doesn't trigger a scan.", source=SCAN,
-  why=["Same digest, no new scan.", "Tags don't trigger scans.", "Pulls refresh stale data, not tags.", "It keeps its existing results."]),
+  why=["Same digest, no new scan.", "Tags don't trigger scans.", "Pulls refresh stale data, not tags.", "A tag never starts a scan; pulling the image is what rescans stale results."]),
 Q('sec', 's', "Security wants to know if Pods already running on GKE use images that no longer satisfy the Binary Authorization policy. Which feature helps?",
   ["Continuous validation", "Dry-run enforcement", "On-Demand Scanning", "Cloud Asset Inventory"],
   "A", "Continuous validation periodically checks running Pods' images against the policy and logs violations.", source=BINAUTH,

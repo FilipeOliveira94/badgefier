@@ -56,7 +56,7 @@ tags: gcp.dev-api
 
 ## API Gateway and Apigee
 tags: gcp.dev-api
-> - **API Gateway**: managed gateway for serverless backends (Cloud Run, Cloud Run functions, App Engine); define the API in an **OpenAPI 2.0** spec, create an **API config**, deploy it to a **gateway**; API keys and Google ID tokens for auth.
+> - **API Gateway**: managed gateway for serverless backends (Cloud Run, Cloud Run functions, App Engine); define the API in an **OpenAPI** spec (2.0, 3.0.x or 3.1.x), create an **API config**, deploy it to a **gateway**; API keys and Google ID tokens for auth.
 > - **Apigee**: full API management: **API proxies** with policies, **API products** and developer apps with keys, OAuth, analytics, developer portals and monetization.
 > - Apigee **SpikeArrest** smooths short bursts across all callers (per second or minute) to protect backends; **Quota** counts calls per app or developer over hours, days or months. Both return **HTTP 429** when exceeded.
 > - Put SpikeArrest at the start of the request PreFlow, before Quota.

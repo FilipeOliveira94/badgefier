@@ -110,10 +110,10 @@ Q('oss', 's', "A web shop on the LAMP stack moves to Azure. The database should 
   ["Azure Database for MySQL", "Azure SQL Database", "MySQL on an Azure virtual machine", "Azure Database for PostgreSQL"],
   "A", "LAMP stands for Linux, Apache, MySQL and PHP. Azure Database for MySQL runs the same engine as a managed service.", source=DSVC,
   why=["Same engine.", "Managed, but its engine is SQL Server.", "The same engine, but patches and backups are your job.", "Managed, but another engine: LAMP uses MySQL."]),
-Q('oss', 's', "Which statement about Azure Database for MariaDB is correct?",
-  ["It is on the retirement path", "It is the newest open-source service", "It replaces Azure Database for MySQL", "It is a NoSQL document database"],
-  "A", "Microsoft recommends migrating MariaDB to Azure Database for MySQL.", source=MARIA,
-  why=["Being retired.", "It's being retired.", "MySQL is the target.", "It's relational."]),
+Q('oss', 's', "Which statement about an existing Azure Database for MySQL flexible server is correct?",
+  ["Its storage can be increased but not reduced", "Its vCores can be increased but not reduced", "Its compute tier can't be changed any more", "Its backup retention stays fixed at 7 days"],
+  "A", "After the server is created you can change the compute tier, compute size, storage size and backup retention. Storage is the one that only grows, so don't provision much more than you need.", source=MYSIZE,
+  why=["Storage can be scaled up but not down.", "Compute size can be scaled up or down, with a restart.", "You can move between compute tiers after creation.", "Retention can be set from 1 to 35 days."], rev=2),
 
 # ---------------- D3 non-relational (9)
 Q('stor', 's', "An app writes diagnostic events to the end of the same blob all day. Which blob type fits?",
