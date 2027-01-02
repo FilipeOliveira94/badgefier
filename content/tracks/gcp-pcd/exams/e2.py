@@ -194,10 +194,10 @@ Q('integ', 's', "A nightly import writes 2 million Firestore documents with atom
   "A", "For large bulk writes, use a bulk writer instead of the atomic batch writer.", source=FSBP,
   why=["Built for parallel bulk writes.", "Batches have limits and stay serial.", "Transactions should stay small.", "Creates a hotspot and size limits."]),
 # ---------------- D4 APIs (3)
-Q('apis', 's', "A mobile backend lists thousands of resources from a Google API, but its screen shows only the name and status of each one. What makes the responses smaller and keeps every resource?",
+Q('apis', 's', "After a small change to the URL of a list call, a job handles only the first page of results. The call still returns HTTP 200 and thousands of matching items remain, but the reply no longer holds nextPageToken. What was most likely added to the URL?",
   ["The fields parameter", "The maxResults parameter", "The alt parameter", "The filter parameter"],
-  "A", "Partial responses return only the fields you name for each item. Filters drop items, and page size only splits the same data.", source=PERF,
-  why=["Returns only needed fields.", "Splits the same data over more pages.", "Chooses the response format, not its content.", "Returns fewer resources, each one in full."]),
+  "A", "A partial response holds only the fields that the request names. With fields=items(name), for example, nextPageToken is left out, so the loop ends after one page. Add nextPageToken to the list of fields.", source=PERF,
+  why=["Only the named fields come back, so the token is missing.", "Sets the page size; a token still comes while items remain.", "Chooses the response format, not which fields come back.", "Drops items, but a token still comes while matches remain."]),
 Q('apis', 'm2', "A job updates metadata on 5,000 Cloud Storage objects with the JSON API. Which two statements about batch requests are true? Each correct answer is a complete statement.",
   ["Each batch holds at most 100 calls", "Each call in a batch counts toward quota", "A batch is applied as one transaction", "Batches can include object uploads", "A 200 reply means every call succeeded"],
   "AB", "Batches hold up to 100 calls, count as n requests and must be checked per sub-response.", source=BATCH,

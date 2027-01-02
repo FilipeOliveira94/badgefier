@@ -155,9 +155,9 @@ Q('run', 's', "A Cloud Run service must accept requests only from callers with t
   why=["Requires IAM-authenticated callers.", "Sets the identity the service runs as, not who may call it.", "Limits the network path; it doesn't check roles.", "Turns off the check of the invoker role."]),
 # ---------------- D3 GKE (6)
 Q('gke', 's', "Pods in namespace shop use the Kubernetes ServiceAccount cart. Only they may read one Firestore database, through Workload Identity Federation for GKE; other apps in the namespace may not. Where do you grant the role?",
-  ["To the principal for ns/shop/sa/cart", "To the principalSet for namespace/shop", "To the node pool's service account", "To the principal for ns/shop/sa/default"],
+  ["To the principal for ns/shop/sa/cart", "To the principalSet for namespace/shop", "To the node pool's service account", "To an IAM service account named cart"],
   "A", "Roles can be granted directly to the principal identifier for the Kubernetes ServiceAccount. A principalSet covers a group, such as a whole namespace.", source=WIGKE,
-  why=["Per-workload identity.", "Covers every Pod in the namespace.", "Pods with Workload Identity Federation don't use the node's identity.", "Used by Pods that name no ServiceAccount; these Pods use cart."]),
+  why=["Per-workload identity.", "Covers every Pod in the namespace.", "Pods with Workload Identity Federation don't use the node's identity.", "A Kubernetes ServiceAccount is a separate identity, even with the same name."]),
 Q('gke', 'dd', "Complete the container spec so the Pod gets traffic only while /ready returns success on port 8080.\n```yaml\ncontainers:\n- name: web\n  image: us-docker.pkg.dev/acme/web/web@sha256:3f1c...\n  {{1}}:\n    {{2}}:\n      path: /ready\n      port: 8080\n    periodSeconds: 5\n```",
   [["readinessProbe", "livenessProbe", "startupProbe"], ["httpGet", "tcpSocket", "exec"]],
   "AA", "A readinessProbe with httpGet gates Service traffic on the path's response.", source=PROBES),

@@ -1,0 +1,3 @@
+[
+{"id": "e8q45", "rev": 1, "exam": 8, "kind": "s", "stem": "A script lists Compute Engine instances across many pages and is slow. Which practice also cuts data transferred per page?", "opts": ["Ask for fewer fields", "Set a bigger HTTP timeout", "Retry without any backoff", "Disable gzip compression"], "ans": "A", "why": ["Less data.", "Doesn't shrink data.", "Harmful.", "Larger transfers."], "expl": "Partial responses with fields reduce response size.", "t": "apis", "d": 4, "src": "https://docs.cloud.google.com/resource-manager/docs/performance", "specific": true, "ver": "2026-12", "case": "", "caseName": "", "pos": 20, "perm": [2, 3, 0, 1]}
+]
