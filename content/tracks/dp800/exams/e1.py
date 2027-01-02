@@ -35,9 +35,9 @@ Q('rag', 's', "The chatbot must answer only from catalogue data. Which part of t
 
 # ---------------- D1 tables (6)
 Q('tables', 's', "An audit team must be able to see what a Customer row looked like on any past date, with no application changes. What should you use?",
-  ["A system-versioned temporal table", "An append-only ledger table for the rows", "A DML trigger writing to a log table", "Change tracking enabled on the Customer table"],
+  ["A system-versioned temporal table", "An append-only ledger table for the rows", "Point-in-time restore of the database to that date", "Change tracking enabled on the Customer table"],
   "A", "Temporal tables keep every row version automatically and answer FOR SYSTEM_TIME AS OF queries.", source=TEMPORAL,
-  why=["Full history and AS OF queries built in.", "Append-only blocks updates entirely.", "Works but needs custom code and queries.", "Tracks which rows changed, not old values."]),
+  why=["Full history and AS OF queries built in.", "Append-only blocks updates entirely.", "Azure SQL Database keeps point-in-time backups for at most 35 days; older dates need long-term retention, which keeps only periodic full backups.", "Tracks which rows changed, not old values."]),
 Q('tables', 's', "A loyalty table stores member profiles as JSON. Most reads filter on $.tier and the documents are rewritten rarely. Which column type gives faster reads and in-place updates?",
   ["json", "nvarchar(max)", "varbinary(max)", "sql_variant"],
   "A", "The json type stores parsed binary documents, so reads skip parsing and modify() can update values in place.", source=JSONTYPE,

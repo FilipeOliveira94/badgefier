@@ -100,9 +100,9 @@ Q('tsql', 's', "A CATCH block logs the error. The app must still receive an exce
 
 # ---------------- D1 AI-assisted tools (3)
 Q('aitools', 's', "You want VS Code agent mode to use the SQL MCP Server running at http://localhost:5000/mcp. Where do you register it?",
-  ["In .vscode/mcp.json as an HTTP server", "In .github/copilot-instructions.md", "In the dab-config.json runtime section", "In the MSSQL connection profile"],
-  "A", "VS Code reads MCP server definitions, such as an HTTP URL, from mcp.json.", source=MCPVSC,
-  why=["Where VS Code lists MCP servers.", "Instructions, not tool servers.", "Configures the server, not the client.", "Database connections only."]),
+  ["In an mcp.json file, as a server of type http", "In .github/copilot-instructions.md", "In the runtime.mcp section of dab-config.json", "In the MSSQL connection profile"],
+  "A", "VS Code reads MCP server definitions, such as an HTTP URL, from mcp.json files: .mcp.json at the workspace root or the older .vscode/mcp.json.", source=MCPVSC,
+  why=["Where VS Code lists MCP servers.", "Instructions, not tool servers.", "Configures the server, not the client.", "Database connections only."], rev=2),
 Q('aitools', 's', "A developer uses VS Code with GitHub Copilot and the MSSQL extension. Before a release, they want to know which stored procedures put user input into dynamic SQL, and to get a safer version of each. What should they use?",
   ["The security analyzer", "SQL code analysis in the project build", "A vulnerability assessment in Defender for SQL", "The business logic explainer"],
   "A", "The security analyzer looks for SQL injection risks, overly permissive roles and unencrypted sensitive data.", source=GHC,
