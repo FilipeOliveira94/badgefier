@@ -148,9 +148,9 @@ Q('authz', 's', "A team adopts Amazon Verified Permissions for a custom applicat
   "A", "Verified Permissions only authorises. The application still needs a sign-in service, for example Amazon Cognito or an OIDC provider.", source=AVP,
   why=["Authorisation only.", "A policy store holds policies and a schema, not credentials.", "Principals are entities of the application, such as its users.", "An identity source lets it read tokens that another system issued."]),
 Q('authz', 'm2', "A member account has no resource-based policy on a DynamoDB table. Which two must allow a user's request for it to succeed? Each correct answer is part of the solution.",
-  ["The user's identity-based policy", "The SCPs that apply to the account", "The declarative policies of the organisation", "A resource-based policy that names the user", "The SCPs attached to the management account"],
+  ["The user's identity-based policy", "The SCPs that apply to the account", "The declarative policies of the organisation", "The policy of DynamoDB's service-linked role", "The SCPs attached to the management account"],
   "AB", "Without a resource policy, the identity policy, SCPs and RCPs must all allow the action.", source=EVAL,
-  why=["Must grant the action.", "Must not block it.", "Set the configuration of a service; they aren't part of the permission check.", "Within one account, the identity-based policy is enough.", "Apply to that account only, and there they have no effect."]),
+  why=["Must grant the action.", "Must not block it.", "Set the configuration of a service; they aren't part of the permission check.", "DynamoDB assumes this role for its own calls to other services, not for requests by users.", "Apply to that account only, and there they have no effect."]),
 
 # ---------------- D5 Data Protection (9)
 Q('transit', 's', "An HTTPS listener created with the AWS CLI and no security policy accepts TLS 1.0, while one created in the console does not. Why?",
