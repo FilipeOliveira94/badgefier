@@ -23,7 +23,10 @@ SQLMI = L + "azure/azure-sql/managed-instance/sql-managed-instance-paas-overview
 SQLVM = L + "azure/azure-sql/virtual-machines/windows/sql-server-on-azure-vm-iaas-what-is-overview"
 PG = L + "azure/postgresql/flexible-server/overview"
 MYSQL = L + "azure/mysql/flexible-server/overview"
-MARIA = L + "azure/mariadb/overview"
+PGREP = L + "azure/postgresql/read-replica/concepts-read-replicas"
+PGMIG = L + "azure/postgresql/migrate/migration-service/concepts-migration-service-postgresql"
+MYSIZE = L + "azure/mysql/flexible-server/concepts-service-tiers-storage"
+EPOOL = L + "azure/azure-sql/database/elastic-pool-overview"
 FSQL = L + "fabric/database/sql/overview"
 # Non-relational
 BLOB = L + "azure/storage/blobs/storage-blobs-introduction"

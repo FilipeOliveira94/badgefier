@@ -110,10 +110,10 @@ Q('oss', 's', "An Azure Database for MySQL flexible server should be invisible f
   ["Use private access", "Use public access", "Use firewall rules", "Use encrypted connections"],
   "A", "With private access, the server is inside the virtual network and has only a private IP address.", source=MYSQL,
   why=["VNet only.", "The server gets a public endpoint.", "Limit who can use the public endpoint, but it still exists.", "Protects the data on its way, but doesn't limit the network."]),
-Q('oss', 's', "Which tool supports minimal-downtime migration of an on-premises PostgreSQL database to Azure Database for PostgreSQL?",
-  ["Azure Database Migration Service", "Azure File Sync with cloud tiering", "Fabric Activator", "Power BI gateway"],
-  "A", "Database Migration Service handles minimal-downtime migrations.", source=PG,
-  why=["Online migration.", "File caching.", "Alerts.", "BI connectivity."]),
+Q('oss', 's', "A company moves an on-premises PostgreSQL database to Azure Database for PostgreSQL. The app must keep writing to the database while the data is copied. What should the company use?",
+  ["The migration service, with an online migration", "The migration service, with an offline migration", "A dump with pg_dump, restored with pg_restore", "A Copy activity in an Azure Data Factory pipeline"],
+  "A", "The migration service in Azure Database for PostgreSQL can migrate online: it copies the database, then keeps replicating the changes until you cut over, so the downtime is very short.", source=PGMIG,
+  why=["Replication carries over the changes made during the copy.", "Offline migration expects the apps to stop writing to the source first.", "A dump holds the data as it was when the dump started; later changes are missing.", "A copy activity moves data in a run; it doesn't keep the two databases in step."], rev=2),
 
 # ---------------- D3 non-relational (9)
 Q('stor', 's', "Monthly reports are read a few times and then rarely after the first weeks, but must stay online. Which tier fits best after the first month?",
