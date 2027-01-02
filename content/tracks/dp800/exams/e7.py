@@ -172,10 +172,10 @@ Q('cicd', 's', "The same dacpac needs EnvName=prod when deployed by the release 
   why=["Sets the SQLCMD variable.", "/p: sets deployment properties.", "Build doesn't set deploy values.", "Extract doesn't deploy."]),
 
 # ---------------- D2 integration (4)
-Q('integ', 's', "The column sku_title must appear as title in the API without renaming the column. What should you configure?",
-  ["A fields entry with an alias of title", "A view that renames the column for the API", "A GraphQL type named title on the entity", "A REST path named title for the entity"],
+Q('integ', 's', "In Data API builder, the column sku_title must appear as title in the API without renaming the column. What should you configure?",
+  ["A fields entry with an alias of title", "A fields entry with a description of title", "A GraphQL type named title on the entity", "A REST path named title for the entity"],
   "A", "fields with an alias maps a column to a different API name.", source=DABENT,
-  why=["API alias for the column.", "Works but adds an object.", "Names the type, not the field.", "Names the route, not the field."]),
+  why=["API alias for the column.", "A description documents the field and leaves its name unchanged.", "Names the type, not the field.", "Names the route, not the field."]),
 Q('integ', 's', "An existing dab-config.json exposes only tables. Calls to /api/GetStock return 404, because the file doesn't mention the procedure dbo.usp_GetStock. Which command fixes this?",
   ["dab add", "dab update", "dab export", "dab configure"],
   "A", "dab add defines a new entity with its source, source type and permissions.", source=DABADD,
