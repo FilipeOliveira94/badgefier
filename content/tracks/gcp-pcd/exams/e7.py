@@ -73,7 +73,7 @@ Q('store', 's', "A Spanner query runs outside a transaction without options. Wha
   ["A strong read", "A stale read", "A dirty read", "A cached read"],
   "A", "Strong reads are the default and see all data committed before the read starts.", source=SPREADS,
   why=["Default.", "Must be requested.", "Not offered.", "Not a Spanner read type."]),
-Q('store', 's', "A Bigtable table stores web pages, and scans should return all pages of one site together. What row key helps?",
+Q('store', 's', "A Bigtable table stores web pages from many sites. Scans should return all pages of one domain together, including its subdomains such as blog and shop. What row key helps?",
   ["com.example.www/path", "www.example.com/path", "random-uuid/path", "timestamp/domain"],
   "A", "Reversed domain names sort related rows together.", source=BTSCHEMA,
   why=["Groups a domain's rows.", "Subdomains scatter.", "No grouping.", "Hotspots and no grouping."]),
