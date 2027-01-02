@@ -114,8 +114,8 @@ Q('aitools', 's', "@mssql in Copilot Chat says it can't help with schema questio
   why=["Schema awareness needs a connection.", "Unrelated to chat.", "Optional file.", "@mssql works without agent mode."]),
 Q('aitools', 's', "A Fabric tenant in Brazil has an F8 capacity and lets all users use Copilot. In the SQL database editor, Copilot still isn't available. Which other tenant setting is likely off?",
   ["Cross-geo processing for Azure OpenAI", "Capacities can be designated as Fabric Copilot capacities", "Cross-geo processing for OpenAI as a subprocessor", "Cross-geo storage for Azure OpenAI"],
-  "A", "Outside the US and France, Copilot needs the cross-geography processing setting.", source=FCOP,
-  why=["Needed outside US and France.", "Decides which capacity is billed for Copilot use.", "Covers models that OpenAI itself hosts, not Azure OpenAI.", "Needed only by experiences that keep the chat history."]),
+  "A", "Brazil is outside the US and the EU data boundary, so Copilot needs the cross-geography processing setting.", source=FCOP,
+  why=["Needed for a capacity in Brazil.", "Decides which capacity is billed for Copilot use.", "Covers models that OpenAI itself hosts, not Azure OpenAI.", "Needed only by experiences that keep the chat history."]),
 
 # ---------------- D2 security (4)
 Q('sec', 's', "Test databases need realistic but fake discount values between 5 and 25. Which mask should you apply?",

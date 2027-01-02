@@ -69,7 +69,7 @@ tags: azure.sqladmin-iac
 tags: azure.sqladmin-iac
 > - **what-if** (`az deployment group what-if`, `New-AzResourceGroupDeployment -WhatIf`) previews Create, Modify, Delete and NoChange before deploying; `--confirm-with-what-if` prompts before applying.
 > - The resource group's **Deployments** page shows each deployment, its **correlation ID** and **operation details** with the error message.
-> - A resource group keeps up to **800** deployments in history; older ones are deleted automatically.
+> - A resource group holds at most **800** deployments in history, a hard limit; above **700** the oldest are deleted automatically.
 > - Typical failures: name already taken (server names are global), quota or region capacity, invalid SKU for the region, missing permissions, policy denial.
 
 ## Elastic jobs
