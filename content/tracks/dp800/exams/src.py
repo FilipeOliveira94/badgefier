@@ -239,6 +239,7 @@ RAGCTX = TRN + "design-implement-rag-with-sql/3-prepare-retrieval-context-augmen
 RAGPROMPT = TRN + "design-implement-rag-with-sql/4-augment-prompts-database-context"
 RAGRESP = TRN + "design-implement-rag-with-sql/5-generate-process-rag-responses"
 HYBUNIT = TRN + "design-implement-intelligent-search-with-sql/06-implement-hybrid-search-ranking"
+RAGEMB = L + "azure/architecture/ai-ml/guide/rag/rag-generate-embeddings"
 RAGENRICH = L + "azure/architecture/ai-ml/guide/rag/rag-enrichment-phase"
 AOAICHAT = L + "rest/api/microsoft-foundry/azureopenai/chat?view=rest-microsoft-foundry-v1"
 GHOIDC = L + "azure/developer/github/connect-from-azure-openid-connect"
