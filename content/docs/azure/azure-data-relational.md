@@ -51,6 +51,6 @@ tags: azure.oss-db
 > - **Azure Database for PostgreSQL** (flexible server) and **Azure Database for MySQL** (flexible server): fully managed community editions.
 > - Managed for you: patching, automatic backups with point-in-time restore, high availability (zone-redundant option), scaling.
 > - Use them to move existing PostgreSQL or MySQL apps without changing engine; T-SQL code needs Azure SQL instead.
-> - Azure Database for MariaDB is on the retirement path; Microsoft recommends migrating to Azure Database for MySQL.
+> - Azure Database for MariaDB was **retired** in September 2025; Microsoft's migration path is Azure Database for MySQL.
 
 Both offer Burstable, General Purpose and Memory Optimized compute tiers and can be stopped to pause compute billing.
