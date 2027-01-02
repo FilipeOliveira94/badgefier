@@ -148,7 +148,7 @@ Q('cost', 's', "Why can moving data from Europe to Asia cost more than moving it
   why=["Billing zones drive egress price.", "Some ingress is free.", "Billing zones differ from availability zones.", "Pairs don't add transfer fees."]),
 Q('cost', 's', "Testers need their VMs day and night. Last month, the VMs cost 3,000 euros instead of 500, and nobody read the warning emails. What can prevent this next time?",
   ["A budget with automation", "A cost anomaly alert", "An autoscale rule", "An auto-shutdown time"],
-  "A", "A budget can send an email, but it can also start an automation that stops the VMs. Then it doesn't matter if somebody reads the email.", source=CM,
+  "A", "A budget can send an email, but it can also start an automation that stops the VMs once the money is used up. Some tests then have to wait, but the costs stay under control.", source=CM,
   why=["Budgets can run automation.", "Sends one more warning, but doesn't stop a VM.", "Reacts to the load, not to the costs.", "Stops a VM every evening at the same time, but the testers also work at night."]),
 Q('cost', 's', "Each month, the accounting team gets one Azure bill for the whole company and can't tell which department has used what. What should be added to the resources?",
   ["A CostCenter tag", "An Environment tag", "A budget alert", "A Confidentiality tag"],

@@ -163,7 +163,7 @@ Q('cost', 's', "Which Cost Management feature tracks accumulated costs over time
   "A", "Cost analysis tracks accumulated costs over time to estimate monthly, quarterly or yearly trends.", source=CM,
   why=["Trend analysis of spend.", "Recommendations.", "Configuration rules.", "Change protection."]),
 Q('gov', 's', "A policy blocks all changes to resources without an Owner tag. The company needs this rule. But one test server gets its owner only in March, and until then nobody can update it. What can the team do?",
-  ["Mark it as an exception", "Give its owner a higher role", "Put a ReadOnly lock on it", "Set the policy to audit only"],
+  ["Mark it as an exception", "Give the team a higher role", "Put a ReadOnly lock on it", "Set the policy to audit only"],
   "A", "Azure Policy calls this an exemption. The policy goes on working for all other resources, and you can note the reason and an end date.", source=POL,
   why=["Exceptions are allowed.", "Policies count for all users, whatever their role is.", "A lock stops changes, but the policy still counts.", "Then no resource would need the tag any more."]),
 Q('gov', 's', "A policy is assigned to a resource group. Which resources does it apply to?",
