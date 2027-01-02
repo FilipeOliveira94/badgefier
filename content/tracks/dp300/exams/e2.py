@@ -26,7 +26,7 @@ CASE = """
 QS = [
 # ---------------- Case study (6)
 Q('jobs', 's', "How should you meet the nightly statistics requirement?",
-  ["An elastic job whose target group includes both servers and excludes Catalog", "A SQL Agent job on each logical server that loops through all databases", "An Azure Automation runbook that runs sp_updatestats in each server's master database", "Automatic tuning with CREATE_INDEX set to on for every tenant database"],
+  ["An elastic job whose target group includes both servers and excludes Catalog", "A SQL Agent job on each logical server that loops through all but Catalog", "An Azure Automation runbook that runs sp_updatestats in each server's master database", "Automatic tuning with CREATE_INDEX set to on for every tenant database"],
   "A", "Target groups with server members are enumerated at run time, so new databases are picked up; an Exclude member skips Catalog.", case=True, source=EJOBSQL,
   why=["Include servers, exclude Catalog, enumerated each run.", "SQL Database has no SQL Agent.", "sp_updatestats covers only the current database, so no tenant database is touched.", "Creates indexes; doesn't update statistics."]),
 Q('comply', 's', "Which feature meets the requirement for support staff?",
@@ -199,9 +199,9 @@ Q('iac', 's', "In a Bicep file, how should a Microsoft.Sql/servers/databases res
   "A", "A child resource uses parent: to name the server; Bicep then sets the name and dependency.", source=BICEP,
   why=["Idiomatic child resource.", "Doesn't make it a child resource.", "Not valid for a child.", "Unnecessary split."]),
 Q('iac', 's', "A template deployment to a resource group failed. Where do you find which resource failed and its error message?",
-  ["The Deployments page, in operation details", "The Resource health page in Azure Service Health", "The SQL server's Query Performance Insight", "The template's outputs section"],
+  ["The Deployments page, in operation details", "The what-if results for the same template", "The SQL server's Query Performance Insight", "The template's outputs section"],
   "A", "Each deployment shows operation details with the error, plus a correlation ID for support.", source=DEPHIST,
-  why=["Lists operations and errors.", "Reports the health of resources that exist, not the errors of a template deployment.", "Query performance only.", "Outputs appear only on success."]),
+  why=["Lists operations and errors.", "What-if previews the changes a deployment would make; it doesn't record what failed.", "Query performance only.", "Outputs appear only on success."]),
 
 # ---------------- D4 jobs (1)
 Q('jobs', 's', "The operations team wants an email whenever an elastic job execution fails. What should you configure?",
