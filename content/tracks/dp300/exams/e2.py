@@ -26,9 +26,9 @@ CASE = """
 QS = [
 # ---------------- Case study (6)
 Q('jobs', 's', "How should you meet the nightly statistics requirement?",
-  ["An elastic job whose target group includes both servers and excludes Catalog", "A SQL Agent job on each logical server that loops through all databases", "An Azure Automation runbook that lists databases from the Catalog database", "Automatic tuning with CREATE_INDEX set to on for every tenant database"],
+  ["An elastic job whose target group includes both servers and excludes Catalog", "A SQL Agent job on each logical server that loops through all databases", "An Azure Automation runbook that runs sp_updatestats in each server's master database", "Automatic tuning with CREATE_INDEX set to on for every tenant database"],
   "A", "Target groups with server members are enumerated at run time, so new databases are picked up; an Exclude member skips Catalog.", case=True, source=EJOBSQL,
-  why=["Include servers, exclude Catalog, enumerated each run.", "SQL Database has no SQL Agent.", "Possible but custom code to maintain and secure.", "Creates indexes; doesn't update statistics."]),
+  why=["Include servers, exclude Catalog, enumerated each run.", "SQL Database has no SQL Agent.", "sp_updatestats covers only the current database, so no tenant database is touched.", "Creates indexes; doesn't update statistics."]),
 Q('comply', 's', "Which feature meets the requirement for support staff?",
   ["Dynamic data masking with the email() function", "Dynamic data masking on email, with UNMASK for staff", "Always Encrypted on email, with the keys for staff", "Data classification of email as Confidential"],
   "A", "Masking shows values like aXXX@XXXX.com to users without UNMASK, while the data stays unchanged.", case=True, source=DDMAZ,
@@ -51,10 +51,10 @@ Q('repl', 's', "You create a failover group from the West Europe server to a new
   why=["Required for pooled secondaries.", "The group seeds the databases itself.", "Not required and too permissive.", "Not required for replication."]),
 
 # ---------------- D1 deploy (3)
-Q('deploy', 's', "A new order app needs an OLTP database, and analysts want its data in OneLake in near real time without building ETL. What should you deploy?",
+Q('deploy', 's', "A new order app needs an OLTP database. Analysts want its data in OneLake in near real time, and the team doesn't want to set up any ETL or replication. What should you deploy?",
   ["SQL database in Fabric", "Azure SQL Managed Instance", "SQL Server on an Azure VM", "Azure SQL Database serverless"],
-  "A", "SQL database in Fabric mirrors its data to OneLake automatically.", source=FABSQL,
-  why=["Built-in near real-time mirroring to OneLake.", "Would need a separate pipeline.", "Would need a separate pipeline.", "Would need a separate pipeline."]),
+  "A", "SQL database in Fabric replicates its data to OneLake automatically. The other three can be mirrored into Fabric, but someone has to set the mirroring up.", source=FABSQL, rev=2,
+  why=["Replicates to OneLake with nothing to set up.", "Mirroring can copy it to OneLake, but you have to set it up.", "Mirroring can copy it to OneLake, but you have to set it up.", "Mirroring can copy it to OneLake, but you have to set it up."]),
 Q('deploy', 's', "Your company has Software Assurance and runs SQL Server on Azure VMs at pay-as-you-go prices. How can it use its licenses without redeploying the VMs?",
   ["Change the license type through the SQL IaaS Agent extension", "Redeploy each VM from a bring-your-own-license image", "Move the databases to an elastic pool with reserved capacity", "Register the VMs with SQL Server enabled by Azure Arc"],
   "A", "The extension lets you switch between pay-as-you-go and Azure Hybrid Benefit in place.", source=IAAS,
@@ -178,9 +178,9 @@ Q('tune', 's', "A Business Critical database uses memory-optimized tables. Can y
 
 # ---------------- D4 agent (3)
 Q('agent', 's', "On a managed instance, a job runs every minute and the team can't find failures older than a day in its history. Why?",
-  ["Its history is capped at 1,000 rows", "Job history is kept for 24 hours only", "Agent history is written to the Windows event log", "The job owner isn't a sysadmin member"],
-  "A", "Managed Instance keeps the default history limits, which can't be changed.", source=MIAGENT,
-  why=["Fixed limits roll old rows out.", "The limit is by rows, not time.", "History is in msdb.", "Owner doesn't affect history retention."]),
+  ["Agent keeps only 100 history rows for each job", "Job history is kept for 24 hours only", "Agent history is written to the Windows event log", "The job owner isn't a sysadmin member"],
+  "A", "SQL Managed Instance fixes job history at 1,000 rows in total and 100 for each job, and neither limit can be changed. A job that runs every minute soon overwrites its own rows.", source=MIAGENT, rev=2,
+  why=["A job that runs every minute fills its 100 rows in less than two hours.", "The limits are by rows, not time.", "History is in msdb.", "Owner doesn't affect history retention."]),
 Q('agent', 's', "A job step copies files to a share. Some nights the share is busy for a minute, the job fails, and someone copies the files by hand in the morning. What should you set?",
   ["Retry attempts and retry interval on the step", "A failure notification to the operator by email", "A success exit code for the busy share error", "The on failure action Go to the next step"],
   "A", "Each step has retry attempts and a retry interval.", source=CJOB,
@@ -199,9 +199,9 @@ Q('iac', 's', "In a Bicep file, how should a Microsoft.Sql/servers/databases res
   "A", "A child resource uses parent: to name the server; Bicep then sets the name and dependency.", source=BICEP,
   why=["Idiomatic child resource.", "Doesn't make it a child resource.", "Not valid for a child.", "Unnecessary split."]),
 Q('iac', 's', "A template deployment to a resource group failed. Where do you find which resource failed and its error message?",
-  ["The Deployments page, in operation details", "The Activity log of the subscription only", "The SQL server's Query Performance Insight", "The template's outputs section"],
+  ["The Deployments page, in operation details", "The Resource health page in Azure Service Health", "The SQL server's Query Performance Insight", "The template's outputs section"],
   "A", "Each deployment shows operation details with the error, plus a correlation ID for support.", source=DEPHIST,
-  why=["Lists operations and errors.", "Possible but less direct and not specific.", "Query performance only.", "Outputs appear only on success."]),
+  why=["Lists operations and errors.", "Reports the health of resources that exist, not the errors of a template deployment.", "Query performance only.", "Outputs appear only on success."]),
 
 # ---------------- D4 jobs (1)
 Q('jobs', 's', "The operations team wants an email whenever an elastic job execution fails. What should you configure?",
