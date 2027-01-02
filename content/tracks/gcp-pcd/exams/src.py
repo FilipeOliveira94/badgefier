@@ -1,5 +1,9 @@
 # Shared source URLs for this track's exams (public Google Cloud docs, opened and checked December 2026).
 B = "https://docs.cloud.google.com/"
+PSFLOW = B + "pubsub/docs/flow-control-messages"
+LRO = B + "dotnet/docs/reference/help/long-running-operations"
+GRPCPROBE = B + "service-mesh/docs/gateway/configure-readiness-probes"
+APIGWOAS = B + "api-gateway/docs/openapi-overview"
 # Design: platforms, scaling, caching, regions
 RUNAS = B + "run/docs/about-instance-autoscaling"
 RUNCC = B + "run/docs/about-concurrency"
