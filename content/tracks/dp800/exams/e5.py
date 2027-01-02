@@ -36,9 +36,9 @@ Q('search', 's', "Which search method meets the GA-only requirement on SQL Serve
 
 # ---------------- D1 tables (5)
 Q('tables', 's', "Every new row must record when it was created in UTC, even if the app doesn't send a value. What should you add?",
-  ["A DEFAULT of SYSUTCDATETIME()", "A CHECK that CreatedAt IS NOT NULL", "An AFTER INSERT trigger that sets the time", "A computed column defined as SYSUTCDATETIME()"],
+  ["A DEFAULT of SYSUTCDATETIME()", "A CHECK that CreatedAt IS NOT NULL", "A column of the rowversion data type", "A computed column defined as SYSUTCDATETIME()"],
   "A", "A DEFAULT constraint fills the column when no value is supplied.", source=CTABLE,
-  why=["Fills missing values on insert.", "Rejects rows instead of filling them.", "Works but heavier than a default.", "Would change on every read; not stored."]),
+  why=["Fills missing values on insert.", "Rejects rows instead of filling them.", "Holds a binary counter, not a date or time, despite its old name timestamp.", "Would change on every read; not stored."]),
 Q('tables', 's', "An application inserts an order and must immediately read the IDENTITY value it generated, ignoring triggers that insert elsewhere. What should it call?",
   ["SCOPE_IDENTITY()", "@@IDENTITY", "IDENT_CURRENT('dbo.Orders')", "NEXT VALUE FOR dbo.Orders"],
   "A", "SCOPE_IDENTITY returns the last identity in the current scope, unaffected by triggers.", source=CTABLE,
