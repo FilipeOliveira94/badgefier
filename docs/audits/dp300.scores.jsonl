@@ -199,7 +199,7 @@
 {"exam": 4, "id": "e4q30", "n": 49, "difficulty": 1, "context": 2, "significance": 3, "flags": ["giveaway"], "note": "Three distractors (ignore them, drop the clustered index, create all twelve) fall to common sense; reviewing and consolidating is the only measured option."}
 {"exam": 4, "id": "e4q46", "n": 50, "difficulty": 2, "context": 2, "significance": 2, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q1", "n": 1, "difficulty": 2, "context": 3, "significance": 2, "flags": ["duplicate"], "note": "Same decision and answer as E1 #9 (e1q7): SQL Server enabled by Azure Arc for existing on-premises servers that need Azure-billed pay-as-you-go licensing without migrating."}
-{"exam": 5, "id": "e5q2", "n": 2, "difficulty": 2, "context": 3, "significance": 3, "flags": [], "note": ""}
+{"exam": 5, "id": "e5q2", "n": 2, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q3", "n": 3, "difficulty": 2, "context": 2, "significance": 2, "flags": ["duplicate"], "note": "Same fact as E2 #37 (e2q42): a passive DR-only secondary can be designated as a license-free DR replica."}
 {"exam": 5, "id": "e5q4", "n": 4, "difficulty": 2, "context": 2, "significance": 3, "flags": [], "note": ""}
 {"exam": 5, "id": "e5q5", "n": 5, "difficulty": 2, "context": 2, "significance": 3, "flags": ["duplicate"], "note": "Same fact as E1 #15 (e1q47): backup to URL with a SAS credential uses block blobs, which allows striping; a storage account key writes a single page blob."}

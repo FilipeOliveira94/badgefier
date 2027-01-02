@@ -29,7 +29,7 @@ Q('scale', 's', "Which compute option meets the development and test requirement
   "A", "Serverless bills compute per second and pauses when idle, leaving only storage charges.", case=True, source=SERVERLESS,
   why=["No compute billing while paused.", "Billed every hour.", "Billed for provisioned compute.", "Billed every hour."]),
 Q('auth', 's', "How can the Bicep files meet the authentication requirement?",
-  ["Set Entra-only on the server resource", "Run az sql server ad-only-auth enable after each deployment", "Assign the built-in policy with the Audit effect", "Set an Entra admin on the server"],
+  ["Set Entra-only on the server resource", "Turn on Entra-only with the CLI after each deployment", "Assign the Entra-only policy with the Audit effect", "Set an Entra admin on the server"],
   "A", "Entra-only authentication can be set in an ARM or Bicep template when the server is created.", case=True, source=ENTRAONLY,
   why=["Enforced from creation.", "Leaves a window after creation.", "Only reports servers that break the rule.", "Adds an admin; logins with a password still work."]),
 Q('iac', 's', "Which command should the pipeline run to deploy main.bicep?",
@@ -135,9 +135,9 @@ Q('comply', 's', "In a SQL Server 2022 database, orders are in updatable ledger 
 
 # ---------------- D3 monitor (2)
 Q('monitor', 's', "An Extended Events session in Azure SQL Database has to record timeouts for a week. On Friday you'll read all of them, even if the database restarts before then. Which target should you use?",
-  ["event_file", "ring_buffer, with a larger MAX_MEMORY", "histogram, grouped by query", "ring_buffer, with STARTUP_STATE = ON"],
+  ["event_file", "ring_buffer, with a larger MAX_MEMORY", "event_counter", "ring_buffer, with STARTUP_STATE = ON"],
   "A", "event_file writes to Blob Storage; ring_buffer keeps events in memory only.", source=XE,
-  why=["Persisted in storage.", "Holds more events, still only in memory.", "Counts events in memory; it doesn't keep each one.", "The session starts again, but the events in memory are gone."]),
+  why=["Persisted in storage.", "Holds more events, still only in memory.", "Counts how often each event occurs; it doesn't keep the events.", "The session starts again, but the events in memory are gone."]),
 Q('monitor', 's', "What must you configure before Azure Monitor collects platform metrics such as cpu_percent for an Azure SQL Database?",
   ["Nothing; collection is automatic", "A diagnostic setting to Log Analytics", "The Azure Monitor agent on the server", "A Query Store capture policy"],
   "A", "Platform metrics are collected automatically with no configuration.", source=AZMON,

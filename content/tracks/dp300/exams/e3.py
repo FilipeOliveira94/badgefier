@@ -206,7 +206,7 @@ Q('jobs', 's', "Which database can you use as the job database of an elastic job
   ["A new, empty Azure SQL Database at S1 or above", "A Hyperscale database already holding app data", "A serverless database with auto-pause enabled", "The master database of the target logical server"],
   "A", "The job database must be new and empty; Hyperscale and auto-pausing serverless aren't supported.", source=EJOBS,
   why=["Meets the requirements.", "Hyperscale isn't supported.", "Auto-pause isn't supported.", "Not allowed."]),
-Q('jobs', 's', "An Azure Automation runbook must run T-SQL against a SQL Server whose firewall blocks Azure datacenter IP ranges. What should you use?",
+Q('jobs', 's', "In Azure Automation, you wrote a PowerShell script that runs T-SQL on a SQL Server. The firewall of that server blocks Azure datacenter IP ranges. What should you use?",
   ["A Hybrid Runbook Worker", "A system-assigned managed identity", "A private endpoint for the account", "A self-hosted integration runtime"],
   "A", "A Hybrid Runbook Worker runs in your network, and its IP can be allowed on the firewall.", source=AUTOSQL,
   why=["Runs where the server is reachable.", "Solves the sign-in, not the blocked network path.", "Lets your network reach the Automation account; runbooks still run in Azure.", "Gives Data Factory pipelines a way in; it doesn't run runbooks."]),
